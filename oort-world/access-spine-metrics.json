@@ -1,0 +1,42 @@
+{
+ "crown tower": {
+  "length_m": 234,
+  "rise_m": 41.4,
+  "cliff_cells_crossed": 5,
+  "mean_grade_pct": 17.7,
+  "cells_over_25pct": 23,
+  "switchback_ratio": 1.97
+ },
+ "quarry": {
+  "length_m": 186,
+  "rise_m": 13.7,
+  "cliff_cells_crossed": 6,
+  "mean_grade_pct": 7.3,
+  "cells_over_25pct": 25,
+  "switchback_ratio": 1.21
+ },
+ "seer terrace": {
+  "length_m": 86,
+  "rise_m": 12.9,
+  "cliff_cells_crossed": 4,
+  "mean_grade_pct": 14.9,
+  "cells_over_25pct": 11,
+  "switchback_ratio": 1.07
+ },
+ "scholar plateau": {
+  "length_m": 152,
+  "rise_m": 23.4,
+  "cliff_cells_crossed": 1,
+  "mean_grade_pct": 15.4,
+  "cells_over_25pct": 17,
+  "switchback_ratio": 1.55
+ },
+ "lantern niche ledge": {
+  "length_m": 116,
+  "rise_m": 20.3,
+  "cliff_cells_crossed": 10,
+  "mean_grade_pct": 17.5,
+  "cells_over_25pct": 17,
+  "switchback_ratio": 1.08
+ }
+}
