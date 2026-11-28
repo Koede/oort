@@ -1,0 +1,31 @@
+# Licensed or paid assets: never publish (see oort-assets/README.md in the project)
+**/private-pack/
+**/*-private/
+**/characters-private/
+**/animals-private/
+**/private/
+**/*private*.html
+**/*.zip
+**/*.blend
+**/*.blend1
+**/*.fbx
+**/*.uasset
+**/*.umap
+**/*.unitypackage
+**/*.psd
+
+# Built game output and screenshots
+kingdom-of-oort.html
+**/dist/*.html
+**/shots/
+**/shots-*.png
+**/visual-review-*/
+
+# Uploads, scratch and caches
+uploads/
+**/__pycache__/
+**/node_modules/
+**/.cache/
+*.log
+.DS_Store
+Thumbs.db
