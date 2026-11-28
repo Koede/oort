@@ -1,0 +1,77 @@
+{
+ "grid": [
+  201,
+  161
+ ],
+ "verts": 32361,
+ "land_chunks": 130,
+ "chunks_total": 143,
+ "full_res_tris": 66560,
+ "lod_by_camera": {
+  "plaza": {
+   "terrain_tris": 27968,
+   "chunks_lod0_1_2": [
+    35,
+    73,
+    22
+   ]
+  },
+  "house": {
+   "terrain_tris": 23072,
+   "chunks_lod0_1_2": [
+    27,
+    62,
+    41
+   ]
+  },
+  "crown": {
+   "terrain_tris": 30368,
+   "chunks_lod0_1_2": [
+    39,
+    78,
+    13
+   ]
+  },
+  "gorge": {
+   "terrain_tris": 27872,
+   "chunks_lod0_1_2": [
+    36,
+    67,
+    27
+   ]
+  }
+ },
+ "slope_pct_of_land": {
+  "flat<8": 25.6,
+  "gentle": 24.6,
+  "steep": 11.1,
+  "cliff>45": 38.8
+ },
+ "gully_cells": 473,
+ "sink_cells_after_fill>0.25m": 1071,
+ "max_rain_area_m2": 30532.0,
+ "nav_components": 26,
+ "nav_main_cells": 14117,
+ "nav_walkable_pct": 61.0,
+ "key_places_in_main_component": {
+  "house": true,
+  "plaza": true,
+  "crown tower": false,
+  "quarry": false,
+  "sawpit": true,
+  "mill": true,
+  "windmill plateau": true,
+  "seer terrace": false,
+  "scholar plateau": false,
+  "meadow": true,
+  "lantern niche ledge": false
+ },
+ "splat_mean": {
+  "grass": 0.42,
+  "rock": 0.413,
+  "dirt": 0.127,
+  "sand": 0.007,
+  "bank": 0.007,
+  "meadow": 0.027
+ }
+}
