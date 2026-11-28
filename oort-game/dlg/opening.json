@@ -1,0 +1,46 @@
+{
+ "_note": "Opening, tour and first-errand beats. Existing Selvari lines stay in dialogue.json (OPEN-*, TOUR-*). Keys here are NEW lines. Pace is real seconds, never game days.",
+ "pace": {"readMin": 4, "readPerChar": 0.062, "readPad": 1.5, "gap": 2.5, "stopRest": 4},
+ "timeouts": {"choiceBox": 40, "stopReply": 25, "waitForPlayer": 45, "letGo": 120, "questGap": 150, "idleNudge": 20, "firstMoveHint": 4},
+ "distances": {"followFar": 14, "railing": 3.5, "stopArrive": 6, "move": 2, "sprintWalk": 25},
+ "hints": {
+  "H-MOVE": "Move with W A S D. Look with the mouse.",
+  "H-MOVE-PAD": "Left stick to move, right stick to look.",
+  "H-SPRINT": "Hold Shift to hurry. It costs nothing.",
+  "H-TALK": "Press 1 or 2, or click. Or just walk on.",
+  "H-FLOW": "The river's mood changes what the city can do today.",
+  "H-LOG": "Press J to see all your errands.",
+  "H-PICKUP": "Press E to lift. Press E again to set it down.",
+  "H-COIN": "A drip is the smallest coin. Ten drips make a shell. Ten shells make a ring."
+ },
+ "lines": {
+  "WAIT-01": "Take your time. The stairs are not going anywhere.",
+  "WAIT-02": "I will be at the next landing, when you are ready.",
+  "LETGO": "You like to wander. Good. Find me whenever you want the rest of it.",
+  "RESUME": "Where were we? The stairs, yes. Come along.",
+  "CHOICE-TIMEOUT": "Neither? Then both. Walk with me and I will tell it as it comes.",
+  "SKIP-ASK": "Enough walking for now? Say so and I will leave you to it.",
+  "SKIP-OK": "Then the city is yours. I will be near the plaza if you want me.",
+  "BAKER-ASK": "[Marta, wiping her hands] Flour, if you are going past the quern. A sack, no more. I will not hurry you.",
+  "BAKER-THANKS": "[Marta] That is the one. The loaves will go out on time, and the river is none the wiser.",
+  "BAKER-PAY": "Fifteen drips. Fair, and less than the bread is worth.",
+  "SEL-COIN": "That is your first coin. Spend it slowly. Nothing here asks you to hurry.",
+  "PILLAR-ASK": "Stand by the pillar a while and listen. Then tell me what it said.",
+  "PILLAR-DONE": "You heard it. Most people only hear that it is loud.",
+  "COURSE-ASK": "The masons will not mind a watcher. Stand at the yard and see one course go up.",
+  "COURSE-DONE": "Slow work, and the walls do not care who is looking. Good. That is how it is built."
+ },
+ "quests": {
+  "bread": {"ref": "q02", "title": "Bread for the Fourth Ledge", "giver": "Marta Millwheel", "offerAt": "bakery",
+   "steps": [["act", "Lift a flour sack at the quern", "quern", "flour sack"], ["talk", "Deliver the sack to Marta Millwheel", "Marta Millwheel"]],
+   "reward": {"drips": 15, "loaves": 2}, "doneLine": "BAKER-PAY", "hints": ["H-PICKUP", "H-LOG", "H-COIN"]},
+  "pillar": {"ref": "q03-lite", "title": "What the Pillar Says", "giver": "Selvari", "offerAt": "pillar",
+   "steps": [["act", "Stand at the Gauge Pillar until it tolls", "pillar"], ["talk", "Tell Selvari what you heard", "Selvari"]],
+   "reward": {"drips": 6}, "doneLine": "PILLAR-DONE", "hints": ["H-FLOW"]},
+  "course": {"ref": "q05-lite", "title": "A Course Goes Up", "giver": "Selvari", "offerAt": "yard",
+   "steps": [["act", "Watch the masons lay one course", "yard", "watch"]],
+   "reward": {"drips": 6}, "doneLine": "COURSE-DONE", "hints": []}
+ },
+ "firstQuest": "bread",
+ "questOrder": ["bread", "pillar", "course"]
+}

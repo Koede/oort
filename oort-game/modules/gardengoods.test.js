@@ -1,0 +1,21 @@
+// node oort-game/modules/gardengoods.test.js
+const GG=require('./gardengoods.js');let fails=0;const ok=(c,t)=>{if(!c){fails++;console.log('FAIL',t)}else console.log('ok  ',t)};
+const DR=10;const mk=()=>({v:0}),acc=v=>({v});
+const pay=(f,t,td,why,neg)=>{td=Math.round(td);const have=f.v!==undefined?f.v:f.coin||0;if(!neg)td=Math.min(td,Math.max(0,have));if(td<=0)return 0;if(f.v!==undefined)f.v=have-td;else f.coin=have-td;if(t.v!==undefined)t.v+=td;else t.coin=(t.coin||0)+td;return td};
+const run=(o)=>{const st=Object.assign({grapes:0,wine:5,herbs:6,veg:12,fruit:8,flowers:6},o.stock||{});const till=acc(0),chest=acc(10000),buyers=[];for(let i=0;i<8;i++)buyers.push({coin:100*DR});
+ const c={day:3,seed:7,DR,stock:st,take:(k,n)=>{const m=Math.min(n,Math.floor(st[k]||0));st[k]-=m;return m},pay,till,buyers,chest,tavern:o.tavern||null,qh:o.qh!==false,healer:o.healer||null,gardeners:o.gard||[{coin:0},{coin:0}]};
+ const before=chest.v+till.v+buyers.reduce((a,b)=>a+b.coin,0)+(o.tavern?o.tavern.v:0)+(o.healer?o.healer.v:0)+c.gardeners.reduce((a,b)=>a+b.coin,0);
+ const r=GG.runDay(c);const after=chest.v+till.v+buyers.reduce((a,b)=>a+b.coin,0)+(o.tavern?o.tavern.v:0)+(o.healer?o.healer.v:0)+c.gardeners.reduce((a,b)=>a+b.coin,0);return{r,st,till,chest,c,before,after}};
+let x=run({});
+ok(x.before===x.after,'coin is conserved ('+x.before+')');
+ok(x.r.sold.veg===2&&x.r.sold.fruit===2&&x.r.sold.flowers===2,'townsfolk buy a quarter of the buyer count of each: '+JSON.stringify(x.r.sold));
+ok(x.r.sold.wine===3&&x.st.wine===2,'three wine go to the Crown cellar when there is no tavern');
+ok(x.r.sold.herbs===2&&x.st.herbs===4,'two herbs go to the Quiet House');
+ok(x.c.gardeners.every(g=>g.coin===80),'gardeners are paid 8 dr from the till');
+const tav=acc(1000),hl=acc(1000);x=run({tavern:tav,healer:hl});
+ok(tav.v<1000&&hl.v<1000&&x.chest.v<10000&&x.r.sold.herbs===4,'tavern pays for wine, healer and Quiet House pay for herbs');
+ok(x.before===x.after,'conserved with tavern and healer');
+x=run({stock:{veg:0,fruit:0,flowers:0,wine:0,herbs:0}});ok(x.r.income===0&&x.till.v<0,'no goods: no income, wages still paid (till goes negative, Crown loan covers it)');
+const poor=[{coin:0},{coin:5}];const st2={veg:10,fruit:0,flowers:0,wine:0,herbs:0};const t2=acc(0);const r2=GG.runDay({day:1,seed:1,DR,stock:st2,take:(k,n)=>{const m=Math.min(n,st2[k]);st2[k]-=m;return m},pay,till:t2,buyers:poor,chest:acc(0),qh:false,gardeners:[]});
+ok(r2.sold.veg===0&&st2.veg===10,'buyers who cannot afford it leave the stock in place');
+const a=GG.runDay.toString().length>0;console.log(fails?fails+' FAILED':'all passed');process.exit(fails?1:0);

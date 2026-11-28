@@ -1,0 +1,152 @@
+[
+ {
+  "id": "react_001",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.001"
+ },
+ {
+  "id": "react_002",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.002"
+ },
+ {
+  "id": "react_003",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.003"
+ },
+ {
+  "id": "react_004",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.004"
+ },
+ {
+  "id": "react_005",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.005"
+ },
+ {
+  "id": "react_006",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.006"
+ },
+ {
+  "id": "react_007",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.007"
+ },
+ {
+  "id": "react_008",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.008"
+ },
+ {
+  "id": "react_009",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.009"
+ },
+ {
+  "id": "react_010",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.010"
+ },
+ {
+  "id": "react_011",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.011"
+ },
+ {
+  "id": "react_012",
+  "page": "children",
+  "when": "idle",
+  "text": "dlg.react.children.012"
+ },
+ {
+  "id": "react_013",
+  "page": "seers",
+  "when": "hungry",
+  "text": "dlg.react.seers.013"
+ },
+ {
+  "id": "react_014",
+  "page": "workers",
+  "when": "flow:still",
+  "text": "dlg.react.workers.014"
+ },
+ {
+  "id": "react_015",
+  "page": "workers",
+  "when": "flow:steady",
+  "text": "dlg.react.workers.015"
+ },
+ {
+  "id": "react_016",
+  "page": "workers",
+  "when": "flow:swift",
+  "text": "dlg.react.workers.016"
+ },
+ {
+  "id": "react_017",
+  "page": "workers",
+  "when": "flow:torrent",
+  "text": "dlg.react.workers.017"
+ },
+ {
+  "id": "react_018",
+  "page": "workers",
+  "when": "time:dawn",
+  "text": "dlg.react.workers.018"
+ },
+ {
+  "id": "react_019",
+  "page": "workers",
+  "when": "time:day",
+  "text": "dlg.react.workers.019"
+ },
+ {
+  "id": "react_020",
+  "page": "workers",
+  "when": "time:dusk",
+  "text": "dlg.react.workers.020"
+ },
+ {
+  "id": "react_021",
+  "page": "workers",
+  "when": "time:night",
+  "text": "dlg.react.workers.021"
+ },
+ {
+  "id": "react_022",
+  "page": "workers",
+  "when": "weather:clear",
+  "text": "dlg.react.workers.022"
+ },
+ {
+  "id": "react_023",
+  "page": "workers",
+  "when": "weather:rain",
+  "text": "dlg.react.workers.023"
+ },
+ {
+  "id": "react_024",
+  "page": "workers",
+  "when": "weather:fog",
+  "text": "dlg.react.workers.024"
+ },
+ {
+  "id": "react_025",
+  "page": "workers",
+  "when": "weather:wind",
+  "text": "dlg.react.workers.025"
+ }
+]

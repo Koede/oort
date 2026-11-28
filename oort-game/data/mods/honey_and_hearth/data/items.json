@@ -1,0 +1,18 @@
+{
+ "records": [
+  {
+   "id": "honey_and_hearth:honey",
+   "name": "x.honey_and_hearth.item_honey.label",
+   "tags": [
+    "food",
+    "sweet"
+   ],
+   "price_td": 18
+  },
+  {
+   "id": "bread",
+   "$op": "patch",
+   "price_td": 9
+  }
+ ]
+}

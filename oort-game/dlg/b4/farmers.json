@@ -1,0 +1,559 @@
+{
+ "graphs": [
+  {
+   "npc": "FARM_JORY",
+   "id": "B4_FARM_JORY_1",
+   "when": {
+    "flow": [
+     "torrent"
+    ]
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Torrent again. The low rows are under, and the wheat on them lies flat in the water.",
+     "o": [
+      [
+       "How bad is the low ground?",
+       "2a"
+      ],
+      [
+       "Will the yield suffer much?",
+       "2b"
+      ],
+      [
+       "Can I help bring the wet stalks in?",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Row four is flat to the knee. Row nine is worse. I will not talk about row nine."
+    },
+    "2b": {
+     "s": "Wet stalks do not fill out. Half the low ground, maybe more. Ask me again when the water drops."
+    },
+    "2c": {
+     "s": "Take the dry tops off row four and leave the green ones. Mind the rope on the cut.",
+     "set": {
+      "flag": "jory_dry_tops"
+     },
+     "n": "3"
+    },
+    "3": {
+     "s": "Bundle them with rope, not twine. Twine rots in wet ground."
+    }
+   }
+  },
+  {
+   "npc": "FARM_JORY",
+   "id": "B4_FARM_JORY_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Seed bag for Wenna's plots above the mill. It is heavy, and wet at one corner. Will you carry it?",
+     "o": [
+      [
+       "I will carry it up.",
+       "2a"
+      ],
+      [
+       "What is in the bag?",
+       "2b"
+      ],
+      [
+       "Not my errand, Jory.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Good. Keep to the upper path, not the mill steps. The mill charges for the steps.",
+     "set": {
+      "flag": "jory_seed_carried"
+     },
+     "n": "3"
+    },
+    "2b": {
+     "s": "Wheat seed from the dry shelf. Wet at one corner, so not all of it is good. Carry it anyway.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Then my knees will carry it, and they will remember you.",
+     "set": {
+      "flag": "jory_seed_refused"
+     }
+    },
+    "3": {
+     "s": "Give it to Wenna and not to the mill. Tell her it is dry. She will know it is not, and she will thank you anyway.",
+     "set": {
+      "favour": {
+       "faction": "farmers",
+       "n": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "npc": "FARM_WENNA",
+   "id": "B4_FARM_WENNA_1",
+   "when": {
+    "flow": [
+     "steady"
+    ]
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Steady water, and the wheat has come up early. A week early, and before the rain it was promised for.",
+     "o": [
+      [
+       "Early is good, surely?",
+       "2a"
+      ],
+      [
+       "Did the seed hear the river?",
+       "2b"
+      ],
+      [
+       "Is harvest coming soon?",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Early is a fine word until the frost hears it too. Keep your sickle oiled."
+    },
+    "2b": {
+     "s": "The river tells the diviners, the diviners tell me, and the seed hears last. So yes. The seed heard.",
+     "set": {
+      "flag": "wenna_early_wheat"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "Harvest comes when the stalks say so, not the bell. I have never once seen the bell change its mind."
+    },
+    "3": {
+     "s": "Come back at dusk. The seed changes its mind at dusk, and I like to know what it has decided."
+    }
+   }
+  },
+  {
+   "npc": "FARM_WENNA",
+   "id": "B4_FARM_WENNA_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "They say the Court will raise the grain levy after harvest. A tenth more in every sack. Did you hear it from a clerk or a crow?",
+     "o": [
+      [
+       "Is it true?",
+       "2a"
+      ],
+      [
+       "What will the farms do?",
+       "2b"
+      ],
+      [
+       "I never heard it.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Clerks write what they are told. Somebody believes this one, or the ink would have dried.",
+     "set": {
+      "flag": "wenna_levy_heard"
+     },
+     "n": "3"
+    },
+    "2b": {
+     "s": "We hide a little seed under the flax and tell the Court it rotted. Tell nobody.",
+     "set": {
+      "flag": "wenna_seed_hidden"
+     }
+    },
+    "2c": {
+     "s": "Then you are lucky, and luck is rare on this ledge. Keep it where it is."
+    },
+    "3": {
+     "s": "Sow the flax early, then. Flax is not measured by the sack. Yet."
+    }
+   }
+  },
+  {
+   "npc": "MILL_MARTA",
+   "id": "B4_MILL_MARTA_1",
+   "when": {
+    "flow": [
+     "swift"
+    ]
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Swift water, fast sails, and the bakers are asking why the flour is late. I am not the bakers.",
+     "o": [
+      [
+       "Why is the flour late?",
+       "2a"
+      ],
+      [
+       "Can the sails go faster?",
+       "2b"
+      ],
+      [
+       "I will tell the bakers.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Sails stopped twice this week. Once for the gears, once for a cat. The cat was not to blame."
+    },
+    "2b": {
+     "s": "The sails go as fast as the wind allows. With swift water I must slow them, and I do not like it.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Tell them the lower door. The upper door has a loose board and a loose temper.",
+     "set": {
+      "flag": "marta_sacks_lower"
+     }
+    },
+    "3": {
+     "s": "Stop them at dusk and grind the rest by lamp. Mind the ladder. It is the only dry thing I have left."
+    }
+   }
+  },
+  {
+   "npc": "MILL_MARTA",
+   "id": "B4_MILL_MARTA_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Sail two is stiff at the brake. If it snaps I lose a day and Orrin loses his lunch. Will you climb and look?",
+     "o": [
+      [
+       "I will climb and look.",
+       "2a"
+      ],
+      [
+       "Climb it yourself, Marta.",
+       "2b"
+      ],
+      [
+       "What do I get for the climb?",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Good. Listen for a hum. A humming brake is a warning, and a silent one is a lie.",
+     "set": {
+      "flag": "marta_brake_checked"
+     },
+     "n": "3"
+    },
+    "2b": {
+     "s": "My hip says no. My pride says I will climb it at dusk and curse you all the way up.",
+     "set": {
+      "flag": "marta_brake_undone"
+     }
+    },
+    "2c": {
+     "s": "A sack of flour, paid in flour, which is fair because flour is all I have. Ask Orrin about the sacks.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Grease the pin, not the ratchet. Tell me if it hums.",
+     "set": {
+      "favour": {
+       "faction": "millers",
+       "n": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "npc": "MILL_ORRIN",
+   "id": "B4_MILL_ORRIN_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "The hoist rope is thinking again, and I need somebody on the windlass who is not me. Will you take a turn?",
+     "o": [
+      [
+       "I will take a turn.",
+       "2a"
+      ],
+      [
+       "Does the rope bite?",
+       "2b"
+      ],
+      [
+       "Not my job, Orrin.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Pull on the count, not on hope. Forty sacks, then the lunch bell, then we see who is tired.",
+     "set": {
+      "flag": "orrin_windlass_turn"
+     },
+     "n": "3"
+    },
+    "2b": {
+     "s": "Only when you are careless. Keep your hands off the lash and your mind on the rope.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Fine. Then I lift and you watch me lift, which is a sadder thing for both of us.",
+     "set": {
+      "flag": "orrin_turn_declined"
+     }
+    },
+    "3": {
+     "s": "Good sacks, good rope, good day. Marta will say the sails helped. Let her.",
+     "set": {
+      "favour": {
+       "faction": "millers",
+       "n": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "npc": "MILL_ORRIN",
+   "id": "B4_MILL_ORRIN_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Marta says the Court will take a bigger levy from the mill. I say the Court will take a bigger everything. Which of us is right?",
+     "o": [
+      [
+       "Marta is right.",
+       "2a"
+      ],
+      [
+       "Orrin is right.",
+       "2b"
+      ],
+      [
+       "How much bigger?",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Marta is always right about sails. It is the only thing she has ever been right about, and she says so daily."
+    },
+    "2b": {
+     "s": "Thank you. A tenth more, the clerk at the lower gate said. Sacks grow heavier in exact proportion.",
+     "set": {
+      "flag": "orrin_levy_heard"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "A tenth, the clerk said. He also swore he had never tasted bread. Trust the sacks, not the clerk."
+    },
+    "3": {
+     "s": "Keep the best sacks behind the hoist. Clerks do not climb ladders to count them."
+    }
+   }
+  },
+  {
+   "npc": "BAKE_DUNSTAN",
+   "id": "B4_BAKE_DUNSTAN_1",
+   "when": {
+    "time": [
+     "dawn"
+    ]
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Ovens lit, bread short, and the windmill sent half a sack. Want to hear how I plan to face the queue?",
+     "o": [
+      [
+       "How do you face the queue?",
+       "2a"
+      ],
+      [
+       "What have you got for me?",
+       "2b"
+      ],
+      [
+       "I will wait outside.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Tell them the loaves are coming. They are coming. Eventually. That is not a lie, that is a schedule."
+    },
+    "2b": {
+     "s": "A heel from yesterday, a sorry look, and a stool by the oven if you keep your hands off the peel.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Good. The queue is long and it will be longer. Patience is the only bread I can sell without flour.",
+     "set": {
+      "flag": "dunstan_queue_waited"
+     }
+    },
+    "3": {
+     "s": "Come back at midday with a sack from the mill and I will mark a loaf for you. Crust only. No promises inside.",
+     "set": {
+      "flag": "dunstan_heel_given"
+     }
+    }
+   }
+  },
+  {
+   "npc": "BAKE_DUNSTAN",
+   "id": "B4_BAKE_DUNSTAN_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Court's men were in the Daily Loaf this morning, counting my ovens. A tenth off the top, they say. Hear anything?",
+     "o": [
+      [
+       "Is the levy real?",
+       "2a"
+      ],
+      [
+       "Tell them the ovens are cold.",
+       "2b"
+      ],
+      [
+       "What will the bakers do?",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Real enough that they counted my ovens. Four. Nobody counts an oven they do not mean to tax.",
+     "set": {
+      "flag": "dunstan_levy_counted"
+     },
+     "n": "3"
+    },
+    "2b": {
+     "s": "A lie on a cold oven is a lie the Court can smell. Say the ovens are sulking. That is true.",
+     "set": {
+      "flag": "dunstan_cold_ovens"
+     }
+    },
+    "2c": {
+     "s": "Bake lighter, charge more, and pray the clerks are slow. We have done all three before, and lived.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Keep your coin off the counter when the clerks come in. A ring hides easier than a shell."
+    }
+   }
+  },
+  {
+   "npc": "BAKE_BESS",
+   "id": "B4_BAKE_BESS_1",
+   "when": {
+    "flow": [
+     "still"
+    ]
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Still day, and I will not light the oven. A cold oven makes a cold loaf, and a cold loaf is a lie told to the bread.",
+     "o": [
+      [
+       "Then how is there bread?",
+       "2a"
+      ],
+      [
+       "Why will you not light it?",
+       "2b"
+      ],
+      [
+       "Light it anyway, Bess.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Yesterday's bread, dry heels, and whatever Dunstan has hidden under the bench. He thinks I do not know."
+    },
+    "2b": {
+     "s": "Bread rises slow on a Still day and comes out flat. I will not have flat bread in my oven.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "You are not my master. Stand back from the door and I will light it in an hour.",
+     "set": {
+      "flag": "bess_lit_for_you"
+     }
+    },
+    "3": {
+     "s": "Wait for Swift water or a Steady wind. Then I light it, and you may have the first heel."
+    }
+   }
+  },
+  {
+   "npc": "BAKE_BESS",
+   "id": "B4_BAKE_BESS_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "The wood stack is empty and the river is wet. Wet wood, slow bread. Will you fetch from the upper store?",
+     "o": [
+      [
+       "I will fetch the wood.",
+       "2a"
+      ],
+      [
+       "Where is the upper store?",
+       "2b"
+      ],
+      [
+       "Ask Dunstan.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Dry logs only. Skip any with a bird's nest in them. The birds have a claim.",
+     "set": {
+      "flag": "bess_wood_fetched"
+     },
+     "n": "3"
+    },
+    "2b": {
+     "s": "Up the steps past the mill, to the lean-to with the tin roof. Do not wake the cat.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "He is asleep under the bench with a loaf on his chest. Leave him be.",
+     "set": {
+      "flag": "bess_wood_refused"
+     }
+    },
+    "3": {
+     "s": "Good. The oven will thank you, and so will the bread, which does not thank anyone.",
+     "set": {
+      "favour": {
+       "faction": "bakers",
+       "n": 1
+      }
+     }
+    }
+   }
+  }
+ ]
+}

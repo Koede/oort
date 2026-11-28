@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Event",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "kind": {
+   "type": "string",
+   "enum": [
+    "mood",
+    "flow",
+    "festival",
+    "market",
+    "random",
+    "calendar",
+    "month",
+    "weekday",
+    "ritual"
+   ]
+  },
+  "priority": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "summary": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "day": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "id",
+  "kind"
+ ],
+ "additionalProperties": true
+}

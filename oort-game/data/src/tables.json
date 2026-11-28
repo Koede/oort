@@ -1,0 +1,284 @@
+{
+ "imports": [
+  {
+   "file": "omen-library.md",
+   "type": "omens",
+   "id_col": "ID",
+   "derive": "omen_id",
+   "columns": {
+    "Nudge (H, W, B, M)": "nudge",
+    "Pattern (L S So Li)": "signal_pattern"
+   },
+   "string_cols": {
+    "Title": [
+     "omen",
+     "title"
+    ],
+    "Faint: verse only": [
+     "omen",
+     "verse"
+    ],
+    "Clear: plain meaning": [
+     "omen",
+     "meaning"
+    ]
+   }
+  },
+  {
+   "file": "item-catalogue.md",
+   "type": "items",
+   "id_col": "ID",
+   "derive": "catalogue_id",
+   "columns": {
+    "Maker class": "maker",
+    "Price source": "price_source"
+   },
+   "int_cols": {
+    "Tier": "tier",
+    "Price (td)": "price_td"
+   },
+   "string_cols": {
+    "Name": [
+     "item",
+     "label",
+     "name"
+    ],
+    "Flavour": [
+     "item",
+     "flavour"
+    ],
+    "Supply chain": [
+     "item",
+     "supply"
+    ]
+   }
+  },
+  {
+   "file": "legacy-item-prices.md",
+   "type": "items",
+   "id_col": "ID",
+   "merge": true,
+   "columns": {
+    "Price source": "price_source"
+   },
+   "int_cols": {
+    "Price (td)": "price_td"
+   }
+  },
+  {
+   "file": "calendar-and-festivals.md",
+   "section": "1. Calendar structure",
+   "type": "events",
+   "id_col": "Item",
+   "const": {
+    "kind": "calendar"
+   },
+   "columns": {
+    "Value": "value"
+   },
+   "string_cols": {
+    "Notes": [
+     "cal",
+     "note"
+    ]
+   }
+  },
+  {
+   "file": "calendar-and-festivals.md",
+   "section": "1A. Months",
+   "type": "events",
+   "id_col": "No.",
+   "id_prefix": "month_",
+   "const": {
+    "kind": "month"
+   },
+   "int_cols": {
+    "No.": "month"
+   },
+   "string_cols": {
+    "Month": [
+     "cal",
+     "name"
+    ],
+    "Season": [
+     "cal",
+     "season"
+    ],
+    "Flow tendency": [
+     "cal",
+     "flow"
+    ],
+    "Town mood": [
+     "cal",
+     "mood"
+    ]
+   }
+  },
+  {
+   "file": "calendar-and-festivals.md",
+   "section": "1B. Week",
+   "type": "events",
+   "id_col": "No.",
+   "id_prefix": "weekday_",
+   "const": {
+    "kind": "weekday"
+   },
+   "int_cols": {
+    "No.": "index"
+   },
+   "string_cols": {
+    "Day": [
+     "cal",
+     "name"
+    ],
+    "Notes": [
+     "cal",
+     "note"
+    ]
+   }
+  },
+  {
+   "file": "calendar-and-festivals.md",
+   "section": "2. Festivals",
+   "type": "events",
+   "id_col": "ID",
+   "derive": "festival_date",
+   "date_col": "In-game date",
+   "const": {
+    "kind": "festival"
+   },
+   "columns": {
+    "In-game date": "day"
+   },
+   "string_cols": {
+    "Festival": [
+     "cal",
+     "name"
+    ],
+    "What happens": [
+     "cal",
+     "what"
+    ],
+    "Who takes part": [
+     "cal",
+     "who"
+    ],
+    "Town look": [
+     "cal",
+     "look"
+    ],
+    "Food": [
+     "cal",
+     "food"
+    ],
+    "Music": [
+     "cal",
+     "music"
+    ]
+   }
+  },
+  {
+   "file": "calendar-and-festivals.md",
+   "section": "3. What a reading",
+   "type": "events",
+   "id_col": "ID",
+   "merge": true,
+   "string_cols": {
+    "Still effect": [
+     "cal",
+     "still"
+    ],
+    "Torrent effect": [
+     "cal",
+     "torrent"
+    ]
+   }
+  },
+  {
+   "file": "calendar-and-festivals.md",
+   "section": "4. Special dialogue",
+   "type": "events",
+   "id_col": "ID",
+   "merge": true,
+   "string_cols": {
+    "Scholars": [
+     "cal",
+     "line_scholars"
+    ],
+    "Workers": [
+     "cal",
+     "line_workers"
+    ],
+    "Rulers and seers": [
+     "cal",
+     "line_rulers_seers"
+    ],
+    "Wardens": [
+     "cal",
+     "line_wardens"
+    ],
+    "Merchants and artisans": [
+     "cal",
+     "line_merchants_artisans"
+    ]
+   }
+  },
+  {
+   "file": "calendar-and-festivals.md",
+   "section": "5. Daily",
+   "type": "events",
+   "id_col": "ID",
+   "const": {
+    "kind": "ritual"
+   },
+   "string_cols": {
+    "Name": [
+     "cal",
+     "name"
+    ],
+    "Frequency": [
+     "cal",
+     "freq"
+    ],
+    "What happens": [
+     "cal",
+     "what"
+    ],
+    "Who takes part": [
+     "cal",
+     "who"
+    ],
+    "Town look": [
+     "cal",
+     "look"
+    ]
+   }
+  },
+  {
+   "file": "name-bank.md",
+   "type": "names",
+   "id_col": "ID",
+   "group": {
+    "key": "Pool",
+    "prefix_map": {
+     "SCH": "scholars",
+     "WRK": "workers",
+     "FAB": "farmers_and_bakers",
+     "SEE": "seers",
+     "WRD": "wardens",
+     "MER": "merchants_and_artisans",
+     "CRT": "court",
+     "CHD": "children",
+     "ELD": "elders"
+    },
+    "first": "Given name",
+    "last": "Family or guild",
+    "tag": "Personality tag",
+    "string": [
+     "name",
+     "bank"
+    ]
+   }
+  }
+ ]
+}

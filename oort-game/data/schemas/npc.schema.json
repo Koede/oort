@@ -1,0 +1,99 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "NPC",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "page": {
+   "type": "string"
+  },
+  "trade": {
+   "type": "string"
+  },
+  "class": {
+   "type": "string"
+  },
+  "traits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 3
+  },
+  "schedule_template": {
+   "type": "string",
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "when": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string",
+      "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+      "description": "string key into strings/<lang>.json"
+     }
+    },
+    "required": [
+     "when",
+     "text"
+    ]
+   }
+  },
+  "barks": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+    "description": "string key into strings/<lang>.json"
+   }
+  },
+  "exchanges": {
+   "type": "array"
+  },
+  "graphs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "start": {
+      "type": "string"
+     },
+     "nodes": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "id",
+     "start",
+     "nodes"
+    ]
+   }
+  }
+ },
+ "required": [
+  "id",
+  "name"
+ ],
+ "additionalProperties": true
+}

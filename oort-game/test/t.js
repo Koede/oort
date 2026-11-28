@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');(async()=>{
+const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:1100,height:650}});
+p.on('console',m=>{if(m.type()=='error'||m.type()=='warning')console.log('C',m.type(),m.text().slice(0,300))});p.on('pageerror',e=>console.log('ERR',e.message,e.stack.split('\n')[1]));
+p.on('requestfailed',r=>console.log('RF',r.url()));
+await p.route('**/three.min.js',r=>r.fulfill({path:'three.min.js',contentType:'text/javascript'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());await p.goto('file://'+process.cwd()+'/kingdom-of-oort.html?seed='+(process.env.SEED||20261126));await p.waitForTimeout(4000);
+const ok=await p.evaluate(()=>!!window.__oort);console.log('boot',ok);if(!ok){await p.screenshot({path:'s0.png'});await b.close();return}
+await p.screenshot({path:'s0.png'});
+await p.evaluate(()=>__oort.start());await p.waitForTimeout(1500);await p.screenshot({path:'s1.png'});
+const shots=process.argv.slice(2);
+const V={elfc:null,queenc:null,baked:[62,null,-6,-.6,.3],ppl:[3,null,-50,-.2,-.05],hext:[13,null,-4,.25,.1],climb:null,night:[14,null,-30,.5,.15],close:null,hill:[0,null,-34,0,.12],crown:[6,null,-176,3.14,-.22],yard:[-42,null,-18,.25,-.05],fields:[86,null,-18,-.6,-.05],quarry:[-110,null,-146,1.5,.1],mid:[-30,null,-120,-1.2,.05],plaza:[4,0,-44,0,0],site:null,cave:[2,-20,-4,.5,0],cave2:[-88,-40,-8,.6,0],stair:[40,-10,3,1.4,-.1],home:[5.5,0,-12.5,-.8,-.12],bath:[11.8,0,-16.8,-.84,-.3],site:[-12,0,-40,.9,0],front:[11.5,0,-3.6,.42,0],out:[73,0,3,1.9,-.3],sky:[-30,0,-6,3.4,.1]};
+for(const k of shots){let v=V[k];if(k==='elfc'||k==='queenc')v=await p.evaluate(k=>{const o=__oort,a=k==='elfc'?o.el:o.agents.find(a=>a.cls==='queen'),r=a.g.rotation.y+.35,d=2.1;return[a.x+Math.sin(r)*d,null,a.z+Math.cos(r)*d,r,-.05]},k);if(k==='climb')v=await p.evaluate(()=>{const o=__oort;for(let i=0;i<400;i++){o.sim(.1);const a=o.agents.find(a=>a.air&&a.y-o.hAt(a.x,a.z)>4);if(a){const L=a.on;return[L.x+(a.x-L.x)*2.2,null,L.z+(a.z-L.z)*2.2,Math.atan2(-(L.x-(L.x+(a.x-L.x)*2.2)),-(L.z-(L.z+(a.z-L.z)*2.2))),.35]}}return[0,null,-30,0,0]});if(k==='close')v=await p.evaluate(()=>{const o=__oort,L=o.lots.filter(l=>l.active&&!l.done)[1];return[L.sx-5,null,L.sz+7,Math.atan2(-(L.x-L.sx+5),-(L.z-L.sz-7)),.25]});if(k==='night')await p.evaluate(()=>{const o=__oort;while(o.T%1<.9)o.sim(.25)});await p.evaluate(v=>{const o=__oort;o.PL.x=v[0];o.PL.y=v[1]===null?o.hAt(v[0],v[2]):v[1];o.PL.z=v[2];o.PL.vy=0;o.setYaw(v[3],v[4])},v);await p.waitForTimeout(1200);await p.screenshot({path:'s_'+k+'.png'})}
+console.log(await p.evaluate(()=>{const o=__oort;return JSON.stringify({T:o.T,H:o.H.count,ag:o.agents.length,act:o.lots.filter(l=>l.active&&!l.done).map(l=>l.name+' '+l.placed+'/'+l.ps.length)})}));
+// fast sim check
+console.log(await p.evaluate(()=>{const o=__oort;const t0=performance.now();for(let i=0;i<6000;i++)o.sim(.25);return JSON.stringify({ms:performance.now()-t0,T:o.T,H:o.H.count,built:o.lots.filter(l=>l.done).length,workers:o.agents.filter(a=>a.cls=='worker').length,ST:o.ST,lv:[1,2,3].map(l=>o.lvA.filter(v=>v==l).length),jobs:o.agents.filter(a=>a.job).map(a=>a.job[0]).join(''),act:o.lots.filter(l=>l.active&&!l.done).map(l=>l.name+' '+l.placed+'/'+l.ps.length+' st'+l.st+' bm'+l.bm)})}));
+await p.waitForTimeout(800);await p.evaluate(()=>{const o=__oort;o.PL.x=0;o.PL.y=0;o.PL.z=-6;o.setYaw(0,.05)});await p.waitForTimeout(800);await p.screenshot({path:'s_late.png'});
+await b.close()})()

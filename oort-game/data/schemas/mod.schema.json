@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Mod manifest",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "version",
+  "format"
+ ],
+ "additionalProperties": true,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]{2,30}$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "format": {
+   "type": "integer",
+   "enum": [
+    1
+   ]
+  },
+  "author": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "load_after": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "requires": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+   }
+  }
+ }
+}

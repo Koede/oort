@@ -1,0 +1,164 @@
+{
+ "build": "/home/claude/pub/kingdom-of-oort.html",
+ "when": "2026-11-27T05:42:07.082Z",
+ "summary": {
+  "total": 21,
+  "pass": 16,
+  "fail": 3,
+  "skip": 2,
+  "failed": [
+   "SM-02",
+   "SM-11c",
+   "SM-17"
+  ]
+ },
+ "rows": [
+  {
+   "id": "SM-01",
+   "pri": "P0",
+   "name": "Boots to a playable state (window.__oort) in time",
+   "pass": true,
+   "detail": "12969 ms, limit 30000 (design target 5000 on a laptop GPU)"
+  },
+  {
+   "id": "SM-02",
+   "pri": "P0",
+   "name": "No page errors or console errors during boot and first frames",
+   "pass": false,
+   "detail": "console.error: Fetch API cannot load file:///home/claude/pub/cc0/props/prop.barrel.glb. URL scheme \"file\" is not supported. | console.error: Fetch API cannot load file:///home/claude/pub/cc0/props/prop.crate_A_small.glb. URL scheme \"file\" is not supported. | console.error: Fetch API cannot load file:///home/claude/pub/cc0/props/prop.crate_A_big.glb. URL scheme \"file\" is not supported."
+  },
+  {
+   "id": "SM-03",
+   "pri": "P0",
+   "name": "Player spawns at a finite position",
+   "pass": true,
+   "detail": "[11.5,0,-3.6]"
+  },
+  {
+   "id": "SM-04",
+   "pri": "P0",
+   "name": "Start state has people (>=6 agents; a new game is a hamlet since V16)",
+   "pass": true,
+   "detail": "agents 8, persona 8, own-named 8"
+  },
+  {
+   "id": "SM-05",
+   "pri": "P0",
+   "name": "At least 1 site active at start",
+   "pass": true,
+   "detail": "active 1 (rule 8 asks for 3 once the town can staff them: see SM-11)"
+  },
+  {
+   "id": "SM-10",
+   "pri": "P0",
+   "name": "3 game days: no NaN, no negative stock, coin conserved each day",
+   "pass": true,
+   "detail": "3.1 days in 209 ms"
+  },
+  {
+   "id": "SM-11",
+   "pri": "P0",
+   "name": "Bricks are placed and building never stops (at least 1 site active every day after day 10)",
+   "pass": true,
+   "detail": "placed +288, active sites min 99 peak 0, houses done 3"
+  },
+  {
+   "id": "SM-11b",
+   "pri": "P1",
+   "name": "Rule 8: at least 3 sites active on every day after day 10",
+   "pass": true,
+   "detail": "min 99, peak 0 (hamlet rule is builders/2)"
+  },
+  {
+   "id": "SM-11c",
+   "pri": "P1",
+   "name": "Population grows by arrivals (at least +10 people in the run)",
+   "pass": false,
+   "detail": "8 -> 11, named 8"
+  },
+  {
+   "id": "SM-12",
+   "pri": "P1",
+   "name": "Sim step cost stays small (p99 under 2 ms, no step over 20 ms: no bake hitch)",
+   "pass": true,
+   "detail": "p99 1.20 ms, max 17.8 ms, steps over 20 ms: 0"
+  },
+  {
+   "id": "SM-06b",
+   "pri": "P1",
+   "name": "Purse line renders (money HUD)",
+   "pass": true,
+   "detail": "Purse 3 shells · bread 1 drip · Crown Chest 7 rings 5 shells 7 drips"
+  },
+  {
+   "id": "SM-08",
+   "pri": "P0",
+   "name": "Selvari opens the game once the player moves and her first line shows",
+   "pass": true,
+   "detail": "gate -> landing: SELVARI NIGHTBLOOM / You found the gate. Most people take the stairs and complai"
+  },
+  {
+   "id": "SM-09",
+   "pri": "P1",
+   "name": "Full tour stops 1 to 3 match the script text",
+   "pass": null,
+   "detail": "tour is rewritten by the code thread (HANDOFF item 2); manual check until then"
+  },
+  {
+   "id": "SM-06",
+   "pri": "P1",
+   "name": "HUD stats render",
+   "pass": true,
+   "detail": "stat text length 65"
+  },
+  {
+   "id": "SM-07",
+   "pri": "P0",
+   "name": "Talking to every named person gives non-empty, non-placeholder text",
+   "pass": true,
+   "detail": "talked 11, empty 0, bad 0 "
+  },
+  {
+   "id": "SM-13",
+   "pri": "P0",
+   "name": "Holding W moves the player and keeps them on the ground",
+   "pass": true,
+   "detail": "moved 1.6 m, y 0.0 ground 0.0"
+  },
+  {
+   "id": "SM-14",
+   "pri": "P1",
+   "name": "All 7 teleport points land finite and above ground",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "SM-15",
+   "pri": "P1",
+   "name": "Home module present with interactables",
+   "pass": true,
+   "detail": "{\"acts\":44,\"home\":true}"
+  },
+  {
+   "id": "SM-16",
+   "pri": "P1",
+   "name": "Use all 13 home items and read the divining pool",
+   "pass": null,
+   "detail": "manual until the house exposes a scripted API; see test plan M-06"
+  },
+  {
+   "id": "SM-17",
+   "pri": "P0",
+   "name": "No page errors after the whole smoke run",
+   "pass": false,
+   "detail": "console.error: Fetch API cannot load file:///home/claude/pub/cc0/props/prop.barrel.glb. URL scheme \"file\" is not supported. | console.error: Fetch API cannot load file:///home/claude/pub/cc0/props/prop.crate_A_small.glb. URL scheme \"file\" is not supported. | console.error: Fetch API cannot load file:///home/claude/pub/cc0/props/prop.crate_A_big.glb. URL scheme \"file\" is not supported."
+  },
+  {
+   "id": "SM-18",
+   "pri": "P1",
+   "name": "No \"coin not conserved\" or NaN warnings logged",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

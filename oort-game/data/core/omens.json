@@ -1,0 +1,642 @@
+[
+ {
+  "id": "om_st_01",
+  "flow": "still",
+  "pattern": 1,
+  "nudge": "H -10 · W mist · B -10 · M scholars catch up on records",
+  "signal_pattern": "YYYY",
+  "title": "omen.om_st_01.title",
+  "verse": "omen.om_st_01.verse",
+  "meaning": "omen.om_st_01.meaning"
+ },
+ {
+  "id": "om_st_02",
+  "flow": "still",
+  "pattern": 2,
+  "nudge": "H -5 · W mist · B -5 · M town on edge",
+  "signal_pattern": "NYYY",
+  "title": "omen.om_st_02.title",
+  "verse": "omen.om_st_02.verse",
+  "meaning": "omen.om_st_02.meaning"
+ },
+ {
+  "id": "om_st_03",
+  "flow": "still",
+  "pattern": 3,
+  "nudge": "H -10 · W calm · B -10 · M markets quiet",
+  "signal_pattern": "YNYY",
+  "title": "omen.om_st_03.title",
+  "verse": "omen.om_st_03.verse",
+  "meaning": "omen.om_st_03.meaning"
+ },
+ {
+  "id": "om_st_04",
+  "flow": "still",
+  "pattern": 4,
+  "nudge": "H -10 · W calm · B -5 · M rumours grow",
+  "signal_pattern": "YYNY",
+  "title": "omen.om_st_04.title",
+  "verse": "omen.om_st_04.verse",
+  "meaning": "omen.om_st_04.meaning"
+ },
+ {
+  "id": "om_st_05",
+  "flow": "still",
+  "pattern": 5,
+  "nudge": "H -5 · W mist · B -10 · M pool readers doubt",
+  "signal_pattern": "YYYN",
+  "title": "omen.om_st_05.title",
+  "verse": "omen.om_st_05.verse",
+  "meaning": "omen.om_st_05.meaning"
+ },
+ {
+  "id": "om_st_06",
+  "flow": "still",
+  "pattern": 6,
+  "nudge": "H -5 · W calm · B 0 · M scholars note the touch",
+  "signal_pattern": "NNYY",
+  "title": "omen.om_st_06.title",
+  "verse": "omen.om_st_06.verse",
+  "meaning": "omen.om_st_06.meaning"
+ },
+ {
+  "id": "om_st_07",
+  "flow": "still",
+  "pattern": 7,
+  "nudge": "H -10 · W calm · B -10 · M porters idle",
+  "signal_pattern": "NYNY",
+  "title": "omen.om_st_07.title",
+  "verse": "omen.om_st_07.verse",
+  "meaning": "omen.om_st_07.meaning"
+ },
+ {
+  "id": "om_st_08",
+  "flow": "still",
+  "pattern": 8,
+  "nudge": "H -10 · W mist · B -5 · M scholars restless",
+  "signal_pattern": "NYYN",
+  "title": "omen.om_st_08.title",
+  "verse": "omen.om_st_08.verse",
+  "meaning": "omen.om_st_08.meaning"
+ },
+ {
+  "id": "om_st_09",
+  "flow": "still",
+  "pattern": 9,
+  "nudge": "H -5 · W calm · B -10 · M workers mend",
+  "signal_pattern": "YNNY",
+  "title": "omen.om_st_09.title",
+  "verse": "omen.om_st_09.verse",
+  "meaning": "omen.om_st_09.meaning"
+ },
+ {
+  "id": "om_st_10",
+  "flow": "still",
+  "pattern": 10,
+  "nudge": "H -10 · W mist · B -10 · M stone shortage",
+  "signal_pattern": "YNYN",
+  "title": "omen.om_st_10.title",
+  "verse": "omen.om_st_10.verse",
+  "meaning": "omen.om_st_10.meaning"
+ },
+ {
+  "id": "om_st_11",
+  "flow": "still",
+  "pattern": 11,
+  "nudge": "H -5 · W calm · B 0 · M market steps quiet",
+  "signal_pattern": "YYNN",
+  "title": "omen.om_st_11.title",
+  "verse": "omen.om_st_11.verse",
+  "meaning": "omen.om_st_11.meaning"
+ },
+ {
+  "id": "om_st_12",
+  "flow": "still",
+  "pattern": 12,
+  "nudge": "H -10 · W calm · B -5 · M bakery queue slow",
+  "signal_pattern": "NNNY",
+  "title": "omen.om_st_12.title",
+  "verse": "omen.om_st_12.verse",
+  "meaning": "omen.om_st_12.meaning"
+ },
+ {
+  "id": "om_st_13",
+  "flow": "still",
+  "pattern": 13,
+  "nudge": "H -5 · W mist · B -5 · M plaza waits",
+  "signal_pattern": "NNYN",
+  "title": "omen.om_st_13.title",
+  "verse": "omen.om_st_13.verse",
+  "meaning": "omen.om_st_13.meaning"
+ },
+ {
+  "id": "om_st_14",
+  "flow": "still",
+  "pattern": 14,
+  "nudge": "H -5 · W mist · B -10 · M rumours",
+  "signal_pattern": "NYNN",
+  "title": "omen.om_st_14.title",
+  "verse": "omen.om_st_14.verse",
+  "meaning": "omen.om_st_14.meaning"
+ },
+ {
+  "id": "om_st_15",
+  "flow": "still",
+  "pattern": 15,
+  "nudge": "H -10 · W calm · B -10 · M merchants idle",
+  "signal_pattern": "YNNN",
+  "title": "omen.om_st_15.title",
+  "verse": "omen.om_st_15.verse",
+  "meaning": "omen.om_st_15.meaning"
+ },
+ {
+  "id": "om_st_16",
+  "flow": "still",
+  "pattern": 16,
+  "nudge": "H -10 · W mist · B -10 · M town waits",
+  "signal_pattern": "NNNN",
+  "title": "omen.om_st_16.title",
+  "verse": "omen.om_st_16.verse",
+  "meaning": "omen.om_st_16.meaning"
+ },
+ {
+  "id": "om_sd_01",
+  "flow": "steady",
+  "pattern": 1,
+  "nudge": "H 0 · W fair · B +5 · M trade brisk",
+  "signal_pattern": "YYYY",
+  "title": "omen.om_sd_01.title",
+  "verse": "omen.om_sd_01.verse",
+  "meaning": "omen.om_sd_01.meaning"
+ },
+ {
+  "id": "om_sd_02",
+  "flow": "steady",
+  "pattern": 2,
+  "nudge": "H +5 · W breeze · B +5 · M trade steady",
+  "signal_pattern": "NYYY",
+  "title": "omen.om_sd_02.title",
+  "verse": "omen.om_sd_02.verse",
+  "meaning": "omen.om_sd_02.meaning"
+ },
+ {
+  "id": "om_sd_03",
+  "flow": "steady",
+  "pattern": 3,
+  "nudge": "H 0 · W fair · B +10 · M workers content",
+  "signal_pattern": "YNYY",
+  "title": "omen.om_sd_03.title",
+  "verse": "omen.om_sd_03.verse",
+  "meaning": "omen.om_sd_03.meaning"
+ },
+ {
+  "id": "om_sd_04",
+  "flow": "steady",
+  "pattern": 4,
+  "nudge": "H 0 · W fair · B +5 · M scholars orderly",
+  "signal_pattern": "YYNY",
+  "title": "omen.om_sd_04.title",
+  "verse": "omen.om_sd_04.verse",
+  "meaning": "omen.om_sd_04.meaning"
+ },
+ {
+  "id": "om_sd_05",
+  "flow": "steady",
+  "pattern": 5,
+  "nudge": "H -5 · W fair · B 0 · M merchants wary",
+  "signal_pattern": "YYYN",
+  "title": "omen.om_sd_05.title",
+  "verse": "omen.om_sd_05.verse",
+  "meaning": "omen.om_sd_05.meaning"
+ },
+ {
+  "id": "om_sd_06",
+  "flow": "steady",
+  "pattern": 6,
+  "nudge": "H +5 · W breeze · B +10 · M merchants lively",
+  "signal_pattern": "NNYY",
+  "title": "omen.om_sd_06.title",
+  "verse": "omen.om_sd_06.verse",
+  "meaning": "omen.om_sd_06.meaning"
+ },
+ {
+  "id": "om_sd_07",
+  "flow": "steady",
+  "pattern": 7,
+  "nudge": "H 0 · W fair · B 0 · M crews grumble, then hold",
+  "signal_pattern": "NYNY",
+  "title": "omen.om_sd_07.title",
+  "verse": "omen.om_sd_07.verse",
+  "meaning": "omen.om_sd_07.meaning"
+ },
+ {
+  "id": "om_sd_08",
+  "flow": "steady",
+  "pattern": 8,
+  "nudge": "H +5 · W fair · B +5 · M families calm",
+  "signal_pattern": "NYYN",
+  "title": "omen.om_sd_08.title",
+  "verse": "omen.om_sd_08.verse",
+  "meaning": "omen.om_sd_08.meaning"
+ },
+ {
+  "id": "om_sd_09",
+  "flow": "steady",
+  "pattern": 9,
+  "nudge": "H +5 · W breeze · B +5 · M bakers busy",
+  "signal_pattern": "YNNY",
+  "title": "omen.om_sd_09.title",
+  "verse": "omen.om_sd_09.verse",
+  "meaning": "omen.om_sd_09.meaning"
+ },
+ {
+  "id": "om_sd_10",
+  "flow": "steady",
+  "pattern": 10,
+  "nudge": "H 0 · W fair · B +5 · M town steady",
+  "signal_pattern": "YNYN",
+  "title": "omen.om_sd_10.title",
+  "verse": "omen.om_sd_10.verse",
+  "meaning": "omen.om_sd_10.meaning"
+ },
+ {
+  "id": "om_sd_11",
+  "flow": "steady",
+  "pattern": 11,
+  "nudge": "H 0 · W fair · B +10 · M tavern full",
+  "signal_pattern": "YYNN",
+  "title": "omen.om_sd_11.title",
+  "verse": "omen.om_sd_11.verse",
+  "meaning": "omen.om_sd_11.meaning"
+ },
+ {
+  "id": "om_sd_12",
+  "flow": "steady",
+  "pattern": 12,
+  "nudge": "H +5 · W breeze · B +5 · M rumours light",
+  "signal_pattern": "NNNY",
+  "title": "omen.om_sd_12.title",
+  "verse": "omen.om_sd_12.verse",
+  "meaning": "omen.om_sd_12.meaning"
+ },
+ {
+  "id": "om_sd_13",
+  "flow": "steady",
+  "pattern": 13,
+  "nudge": "H 0 · W fair · B +5 · M artisans buoyant",
+  "signal_pattern": "NNYN",
+  "title": "omen.om_sd_13.title",
+  "verse": "omen.om_sd_13.verse",
+  "meaning": "omen.om_sd_13.meaning"
+ },
+ {
+  "id": "om_sd_14",
+  "flow": "steady",
+  "pattern": 14,
+  "nudge": "H 0 · W mist · B +5 · M gossip spreads",
+  "signal_pattern": "NYNN",
+  "title": "omen.om_sd_14.title",
+  "verse": "omen.om_sd_14.verse",
+  "meaning": "omen.om_sd_14.meaning"
+ },
+ {
+  "id": "om_sd_15",
+  "flow": "steady",
+  "pattern": 15,
+  "nudge": "H 0 · W fair · B 0 · M merchants patient",
+  "signal_pattern": "YNNN",
+  "title": "omen.om_sd_15.title",
+  "verse": "omen.om_sd_15.verse",
+  "meaning": "omen.om_sd_15.meaning"
+ },
+ {
+  "id": "om_sd_16",
+  "flow": "steady",
+  "pattern": 16,
+  "nudge": "H -5 · W fair · B +5 · M stores run low",
+  "signal_pattern": "NNNN",
+  "title": "omen.om_sd_16.title",
+  "verse": "omen.om_sd_16.verse",
+  "meaning": "omen.om_sd_16.meaning"
+ },
+ {
+  "id": "om_sw_01",
+  "flow": "swift",
+  "pattern": 1,
+  "nudge": "H +15 · W wind · B +15 · M merchants stock up",
+  "signal_pattern": "YYYY",
+  "title": "omen.om_sw_01.title",
+  "verse": "omen.om_sw_01.verse",
+  "meaning": "omen.om_sw_01.meaning"
+ },
+ {
+  "id": "om_sw_02",
+  "flow": "swift",
+  "pattern": 2,
+  "nudge": "H +10 · W bright cloud · B +10 · M rumours spread",
+  "signal_pattern": "NYYY",
+  "title": "omen.om_sw_02.title",
+  "verse": "omen.om_sw_02.verse",
+  "meaning": "omen.om_sw_02.meaning"
+ },
+ {
+  "id": "om_sw_03",
+  "flow": "swift",
+  "pattern": 3,
+  "nudge": "H +10 · W bright cloud · B +15 · M workers keen, scaffold accident chance",
+  "signal_pattern": "YNYY",
+  "title": "omen.om_sw_03.title",
+  "verse": "omen.om_sw_03.verse",
+  "meaning": "omen.om_sw_03.meaning"
+ },
+ {
+  "id": "om_sw_04",
+  "flow": "swift",
+  "pattern": 4,
+  "nudge": "H +15 · W wind · B +10 · M merchants bargain",
+  "signal_pattern": "YYNY",
+  "title": "omen.om_sw_04.title",
+  "verse": "omen.om_sw_04.verse",
+  "meaning": "omen.om_sw_04.meaning"
+ },
+ {
+  "id": "om_sw_05",
+  "flow": "swift",
+  "pattern": 5,
+  "nudge": "H +10 · W bright cloud · B +15 · M craftsfolk busy",
+  "signal_pattern": "YYYN",
+  "title": "omen.om_sw_05.title",
+  "verse": "omen.om_sw_05.verse",
+  "meaning": "omen.om_sw_05.meaning"
+ },
+ {
+  "id": "om_sw_06",
+  "flow": "swift",
+  "pattern": 6,
+  "nudge": "H +5 · W wind · B +15 · M workers restless",
+  "signal_pattern": "NNYY",
+  "title": "omen.om_sw_06.title",
+  "verse": "omen.om_sw_06.verse",
+  "meaning": "omen.om_sw_06.meaning"
+ },
+ {
+  "id": "om_sw_07",
+  "flow": "swift",
+  "pattern": 7,
+  "nudge": "H +10 · W wind · B +10 · M court rumours",
+  "signal_pattern": "NYNY",
+  "title": "omen.om_sw_07.title",
+  "verse": "omen.om_sw_07.verse",
+  "meaning": "omen.om_sw_07.meaning"
+ },
+ {
+  "id": "om_sw_08",
+  "flow": "swift",
+  "pattern": 8,
+  "nudge": "H +15 · W bright cloud · B +5 · M tavern boasting",
+  "signal_pattern": "NYYN",
+  "title": "omen.om_sw_08.title",
+  "verse": "omen.om_sw_08.verse",
+  "meaning": "omen.om_sw_08.meaning"
+ },
+ {
+  "id": "om_sw_09",
+  "flow": "swift",
+  "pattern": 9,
+  "nudge": "H +15 · W wind · B +15 · M bakery queue grows",
+  "signal_pattern": "YNNY",
+  "title": "omen.om_sw_09.title",
+  "verse": "omen.om_sw_09.verse",
+  "meaning": "omen.om_sw_09.meaning"
+ },
+ {
+  "id": "om_sw_10",
+  "flow": "swift",
+  "pattern": 10,
+  "nudge": "H +10 · W spray · B +15 · M stairs wet, workers cautious",
+  "signal_pattern": "YNYN",
+  "title": "omen.om_sw_10.title",
+  "verse": "omen.om_sw_10.verse",
+  "meaning": "omen.om_sw_10.meaning"
+ },
+ {
+  "id": "om_sw_11",
+  "flow": "swift",
+  "pattern": 11,
+  "nudge": "H +15 · W wind · B +10 · M bakers busy",
+  "signal_pattern": "YYNN",
+  "title": "omen.om_sw_11.title",
+  "verse": "omen.om_sw_11.verse",
+  "meaning": "omen.om_sw_11.meaning"
+ },
+ {
+  "id": "om_sw_12",
+  "flow": "swift",
+  "pattern": 12,
+  "nudge": "H +10 · W bright cloud · B +10 · M wardens alert",
+  "signal_pattern": "NNNY",
+  "title": "omen.om_sw_12.title",
+  "verse": "omen.om_sw_12.verse",
+  "meaning": "omen.om_sw_12.meaning"
+ },
+ {
+  "id": "om_sw_13",
+  "flow": "swift",
+  "pattern": 13,
+  "nudge": "H +10 · W wind · B +15 · M merchants haggle",
+  "signal_pattern": "NNYN",
+  "title": "omen.om_sw_13.title",
+  "verse": "omen.om_sw_13.verse",
+  "meaning": "omen.om_sw_13.meaning"
+ },
+ {
+  "id": "om_sw_14",
+  "flow": "swift",
+  "pattern": 14,
+  "nudge": "H +5 · W wind · B +5 · M court nervous",
+  "signal_pattern": "NYNN",
+  "title": "omen.om_sw_14.title",
+  "verse": "omen.om_sw_14.verse",
+  "meaning": "omen.om_sw_14.meaning"
+ },
+ {
+  "id": "om_sw_15",
+  "flow": "swift",
+  "pattern": 15,
+  "nudge": "H +10 · W bright cloud · B +10 · M scholars excited",
+  "signal_pattern": "YNNN",
+  "title": "omen.om_sw_15.title",
+  "verse": "omen.om_sw_15.verse",
+  "meaning": "omen.om_sw_15.meaning"
+ },
+ {
+  "id": "om_sw_16",
+  "flow": "swift",
+  "pattern": 16,
+  "nudge": "H +10 · W wind · B +10 · M porters hurried",
+  "signal_pattern": "NNNN",
+  "title": "omen.om_sw_16.title",
+  "verse": "omen.om_sw_16.verse",
+  "meaning": "omen.om_sw_16.meaning"
+ },
+ {
+  "id": "om_tr_01",
+  "flow": "torrent",
+  "pattern": 1,
+  "nudge": "H -30 · W storm · B -25 · M temples full",
+  "signal_pattern": "YYYY",
+  "title": "omen.om_tr_01.title",
+  "verse": "omen.om_tr_01.verse",
+  "meaning": "omen.om_tr_01.meaning"
+ },
+ {
+  "id": "om_tr_02",
+  "flow": "torrent",
+  "pattern": 2,
+  "nudge": "H -5 · W storm · B -15 · M wardens tense",
+  "signal_pattern": "NYYY",
+  "title": "omen.om_tr_02.title",
+  "verse": "omen.om_tr_02.verse",
+  "meaning": "omen.om_tr_02.meaning"
+ },
+ {
+  "id": "om_tr_03",
+  "flow": "torrent",
+  "pattern": 3,
+  "nudge": "H 0 · W storm · B -25 · M court in session",
+  "signal_pattern": "YNYY",
+  "title": "omen.om_tr_03.title",
+  "verse": "omen.om_tr_03.verse",
+  "meaning": "omen.om_tr_03.meaning"
+ },
+ {
+  "id": "om_tr_04",
+  "flow": "torrent",
+  "pattern": 4,
+  "nudge": "H -30 · W storm · B -25 · M markets flooded",
+  "signal_pattern": "YYNY",
+  "title": "omen.om_tr_04.title",
+  "verse": "omen.om_tr_04.verse",
+  "meaning": "omen.om_tr_04.meaning"
+ },
+ {
+  "id": "om_tr_05",
+  "flow": "torrent",
+  "pattern": 5,
+  "nudge": "H 0 · W storm · B -20 · M wardens on watch",
+  "signal_pattern": "YYYN",
+  "title": "omen.om_tr_05.title",
+  "verse": "omen.om_tr_05.verse",
+  "meaning": "omen.om_tr_05.meaning"
+ },
+ {
+  "id": "om_tr_06",
+  "flow": "torrent",
+  "pattern": 6,
+  "nudge": "H -30 · W storm · B -25 · M workers scramble",
+  "signal_pattern": "NNYY",
+  "title": "omen.om_tr_06.title",
+  "verse": "omen.om_tr_06.verse",
+  "meaning": "omen.om_tr_06.meaning"
+ },
+ {
+  "id": "om_tr_07",
+  "flow": "torrent",
+  "pattern": 7,
+  "nudge": "H 0 · W spray · B -25 · M wardens on rail",
+  "signal_pattern": "NYNY",
+  "title": "omen.om_tr_07.title",
+  "verse": "omen.om_tr_07.verse",
+  "meaning": "omen.om_tr_07.meaning"
+ },
+ {
+  "id": "om_tr_08",
+  "flow": "torrent",
+  "pattern": 8,
+  "nudge": "H +10 · W storm · B -10 · M temples full",
+  "signal_pattern": "NYYN",
+  "title": "omen.om_tr_08.title",
+  "verse": "omen.om_tr_08.verse",
+  "meaning": "omen.om_tr_08.meaning"
+ },
+ {
+  "id": "om_tr_09",
+  "flow": "torrent",
+  "pattern": 9,
+  "nudge": "H -30 · W storm · B -25 · M lower path floods",
+  "signal_pattern": "YNNY",
+  "title": "omen.om_tr_09.title",
+  "verse": "omen.om_tr_09.verse",
+  "meaning": "omen.om_tr_09.meaning"
+ },
+ {
+  "id": "om_tr_10",
+  "flow": "torrent",
+  "pattern": 10,
+  "nudge": "H +15 · W storm · B -15 · M farmers clear channels",
+  "signal_pattern": "YNYN",
+  "title": "omen.om_tr_10.title",
+  "verse": "omen.om_tr_10.verse",
+  "meaning": "omen.om_tr_10.meaning"
+ },
+ {
+  "id": "om_tr_11",
+  "flow": "torrent",
+  "pattern": 11,
+  "nudge": "H +5 · W storm · B -15 · M workers resilient",
+  "signal_pattern": "YYNN",
+  "title": "omen.om_tr_11.title",
+  "verse": "omen.om_tr_11.verse",
+  "meaning": "omen.om_tr_11.meaning"
+ },
+ {
+  "id": "om_tr_12",
+  "flow": "torrent",
+  "pattern": 12,
+  "nudge": "H -15 · W storm · B -25 · M bakery closed",
+  "signal_pattern": "NNNY",
+  "title": "omen.om_tr_12.title",
+  "verse": "omen.om_tr_12.verse",
+  "meaning": "omen.om_tr_12.meaning"
+ },
+ {
+  "id": "om_tr_13",
+  "flow": "torrent",
+  "pattern": 13,
+  "nudge": "H 0 · W storm · B -10 · M town confused",
+  "signal_pattern": "NNYN",
+  "title": "omen.om_tr_13.title",
+  "verse": "omen.om_tr_13.verse",
+  "meaning": "omen.om_tr_13.meaning"
+ },
+ {
+  "id": "om_tr_14",
+  "flow": "torrent",
+  "pattern": 14,
+  "nudge": "H +10 · W bright cloud · B -10 · M calm",
+  "signal_pattern": "NYNN",
+  "title": "omen.om_tr_14.title",
+  "verse": "omen.om_tr_14.verse",
+  "meaning": "omen.om_tr_14.meaning"
+ },
+ {
+  "id": "om_tr_15",
+  "flow": "torrent",
+  "pattern": 15,
+  "nudge": "H 0 · W storm · B -20 · M scholars publish",
+  "signal_pattern": "YNNN",
+  "title": "omen.om_tr_15.title",
+  "verse": "omen.om_tr_15.verse",
+  "meaning": "omen.om_tr_15.meaning"
+ },
+ {
+  "id": "om_tr_16",
+  "flow": "torrent",
+  "pattern": 16,
+  "nudge": "H 0 · W storm · B -25 · M gorge closed",
+  "signal_pattern": "NNNN",
+  "title": "omen.om_tr_16.title",
+  "verse": "omen.om_tr_16.verse",
+  "meaning": "omen.om_tr_16.meaning"
+ }
+]

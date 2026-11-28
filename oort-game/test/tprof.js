@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:800,height:500}});
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/three.min.js',r=>r.fulfill({path:'three.min.js',contentType:'text/javascript'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());await p.goto('file://'+process.cwd()+'/kingdom-of-oort.html?seed=20261126');await p.waitForTimeout(4000);await p.evaluate(()=>__oort.start());
+console.log(await p.evaluate(()=>{const o=__oort,out=[];for(let i=0;i<1920*30;i++){const d0=Math.floor(o.T),n0=o.agents.length,b0=o.lots.filter(l=>l.done).length,l0=o.lots.length,t=performance.now();o.sim(.25);const ms=performance.now()-t;if(ms>15)out.push(`${ms.toFixed(0)}ms day${Math.floor(o.T)+1}${Math.floor(o.T)!==d0?' DAWN':''}${o.agents.length!==n0?' ARRIVE':''}${o.lots.filter(l=>l.done).length!==b0?' DONE':''}${o.lots.length!==l0?' NEWLOT':''}`)}return out.join('\n')}));
+await b.close()})()

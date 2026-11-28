@@ -1,0 +1,14 @@
+{
+ "id": "honey_and_hearth",
+ "name": "Honey and Hearth",
+ "version": "0.1.0",
+ "format": 1,
+ "author": "Sample mod",
+ "description": "Adds honey, a bee stall, a honey quest, a cheaper-bread tuning patch and a French string overlay. Copy it to start your own.",
+ "load_after": [],
+ "requires": [],
+ "languages": [
+  "en",
+  "fr"
+ ]
+}

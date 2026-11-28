@@ -1,0 +1,6493 @@
+[
+ {
+  "id": "MK01",
+  "group": "MK",
+  "name": "bld.mk01.label",
+  "footprint_note": "bld.mk01.footprint",
+  "footprint_m": [
+   14.0,
+   4.0
+  ],
+  "tier": 0,
+  "pieces": 900,
+  "upgrades": "bld.mk01.upgrades",
+  "cost_dr": {
+   "total": 410,
+   "materials": 290,
+   "wages": 130
+  },
+  "material_tags": [
+   "cypress",
+   "plank",
+   "dyed_canvas",
+   "rope"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 6.0
+  },
+  "jobs": [
+   {
+    "role": "stallkeeper",
+    "count": 6,
+    "profit_dr": [
+     8,
+     11
+    ],
+    "station": 2
+   },
+   {
+    "role": "stall_hand",
+    "count": 3,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.mk01.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "MK02",
+  "group": "MK",
+  "name": "bld.mk02.label",
+  "footprint_note": "bld.mk02.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.mk02.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "bronze_scale"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "clerk",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "porter",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.mk02.effect",
+  "unlock_pop": 80,
+  "effort": "S"
+ },
+ {
+  "id": "MK03",
+  "group": "MK",
+  "name": "bld.mk03.label",
+  "footprint_note": "bld.mk03.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 2,
+  "pieces": 3100,
+  "upgrades": "bld.mk03.upgrades",
+  "cost_dr": {
+   "total": 1640,
+   "materials": 1130,
+   "wages": 510
+  },
+  "material_tags": [
+   "stone",
+   "iron_bars",
+   "brass_fittings"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "merchant",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "clerk",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.mk03.effect",
+  "unlock_pop": 120,
+  "effort": "M"
+ },
+ {
+  "id": "MK04",
+  "group": "MK",
+  "name": "bld.mk04.label",
+  "footprint_note": "bld.mk04.footprint",
+  "footprint_m": [
+   16.0,
+   12.0
+  ],
+  "tier": 4,
+  "pieces": 6200,
+  "upgrades": "bld.mk04.upgrades",
+  "cost_dr": {
+   "total": 3140,
+   "materials": 2160,
+   "wages": 970
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "brass",
+   "glass"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "clerk",
+    "count": 3,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "merchant",
+    "count": 2,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.mk04.effect",
+  "unlock_pop": 200,
+  "effort": "M"
+ },
+ {
+  "id": "MK05",
+  "group": "MK",
+  "name": "bld.mk05.label",
+  "footprint_note": "bld.mk05.footprint",
+  "footprint_m": [
+   18.0,
+   14.0
+  ],
+  "tier": 4,
+  "pieces": 6800,
+  "upgrades": "bld.mk05.upgrades",
+  "cost_dr": {
+   "total": 3130,
+   "materials": 2160,
+   "wages": 970
+  },
+  "material_tags": [
+   "stone_pillars",
+   "cypress_roof",
+   "slate"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 7.6
+  },
+  "jobs": [
+   {
+    "role": "auctioneer",
+    "count": 1,
+    "station": 3
+   },
+   {
+    "role": "clerk",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "porter",
+    "count": 3,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.mk05.effect",
+  "unlock_pop": 400,
+  "effort": "L"
+ },
+ {
+  "id": "MK06",
+  "group": "MK",
+  "name": "bld.mk06.label",
+  "footprint_note": "bld.mk06.footprint",
+  "footprint_m": [
+   24.0,
+   6.0
+  ],
+  "tier": 3,
+  "pieces": 4600,
+  "upgrades": "bld.mk06.upgrades",
+  "cost_dr": {
+   "total": 2120,
+   "materials": 1460,
+   "wages": 660
+  },
+  "material_tags": [
+   "stone_arches",
+   "cypress",
+   "clay_tile"
+  ],
+  "crew": {
+   "builders": 9,
+   "days": 6.8
+  },
+  "jobs": [
+   {
+    "role": "merchant",
+    "count": 4,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "stall_hand",
+    "count": 4,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.mk06.effect",
+  "unlock_pop": 250,
+  "effort": "M"
+ },
+ {
+  "id": "MK07",
+  "group": "MK",
+  "name": "bld.mk07.label",
+  "footprint_note": "bld.mk07.footprint",
+  "footprint_m": [
+   20.0,
+   14.0
+  ],
+  "tier": 3,
+  "pieces": 4200,
+  "upgrades": "bld.mk07.upgrades",
+  "cost_dr": {
+   "total": 1930,
+   "materials": 1330,
+   "wages": 600
+  },
+  "material_tags": [
+   "stone_walls",
+   "cypress_sheds",
+   "rope"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 7.0
+  },
+  "jobs": [
+   {
+    "role": "merchant",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "porter",
+    "count": 4,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "carter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.mk07.effect",
+  "unlock_pop": 200,
+  "effort": "M"
+ },
+ {
+  "id": "MK08",
+  "group": "MK",
+  "name": "bld.mk08.label",
+  "footprint_note": "bld.mk08.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 7400,
+  "upgrades": "bld.mk08.upgrades",
+  "cost_dr": {
+   "total": 3740,
+   "materials": 2580,
+   "wages": 1160
+  },
+  "material_tags": [
+   "cliff_stone",
+   "cypress_doors",
+   "iron"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 8.2
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 3,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "sergeant",
+    "count": 1,
+    "wage_dr": 10,
+    "station": 3
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.mk08.effect",
+  "unlock_pop": 150,
+  "effort": "M"
+ },
+ {
+  "id": "MK09",
+  "group": "MK",
+  "name": "bld.mk09.label",
+  "footprint_note": "bld.mk09.footprint",
+  "footprint_m": [
+   22.0,
+   18.0
+  ],
+  "tier": 4,
+  "pieces": 7800,
+  "upgrades": "bld.mk09.upgrades",
+  "cost_dr": {
+   "total": 3590,
+   "materials": 2480,
+   "wages": 1110
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "clay_tile"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 8.7
+  },
+  "jobs": [
+   {
+    "role": "innkeeper",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "hand",
+    "count": 3,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "herder",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.mk09.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "MK10",
+  "group": "MK",
+  "name": "bld.mk10.label",
+  "footprint_note": "bld.mk10.footprint",
+  "footprint_m": [
+   3.0,
+   3.0
+  ],
+  "tier": 0,
+  "pieces": 600,
+  "upgrades": "bld.mk10.upgrades",
+  "cost_dr": {
+   "total": 280,
+   "materials": 190,
+   "wages": 90
+  },
+  "material_tags": [
+   "stone",
+   "plank"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 4.0
+  },
+  "jobs": [],
+  "effect": "bld.mk10.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "MK11",
+  "group": "MK",
+  "name": "bld.mk11.label",
+  "footprint_note": "bld.mk11.footprint",
+  "footprint_m": [
+   20.0,
+   8.0
+  ],
+  "tier": 4,
+  "pieces": 5400,
+  "upgrades": "bld.mk11.upgrades",
+  "cost_dr": {
+   "total": 2480,
+   "materials": 1710,
+   "wages": 770
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "painted_shutters"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 7.2
+  },
+  "jobs": [
+   {
+    "role": "merchant",
+    "count": 4,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "artisan",
+    "count": 2,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "stall_hand",
+    "count": 4,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.mk11.effect",
+  "unlock_pop": 350,
+  "effort": "M"
+ },
+ {
+  "id": "MK12",
+  "group": "MK",
+  "name": "bld.mk12.label",
+  "footprint_note": "bld.mk12.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2700,
+  "upgrades": "bld.mk12.upgrades",
+  "cost_dr": {
+   "total": 1240,
+   "materials": 860,
+   "wages": 390
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 7.2
+  },
+  "jobs": [
+   {
+    "role": "merchant",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "stall_hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.mk12.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "GD01",
+  "group": "GD",
+  "name": "bld.gd01.label",
+  "footprint_note": "bld.gd01.footprint",
+  "footprint_m": [
+   16.0,
+   12.0
+  ],
+  "tier": 4,
+  "pieces": 6400,
+  "upgrades": "bld.gd01.upgrades",
+  "cost_dr": {
+   "total": 3090,
+   "materials": 2130,
+   "wages": 960
+  },
+  "material_tags": [
+   "dressed_stone",
+   "cypress",
+   "slate"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "mason",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.gd01.effect",
+  "unlock_pop": 250,
+  "effort": "M"
+ },
+ {
+  "id": "GD02",
+  "group": "GD",
+  "name": "bld.gd02.label",
+  "footprint_note": "bld.gd02.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 5200,
+  "upgrades": "bld.gd02.upgrades",
+  "cost_dr": {
+   "total": 2390,
+   "materials": 1650,
+   "wages": 740
+  },
+  "material_tags": [
+   "cypress",
+   "stone",
+   "plank"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "sawyer",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.gd02.effect",
+  "unlock_pop": 250,
+  "effort": "M"
+ },
+ {
+  "id": "GD03",
+  "group": "GD",
+  "name": "bld.gd03.label",
+  "footprint_note": "bld.gd03.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4800,
+  "upgrades": "bld.gd03.upgrades",
+  "cost_dr": {
+   "total": 2430,
+   "materials": 1680,
+   "wages": 750
+  },
+  "material_tags": [
+   "cut_rock",
+   "cypress",
+   "iron_rail"
+  ],
+  "crew": {
+   "builders": 9,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "cave_diver",
+    "count": 3,
+    "wage_dr": 9,
+    "station": 2
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.gd03.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "GD04",
+  "group": "GD",
+  "name": "bld.gd04.label",
+  "footprint_note": "bld.gd04.footprint",
+  "footprint_m": [
+   16.0,
+   12.0
+  ],
+  "tier": 4,
+  "pieces": 5600,
+  "upgrades": "bld.gd04.upgrades",
+  "cost_dr": {
+   "total": 2580,
+   "materials": 1780,
+   "wages": 800
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "glass"
+  ],
+  "crew": {
+   "builders": 11,
+   "days": 6.8
+  },
+  "jobs": [
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "artisan",
+    "count": 2,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.gd04.effect",
+  "unlock_pop": 400,
+  "effort": "M"
+ },
+ {
+  "id": "GD05",
+  "group": "GD",
+  "name": "bld.gd05.label",
+  "footprint_note": "bld.gd05.footprint",
+  "footprint_m": [
+   14.0,
+   14.0
+  ],
+  "tier": 4,
+  "pieces": 7600,
+  "upgrades": "bld.gd05.upgrades",
+  "cost_dr": {
+   "total": 4200,
+   "materials": 2890,
+   "wages": 1300
+  },
+  "material_tags": [
+   "pale_stone",
+   "cypress",
+   "cut_basin",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 8.4
+  },
+  "jobs": [
+   {
+    "role": "seer",
+    "count": 2,
+    "wage_dr": 14,
+    "station": 4
+   },
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "clerk",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.gd05.effect",
+  "unlock_pop": 500,
+  "effort": "L"
+ },
+ {
+  "id": "GD06",
+  "group": "GD",
+  "name": "bld.gd06.label",
+  "footprint_note": "bld.gd06.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3400,
+  "upgrades": "bld.gd06.upgrades",
+  "cost_dr": {
+   "total": 1560,
+   "materials": 1080,
+   "wages": 480
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.5
+  },
+  "jobs": [
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.gd06.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "GD07",
+  "group": "GD",
+  "name": "bld.gd07.label",
+  "footprint_note": "bld.gd07.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4600,
+  "upgrades": "bld.gd07.upgrades",
+  "cost_dr": {
+   "total": 2120,
+   "materials": 1460,
+   "wages": 660
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "dyed_cloth"
+  ],
+  "crew": {
+   "builders": 9,
+   "days": 6.8
+  },
+  "jobs": [
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "dyer",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "weaver",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.gd07.effect",
+  "unlock_pop": 400,
+  "effort": "M"
+ },
+ {
+  "id": "HS01",
+  "group": "HS",
+  "name": "bld.hs01.label",
+  "footprint_note": "bld.hs01.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 5000,
+  "upgrades": "bld.hs01.upgrades",
+  "cost_dr": {
+   "total": 2300,
+   "materials": 1590,
+   "wages": 710
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "clay_tile"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "innkeeper",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "attendant",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hs01.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "HS02",
+  "group": "HS",
+  "name": "bld.hs02.label",
+  "footprint_note": "bld.hs02.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3200,
+  "upgrades": "bld.hs02.upgrades",
+  "cost_dr": {
+   "total": 1470,
+   "materials": 1020,
+   "wages": 460
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "paper_screens"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "attendant",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hs02.effect",
+  "unlock_pop": 120,
+  "effort": "S"
+ },
+ {
+  "id": "HS03",
+  "group": "HS",
+  "name": "bld.hs03.label",
+  "footprint_note": "bld.hs03.footprint",
+  "footprint_m": [
+   16.0,
+   8.0
+  ],
+  "tier": 3,
+  "pieces": 4200,
+  "upgrades": "bld.hs03.upgrades",
+  "cost_dr": {
+   "total": 1930,
+   "materials": 1330,
+   "wages": 600
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "reed"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 7.0
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.hs03.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "HS04",
+  "group": "HS",
+  "name": "bld.hs04.label",
+  "footprint_note": "bld.hs04.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.hs04.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "casks"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "innkeeper",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "attendant",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hs04.effect",
+  "unlock_pop": 120,
+  "effort": "S"
+ },
+ {
+  "id": "HS05",
+  "group": "HS",
+  "name": "bld.hs05.label",
+  "footprint_note": "bld.hs05.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2300,
+  "upgrades": "bld.hs05.upgrades",
+  "cost_dr": {
+   "total": 1060,
+   "materials": 730,
+   "wages": 330
+  },
+  "material_tags": [
+   "brick",
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.1
+  },
+  "jobs": [
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hs05.effect",
+  "unlock_pop": 80,
+  "effort": "S"
+ },
+ {
+  "id": "HS06",
+  "group": "HS",
+  "name": "bld.hs06.label",
+  "footprint_note": "bld.hs06.footprint",
+  "footprint_m": [
+   16.0,
+   12.0
+  ],
+  "tier": 4,
+  "pieces": 6400,
+  "upgrades": "bld.hs06.upgrades",
+  "cost_dr": {
+   "total": 3390,
+   "materials": 2340,
+   "wages": 1050
+  },
+  "material_tags": [
+   "pale_stone",
+   "cypress",
+   "glass",
+   "silk"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "innkeeper",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "attendant",
+    "count": 3,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.hs06.effect",
+  "unlock_pop": 500,
+  "effort": "M"
+ },
+ {
+  "id": "HS07",
+  "group": "HS",
+  "name": "bld.hs07.label",
+  "footprint_note": "bld.hs07.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4000,
+  "upgrades": "bld.hs07.upgrades",
+  "cost_dr": {
+   "total": 1840,
+   "materials": 1270,
+   "wages": 570
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "rope"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 2,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "attendant",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hs07.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "HS08",
+  "group": "HS",
+  "name": "bld.hs08.label",
+  "footprint_note": "bld.hs08.footprint",
+  "footprint_m": [
+   14.0,
+   8.0
+  ],
+  "tier": 0,
+  "pieces": 1800,
+  "upgrades": "bld.hs08.upgrades",
+  "cost_dr": {
+   "total": 830,
+   "materials": 570,
+   "wages": 260
+  },
+  "material_tags": [
+   "stone_flags",
+   "cypress_benches"
+  ],
+  "crew": {
+   "builders": 4,
+   "days": 6.0
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hs08.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "HM01",
+  "group": "HM",
+  "name": "bld.hm01.label",
+  "footprint_note": "bld.hm01.footprint",
+  "tier": 4,
+  "pieces": 5200,
+  "upgrades": "bld.hm01.upgrades",
+  "cost_dr": {
+   "total": 2390,
+   "materials": 1650,
+   "wages": 740
+  },
+  "material_tags": [
+   "brick",
+   "cypress",
+   "clay_tile"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 6.9
+  },
+  "jobs": [],
+  "effect": "bld.hm01.effect",
+  "unlock_pop": 60,
+  "effort": "M"
+ },
+ {
+  "id": "HM02",
+  "group": "HM",
+  "name": "bld.hm02.label",
+  "footprint_note": "bld.hm02.footprint",
+  "footprint_m": [
+   14.0,
+   14.0
+  ],
+  "tier": 3,
+  "pieces": 4800,
+  "upgrades": "bld.hm02.upgrades",
+  "cost_dr": {
+   "total": 2210,
+   "materials": 1520,
+   "wages": 680
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "slate"
+  ],
+  "crew": {
+   "builders": 9,
+   "days": 7.1
+  },
+  "jobs": [],
+  "effect": "bld.hm02.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "HM03",
+  "group": "HM",
+  "name": "bld.hm03.label",
+  "footprint_note": "bld.hm03.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 6000,
+  "upgrades": "bld.hm03.upgrades",
+  "cost_dr": {
+   "total": 3040,
+   "materials": 2090,
+   "wages": 940
+  },
+  "material_tags": [
+   "pale_stone",
+   "cypress",
+   "glass"
+  ],
+  "crew": {
+   "builders": 11,
+   "days": 7.3
+  },
+  "jobs": [],
+  "effect": "bld.hm03.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "HM04",
+  "group": "HM",
+  "name": "bld.hm04.label",
+  "footprint_note": "bld.hm04.footprint",
+  "footprint_m": [
+   16.0,
+   8.0
+  ],
+  "tier": 3,
+  "pieces": 4000,
+  "upgrades": "bld.hm04.upgrades",
+  "cost_dr": {
+   "total": 1840,
+   "materials": 1270,
+   "wages": 570
+  },
+  "material_tags": [
+   "brick",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hm04.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "HM05",
+  "group": "HM",
+  "name": "bld.hm05.label",
+  "footprint_note": "bld.hm05.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 3800,
+  "upgrades": "bld.hm05.upgrades",
+  "cost_dr": {
+   "total": 1750,
+   "materials": 1210,
+   "wages": 540
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "lime"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 7.2
+  },
+  "jobs": [
+   {
+    "role": "attendant",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.hm05.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "HM06",
+  "group": "HM",
+  "name": "bld.hm06.label",
+  "footprint_note": "bld.hm06.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3300,
+  "upgrades": "bld.hm06.upgrades",
+  "cost_dr": {
+   "total": 1590,
+   "materials": 1100,
+   "wages": 490
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "iron_brackets"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.3
+  },
+  "jobs": [],
+  "effect": "bld.hm06.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "HM07",
+  "group": "HM",
+  "name": "bld.hm07.label",
+  "footprint_note": "bld.hm07.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 2,
+  "pieces": 3600,
+  "upgrades": "bld.hm07.upgrades",
+  "cost_dr": {
+   "total": 1740,
+   "materials": 1200,
+   "wages": 540
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.9
+  },
+  "jobs": [],
+  "effect": "bld.hm07.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "HM08",
+  "group": "HM",
+  "name": "bld.hm08.label",
+  "footprint_note": "bld.hm08.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.hm08.upgrades",
+  "cost_dr": {
+   "total": 1080,
+   "materials": 740,
+   "wages": 330
+  },
+  "material_tags": [
+   "cut_rock",
+   "cypress_door"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [],
+  "effect": "bld.hm08.effect",
+  "unlock_pop": 100,
+  "effort": "M"
+ },
+ {
+  "id": "CR01",
+  "group": "CR",
+  "name": "bld.cr01.label",
+  "footprint_note": "bld.cr01.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3400,
+  "upgrades": "bld.cr01.upgrades",
+  "cost_dr": {
+   "total": 1640,
+   "materials": 1130,
+   "wages": 510
+  },
+  "material_tags": [
+   "fire_brick",
+   "stone",
+   "iron"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.5
+  },
+  "jobs": [
+   {
+    "role": "smith",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   },
+   {
+    "role": "hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cr01.effect",
+  "unlock_pop": 100,
+  "effort": "M"
+ },
+ {
+  "id": "CR02",
+  "group": "CR",
+  "name": "bld.cr02.label",
+  "footprint_note": "bld.cr02.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3200,
+  "upgrades": "bld.cr02.upgrades",
+  "cost_dr": {
+   "total": 1470,
+   "materials": 1020,
+   "wages": 460
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "glass"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "weaver",
+    "count": 3,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.cr02.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "CR03",
+  "group": "CR",
+  "name": "bld.cr03.label",
+  "footprint_note": "bld.cr03.footprint",
+  "footprint_m": [
+   14.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3000,
+  "upgrades": "bld.cr03.upgrades",
+  "cost_dr": {
+   "total": 1380,
+   "materials": 950,
+   "wages": 430
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "clay"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "tanner",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cr03.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "CR04",
+  "group": "CR",
+  "name": "bld.cr04.label",
+  "footprint_note": "bld.cr04.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2800,
+  "upgrades": "bld.cr04.upgrades",
+  "cost_dr": {
+   "total": 1290,
+   "materials": 890,
+   "wages": 400
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.2
+  },
+  "jobs": [
+   {
+    "role": "cooper",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.cr04.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "CR05",
+  "group": "CR",
+  "name": "bld.cr05.label",
+  "footprint_note": "bld.cr05.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4400,
+  "upgrades": "bld.cr05.upgrades",
+  "cost_dr": {
+   "total": 2020,
+   "materials": 1400,
+   "wages": 630
+  },
+  "material_tags": [
+   "brick",
+   "stone",
+   "cypress",
+   "copper"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 7.3
+  },
+  "jobs": [
+   {
+    "role": "brewer",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cr05.effect",
+  "unlock_pop": 200,
+  "effort": "M"
+ },
+ {
+  "id": "CR06",
+  "group": "CR",
+  "name": "bld.cr06.label",
+  "footprint_note": "bld.cr06.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2300,
+  "upgrades": "bld.cr06.upgrades",
+  "cost_dr": {
+   "total": 1060,
+   "materials": 730,
+   "wages": 330
+  },
+  "material_tags": [
+   "brick",
+   "stone"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.1
+  },
+  "jobs": [
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.cr06.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "CR07",
+  "group": "CR",
+  "name": "bld.cr07.label",
+  "footprint_note": "bld.cr07.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3000,
+  "upgrades": "bld.cr07.upgrades",
+  "cost_dr": {
+   "total": 1380,
+   "materials": 950,
+   "wages": 430
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "iron"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "carpenter",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.cr07.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "CR08",
+  "group": "CR",
+  "name": "bld.cr08.label",
+  "footprint_note": "bld.cr08.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3400,
+  "upgrades": "bld.cr08.upgrades",
+  "cost_dr": {
+   "total": 1560,
+   "materials": 1080,
+   "wages": 480
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "vats"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.5
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "hand",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cr08.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "CR09",
+  "group": "CR",
+  "name": "bld.cr09.label",
+  "footprint_note": "bld.cr09.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2500,
+  "upgrades": "bld.cr09.upgrades",
+  "cost_dr": {
+   "total": 1150,
+   "materials": 790,
+   "wages": 360
+  },
+  "material_tags": [
+   "fire_brick",
+   "stone"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "kilnman",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.cr09.effect",
+  "unlock_pop": 80,
+  "effort": "S"
+ },
+ {
+  "id": "CR10",
+  "group": "CR",
+  "name": "bld.cr10.label",
+  "footprint_note": "bld.cr10.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4800,
+  "upgrades": "bld.cr10.upgrades",
+  "cost_dr": {
+   "total": 2430,
+   "materials": 1680,
+   "wages": 750
+  },
+  "material_tags": [
+   "fire_brick",
+   "stone",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 9,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "founder",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   },
+   {
+    "role": "hand",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cr10.effect",
+  "unlock_pop": 500,
+  "effort": "M"
+ },
+ {
+  "id": "CR11",
+  "group": "CR",
+  "name": "bld.cr11.label",
+  "footprint_note": "bld.cr11.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2300,
+  "upgrades": "bld.cr11.upgrades",
+  "cost_dr": {
+   "total": 1060,
+   "materials": 730,
+   "wages": 330
+  },
+  "material_tags": [
+   "stone",
+   "glass"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.1
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.cr11.effect",
+  "unlock_pop": 400,
+  "effort": "S"
+ },
+ {
+  "id": "CR12",
+  "group": "CR",
+  "name": "bld.cr12.label",
+  "footprint_note": "bld.cr12.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3200,
+  "upgrades": "bld.cr12.upgrades",
+  "cost_dr": {
+   "total": 1470,
+   "materials": 1020,
+   "wages": 460
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "plank"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "carpenter",
+    "count": 3,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.cr12.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "CR13",
+  "group": "CR",
+  "name": "bld.cr13.label",
+  "footprint_note": "bld.cr13.footprint",
+  "footprint_m": [
+   16.0,
+   12.0
+  ],
+  "tier": 3,
+  "pieces": 3800,
+  "upgrades": "bld.cr13.upgrades",
+  "cost_dr": {
+   "total": 1750,
+   "materials": 1210,
+   "wages": 540
+  },
+  "material_tags": [
+   "fire_brick",
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 7.2
+  },
+  "jobs": [
+   {
+    "role": "kilnman",
+    "count": 3,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "hand",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cr13.effect",
+  "unlock_pop": 400,
+  "effort": "M"
+ },
+ {
+  "id": "LG01",
+  "group": "LG",
+  "name": "bld.lg01.label",
+  "footprint_note": "bld.lg01.footprint",
+  "footprint_m": [
+   18.0,
+   12.0
+  ],
+  "tier": 4,
+  "pieces": 5600,
+  "upgrades": "bld.lg01.upgrades",
+  "cost_dr": {
+   "total": 2580,
+   "materials": 1780,
+   "wages": 800
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "slate"
+  ],
+  "crew": {
+   "builders": 11,
+   "days": 6.8
+  },
+  "jobs": [
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "porter",
+    "count": 4,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.lg01.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "LG02",
+  "group": "LG",
+  "name": "bld.lg02.label",
+  "footprint_note": "bld.lg02.footprint",
+  "footprint_m": [
+   16.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3000,
+  "upgrades": "bld.lg02.upgrades",
+  "cost_dr": {
+   "total": 1380,
+   "materials": 950,
+   "wages": 430
+  },
+  "material_tags": [
+   "cypress",
+   "stone_posts"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.lg02.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "LG03",
+  "group": "LG",
+  "name": "bld.lg03.label",
+  "footprint_note": "bld.lg03.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.lg03.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "stone",
+   "clay"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.lg03.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "LG04",
+  "group": "LG",
+  "name": "bld.lg04.label",
+  "footprint_note": "bld.lg04.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.lg04.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "rough_stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.lg04.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "LG05",
+  "group": "LG",
+  "name": "bld.lg05.label",
+  "footprint_note": "bld.lg05.footprint",
+  "footprint_m": [
+   16.0,
+   10.0
+  ],
+  "tier": 2,
+  "pieces": 3200,
+  "upgrades": "bld.lg05.upgrades",
+  "cost_dr": {
+   "total": 1470,
+   "materials": 1020,
+   "wages": 460
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "carter",
+    "count": 4,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "carpenter",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.lg05.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "LG06",
+  "group": "LG",
+  "name": "bld.lg06.label",
+  "footprint_note": "bld.lg06.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 3,
+  "pieces": 3800,
+  "upgrades": "bld.lg06.upgrades",
+  "cost_dr": {
+   "total": 1920,
+   "materials": 1330,
+   "wages": 600
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "rope",
+   "iron"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 7.2
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "carpenter",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.lg06.effect",
+  "unlock_pop": 150,
+  "effort": "M"
+ },
+ {
+  "id": "LG07",
+  "group": "LG",
+  "name": "bld.lg07.label",
+  "footprint_note": "bld.lg07.footprint",
+  "footprint_m": [
+   20.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.lg07.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "cypress",
+   "rope",
+   "stone"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "herder",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.lg07.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "LG08",
+  "group": "LG",
+  "name": "bld.lg08.label",
+  "footprint_note": "bld.lg08.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.lg08.upgrades",
+  "cost_dr": {
+   "total": 1260,
+   "materials": 870,
+   "wages": 390
+  },
+  "material_tags": [
+   "stone",
+   "clay_jars",
+   "iron"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "porter",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.lg08.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "LG09",
+  "group": "LG",
+  "name": "bld.lg09.label",
+  "footprint_note": "bld.lg09.footprint",
+  "footprint_m": [
+   6.0,
+   4.0
+  ],
+  "tier": 2,
+  "pieces": 3000,
+  "upgrades": "bld.lg09.upgrades",
+  "cost_dr": {
+   "total": 1520,
+   "materials": 1050,
+   "wages": 470
+  },
+  "material_tags": [
+   "cypress",
+   "rope",
+   "iron"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.lg09.effect",
+  "unlock_pop": 150,
+  "effort": "M"
+ },
+ {
+  "id": "CV01",
+  "group": "CV",
+  "name": "bld.cv01.label",
+  "footprint_note": "bld.cv01.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4600,
+  "upgrades": "bld.cv01.upgrades",
+  "cost_dr": {
+   "total": 2120,
+   "materials": 1460,
+   "wages": 660
+  },
+  "material_tags": [
+   "stone",
+   "lime",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 9,
+   "days": 6.8
+  },
+  "jobs": [
+   {
+    "role": "healer",
+    "count": 2,
+    "wage_dr": 10,
+    "station": 3
+   },
+   {
+    "role": "attendant",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cv01.effect",
+  "unlock_pop": 200,
+  "effort": "M"
+ },
+ {
+  "id": "CV02",
+  "group": "CV",
+  "name": "bld.cv02.label",
+  "footprint_note": "bld.cv02.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3400,
+  "upgrades": "bld.cv02.upgrades",
+  "cost_dr": {
+   "total": 1560,
+   "materials": 1080,
+   "wages": 480
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "slate"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.5
+  },
+  "jobs": [
+   {
+    "role": "teacher",
+    "count": 1,
+    "wage_dr": 11,
+    "station": 3
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.cv02.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "CV03",
+  "group": "CV",
+  "name": "bld.cv03.label",
+  "footprint_note": "bld.cv03.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 5000,
+  "upgrades": "bld.cv03.upgrades",
+  "cost_dr": {
+   "total": 2300,
+   "materials": 1590,
+   "wages": 710
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "slate"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "reeve",
+    "count": 1,
+    "wage_dr": 14,
+    "station": 3
+   },
+   {
+    "role": "clerk",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.cv03.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "CV04",
+  "group": "CV",
+  "name": "bld.cv04.label",
+  "footprint_note": "bld.cv04.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.cv04.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cv04.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "CV05",
+  "group": "CV",
+  "name": "bld.cv05.label",
+  "footprint_note": "bld.cv05.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3200,
+  "upgrades": "bld.cv05.upgrades",
+  "cost_dr": {
+   "total": 1470,
+   "materials": 1020,
+   "wages": 460
+  },
+  "material_tags": [
+   "brick",
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "attendant",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cv05.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "CV06",
+  "group": "CV",
+  "name": "bld.cv06.label",
+  "footprint_note": "bld.cv06.footprint",
+  "footprint_m": [
+   10.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.cv06.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "stone",
+   "lime"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "attendant",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cv06.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "CV07",
+  "group": "CV",
+  "name": "bld.cv07.label",
+  "footprint_note": "bld.cv07.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3200,
+  "upgrades": "bld.cv07.upgrades",
+  "cost_dr": {
+   "total": 1470,
+   "materials": 1020,
+   "wages": 460
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "slate"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "clerk",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.cv07.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "CV08",
+  "group": "CV",
+  "name": "bld.cv08.label",
+  "footprint_note": "bld.cv08.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2500,
+  "upgrades": "bld.cv08.upgrades",
+  "cost_dr": {
+   "total": 1150,
+   "materials": 790,
+   "wages": 360
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.cv08.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "FT01",
+  "group": "FT",
+  "name": "bld.ft01.label",
+  "footprint_note": "bld.ft01.footprint",
+  "footprint_m": [
+   3.0,
+   3.0
+  ],
+  "tier": 0,
+  "pieces": 500,
+  "upgrades": "bld.ft01.upgrades",
+  "cost_dr": {
+   "total": 230,
+   "materials": 160,
+   "wages": 70
+  },
+  "material_tags": [
+   "stone",
+   "lamp"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 3.3
+  },
+  "jobs": [],
+  "effect": "bld.ft01.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "FT02",
+  "group": "FT",
+  "name": "bld.ft02.label",
+  "footprint_note": "bld.ft02.footprint",
+  "footprint_m": [
+   10.0,
+   2.0
+  ],
+  "tier": 0,
+  "pieces": 1600,
+  "upgrades": "bld.ft02.upgrades",
+  "cost_dr": {
+   "total": 740,
+   "materials": 510,
+   "wages": 230
+  },
+  "material_tags": [
+   "stone",
+   "lamp_oil"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.ft02.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "FT03",
+  "group": "FT",
+  "name": "bld.ft03.label",
+  "footprint_note": "bld.ft03.footprint",
+  "footprint_m": [
+   18.0,
+   14.0
+  ],
+  "tier": 4,
+  "pieces": 7600,
+  "upgrades": "bld.ft03.upgrades",
+  "cost_dr": {
+   "total": 3850,
+   "materials": 2650,
+   "wages": 1190
+  },
+  "material_tags": [
+   "pale_stone",
+   "cypress",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 8.4
+  },
+  "jobs": [
+   {
+    "role": "seer",
+    "count": 1,
+    "wage_dr": 14,
+    "station": 4
+   },
+   {
+    "role": "caretaker",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.ft03.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "FT04",
+  "group": "FT",
+  "name": "bld.ft04.label",
+  "footprint_note": "bld.ft04.footprint",
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.ft04.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "stone",
+   "lamp_oil"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.ft04.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "FT05",
+  "group": "FT",
+  "name": "bld.ft05.label",
+  "footprint_note": "bld.ft05.footprint",
+  "footprint_m": [
+   4.0,
+   4.0
+  ],
+  "tier": 0,
+  "pieces": 900,
+  "upgrades": "bld.ft05.upgrades",
+  "cost_dr": {
+   "total": 410,
+   "materials": 290,
+   "wages": 130
+  },
+  "material_tags": [
+   "cut_stone",
+   "bronze_bowl"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 6.0
+  },
+  "jobs": [],
+  "effect": "bld.ft05.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "FT06",
+  "group": "FT",
+  "name": "bld.ft06.label",
+  "footprint_note": "bld.ft06.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 5400,
+  "upgrades": "bld.ft06.upgrades",
+  "cost_dr": {
+   "total": 2860,
+   "materials": 1970,
+   "wages": 890
+  },
+  "material_tags": [
+   "pale_stone",
+   "cypress",
+   "glass"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 7.2
+  },
+  "jobs": [
+   {
+    "role": "seer",
+    "count": 2,
+    "wage_dr": 14,
+    "station": 4
+   },
+   {
+    "role": "clerk",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.ft06.effect",
+  "unlock_pop": 250,
+  "effort": "M"
+ },
+ {
+  "id": "SC01",
+  "group": "SC",
+  "name": "bld.sc01.label",
+  "footprint_note": "bld.sc01.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4400,
+  "upgrades": "bld.sc01.upgrades",
+  "cost_dr": {
+   "total": 2020,
+   "materials": 1400,
+   "wages": 630
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 7.3
+  },
+  "jobs": [
+   {
+    "role": "lecturer",
+    "count": 2,
+    "wage_dr": 11,
+    "station": 3
+   }
+  ],
+  "effect": "bld.sc01.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "SC02",
+  "group": "SC",
+  "name": "bld.sc02.label",
+  "footprint_note": "bld.sc02.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.sc02.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "glass"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "scholar",
+    "count": 1,
+    "wage_dr": 10,
+    "station": 3
+   }
+  ],
+  "effect": "bld.sc02.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "SC03",
+  "group": "SC",
+  "name": "bld.sc03.label",
+  "footprint_note": "bld.sc03.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.sc03.upgrades",
+  "cost_dr": {
+   "total": 1210,
+   "materials": 840,
+   "wages": 380
+  },
+  "material_tags": [
+   "dark_stone",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "scholar",
+    "count": 1,
+    "wage_dr": 10,
+    "station": 3
+   }
+  ],
+  "effect": "bld.sc03.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "SC04",
+  "group": "SC",
+  "name": "bld.sc04.label",
+  "footprint_note": "bld.sc04.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3000,
+  "upgrades": "bld.sc04.upgrades",
+  "cost_dr": {
+   "total": 1380,
+   "materials": 950,
+   "wages": 430
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "glass"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.sc04.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "SC05",
+  "group": "SC",
+  "name": "bld.sc05.label",
+  "footprint_note": "bld.sc05.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3200,
+  "upgrades": "bld.sc05.upgrades",
+  "cost_dr": {
+   "total": 1470,
+   "materials": 1020,
+   "wages": 460
+  },
+  "material_tags": [
+   "stone",
+   "glass"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "scholar",
+    "count": 1,
+    "wage_dr": 10,
+    "station": 3
+   }
+  ],
+  "effect": "bld.sc05.effect",
+  "unlock_pop": 350,
+  "effort": "S"
+ },
+ {
+  "id": "SC06",
+  "group": "SC",
+  "name": "bld.sc06.label",
+  "footprint_note": "bld.sc06.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.sc06.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "scholar",
+    "count": 2,
+    "wage_dr": 10,
+    "station": 3
+   }
+  ],
+  "effect": "bld.sc06.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "DF01",
+  "group": "DF",
+  "name": "bld.df01.label",
+  "footprint_note": "bld.df01.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 3,
+  "pieces": 4200,
+  "upgrades": "bld.df01.upgrades",
+  "cost_dr": {
+   "total": 1930,
+   "materials": 1330,
+   "wages": 600
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 7.0
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.df01.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "DF02",
+  "group": "DF",
+  "name": "bld.df02.label",
+  "footprint_note": "bld.df02.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.df02.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "rope",
+   "sandbags"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.df02.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "DF03",
+  "group": "DF",
+  "name": "bld.df03.label",
+  "footprint_note": "bld.df03.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 6600,
+  "upgrades": "bld.df03.upgrades",
+  "cost_dr": {
+   "total": 3340,
+   "materials": 2300,
+   "wages": 1040
+  },
+  "material_tags": [
+   "cliff_stone",
+   "iron",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 7.3
+  },
+  "jobs": [
+   {
+    "role": "sergeant",
+    "count": 1,
+    "wage_dr": 10,
+    "station": 3
+   },
+   {
+    "role": "warden",
+    "count": 4,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.df03.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "DF04",
+  "group": "DF",
+  "name": "bld.df04.label",
+  "footprint_note": "bld.df04.footprint",
+  "footprint_m": [
+   16.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 5200,
+  "upgrades": "bld.df04.upgrades",
+  "cost_dr": {
+   "total": 2390,
+   "materials": 1650,
+   "wages": 740
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "captain",
+    "count": 1,
+    "wage_dr": 14,
+    "station": 3
+   },
+   {
+    "role": "warden",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.df04.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "DF05",
+  "group": "DF",
+  "name": "bld.df05.label",
+  "footprint_note": "bld.df05.footprint",
+  "footprint_m": [
+   4.0,
+   4.0
+  ],
+  "tier": 0,
+  "pieces": 1500,
+  "upgrades": "bld.df05.upgrades",
+  "cost_dr": {
+   "total": 690,
+   "materials": 480,
+   "wages": 210
+  },
+  "material_tags": [
+   "stone",
+   "iron"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.df05.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "DF06",
+  "group": "DF",
+  "name": "bld.df06.label",
+  "footprint_note": "bld.df06.footprint",
+  "tier": 2,
+  "pieces": 3000,
+  "upgrades": "bld.df06.upgrades",
+  "cost_dr": {
+   "total": 1380,
+   "materials": 950,
+   "wages": 430
+  },
+  "material_tags": [
+   "stone",
+   "lime"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.7
+  },
+  "jobs": [],
+  "effect": "bld.df06.effect",
+  "unlock_pop": 250,
+  "effort": "M"
+ },
+ {
+  "id": "DF07",
+  "group": "DF",
+  "name": "bld.df07.label",
+  "footprint_note": "bld.df07.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.df07.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "cut_rock",
+   "rope",
+   "iron"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   },
+   {
+    "role": "cave_diver",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.df07.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "FM01",
+  "group": "FM",
+  "name": "bld.fm01.label",
+  "footprint_note": "bld.fm01.footprint",
+  "footprint_m": [
+   24.0,
+   8.0
+  ],
+  "tier": 0,
+  "pieces": 800,
+  "upgrades": "bld.fm01.upgrades",
+  "cost_dr": {
+   "total": 370,
+   "materials": 250,
+   "wages": 110
+  },
+  "material_tags": [
+   "rough_stone",
+   "soil"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 5.3
+  },
+  "jobs": [
+   {
+    "role": "farmer",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm01.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "FM02",
+  "group": "FM",
+  "name": "bld.fm02.label",
+  "footprint_note": "bld.fm02.footprint",
+  "footprint_m": [
+   24.0,
+   10.0
+  ],
+  "tier": 0,
+  "pieces": 900,
+  "upgrades": "bld.fm02.upgrades",
+  "cost_dr": {
+   "total": 410,
+   "materials": 290,
+   "wages": 130
+  },
+  "material_tags": [
+   "stone",
+   "saplings"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 6.0
+  },
+  "jobs": [
+   {
+    "role": "farmer",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm02.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "FM03",
+  "group": "FM",
+  "name": "bld.fm03.label",
+  "footprint_note": "bld.fm03.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 0,
+  "pieces": 1400,
+  "upgrades": "bld.fm03.upgrades",
+  "cost_dr": {
+   "total": 640,
+   "materials": 440,
+   "wages": 200
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 6.2
+  },
+  "jobs": [
+   {
+    "role": "herder",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm03.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "FM04",
+  "group": "FM",
+  "name": "bld.fm04.label",
+  "footprint_note": "bld.fm04.footprint",
+  "footprint_m": [
+   6.0,
+   2.0
+  ],
+  "tier": 0,
+  "pieces": 400,
+  "upgrades": "bld.fm04.upgrades",
+  "cost_dr": {
+   "total": 180,
+   "materials": 130,
+   "wages": 60
+  },
+  "material_tags": [
+   "clay_hives",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 2.7
+  },
+  "jobs": [
+   {
+    "role": "farmer",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm04.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "FM05",
+  "group": "FM",
+  "name": "bld.fm05.label",
+  "footprint_note": "bld.fm05.footprint",
+  "footprint_m": [
+   4.0,
+   4.0
+  ],
+  "tier": 0,
+  "pieces": 1800,
+  "upgrades": "bld.fm05.upgrades",
+  "cost_dr": {
+   "total": 830,
+   "materials": 570,
+   "wages": 260
+  },
+  "material_tags": [
+   "stone",
+   "clay"
+  ],
+  "crew": {
+   "builders": 4,
+   "days": 6.0
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm05.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "FM06",
+  "group": "FM",
+  "name": "bld.fm06.label",
+  "footprint_note": "bld.fm06.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 0,
+  "pieces": 500,
+  "upgrades": "bld.fm06.upgrades",
+  "cost_dr": {
+   "total": 230,
+   "materials": 160,
+   "wages": 70
+  },
+  "material_tags": [
+   "stone_edging",
+   "soil"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 3.3
+  },
+  "jobs": [
+   {
+    "role": "farmer",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm06.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "FM07",
+  "group": "FM",
+  "name": "bld.fm07.label",
+  "footprint_note": "bld.fm07.footprint",
+  "tier": 0,
+  "pieces": 1200,
+  "upgrades": "bld.fm07.upgrades",
+  "cost_dr": {
+   "total": 550,
+   "materials": 380,
+   "wages": 170
+  },
+  "material_tags": [
+   "stone",
+   "cypress_stakes"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 5.3
+  },
+  "jobs": [
+   {
+    "role": "fisher",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm07.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "FM08",
+  "group": "FM",
+  "name": "bld.fm08.label",
+  "footprint_note": "bld.fm08.footprint",
+  "footprint_m": [
+   10.0,
+   10.0
+  ],
+  "tier": 0,
+  "pieces": 700,
+  "upgrades": "bld.fm08.upgrades",
+  "cost_dr": {
+   "total": 320,
+   "materials": 220,
+   "wages": 100
+  },
+  "material_tags": [
+   "stone_flags"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 4.7
+  },
+  "jobs": [
+   {
+    "role": "farmer",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm08.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "FM09",
+  "group": "FM",
+  "name": "bld.fm09.label",
+  "footprint_note": "bld.fm09.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2800,
+  "upgrades": "bld.fm09.upgrades",
+  "cost_dr": {
+   "total": 1290,
+   "materials": 890,
+   "wages": 400
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.2
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fm09.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "WT01",
+  "group": "WT",
+  "name": "bld.wt01.label",
+  "footprint_note": "bld.wt01.footprint",
+  "tier": 0,
+  "pieces": 1600,
+  "upgrades": "bld.wt01.upgrades",
+  "cost_dr": {
+   "total": 740,
+   "materials": 510,
+   "wages": 230
+  },
+  "material_tags": [
+   "stone",
+   "rope",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.wt01.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "WT02",
+  "group": "WT",
+  "name": "bld.wt02.label",
+  "footprint_note": "bld.wt02.footprint",
+  "tier": 3,
+  "pieces": 4000,
+  "upgrades": "bld.wt02.upgrades",
+  "cost_dr": {
+   "total": 1840,
+   "materials": 1270,
+   "wages": 570
+  },
+  "material_tags": [
+   "stone",
+   "lime"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 6.7
+  },
+  "jobs": [],
+  "effect": "bld.wt02.effect",
+  "unlock_pop": 400,
+  "effort": "M"
+ },
+ {
+  "id": "WT03",
+  "group": "WT",
+  "name": "bld.wt03.label",
+  "footprint_note": "bld.wt03.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 0,
+  "pieces": 1400,
+  "upgrades": "bld.wt03.upgrades",
+  "cost_dr": {
+   "total": 640,
+   "materials": 440,
+   "wages": 200
+  },
+  "material_tags": [
+   "stone",
+   "rope",
+   "bucket"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 6.2
+  },
+  "jobs": [],
+  "effect": "bld.wt03.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "WT04",
+  "group": "WT",
+  "name": "bld.wt04.label",
+  "footprint_note": "bld.wt04.footprint",
+  "footprint_m": [
+   6.0,
+   4.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.wt04.upgrades",
+  "cost_dr": {
+   "total": 1260,
+   "materials": 870,
+   "wages": 390
+  },
+  "material_tags": [
+   "cypress",
+   "iron",
+   "stone"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "miller",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.wt04.effect",
+  "unlock_pop": 250,
+  "effort": "M"
+ },
+ {
+  "id": "WT05",
+  "group": "WT",
+  "name": "bld.wt05.label",
+  "footprint_note": "bld.wt05.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2800,
+  "upgrades": "bld.wt05.upgrades",
+  "cost_dr": {
+   "total": 1350,
+   "materials": 930,
+   "wages": 420
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "iron"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.2
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.wt05.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "CC01",
+  "group": "CC",
+  "name": "bld.cc01.label",
+  "footprint_note": "bld.cc01.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2800,
+  "upgrades": "bld.cc01.upgrades",
+  "cost_dr": {
+   "total": 1350,
+   "materials": 930,
+   "wages": 420
+  },
+  "material_tags": [
+   "cut_rock",
+   "iron",
+   "lamp_oil"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.2
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.cc01.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "CC02",
+  "group": "CC",
+  "name": "bld.cc02.label",
+  "footprint_note": "bld.cc02.footprint",
+  "footprint_m": [
+   10.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.cc02.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "cut_rock",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "attendant",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cc02.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "CC03",
+  "group": "CC",
+  "name": "bld.cc03.label",
+  "footprint_note": "bld.cc03.footprint",
+  "tier": 0,
+  "pieces": 1200,
+  "upgrades": "bld.cc03.upgrades",
+  "cost_dr": {
+   "total": 550,
+   "materials": 380,
+   "wages": 170
+  },
+  "material_tags": [
+   "rope",
+   "cypress",
+   "iron_pins"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 5.3
+  },
+  "jobs": [],
+  "effect": "bld.cc03.effect",
+  "unlock_pop": 150,
+  "effort": "M"
+ },
+ {
+  "id": "CC04",
+  "group": "CC",
+  "name": "bld.cc04.label",
+  "footprint_note": "bld.cc04.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 0,
+  "pieces": 1400,
+  "upgrades": "bld.cc04.upgrades",
+  "cost_dr": {
+   "total": 640,
+   "materials": 440,
+   "wages": 200
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 6.2
+  },
+  "jobs": [],
+  "effect": "bld.cc04.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "CC05",
+  "group": "CC",
+  "name": "bld.cc05.label",
+  "footprint_note": "bld.cc05.footprint",
+  "footprint_m": [
+   10.0,
+   10.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.cc05.upgrades",
+  "cost_dr": {
+   "total": 1320,
+   "materials": 910,
+   "wages": 410
+  },
+  "material_tags": [
+   "cut_rock",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "seer",
+    "count": 1,
+    "wage_dr": 14,
+    "station": 4
+   }
+  ],
+  "effect": "bld.cc05.effect",
+  "unlock_pop": 400,
+  "effort": "M"
+ },
+ {
+  "id": "CC06",
+  "group": "CC",
+  "name": "bld.cc06.label",
+  "footprint_note": "bld.cc06.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.cc06.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "cut_rock",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "quarrier",
+    "count": 2,
+    "wage_dr": 7,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cc06.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "CC07",
+  "group": "CC",
+  "name": "bld.cc07.label",
+  "footprint_note": "bld.cc07.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 4,
+  "pieces": 6200,
+  "upgrades": "bld.cc07.upgrades",
+  "cost_dr": {
+   "total": 3420,
+   "materials": 2360,
+   "wages": 1060
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "iron",
+   "rope"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "carpenter",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.cc07.effect",
+  "unlock_pop": 500,
+  "effort": "L"
+ },
+ {
+  "id": "CC08",
+  "group": "CC",
+  "name": "bld.cc08.label",
+  "footprint_note": "bld.cc08.footprint",
+  "footprint_m": [
+   12.0,
+   6.0
+  ],
+  "tier": 0,
+  "pieces": 1600,
+  "upgrades": "bld.cc08.upgrades",
+  "cost_dr": {
+   "total": 740,
+   "materials": 510,
+   "wages": 230
+  },
+  "material_tags": [
+   "stone",
+   "soil",
+   "rope"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "farmer",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.cc08.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "CU01",
+  "group": "CU",
+  "name": "bld.cu01.label",
+  "footprint_note": "bld.cu01.footprint",
+  "footprint_m": [
+   16.0,
+   12.0
+  ],
+  "tier": 4,
+  "pieces": 5400,
+  "upgrades": "bld.cu01.upgrades",
+  "cost_dr": {
+   "total": 2480,
+   "materials": 1710,
+   "wages": 770
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 7.2
+  },
+  "jobs": [
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.cu01.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "CU02",
+  "group": "CU",
+  "name": "bld.cu02.label",
+  "footprint_note": "bld.cu02.footprint",
+  "footprint_m": [
+   20.0,
+   14.0
+  ],
+  "tier": 2,
+  "pieces": 3000,
+  "upgrades": "bld.cu02.upgrades",
+  "cost_dr": {
+   "total": 1380,
+   "materials": 950,
+   "wages": 430
+  },
+  "material_tags": [
+   "stone"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 2,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.cu02.effect",
+  "unlock_pop": 400,
+  "effort": "S"
+ },
+ {
+  "id": "CU03",
+  "group": "CU",
+  "name": "bld.cu03.label",
+  "footprint_note": "bld.cu03.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 0,
+  "pieces": 1400,
+  "upgrades": "bld.cu03.upgrades",
+  "cost_dr": {
+   "total": 640,
+   "materials": 440,
+   "wages": 200
+  },
+  "material_tags": [
+   "cypress",
+   "canvas",
+   "rope"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 6.2
+  },
+  "jobs": [],
+  "effect": "bld.cu03.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "CU04",
+  "group": "CU",
+  "name": "bld.cu04.label",
+  "footprint_note": "bld.cu04.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 0,
+  "pieces": 1800,
+  "upgrades": "bld.cu04.upgrades",
+  "cost_dr": {
+   "total": 870,
+   "materials": 600,
+   "wages": 270
+  },
+  "material_tags": [
+   "stone",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 4,
+   "days": 6.0
+  },
+  "jobs": [],
+  "effect": "bld.cu04.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "PZ01",
+  "group": "PZ",
+  "name": "bld.pz01.label",
+  "footprint_note": "bld.pz01.footprint",
+  "tier": 0,
+  "pieces": 2200,
+  "upgrades": "bld.pz01.upgrades",
+  "cost_dr": {
+   "total": 1110,
+   "materials": 770,
+   "wages": 350
+  },
+  "material_tags": [
+   "pale_stone",
+   "bronze",
+   "glass"
+  ],
+  "crew": {
+   "builders": 4,
+   "days": 7.3
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.pz01.effect",
+  "unlock_pop": 0,
+  "effort": "M"
+ },
+ {
+  "id": "PZ02",
+  "group": "PZ",
+  "name": "bld.pz02.label",
+  "footprint_note": "bld.pz02.footprint",
+  "tier": 0,
+  "pieces": 600,
+  "upgrades": "bld.pz02.upgrades",
+  "cost_dr": {
+   "total": 280,
+   "materials": 190,
+   "wages": 90
+  },
+  "material_tags": [
+   "canvas",
+   "rope",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 4.0
+  },
+  "jobs": [],
+  "effect": "bld.pz02.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "PZ03",
+  "group": "PZ",
+  "name": "bld.pz03.label",
+  "footprint_note": "bld.pz03.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 0,
+  "pieces": 1600,
+  "upgrades": "bld.pz03.upgrades",
+  "cost_dr": {
+   "total": 740,
+   "materials": 510,
+   "wages": 230
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 7.1
+  },
+  "jobs": [],
+  "effect": "bld.pz03.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "PZ04",
+  "group": "PZ",
+  "name": "bld.pz04.label",
+  "footprint_note": "bld.pz04.footprint",
+  "tier": 0,
+  "pieces": 300,
+  "upgrades": "bld.pz04.upgrades",
+  "cost_dr": {
+   "total": 140,
+   "materials": 100,
+   "wages": 40
+  },
+  "material_tags": [
+   "cypress",
+   "rope",
+   "lanterns"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 2.0
+  },
+  "jobs": [
+   {
+    "role": "lamplighter",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.pz04.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "PZ05",
+  "group": "PZ",
+  "name": "bld.pz05.label",
+  "footprint_note": "bld.pz05.footprint",
+  "tier": 0,
+  "pieces": 400,
+  "upgrades": "bld.pz05.upgrades",
+  "cost_dr": {
+   "total": 180,
+   "materials": 130,
+   "wages": 60
+  },
+  "material_tags": [
+   "stone",
+   "soil",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 2.7
+  },
+  "jobs": [],
+  "effect": "bld.pz05.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "PZ06",
+  "group": "PZ",
+  "name": "bld.pz06.label",
+  "footprint_note": "bld.pz06.footprint",
+  "footprint_m": [
+   3.0,
+   3.0
+  ],
+  "tier": 0,
+  "pieces": 500,
+  "upgrades": "bld.pz06.upgrades",
+  "cost_dr": {
+   "total": 230,
+   "materials": 160,
+   "wages": 70
+  },
+  "material_tags": [
+   "cypress",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 3.3
+  },
+  "jobs": [],
+  "effect": "bld.pz06.effect",
+  "unlock_pop": 0,
+  "effort": "S"
+ },
+ {
+  "id": "WD01",
+  "group": "WD",
+  "name": "bld.wd01.label",
+  "footprint_note": "bld.wd01.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3400,
+  "upgrades": "bld.wd01.upgrades",
+  "cost_dr": {
+   "total": 1720,
+   "materials": 1190,
+   "wages": 530
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "brass",
+   "glass"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.5
+  },
+  "jobs": [
+   {
+    "role": "clockmaker",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   },
+   {
+    "role": "hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.wd01.effect",
+  "unlock_pop": 250,
+  "effort": "M"
+ },
+ {
+  "id": "WD02",
+  "group": "WD",
+  "name": "bld.wd02.label",
+  "footprint_note": "bld.wd02.footprint",
+  "footprint_m": [
+   16.0,
+   12.0
+  ],
+  "tier": 4,
+  "pieces": 5600,
+  "upgrades": "bld.wd02.upgrades",
+  "cost_dr": {
+   "total": 2830,
+   "materials": 1960,
+   "wages": 880
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "iron",
+   "brass"
+  ],
+  "crew": {
+   "builders": 11,
+   "days": 6.8
+  },
+  "jobs": [
+   {
+    "role": "guild_master",
+    "count": 1,
+    "wage_dr": 20,
+    "station": 4
+   },
+   {
+    "role": "smith",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   },
+   {
+    "role": "clockmaker",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.wd02.effect",
+  "unlock_pop": 400,
+  "effort": "M"
+ },
+ {
+  "id": "WD03",
+  "group": "WD",
+  "name": "bld.wd03.label",
+  "footprint_note": "bld.wd03.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4400,
+  "upgrades": "bld.wd03.upgrades",
+  "cost_dr": {
+   "total": 2330,
+   "materials": 1610,
+   "wages": 720
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "brass",
+   "glass"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 7.3
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "clockmaker",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.wd03.effect",
+  "unlock_pop": 500,
+  "effort": "M"
+ },
+ {
+  "id": "WD04",
+  "group": "WD",
+  "name": "bld.wd04.label",
+  "footprint_note": "bld.wd04.footprint",
+  "footprint_m": [
+   12.0,
+   12.0
+  ],
+  "tier": 4,
+  "pieces": 5200,
+  "upgrades": "bld.wd04.upgrades",
+  "cost_dr": {
+   "total": 2870,
+   "materials": 1980,
+   "wages": 890
+  },
+  "material_tags": [
+   "pale_stone",
+   "bronze",
+   "glass"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "scholar",
+    "count": 2,
+    "wage_dr": 10,
+    "station": 3
+   }
+  ],
+  "effect": "bld.wd04.effect",
+  "unlock_pop": 500,
+  "effort": "M"
+ },
+ {
+  "id": "WD05",
+  "group": "WD",
+  "name": "bld.wd05.label",
+  "footprint_note": "bld.wd05.footprint",
+  "footprint_m": [
+   14.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2800,
+  "upgrades": "bld.wd05.upgrades",
+  "cost_dr": {
+   "total": 1290,
+   "materials": 890,
+   "wages": 400
+  },
+  "material_tags": [
+   "cut_rock",
+   "cypress_props",
+   "iron"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.2
+  },
+  "jobs": [
+   {
+    "role": "cave_diver",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   },
+   {
+    "role": "quarrier",
+    "count": 2,
+    "wage_dr": 7,
+    "station": 1
+   }
+  ],
+  "effect": "bld.wd05.effect",
+  "unlock_pop": 300,
+  "effort": "M"
+ },
+ {
+  "id": "WD06",
+  "group": "WD",
+  "name": "bld.wd06.label",
+  "footprint_note": "bld.wd06.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2700,
+  "upgrades": "bld.wd06.upgrades",
+  "cost_dr": {
+   "total": 1370,
+   "materials": 940,
+   "wages": 420
+  },
+  "material_tags": [
+   "stone",
+   "glass",
+   "iron"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 7.2
+  },
+  "jobs": [
+   {
+    "role": "gem_cutter",
+    "count": 2,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.wd06.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "WD07",
+  "group": "WD",
+  "name": "bld.wd07.label",
+  "footprint_note": "bld.wd07.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3600,
+  "upgrades": "bld.wd07.upgrades",
+  "cost_dr": {
+   "total": 1990,
+   "materials": 1370,
+   "wages": 620
+  },
+  "material_tags": [
+   "pale_stone",
+   "brass",
+   "glass"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "gem_cutter",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.wd07.effect",
+  "unlock_pop": 400,
+  "effort": "S"
+ },
+ {
+  "id": "WD08",
+  "group": "WD",
+  "name": "bld.wd08.label",
+  "footprint_note": "bld.wd08.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3600,
+  "upgrades": "bld.wd08.upgrades",
+  "cost_dr": {
+   "total": 1740,
+   "materials": 1200,
+   "wages": 540
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "glass"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "tome_binder",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "clerk",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.wd08.effect",
+  "unlock_pop": 350,
+  "effort": "S"
+ },
+ {
+  "id": "WD09",
+  "group": "WD",
+  "name": "bld.wd09.label",
+  "footprint_note": "bld.wd09.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 5000,
+  "upgrades": "bld.wd09.upgrades",
+  "cost_dr": {
+   "total": 2640,
+   "materials": 1830,
+   "wages": 820
+  },
+  "material_tags": [
+   "pale_stone",
+   "cypress",
+   "iron_grilles"
+  ],
+  "crew": {
+   "builders": 10,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "scholar",
+    "count": 2,
+    "wage_dr": 10,
+    "station": 3
+   },
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.wd09.effect",
+  "unlock_pop": 500,
+  "effort": "M"
+ },
+ {
+  "id": "WD10",
+  "group": "WD",
+  "name": "bld.wd10.label",
+  "footprint_note": "bld.wd10.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2300,
+  "upgrades": "bld.wd10.upgrades",
+  "cost_dr": {
+   "total": 1110,
+   "materials": 770,
+   "wages": 340
+  },
+  "material_tags": [
+   "brick",
+   "stone",
+   "glass"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.1
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.wd10.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "WD11",
+  "group": "WD",
+  "name": "bld.wd11.label",
+  "footprint_note": "bld.wd11.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2300,
+  "upgrades": "bld.wd11.upgrades",
+  "cost_dr": {
+   "total": 1060,
+   "materials": 730,
+   "wages": 330
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "cord"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.1
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.wd11.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "WD12",
+  "group": "WD",
+  "name": "bld.wd12.label",
+  "footprint_note": "bld.wd12.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.wd12.upgrades",
+  "cost_dr": {
+   "total": 1260,
+   "materials": 870,
+   "wages": 390
+  },
+  "material_tags": [
+   "stone",
+   "glass",
+   "brass"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.wd12.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "WD13",
+  "group": "WD",
+  "name": "bld.wd13.label",
+  "footprint_note": "bld.wd13.footprint",
+  "footprint_m": [
+   6.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2300,
+  "upgrades": "bld.wd13.upgrades",
+  "cost_dr": {
+   "total": 1110,
+   "materials": 770,
+   "wages": 340
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "brass"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.1
+  },
+  "jobs": [
+   {
+    "role": "clockmaker",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.wd13.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "WD14",
+  "group": "WD",
+  "name": "bld.wd14.label",
+  "footprint_note": "bld.wd14.footprint",
+  "footprint_m": [
+   10.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3200,
+  "upgrades": "bld.wd14.upgrades",
+  "cost_dr": {
+   "total": 1470,
+   "materials": 1020,
+   "wages": 460
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "glass"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "merchant",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.wd14.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "FD01",
+  "group": "FD",
+  "name": "bld.fd01.label",
+  "footprint_note": "bld.fd01.footprint",
+  "footprint_m": [
+   16.0,
+   10.0
+  ],
+  "tier": 2,
+  "pieces": 3600,
+  "upgrades": "bld.fd01.upgrades",
+  "cost_dr": {
+   "total": 1660,
+   "materials": 1140,
+   "wages": 510
+  },
+  "material_tags": [
+   "stone_pillars",
+   "cypress_roof"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "stallkeeper",
+    "count": 6,
+    "profit_dr": [
+     8,
+     11
+    ],
+    "station": 2
+   },
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fd01.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "FD02",
+  "group": "FD",
+  "name": "bld.fd02.label",
+  "footprint_note": "bld.fd02.footprint",
+  "footprint_m": [
+   14.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3400,
+  "upgrades": "bld.fd02.upgrades",
+  "cost_dr": {
+   "total": 1800,
+   "materials": 1240,
+   "wages": 560
+  },
+  "material_tags": [
+   "glass",
+   "stone",
+   "iron_frames"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.5
+  },
+  "jobs": [
+   {
+    "role": "gardener",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fd02.effect",
+  "unlock_pop": 350,
+  "effort": "M"
+ },
+ {
+  "id": "FD03",
+  "group": "FD",
+  "name": "bld.fd03.label",
+  "footprint_note": "bld.fd03.footprint",
+  "footprint_m": [
+   24.0,
+   10.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.fd03.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "soil"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "farmer",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "brewer",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.fd03.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "FD04",
+  "group": "FD",
+  "name": "bld.fd04.label",
+  "footprint_note": "bld.fd04.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2500,
+  "upgrades": "bld.fd04.upgrades",
+  "cost_dr": {
+   "total": 1150,
+   "materials": 790,
+   "wages": 360
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.7
+  },
+  "jobs": [
+   {
+    "role": "miller",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.fd04.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "FD05",
+  "group": "FD",
+  "name": "bld.fd05.label",
+  "footprint_note": "bld.fd05.footprint",
+  "footprint_m": [
+   16.0,
+   8.0
+  ],
+  "tier": 0,
+  "pieces": 900,
+  "upgrades": "bld.fd05.upgrades",
+  "cost_dr": {
+   "total": 410,
+   "materials": 290,
+   "wages": 130
+  },
+  "material_tags": [
+   "stone",
+   "soil"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 6.0
+  },
+  "jobs": [
+   {
+    "role": "farmer",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fd05.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "FD06",
+  "group": "FD",
+  "name": "bld.fd06.label",
+  "footprint_note": "bld.fd06.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.fd06.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "brick",
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "cook",
+    "count": 2,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.fd06.effect",
+  "unlock_pop": 120,
+  "effort": "S"
+ },
+ {
+  "id": "FD07",
+  "group": "FD",
+  "name": "bld.fd07.label",
+  "footprint_note": "bld.fd07.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2300,
+  "upgrades": "bld.fd07.upgrades",
+  "cost_dr": {
+   "total": 1060,
+   "materials": 730,
+   "wages": 330
+  },
+  "material_tags": [
+   "brick",
+   "stone"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.1
+  },
+  "jobs": [
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   },
+   {
+    "role": "hand",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.fd07.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "FD08",
+  "group": "FD",
+  "name": "bld.fd08.label",
+  "footprint_note": "bld.fd08.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.fd08.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "straw",
+   "clay"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "cook",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.fd08.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "HM09",
+  "group": "HM",
+  "name": "bld.hm09.label",
+  "footprint_note": "bld.hm09.footprint",
+  "footprint_m": [
+   8.0,
+   10.0
+  ],
+  "tier": 3,
+  "pieces": 4400,
+  "upgrades": "bld.hm09.upgrades",
+  "cost_dr": {
+   "total": 2130,
+   "materials": 1470,
+   "wages": 660
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "painted_shutters"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 7.3
+  },
+  "jobs": [],
+  "effect": "bld.hm09.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "HM10",
+  "group": "HM",
+  "name": "bld.hm10.label",
+  "footprint_note": "bld.hm10.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3600,
+  "upgrades": "bld.hm10.upgrades",
+  "cost_dr": {
+   "total": 1660,
+   "materials": 1140,
+   "wages": 510
+  },
+  "material_tags": [
+   "brick",
+   "cypress",
+   "clay_tile"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.9
+  },
+  "jobs": [],
+  "effect": "bld.hm10.effect",
+  "unlock_pop": 80,
+  "effort": "S"
+ },
+ {
+  "id": "HM11",
+  "group": "HM",
+  "name": "bld.hm11.label",
+  "footprint_note": "bld.hm11.footprint",
+  "tier": 0,
+  "pieces": 1400,
+  "upgrades": "bld.hm11.upgrades",
+  "cost_dr": {
+   "total": 640,
+   "materials": 440,
+   "wages": 200
+  },
+  "material_tags": [
+   "cypress",
+   "plank",
+   "clay_tile"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 6.2
+  },
+  "jobs": [],
+  "effect": "bld.hm11.effect",
+  "unlock_pop": 200,
+  "effort": "M"
+ },
+ {
+  "id": "HM12",
+  "group": "HM",
+  "name": "bld.hm12.label",
+  "footprint_note": "bld.hm12.footprint",
+  "footprint_m": [
+   16.0,
+   14.0
+  ],
+  "tier": 4,
+  "pieces": 6400,
+  "upgrades": "bld.hm12.upgrades",
+  "cost_dr": {
+   "total": 3240,
+   "materials": 2230,
+   "wages": 1000
+  },
+  "material_tags": [
+   "pale_stone",
+   "cypress",
+   "slate"
+  ],
+  "crew": {
+   "builders": 12,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "attendant",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hm12.effect",
+  "unlock_pop": 400,
+  "effort": "S"
+ },
+ {
+  "id": "HM13",
+  "group": "HM",
+  "name": "bld.hm13.label",
+  "footprint_note": "bld.hm13.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2800,
+  "upgrades": "bld.hm13.upgrades",
+  "cost_dr": {
+   "total": 1350,
+   "materials": 930,
+   "wages": 420
+  },
+  "material_tags": [
+   "cypress",
+   "stone_piers"
+  ],
+  "crew": {
+   "builders": 6,
+   "days": 6.2
+  },
+  "jobs": [],
+  "effect": "bld.hm13.effect",
+  "unlock_pop": 150,
+  "effort": "M"
+ },
+ {
+  "id": "HM14",
+  "group": "HM",
+  "name": "bld.hm14.label",
+  "footprint_note": "bld.hm14.footprint",
+  "footprint_m": [
+   14.0,
+   10.0
+  ],
+  "tier": 4,
+  "pieces": 5600,
+  "upgrades": "bld.hm14.upgrades",
+  "cost_dr": {
+   "total": 2960,
+   "materials": 2040,
+   "wages": 920
+  },
+  "material_tags": [
+   "pale_stone",
+   "silver_thread",
+   "glass"
+  ],
+  "crew": {
+   "builders": 11,
+   "days": 6.8
+  },
+  "jobs": [
+   {
+    "role": "attendant",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.hm14.effect",
+  "unlock_pop": 500,
+  "effort": "S"
+ },
+ {
+  "id": "TR01",
+  "group": "TR",
+  "name": "bld.tr01.label",
+  "footprint_note": "bld.tr01.footprint",
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.tr01.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "clay_tile"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [],
+  "effect": "bld.tr01.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "TR02",
+  "group": "TR",
+  "name": "bld.tr02.label",
+  "footprint_note": "bld.tr02.footprint",
+  "footprint_m": [
+   8.0,
+   4.0
+  ],
+  "tier": 0,
+  "pieces": 1200,
+  "upgrades": "bld.tr02.upgrades",
+  "cost_dr": {
+   "total": 550,
+   "materials": 380,
+   "wages": 170
+  },
+  "material_tags": [
+   "cypress",
+   "rope",
+   "stone"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 5.3
+  },
+  "jobs": [
+   {
+    "role": "fisher",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.tr02.effect",
+  "unlock_pop": 250,
+  "effort": "M"
+ },
+ {
+  "id": "TR03",
+  "group": "TR",
+  "name": "bld.tr03.label",
+  "footprint_note": "bld.tr03.footprint",
+  "footprint_m": [
+   4.0,
+   4.0
+  ],
+  "tier": 0,
+  "pieces": 800,
+  "upgrades": "bld.tr03.upgrades",
+  "cost_dr": {
+   "total": 370,
+   "materials": 250,
+   "wages": 110
+  },
+  "material_tags": [
+   "cypress",
+   "cloth"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 5.3
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.tr03.effect",
+  "unlock_pop": 300,
+  "effort": "S"
+ },
+ {
+  "id": "TR04",
+  "group": "TR",
+  "name": "bld.tr04.label",
+  "footprint_note": "bld.tr04.footprint",
+  "tier": 0,
+  "pieces": 700,
+  "upgrades": "bld.tr04.upgrades",
+  "cost_dr": {
+   "total": 320,
+   "materials": 220,
+   "wages": 100
+  },
+  "material_tags": [
+   "cypress",
+   "rope",
+   "cloth"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 4.7
+  },
+  "jobs": [
+   {
+    "role": "warden",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 3
+   }
+  ],
+  "effect": "bld.tr04.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "TR05",
+  "group": "TR",
+  "name": "bld.tr05.label",
+  "footprint_note": "bld.tr05.footprint",
+  "tier": 3,
+  "pieces": 4400,
+  "upgrades": "bld.tr05.upgrades",
+  "cost_dr": {
+   "total": 2330,
+   "materials": 1610,
+   "wages": 720
+  },
+  "material_tags": [
+   "stone",
+   "iron",
+   "rope",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 8,
+   "days": 7.3
+  },
+  "jobs": [
+   {
+    "role": "porter",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   },
+   {
+    "role": "carpenter",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.tr05.effect",
+  "unlock_pop": 600,
+  "effort": "L"
+ },
+ {
+  "id": "TR06",
+  "group": "TR",
+  "name": "bld.tr06.label",
+  "footprint_note": "bld.tr06.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.tr06.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "attendant",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.tr06.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "AR01",
+  "group": "AR",
+  "name": "bld.ar01.label",
+  "footprint_note": "bld.ar01.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.ar01.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "glass"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 2,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.ar01.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "AR02",
+  "group": "AR",
+  "name": "bld.ar02.label",
+  "footprint_note": "bld.ar02.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 0,
+  "pieces": 1800,
+  "upgrades": "bld.ar02.upgrades",
+  "cost_dr": {
+   "total": 830,
+   "materials": 570,
+   "wages": 260
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 4,
+   "days": 6.0
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "mason",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   }
+  ],
+  "effect": "bld.ar02.effect",
+  "unlock_pop": 350,
+  "effort": "S"
+ },
+ {
+  "id": "AR03",
+  "group": "AR",
+  "name": "bld.ar03.label",
+  "footprint_note": "bld.ar03.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 1,
+  "pieces": 2400,
+  "upgrades": "bld.ar03.upgrades",
+  "cost_dr": {
+   "total": 1100,
+   "materials": 760,
+   "wages": 340
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "cloth"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.4
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "weaver",
+    "count": 1,
+    "wage_dr": 8,
+    "station": 2
+   }
+  ],
+  "effect": "bld.ar03.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "AR04",
+  "group": "AR",
+  "name": "bld.ar04.label",
+  "footprint_note": "bld.ar04.footprint",
+  "footprint_m": [
+   8.0,
+   8.0
+  ],
+  "tier": 1,
+  "pieces": 2600,
+  "upgrades": "bld.ar04.upgrades",
+  "cost_dr": {
+   "total": 1200,
+   "materials": 830,
+   "wages": 370
+  },
+  "material_tags": [
+   "stone",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 5,
+   "days": 6.9
+  },
+  "jobs": [
+   {
+    "role": "carpenter",
+    "count": 1,
+    "wage_dr": 9,
+    "station": 2
+   },
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.ar04.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "AR05",
+  "group": "AR",
+  "name": "bld.ar05.label",
+  "footprint_note": "bld.ar05.footprint",
+  "footprint_m": [
+   12.0,
+   8.0
+  ],
+  "tier": 2,
+  "pieces": 3400,
+  "upgrades": "bld.ar05.upgrades",
+  "cost_dr": {
+   "total": 1640,
+   "materials": 1130,
+   "wages": 510
+  },
+  "material_tags": [
+   "stone",
+   "cypress",
+   "iron"
+  ],
+  "crew": {
+   "builders": 7,
+   "days": 6.5
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   },
+   {
+    "role": "hand",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.ar05.effect",
+  "unlock_pop": 350,
+  "effort": "S"
+ },
+ {
+  "id": "AR06",
+  "group": "AR",
+  "name": "bld.ar06.label",
+  "footprint_note": "bld.ar06.footprint",
+  "footprint_m": [
+   8.0,
+   6.0
+  ],
+  "tier": 0,
+  "pieces": 1600,
+  "upgrades": "bld.ar06.upgrades",
+  "cost_dr": {
+   "total": 740,
+   "materials": 510,
+   "wages": 230
+  },
+  "material_tags": [
+   "cypress",
+   "cloth"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "artisan",
+    "count": 1,
+    "profit_dr": [
+     10,
+     14
+    ],
+    "station": 3
+   }
+  ],
+  "effect": "bld.ar06.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "GN01",
+  "group": "GN",
+  "name": "bld.gn01.label",
+  "footprint_note": "bld.gn01.footprint",
+  "footprint_m": [
+   20.0,
+   16.0
+  ],
+  "tier": 0,
+  "pieces": 1400,
+  "upgrades": "bld.gn01.upgrades",
+  "cost_dr": {
+   "total": 640,
+   "materials": 440,
+   "wages": 200
+  },
+  "material_tags": [
+   "stone",
+   "soil",
+   "cypress"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 6.2
+  },
+  "jobs": [
+   {
+    "role": "gardener",
+    "count": 2,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.gn01.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "GN02",
+  "group": "GN",
+  "name": "bld.gn02.label",
+  "footprint_note": "bld.gn02.footprint",
+  "footprint_m": [
+   30.0,
+   20.0
+  ],
+  "tier": 0,
+  "pieces": 600,
+  "upgrades": "bld.gn02.upgrades",
+  "cost_dr": {
+   "total": 280,
+   "materials": 190,
+   "wages": 90
+  },
+  "material_tags": [
+   "saplings",
+   "soil"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 4.0
+  },
+  "jobs": [
+   {
+    "role": "gardener",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.gn02.effect",
+  "unlock_pop": 150,
+  "effort": "S"
+ },
+ {
+  "id": "GN03",
+  "group": "GN",
+  "name": "bld.gn03.label",
+  "footprint_note": "bld.gn03.footprint",
+  "footprint_m": [
+   12.0,
+   10.0
+  ],
+  "tier": 0,
+  "pieces": 1600,
+  "upgrades": "bld.gn03.upgrades",
+  "cost_dr": {
+   "total": 740,
+   "materials": 510,
+   "wages": 230
+  },
+  "material_tags": [
+   "iron",
+   "cypress",
+   "soil"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 7.1
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.gn03.effect",
+  "unlock_pop": 250,
+  "effort": "S"
+ },
+ {
+  "id": "GN04",
+  "group": "GN",
+  "name": "bld.gn04.label",
+  "footprint_note": "bld.gn04.footprint",
+  "tier": 0,
+  "pieces": 600,
+  "upgrades": "bld.gn04.upgrades",
+  "cost_dr": {
+   "total": 280,
+   "materials": 190,
+   "wages": 90
+  },
+  "material_tags": [
+   "stone",
+   "moss"
+  ],
+  "crew": {
+   "builders": 2,
+   "days": 4.0
+  },
+  "jobs": [],
+  "effect": "bld.gn04.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ },
+ {
+  "id": "GN05",
+  "group": "GN",
+  "name": "bld.gn05.label",
+  "footprint_note": "bld.gn05.footprint",
+  "tier": 0,
+  "pieces": 1200,
+  "upgrades": "bld.gn05.upgrades",
+  "cost_dr": {
+   "total": 550,
+   "materials": 380,
+   "wages": 170
+  },
+  "material_tags": [
+   "stone",
+   "water",
+   "bronze"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 5.3
+  },
+  "jobs": [
+   {
+    "role": "caretaker",
+    "count": 1,
+    "wage_dr": 6,
+    "station": 1
+   }
+  ],
+  "effect": "bld.gn05.effect",
+  "unlock_pop": 200,
+  "effort": "S"
+ },
+ {
+  "id": "GN06",
+  "group": "GN",
+  "name": "bld.gn06.label",
+  "footprint_note": "bld.gn06.footprint",
+  "footprint_m": [
+   10.0,
+   6.0
+  ],
+  "tier": 0,
+  "pieces": 1200,
+  "upgrades": "bld.gn06.upgrades",
+  "cost_dr": {
+   "total": 550,
+   "materials": 380,
+   "wages": 170
+  },
+  "material_tags": [
+   "stone",
+   "iron",
+   "brass"
+  ],
+  "crew": {
+   "builders": 3,
+   "days": 5.3
+  },
+  "jobs": [],
+  "effect": "bld.gn06.effect",
+  "unlock_pop": 100,
+  "effort": "S"
+ }
+]

@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1100,height:650}});
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route('**/three.min.js',r=>r.fulfill({path:'three.min.js',contentType:'text/javascript'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());await p.goto('file://'+process.cwd()+'/kingdom-of-oort.html?seed='+(process.env.SEED||20261126));await p.waitForTimeout(4000);await p.evaluate(()=>__oort.start());await p.waitForTimeout(1500);
+await p.evaluate(()=>{const o=__oort,t=o.agents.find(a=>a.name==='Tilda Sawpit');o.talk(t);o.talk(t);o.dlgKey(0);o.PL.x=2;o.PL.z=-52;o.PL.y=o.hAt(2,-52);o.setYaw(Math.PI,.15)});await p.waitForTimeout(2500);await p.screenshot({path:'s_quest.png'});await b.close()})()

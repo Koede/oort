@@ -1,0 +1,36 @@
+// browser check: build a stub page (settings.js + access.js inside one function with fake tone, say, log, QO, OORT) and run: node access.browser-check.js /path/to/page.html
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.addInitScript(()=>{window.__spoken=[];Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak:u=>window.__spoken.push(u.text),cancel(){},getVoices:()=>[{name:'VoiceA'},{name:'VoiceB'}],speaking:false,pending:false,addEventListener(){}}});window.SpeechSynthesisUtterance=function(t){this.text=t}});
+await p.goto('file://'+process.argv[2]);let f=0;const ok=(c,m)=>{if(!c){f++;console.log('FAIL',m)}else console.log('ok  ',m)};
+await p.keyboard.press('KeyO');await p.waitForSelector('#axsec');
+ok(await p.$('#stg #axsec')!==null,'section appears in the Settings dialog');
+ok((await p.evaluate(()=>document.getElementById('axsec').nextElementSibling.textContent))==='Keys','section sits just before Keys');
+await p.click('[data-ax-k=cb][data-ax-v=deut]');
+ok(await p.evaluate(()=>document.documentElement.style.filter)==='url("#axcb")','colour filter set on the page');
+ok((await p.evaluate(()=>document.getElementById('axcbm').getAttribute('values'))).split(' ').length===20,'filter matrix written');
+ok(await p.evaluate(()=>document.querySelector('[data-ax-k=cb][data-ax-v=deut]').getAttribute('aria-pressed'))==='true','button shows pressed and kept focus');
+await p.click('[data-ax-k=cb][data-ax-v=off]');
+ok(await p.evaluate(()=>document.documentElement.style.filter)==='','filter cleared when off');
+await p.check('[data-ax-t=subs]');
+await p.click('[data-ax-k=read][data-ax-v=all]');
+ok(await p.$('[data-ax-a=voice]')!==null,'voice controls appear when read-aloud is on');
+await p.click('[data-ax-a=voice]');
+ok((await p.evaluate(()=>__access.o.voice))==='VoiceA','next voice picks first voice');
+// the existing page still re-renders fine after a core control, and my section comes back
+await p.click('[data-k=text][data-v="125"]');
+await p.waitForSelector('#axsec');ok(true,'section survives a core re-render');
+ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('oort.settings2')).ax.subs)===1,'saved inside oort.settings2');
+await p.keyboard.press('Escape');
+await p.evaluate(()=>__tone());await p.waitForTimeout(250);
+ok((await p.textContent('#axcap')).includes('Coin clink'),'sound caption appears for a tone');
+ok((await p.evaluate(()=>__calls.length))===1,'original tone still runs');
+await p.evaluate(()=>__say('Nasir','Good stone, <i>friend</i>.'));await p.waitForTimeout(100);
+ok((await p.evaluate(()=>__spoken)).includes('Nasir Good stone, friend.'),'dialogue read aloud');
+await p.evaluate(()=>__log('Day 4: the mill turns.'));await p.waitForTimeout(100);
+ok((await p.evaluate(()=>__spoken)).some(t=>t.includes('mill turns')),'log read aloud in "all" mode');
+await p.keyboard.press('KeyR');ok((await p.evaluate(()=>__spoken)).length>=3,'R repeats the last message');
+await p.reload();await p.waitForTimeout(100);
+ok(await p.evaluate(()=>__access.o.subs===1&&__access.o.read==='all'),'persists across reload');
+ok(!errs.length,'no page errors '+errs.join('|'));
+await p.screenshot({path:'/tmp/axt/s.png'});await b.close();console.log(f?f+' FAILED':'all passed');process.exit(f?1:0)})();

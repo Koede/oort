@@ -1,0 +1,3827 @@
+{
+ "locations": [
+  "home",
+  "path",
+  "site",
+  "yard",
+  "mill",
+  "bakery",
+  "market",
+  "plaza",
+  "temple",
+  "library",
+  "lecture",
+  "tower",
+  "court",
+  "cave",
+  "gate",
+  "tavern",
+  "field",
+  "workshop",
+  "post"
+ ],
+ "templates": {
+  "scholars": {
+   "A": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_library",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "teach_class",
+     "at": "lecture"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "activity": "copy_readings",
+     "at": "library"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "archive",
+     "at": "library"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "activity": "archive",
+     "at": "library"
+    },
+    {
+     "from": 14,
+     "to": 15,
+     "activity": "record_readings",
+     "at": "tower"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "lecture_steps",
+     "at": "lecture"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "archive",
+     "at": "library"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 4,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "walk_library",
+     "at": "path"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "copy_readings",
+     "at": "library"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "archive",
+     "at": "library"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "teach_class",
+     "at": "lecture"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "activity": "archive",
+     "at": "library"
+    },
+    {
+     "from": 14,
+     "to": 15,
+     "activity": "record_readings",
+     "at": "tower"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "archive",
+     "at": "library"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "write_desk",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 7,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "walk_library",
+     "at": "path"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "activity": "teach_class",
+     "at": "lecture"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "archive",
+     "at": "library"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "walk_library",
+     "at": "path"
+    },
+    {
+     "from": 16,
+     "to": 17,
+     "activity": "archive",
+     "at": "library"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "write_desk",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 7,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  },
+  "builders": {
+   "A": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_site",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 11,
+     "activity": "lay_brick",
+     "at": "site"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 15,
+     "activity": "lay_brick",
+     "at": "site"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "hod_runs",
+     "at": "yard"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 4,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "walk_site",
+     "at": "path"
+    },
+    {
+     "from": 8,
+     "to": 11,
+     "activity": "lay_brick",
+     "at": "site"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "site"
+    },
+    {
+     "from": 13,
+     "to": 15,
+     "activity": "lay_brick",
+     "at": "site"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "hod_runs",
+     "at": "yard"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 19,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 7,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "walk_site",
+     "at": "path"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "lay_brick",
+     "at": "site"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "walk_site",
+     "at": "path"
+    },
+    {
+     "from": 16,
+     "to": 18,
+     "activity": "lay_brick",
+     "at": "site"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 7,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  },
+  "quarriers_sawyers": {
+   "A": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "walk_quarry",
+     "at": "path"
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "activity": "cut_stone",
+     "at": "yard"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "haul_stone",
+     "at": "path"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 15,
+     "activity": "sawpit_pairs",
+     "at": "yard"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "stack_planks",
+     "at": "yard"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 4,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "walk_quarry",
+     "at": "path"
+    },
+    {
+     "from": 7,
+     "to": 9,
+     "activity": "cut_stone",
+     "at": "yard"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "haul_stone",
+     "at": "path"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "yard"
+    },
+    {
+     "from": 13,
+     "to": 15,
+     "activity": "sawpit_pairs",
+     "at": "yard"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "stack_planks",
+     "at": "yard"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_sawpit",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 11,
+     "activity": "saw_cypress",
+     "at": "yard"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "haul_planks",
+     "at": "path"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "stack_planks",
+     "at": "yard"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  },
+  "farmers_millers": {
+   "A": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "walk_field",
+     "at": "path"
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "activity": "tend_wheat",
+     "at": "field"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "carry_sacks",
+     "at": "path"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "field"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "grind_grain",
+     "at": "mill"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "sack_flour",
+     "at": "mill"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "carry_flour",
+     "at": "path"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 4,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "walk_field",
+     "at": "path"
+    },
+    {
+     "from": 7,
+     "to": 9,
+     "activity": "tend_wheat",
+     "at": "field"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "carry_sacks",
+     "at": "path"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "field"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "grind_grain",
+     "at": "mill"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "sack_flour",
+     "at": "mill"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "carry_flour",
+     "at": "path"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_field",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 11,
+     "activity": "tend_wheat",
+     "at": "field"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "grind_grain",
+     "at": "mill"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "sack_flour",
+     "at": "mill"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  },
+  "bakers": {
+   "A": [
+    {
+     "from": 0,
+     "to": 2,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "activity": "walk_bakery",
+     "at": "path"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "activity": "fire_oven",
+     "at": "bakery"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "mix_shape_dough",
+     "at": "bakery"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "open_counter",
+     "at": "bakery"
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "activity": "sell_bread",
+     "at": "bakery"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "home"
+    },
+    {
+     "from": 13,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 3,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "activity": "walk_bakery",
+     "at": "path"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "fire_oven",
+     "at": "bakery"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "mix_shape_dough",
+     "at": "bakery"
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "activity": "sell_bread",
+     "at": "bakery"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "home"
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 21,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "walk_bakery",
+     "at": "path"
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "activity": "bake",
+     "at": "bakery"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "sell_bread",
+     "at": "bakery"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "walk_bakery",
+     "at": "path"
+    },
+    {
+     "from": 16,
+     "to": 17,
+     "activity": "mix_dough",
+     "at": "bakery"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 13,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 14,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  },
+  "seers": {
+   "A": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 8,
+     "activity": "cave_reading",
+     "at": "cave"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "activity": "write_notes",
+     "at": "tower"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "teach_apprentices",
+     "at": "tower"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tower"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "court_audience",
+     "at": "court"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "walk_cave",
+     "at": "path"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "cave_reading",
+     "at": "cave"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "climb_write_notes",
+     "at": "tower"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "write_desk",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 4,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "walk_cave",
+     "at": "path"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "cave_reading",
+     "at": "cave"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "climb_write_notes",
+     "at": "tower"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "write_notes",
+     "at": "tower"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "teach_apprentices",
+     "at": "tower"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tower"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "walk_cave",
+     "at": "path"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "teach_apprentices",
+     "at": "tower"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "write_notes",
+     "at": "tower"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_cave",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "cave_reading",
+     "at": "cave"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "activity": "climb_write_notes",
+     "at": "tower"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "write_notes",
+     "at": "tower"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "walk_cave",
+     "at": "path"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "cave_reading",
+     "at": "cave"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "write_notes",
+     "at": "tower"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "write_desk",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  },
+  "court": {
+   "A": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_court",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "activity": "court_duty",
+     "at": "court"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "audience",
+     "at": "court"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "court"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "audience",
+     "at": "court"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "court"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "court"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_tower",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 11,
+     "activity": "crown_watch",
+     "at": "tower"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tower"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "court_duty",
+     "at": "court"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "court"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_court",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "activity": "court_duty",
+     "at": "court"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "audience",
+     "at": "court"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "court"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "court_duty",
+     "at": "court"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "activity": "audience",
+     "at": "court"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "court"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "court"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "court"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  },
+  "wardens": {
+   "A": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_gate",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "gate_duty",
+     "at": "gate"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "patrol",
+     "at": "path"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "gate"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "cave_duty",
+     "at": "cave"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "patrol",
+     "at": "path"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "gate_duty",
+     "at": "gate"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "post"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "patrol",
+     "at": "path"
+    },
+    {
+     "from": 6,
+     "to": 7,
+     "activity": "gate_duty",
+     "at": "gate"
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "activity": "cave_duty",
+     "at": "cave"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "patrol",
+     "at": "path"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "gate"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "patrol",
+     "at": "path"
+    },
+    {
+     "from": 16,
+     "to": 17,
+     "activity": "gate_duty",
+     "at": "gate"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "post"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 21,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_gate",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "gate_duty",
+     "at": "gate"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "patrol",
+     "at": "path"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "gate"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "activity": "walk_gate",
+     "at": "path"
+    },
+    {
+     "from": 16,
+     "to": 17,
+     "activity": "gate_duty",
+     "at": "gate"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "post"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 9,
+     "to": 10,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  },
+  "merchants_artisans": {
+   "A": [
+    {
+     "from": 0,
+     "to": 6,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "open_stall",
+     "at": "market"
+    },
+    {
+     "from": 9,
+     "to": 11,
+     "activity": "sell",
+     "at": "market"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 16,
+     "activity": "sell",
+     "at": "market"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "close_stall",
+     "at": "market"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "count_coin",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "B": [
+    {
+     "from": 0,
+     "to": 5,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "activity": "wake_wash",
+     "at": "home"
+    },
+    {
+     "from": 7,
+     "to": 7,
+     "activity": "breakfast",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "open_stall",
+     "at": "market"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "sell",
+     "at": "market"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "work",
+     "at": "workshop"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "workshop"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "work",
+     "at": "workshop"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "sell",
+     "at": "market"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "close_stall",
+     "at": "market"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "C": [
+    {
+     "from": 0,
+     "to": 7,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "walk_workshop",
+     "at": "path"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "work",
+     "at": "workshop"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 15,
+     "to": 17,
+     "activity": "work",
+     "at": "workshop"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "social",
+     "at": "tavern"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ],
+   "D": [
+    {
+     "from": 0,
+     "to": 7,
+     "activity": "sleep",
+     "at": "home"
+    },
+    {
+     "from": 8,
+     "to": 8,
+     "activity": "wake_breakfast",
+     "at": "home"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "activity": "walk_plaza",
+     "at": "path"
+    },
+    {
+     "from": 10,
+     "to": 11,
+     "activity": "talk_browse",
+     "at": "plaza"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "activity": "lunch",
+     "at": "tavern"
+    },
+    {
+     "from": 13,
+     "to": 14,
+     "activity": "market",
+     "at": "market"
+    },
+    {
+     "from": 15,
+     "to": 16,
+     "activity": "visit_temple",
+     "at": "temple"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 18,
+     "to": 18,
+     "activity": "prayer",
+     "at": "temple"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "activity": "supper",
+     "at": "home"
+    },
+    {
+     "from": 20,
+     "to": 20,
+     "activity": "festival_social",
+     "at": "plaza"
+    },
+    {
+     "from": 21,
+     "to": 21,
+     "activity": "walk_home",
+     "at": "path"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "activity": "rest",
+     "at": "home"
+    },
+    {
+     "from": 23,
+     "to": 23,
+     "activity": "sleep",
+     "at": "home"
+    }
+   ]
+  }
+ },
+ "classes": [
+  {
+   "id": "scholars",
+   "station": 3,
+   "wage_dr": 10,
+   "payer": "crown_chest",
+   "dialogue_page": "scholars",
+   "name": "ui.class.scholars.label"
+  },
+  {
+   "id": "builders",
+   "station": 2,
+   "wage_dr": 9,
+   "payer": "site_client",
+   "dialogue_page": "workers",
+   "name": "ui.class.builders.label"
+  },
+  {
+   "id": "quarriers_sawyers",
+   "station": 1,
+   "wage_dr": 7,
+   "payer": "workplace_till",
+   "dialogue_page": "workers",
+   "name": "ui.class.quarriers_sawyers.label"
+  },
+  {
+   "id": "farmers_millers",
+   "station": 1,
+   "wage_dr": 6,
+   "payer": "workplace_till",
+   "dialogue_page": "farmers-and-bakers",
+   "name": "ui.class.farmers_millers.label"
+  },
+  {
+   "id": "bakers",
+   "station": 2,
+   "wage_dr": 8,
+   "payer": "workplace_till",
+   "dialogue_page": "farmers-and-bakers",
+   "name": "ui.class.bakers.label"
+  },
+  {
+   "id": "seers",
+   "station": 4,
+   "wage_dr": 14,
+   "payer": "crown_chest",
+   "dialogue_page": "seers",
+   "name": "ui.class.seers.label"
+  },
+  {
+   "id": "court",
+   "station": 5,
+   "wage_dr": 20,
+   "payer": "court_purse",
+   "dialogue_page": "queen-and-court",
+   "name": "ui.class.court.label"
+  },
+  {
+   "id": "wardens",
+   "station": 3,
+   "wage_dr": 8,
+   "payer": "crown_chest",
+   "dialogue_page": "wardens",
+   "name": "ui.class.wardens.label"
+  },
+  {
+   "id": "merchants_artisans",
+   "station": 3,
+   "wage_dr": 12,
+   "payer": "own_till",
+   "dialogue_page": "merchants-and-artisans",
+   "name": "ui.class.merchants_artisans.label"
+  }
+ ],
+ "activities": [
+  {
+   "id": "archive",
+   "label": "ui.activity.archive.label"
+  },
+  {
+   "id": "audience",
+   "label": "ui.activity.audience.label"
+  },
+  {
+   "id": "bake",
+   "label": "ui.activity.bake.label"
+  },
+  {
+   "id": "breakfast",
+   "label": "ui.activity.breakfast.label"
+  },
+  {
+   "id": "carry_flour",
+   "label": "ui.activity.carry_flour.label"
+  },
+  {
+   "id": "carry_sacks",
+   "label": "ui.activity.carry_sacks.label"
+  },
+  {
+   "id": "cave_duty",
+   "label": "ui.activity.cave_duty.label"
+  },
+  {
+   "id": "cave_reading",
+   "label": "ui.activity.cave_reading.label"
+  },
+  {
+   "id": "climb_write_notes",
+   "label": "ui.activity.climb_write_notes.label"
+  },
+  {
+   "id": "close_stall",
+   "label": "ui.activity.close_stall.label"
+  },
+  {
+   "id": "copy_readings",
+   "label": "ui.activity.copy_readings.label"
+  },
+  {
+   "id": "count_coin",
+   "label": "ui.activity.count_coin.label"
+  },
+  {
+   "id": "court_audience",
+   "label": "ui.activity.court_audience.label"
+  },
+  {
+   "id": "court_duty",
+   "label": "ui.activity.court_duty.label"
+  },
+  {
+   "id": "crown_watch",
+   "label": "ui.activity.crown_watch.label"
+  },
+  {
+   "id": "cut_stone",
+   "label": "ui.activity.cut_stone.label"
+  },
+  {
+   "id": "festival_social",
+   "label": "ui.activity.festival_social.label"
+  },
+  {
+   "id": "fire_oven",
+   "label": "ui.activity.fire_oven.label"
+  },
+  {
+   "id": "gate_duty",
+   "label": "ui.activity.gate_duty.label"
+  },
+  {
+   "id": "grind_grain",
+   "label": "ui.activity.grind_grain.label"
+  },
+  {
+   "id": "haul_planks",
+   "label": "ui.activity.haul_planks.label"
+  },
+  {
+   "id": "haul_stone",
+   "label": "ui.activity.haul_stone.label"
+  },
+  {
+   "id": "hod_runs",
+   "label": "ui.activity.hod_runs.label"
+  },
+  {
+   "id": "lay_brick",
+   "label": "ui.activity.lay_brick.label"
+  },
+  {
+   "id": "lecture_steps",
+   "label": "ui.activity.lecture_steps.label"
+  },
+  {
+   "id": "lunch",
+   "label": "ui.activity.lunch.label"
+  },
+  {
+   "id": "market",
+   "label": "ui.activity.market.label"
+  },
+  {
+   "id": "mix_dough",
+   "label": "ui.activity.mix_dough.label"
+  },
+  {
+   "id": "mix_shape_dough",
+   "label": "ui.activity.mix_shape_dough.label"
+  },
+  {
+   "id": "open_counter",
+   "label": "ui.activity.open_counter.label"
+  },
+  {
+   "id": "open_stall",
+   "label": "ui.activity.open_stall.label"
+  },
+  {
+   "id": "patrol",
+   "label": "ui.activity.patrol.label"
+  },
+  {
+   "id": "prayer",
+   "label": "ui.activity.prayer.label"
+  },
+  {
+   "id": "record_readings",
+   "label": "ui.activity.record_readings.label"
+  },
+  {
+   "id": "rest",
+   "label": "ui.activity.rest.label"
+  },
+  {
+   "id": "sack_flour",
+   "label": "ui.activity.sack_flour.label"
+  },
+  {
+   "id": "saw_cypress",
+   "label": "ui.activity.saw_cypress.label"
+  },
+  {
+   "id": "sawpit_pairs",
+   "label": "ui.activity.sawpit_pairs.label"
+  },
+  {
+   "id": "sell",
+   "label": "ui.activity.sell.label"
+  },
+  {
+   "id": "sell_bread",
+   "label": "ui.activity.sell_bread.label"
+  },
+  {
+   "id": "sleep",
+   "label": "ui.activity.sleep.label"
+  },
+  {
+   "id": "social",
+   "label": "ui.activity.social.label"
+  },
+  {
+   "id": "stack_planks",
+   "label": "ui.activity.stack_planks.label"
+  },
+  {
+   "id": "supper",
+   "label": "ui.activity.supper.label"
+  },
+  {
+   "id": "talk_browse",
+   "label": "ui.activity.talk_browse.label"
+  },
+  {
+   "id": "teach_apprentices",
+   "label": "ui.activity.teach_apprentices.label"
+  },
+  {
+   "id": "teach_class",
+   "label": "ui.activity.teach_class.label"
+  },
+  {
+   "id": "tend_wheat",
+   "label": "ui.activity.tend_wheat.label"
+  },
+  {
+   "id": "visit_temple",
+   "label": "ui.activity.visit_temple.label"
+  },
+  {
+   "id": "wake_breakfast",
+   "label": "ui.activity.wake_breakfast.label"
+  },
+  {
+   "id": "wake_wash",
+   "label": "ui.activity.wake_wash.label"
+  },
+  {
+   "id": "walk_bakery",
+   "label": "ui.activity.walk_bakery.label"
+  },
+  {
+   "id": "walk_cave",
+   "label": "ui.activity.walk_cave.label"
+  },
+  {
+   "id": "walk_court",
+   "label": "ui.activity.walk_court.label"
+  },
+  {
+   "id": "walk_field",
+   "label": "ui.activity.walk_field.label"
+  },
+  {
+   "id": "walk_gate",
+   "label": "ui.activity.walk_gate.label"
+  },
+  {
+   "id": "walk_home",
+   "label": "ui.activity.walk_home.label"
+  },
+  {
+   "id": "walk_library",
+   "label": "ui.activity.walk_library.label"
+  },
+  {
+   "id": "walk_plaza",
+   "label": "ui.activity.walk_plaza.label"
+  },
+  {
+   "id": "walk_quarry",
+   "label": "ui.activity.walk_quarry.label"
+  },
+  {
+   "id": "walk_sawpit",
+   "label": "ui.activity.walk_sawpit.label"
+  },
+  {
+   "id": "walk_site",
+   "label": "ui.activity.walk_site.label"
+  },
+  {
+   "id": "walk_tower",
+   "label": "ui.activity.walk_tower.label"
+  },
+  {
+   "id": "walk_workshop",
+   "label": "ui.activity.walk_workshop.label"
+  },
+  {
+   "id": "work",
+   "label": "ui.activity.work.label"
+  },
+  {
+   "id": "write_desk",
+   "label": "ui.activity.write_desk.label"
+  },
+  {
+   "id": "write_notes",
+   "label": "ui.activity.write_notes.label"
+  }
+ ],
+ "traits": [
+  {
+   "id": "shy",
+   "name": "ui.trait.shy.label",
+   "rule": "ui.trait.shy.rule"
+  },
+  {
+   "id": "boastful",
+   "name": "ui.trait.boastful.label",
+   "rule": "ui.trait.boastful.rule"
+  },
+  {
+   "id": "superstitious",
+   "name": "ui.trait.superstitious.label",
+   "rule": "ui.trait.superstitious.rule"
+  },
+  {
+   "id": "early_riser",
+   "name": "ui.trait.early_riser.label",
+   "rule": "ui.trait.early_riser.rule"
+  },
+  {
+   "id": "night_owl",
+   "name": "ui.trait.night_owl.label",
+   "rule": "ui.trait.night_owl.rule"
+  },
+  {
+   "id": "greedy",
+   "name": "ui.trait.greedy.label",
+   "rule": "ui.trait.greedy.rule"
+  },
+  {
+   "id": "generous",
+   "name": "ui.trait.generous.label",
+   "rule": "ui.trait.generous.rule"
+  },
+  {
+   "id": "curious",
+   "name": "ui.trait.curious.label",
+   "rule": "ui.trait.curious.rule"
+  },
+  {
+   "id": "gossipy",
+   "name": "ui.trait.gossipy.label",
+   "rule": "ui.trait.gossipy.rule"
+  },
+  {
+   "id": "pious",
+   "name": "ui.trait.pious.label",
+   "rule": "ui.trait.pious.rule"
+  },
+  {
+   "id": "cynical",
+   "name": "ui.trait.cynical.label",
+   "rule": "ui.trait.cynical.rule"
+  },
+  {
+   "id": "cheerful",
+   "name": "ui.trait.cheerful.label",
+   "rule": "ui.trait.cheerful.rule"
+  },
+  {
+   "id": "grumpy",
+   "name": "ui.trait.grumpy.label",
+   "rule": "ui.trait.grumpy.rule"
+  },
+  {
+   "id": "proud",
+   "name": "ui.trait.proud.label",
+   "rule": "ui.trait.proud.rule"
+  },
+  {
+   "id": "forgetful",
+   "name": "ui.trait.forgetful.label",
+   "rule": "ui.trait.forgetful.rule"
+  },
+  {
+   "id": "nervous",
+   "name": "ui.trait.nervous.label",
+   "rule": "ui.trait.nervous.rule"
+  },
+  {
+   "id": "brave",
+   "name": "ui.trait.brave.label",
+   "rule": "ui.trait.brave.rule"
+  },
+  {
+   "id": "stubborn",
+   "name": "ui.trait.stubborn.label",
+   "rule": "ui.trait.stubborn.rule"
+  },
+  {
+   "id": "kind",
+   "name": "ui.trait.kind.label",
+   "rule": "ui.trait.kind.rule"
+  },
+  {
+   "id": "lazy",
+   "name": "ui.trait.lazy.label",
+   "rule": "ui.trait.lazy.rule"
+  },
+  {
+   "id": "hard_worker",
+   "name": "ui.trait.hard_worker.label",
+   "rule": "ui.trait.hard_worker.rule"
+  },
+  {
+   "id": "romantic",
+   "name": "ui.trait.romantic.label",
+   "rule": "ui.trait.romantic.rule"
+  },
+  {
+   "id": "jealous",
+   "name": "ui.trait.jealous.label",
+   "rule": "ui.trait.jealous.rule"
+  },
+  {
+   "id": "honest",
+   "name": "ui.trait.honest.label",
+   "rule": "ui.trait.honest.rule"
+  },
+  {
+   "id": "sly",
+   "name": "ui.trait.sly.label",
+   "rule": "ui.trait.sly.rule"
+  },
+  {
+   "id": "glutton",
+   "name": "ui.trait.glutton.label",
+   "rule": "ui.trait.glutton.rule"
+  },
+  {
+   "id": "melancholic",
+   "name": "ui.trait.melancholic.label",
+   "rule": "ui.trait.melancholic.rule"
+  },
+  {
+   "id": "musical",
+   "name": "ui.trait.musical.label",
+   "rule": "ui.trait.musical.rule"
+  },
+  {
+   "id": "loyal",
+   "name": "ui.trait.loyal.label",
+   "rule": "ui.trait.loyal.rule"
+  },
+  {
+   "id": "sceptical_of_authority",
+   "name": "ui.trait.sceptical_of_authority.label",
+   "rule": "ui.trait.sceptical_of_authority.rule"
+  }
+ ],
+ "traits_exclusive": [
+  [
+   "early_riser",
+   "night_owl"
+  ]
+ ]
+}

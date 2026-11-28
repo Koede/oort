@@ -1,0 +1,194 @@
+{
+  "shops": {
+    "SHP-01": {
+      "temper": "soft",
+      "open": "Haggle over bread? Fine. Name your price, and I'll sigh over it properly.",
+      "rounds": {
+        "low": "Thirty off? You'd rob the windmill's ghost. Try again, traveller, with a number a baker can chew.",
+        "mid": "Fifteen off a loaf that's still warm? Half of that and I'll sleep soundly tonight.",
+        "high": "Five off the heel, and the heel stays mine. A small ask. I can live with a small ask."
+      },
+      "accept": "Done. Take the loaf and the heel. The gulls will be furious, and so will the mill.",
+      "refuse": "No, no. I can't do this. The mill would have my hide. Come back at dawn, when I've had tea.",
+      "walkaway": "Fine. Keep your drips. The bread will still be here, for a while.",
+      "soft": "Oh, you look thin. Two drips off, and don't tell the mill. They think I'm made of flour.",
+      "flow": {
+        "still": "Still water, still prices. Nothing moves on the Fourth Ledge today, not even the gulls.",
+        "steady": "Steady river, steady oven. Let's not be hasty with the price.",
+        "swift": "The river runs quick, and so does my temper. Take the heel before the wind gets it.",
+        "torrent": "Torrent day, and the mill shutters bang. Take the bread and go before the wind takes it."
+      }
+    },
+    "SHP-02": {
+      "temper": "stubborn",
+      "open": "A wick haggle. Say your number and I'll say my no. We've both got all evening.",
+      "rounds": {
+        "low": "Thirty off a candle? I'd sooner burn the shop down. Ask again, and mean it this time.",
+        "mid": "Fifteen off the tallow? Tallow is tallow, and wax is wax. Neither bends for talk.",
+        "high": "Five off, and not a drip more. That is my last word, and I have said it twice already."
+      },
+      "accept": "Five off, then. Take the taper too, and don't tell my daughters I gave in.",
+      "refuse": "That's enough. I'm shutting the till. You can light your own stair, if you still have a flame.",
+      "walkaway": "Walk, then. The wick will be here when your lamp is dark, and so will my price.",
+      "soft": "Oh, don't look at me like that. One drip off, and a wick on the house. Don't tell my daughters.",
+      "flow": {
+        "still": "Still air, so the flames stand straight. Nothing bends a candle today, not even you.",
+        "steady": "Steady flame, steady price. I've never moved for a steady river, and I won't start now.",
+        "swift": "Swift water sends the draft up the stair. Buy your wick before the lamps go wild.",
+        "torrent": "Torrent wind, and every flame in Oort is shaking. Buy the lantern, not the argument."
+      }
+    },
+    "SHP-03": {
+      "temper": "vain",
+      "open": "Ah, you want colour. Good. Most people want grey and call it sensible.",
+      "rounds": {
+        "low": "Thirty off my madder? You insult the dye and the dyer both. Try a real number, friend.",
+        "mid": "Fifteen off? Maybe, if you admire the blue first. Look at it. Look properly.",
+        "high": "Five off, because your taste is nearly right. Nearly. Don't let it go to your head."
+      },
+      "accept": "There, a customer with taste. Take the blue, and wear it where the wardens can see it.",
+      "refuse": "I won't sell good cloth to a man who squints at it. Out, and take your grey with you.",
+      "walkaway": "Grey, then. Wear it to the Still pool and see who notices. Nobody, I'd wager.",
+      "soft": "You have a good eye, traveller. Half a drip off the teal, as a compliment to the eye.",
+      "flow": {
+        "still": "Still water shows the true blue. Look in the vat, not at me, and tell me what you see.",
+        "steady": "Steady weather sells my teal best. I knew the river would agree with my taste.",
+        "swift": "Swift water spoils a dip. My cloth is still wet and my temper is worse. Mind your hands.",
+        "torrent": "Torrent day, and the vats slop over. My work is ruined, and it is all the river's fault."
+      }
+    },
+    "SHP-04": {
+      "temper": "shrewd",
+      "open": "Haggling. Good. Tell me the price you want, and I'll tell you the one you'll pay.",
+      "rounds": {
+        "low": "Thirty off a hem? I've sewn for wardens who paid double. Try a number a seamstress can eat.",
+        "mid": "Fifteen off the work? The thread costs me more than the hem. Find the difference and we'll talk.",
+        "high": "Five off, and I keep the pins. A fair ask from a sharp customer. Don't push your luck."
+      },
+      "accept": "Done. Silver thread, tucked in, and no hem-related complaints. Sit and try it on.",
+      "refuse": "This is no longer a fitting, it's a fight. Take the door, and mind the scissors on the way.",
+      "walkaway": "No deal? Then the hem stays ugly, and that's on you, not on the thread.",
+      "soft": "You've been patient with my pins. Five off the cuff, and it costs me nothing I'll miss.",
+      "flow": {
+        "still": "Still river, still hands. A good day to sew, and a better one to bargain.",
+        "steady": "Steady water, steady thread. I charge what I charged yesterday, and I'll tell you why.",
+        "swift": "Swift river, quick needle. You have one breath to name your price before I thread again.",
+        "torrent": "Torrent day, and the stair is wet. Sit down, friend. Nobody climbs in this wind."
+      }
+    },
+    "SHP-05": {
+      "temper": "stubborn",
+      "open": "Haggle over boots? Go on. The leather doesn't care what you think it's worth.",
+      "rounds": {
+        "low": "Thirty off? The cobbles would laugh at that. Come back with a number that isn't a joke.",
+        "mid": "Fifteen off the boots, and I'll bite my tongue. Not one drip more. I mean that.",
+        "high": "Five off, and the boots stay put. My stubborn streak is older than this shop."
+      },
+      "accept": "Five off. Lace them tight and go. The Torrent is no respecter of pride, nor of bargains.",
+      "refuse": "You've tried my patience for the last time. Out. The boots are not for sale to you today.",
+      "walkaway": "No deal, then. Walk the cliff in your slippers and let the stone teach you the price.",
+      "soft": "Soft heart, hard road. Ten percent on the boots, and I won't hear another word about it.",
+      "flow": {
+        "still": "Still air, quiet steps. The boots are content, and so am I, for now.",
+        "steady": "Steady stair, steady sole. Nothing a steady customer can't afford, and you look steady.",
+        "swift": "Swift water on the lower path. Buy the boots, or go up barefoot and regret it.",
+        "torrent": "Torrent day, and the cliff is slick. Boots first, bargain second, or the river takes both."
+      }
+    },
+    "SHP-06": {
+      "temper": "superstitious",
+      "open": "Haggle a brass coin? The river counts every word. Speak your price, and mind the bell.",
+      "rounds": {
+        "low": "Thirty off? Bad luck, that is. The coin will sulk all week, and so will the bell.",
+        "mid": "Fifteen off. A fair number, and the river likes a fair number. I'll allow it.",
+        "high": "Five off, a small ask, and the bell doesn't mind small asks. Five, then. Go on."
+      },
+      "accept": "Five off, and the bell rang twice, which is lucky. Take the coin and keep it near your heart.",
+      "refuse": "That's three bad numbers and a cold forge. I'm done. Go and ring your own bell.",
+      "walkaway": "No deal. The river doesn't forgive a wasted ring, friend. Go on, then, and keep your luck.",
+      "soft": "The bell rang softly for you today. Half off the stamp, and don't make a habit of it.",
+      "flow": {
+        "still": "Still water, still coin. The gauge is quiet, and I don't trust a quiet gauge one bit.",
+        "steady": "Steady water, steady hammer. The river likes a steady hand, and so do I.",
+        "swift": "Swift water and a loud bell. Count your drips out loud, or the river will count them for you.",
+        "torrent": "Torrent day, the bell is shaking, and so am I. Buy quick and buy lucky, or don't buy at all."
+      }
+    },
+    "SHP-07": {
+      "temper": "vain",
+      "open": "Haggle my glass? Look at it first. Then tell me what a flask like that is worth to you.",
+      "rounds": {
+        "low": "Thirty off? My furnace would weep. Show me a number a glassblower can respect.",
+        "mid": "Fifteen off, and I'll pretend I thought of it first. The glass is clear. So am I.",
+        "high": "Five off, and I'll call it a sensible eye. Come, traveller, you've earned a small thing."
+      },
+      "accept": "Five off, done. Carry the bowl with both hands, and let everyone see who bought it.",
+      "refuse": "Out, before the furnace hears you. A glass like mine doesn't bend for a grumbler.",
+      "walkaway": "Walk, then. The glass will keep its shine without your coin, and so will I.",
+      "soft": "You have a sharp eye and a gentle hand. Take a bead off, on me, and admire it on the stair.",
+      "flow": {
+        "still": "Still water, clean glass. I can see my own face in the pane. Handsome, as always.",
+        "steady": "Steady water, steady furnace. My glass comes out perfect on a day like this. I expected it.",
+        "swift": "Swift river, swift breath. Name your price now, before the furnace cools and my patience with it.",
+        "torrent": "Torrent day, and the furnace roars. My glass is perfect and my mood is not. Buy quick."
+      }
+    },
+    "SHP-08": {
+      "temper": "superstitious",
+      "open": "Haggle over salt? The river likes a fair price, and it watches every scale in Oort.",
+      "rounds": {
+        "low": "Thirty off? That's a curse on the stew. Bring me a number the river would bless.",
+        "mid": "Fifteen off the pepper, and nothing bitter. A good omen for both of us. Take it.",
+        "high": "Five off, a small omen, and the saffron stays bright. Five is lucky. Keep it."
+      },
+      "accept": "The salt says yes. Take the honey home, and don't eat it all on the stair.",
+      "refuse": "The salt went sour in my hand, which means no. Go find a stew with better luck.",
+      "walkaway": "No deal. The salt stays in the jar, and the stew stays plain tonight.",
+      "soft": "You have a lucky face. Half a pinch of pepper, free, for the kindness in it.",
+      "flow": {
+        "still": "Still water, still spice. The herbs don't stir while the river sleeps. Ask me again tomorrow.",
+        "steady": "Steady water, steady salt. A good sign. Ask me your price while the river is calm.",
+        "swift": "Swift water sours the honey. Be quick, and I'll sell you the salt before the omen turns.",
+        "torrent": "Torrent day, and the jars rattle. Salt and honey both are shaking. Buy now or go hungry."
+      }
+    },
+    "SHP-09": {
+      "temper": "soft",
+      "open": "Haggle a crock? I'm soft as clay on a damp day. Tell me what you'd pay, and I'll listen.",
+      "rounds": {
+        "low": "Thirty off? Oh, you're making me sad. The clay came up on a back. Try a kinder number.",
+        "mid": "Fifteen off the jar. It is cracked, and I hate to see a good jar go to waste.",
+        "high": "Five off, and I'll toss in a wink. Five is all I can spare a soft heart this week."
+      },
+      "accept": "Five off the jar. It's cracked anyway, and now it's yours. Carry it upright, please.",
+      "refuse": "I can't do it, friend. My heart's too soft for a deal like this. Come back when the kiln is warm.",
+      "walkaway": "No deal? Then the jar waits on the shelf, lonely, and I'll think of you while I weep.",
+      "soft": "You look like you need a jug more than I need a drip. Half off the jug, and no sulking.",
+      "flow": {
+        "still": "Still river, still kiln. The clay sets nicely on a day like this. Pick a pot and be kind.",
+        "steady": "Steady water, steady wheel. I've thrown a hundred pots today. Pick one, and be gentle.",
+        "swift": "Swift water and wet clay, friend. Pick quick, or the pot slumps on the wheel before you do.",
+        "torrent": "Torrent day, and the kiln is spitting. Take the jug, mind the puddles, and go home dry."
+      }
+    },
+    "SHP-10": {
+      "temper": "shrewd",
+      "open": "Haggling a lantern? Then you'll have to tell me the price you're willing to hang on a hook.",
+      "rounds": {
+        "low": "Thirty off a lantern, and you'd leave me with the oil? No. Try a number the oil would accept.",
+        "mid": "Fifteen off the lantern, and the oil stays full price. Take the deal or pay in cold nights.",
+        "high": "Five off, and I'll show you how to hang it. A shrewd call, traveller. Keep the glass dry."
+      },
+      "accept": "Five off. Hang it on the hook by the gauge, and mind the rope.",
+      "refuse": "I've given all the light I'll give today. Walk out, and try not to walk into the dark.",
+      "walkaway": "No deal, then. Walk the stair with your own light and see if you miss mine.",
+      "soft": "A shrewd friend should have a shrewd bargain. A little less on the lantern, and the spare wick is free.",
+      "flow": {
+        "still": "Still river, still lamps. The lanterns burn straight. A fine night to buy, and a poor one to haggle.",
+        "steady": "Steady water, steady wick. The glass holds, and so does my price. Speak up, traveller.",
+        "swift": "Swift water, and the lamps are restless. Buy your lantern before the wind takes the flame.",
+        "torrent": "Torrent day, and every lantern on the stair is swinging. Buy quick, or go down in the dark."
+      }
+    }
+  }
+}

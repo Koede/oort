@@ -1,0 +1,26 @@
+{
+ "records": [
+  {
+   "id": "honey_and_hearth:ione_beeswax",
+   "name": "x.honey_and_hearth.npc_ione.name",
+   "page": "merchants-and-artisans",
+   "trade": "Beekeeper",
+   "class": "merchants_artisans",
+   "traits": [
+    "cheerful",
+    "musical"
+   ],
+   "schedule_template": "A",
+   "lines": [
+    {
+     "when": "greet",
+     "text": "x.honey_and_hearth.npc_ione.greet"
+    },
+    {
+     "when": "idle",
+     "text": "x.honey_and_hearth.npc_ione.idle"
+    }
+   ]
+  }
+ ]
+}

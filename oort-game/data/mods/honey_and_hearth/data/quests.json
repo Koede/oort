@@ -1,0 +1,28 @@
+{
+ "records": [
+  {
+   "id": "honey_and_hearth:sweet_delivery",
+   "title": "x.honey_and_hearth.quest_sweet.title",
+   "giver": "honey_and_hearth:ione_beeswax",
+   "pitch": "x.honey_and_hearth.quest_sweet.pitch",
+   "completion": "x.honey_and_hearth.quest_sweet.done",
+   "steps": [
+    {
+     "text": "x.honey_and_hearth.quest_sweet.step_01"
+    },
+    {
+     "text": "x.honey_and_hearth.quest_sweet.step_02"
+    }
+   ],
+   "reward": {
+    "drips": 12,
+    "items": [
+     {
+      "item": "honey_and_hearth:honey",
+      "count": 1
+     }
+    ]
+   }
+  }
+ ]
+}

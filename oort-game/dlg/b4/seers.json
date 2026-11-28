@@ -1,0 +1,160 @@
+{
+ "graphs": [
+  {
+   "npc": "aurelith_voss",
+   "id": "B4_aurelith_voss_1",
+   "when": {"notflag": "aurelith_readings_talk"},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Hands on the basin, and say nothing for three breaths. The water chooses an omen. I read it aloud, and what it means is my own best guess.", "o": [["I will trust the water more than your guess.", "2a"], ["I doubt the whole reading, guess and water.", "2b"], ["Read it out. I will decide for myself.", "2c"]]},
+    "2a": {"s": "Good. Trust the water, then, and watch whether I keep up with it. I will not always.", "set": {"flag": "aurelith_omen_trust"}, "n": "3"},
+    "2b": {"s": "Doubt is wise in a house that reads water. Keep it close, and keep it quiet.", "set": {"flag": "aurelith_omen_doubt"}, "n": "3"},
+    "2c": {"s": "Then listen without deciding. That is harder, and rarer, and I respect it.", "n": "3"},
+    "3": {"s": "The omen is the river's. The meaning is mine. Remember which is which.", "set": {"flag": "aurelith_readings_talk"}}
+   }
+  },
+  {
+   "npc": "aurelith_voss",
+   "id": "B4_aurelith_voss_2",
+   "when": {"flow": ["still"]},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Still. The surface is glass and the pool is waiting. Count three breaths with me, then we see what the water will say.", "o": [["Does the Court lean on your readings?", "2a"], ["What does a still pool ask of us?", "2b"], ["Nothing. I will wait with you.", "2c"]]},
+    "2a": {"s": "The Court asks for the answer it likes. I give the answer the water gives, and I try to hear the difference."},
+    "2b": {"s": "Patience, mostly. Still water is a lesson that nobody has finished learning.", "n": "3"},
+    "2c": {"s": "Good. Then sit. Sitting is most of this trade."},
+    "3": {"s": "Go up and tell the Still Pool folk to keep their voices low. Glass carries sound."}
+   }
+  },
+  {
+   "npc": "caldris",
+   "id": "B4_caldris_1",
+   "when": {"notflag": "caldris_readings_talk"},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Hands on the basin, quick, quick. Say nothing for three breaths, then I call out what it chose. The meaning is my guess, and I guess fast.", "o": [["Call it out. I will trust you and the water.", "2a"], ["Don't call it. I doubt a man who shouts.", "2b"], ["Read it quietly. I'll decide myself.", "2c"]]},
+    "2a": {"s": "Trust! Good. Trust me, and check the ropes anyway. Ropes are never as sure as the water.", "set": {"flag": "caldris_omen_trust"}, "n": "3"},
+    "2b": {"s": "Doubt! Even better. Doubt keeps you off the drop. I am only the loudest one on the stair.", "set": {"flag": "caldris_omen_doubt"}, "n": "3"},
+    "2c": {"s": "Quietly? Fine. This stair has never been quiet once, but you can try.", "n": "3"},
+    "3": {"s": "That is the ritual. Three breaths, the omen aloud, and my meaning on top. Mind the stair while you think about it.", "set": {"flag": "caldris_readings_talk"}}
+   }
+  },
+  {
+   "npc": "caldris",
+   "id": "B4_caldris_2",
+   "when": {"flow": ["swift"]},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Swift! The water wants out of the basin. Keep your wrists loose and do not chase it. Ropes first, always.", "o": [["Who pays if the stair fails today?", "2a"], ["Is the Court sending for your readings?", "2b"], ["I will go and check the ropes now.", "2c"]]},
+    "2a": {"s": "The stair pays, the stair always pays. Then the Court pays in coin and says the stair was careless."},
+    "2b": {"s": "They send for me often and ask whether the water will be kind. I tell them what it said. They hear the kind part.", "n": "3"},
+    "2c": {"s": "Good. Ropes, then bell, then prayers. Always in that order, and never the other way round."},
+    "3": {"s": "Good ropes, good lamps, good breath. Off you go, and do not tell the Court I shouted."}
+   }
+  },
+  {
+   "npc": "ysolt_veiled",
+   "id": "B4_ysolt_veiled_1",
+   "when": {"notflag": "ysolt_readings_talk"},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "I rest my palms on the basin and feel it breathe. Then I say the omen I feel. The meaning is what I think it means, and I may be wrong.", "o": [["I trust what your hands can feel. Go on.", "2a"], ["I doubt a reading that comes through touch alone.", "2b"], ["Let your hands feel. I will only watch.", "2c"]]},
+    "2a": {"s": "Then keep your own hands still while I work. Trust is easier when nobody is fidgeting.", "set": {"flag": "ysolt_omen_trust"}, "n": "3"},
+    "2b": {"s": "Doubt the touch, then. The touch doubts itself on its best days.", "set": {"flag": "ysolt_omen_doubt"}, "n": "3"},
+    "2c": {"s": "Watching is a kind of hearing too. The pool minds being watched less than being stared at.", "n": "3"},
+    "3": {"s": "The omen is the pool's to choose. The meaning is mine to guess. Both can be wrong, and both are honest about it.", "set": {"flag": "ysolt_readings_talk"}}
+   }
+  },
+  {
+   "npc": "ysolt_veiled",
+   "id": "B4_ysolt_veiled_2",
+   "when": {"flow": ["steady"]},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Steady. Under my fingers the water turns like a slow wheel. Hands down, and say nothing for three breaths.", "o": [["What does the pool feel like today?", "2a"], ["Does the Court send for your readings?", "2b"], ["I will wait until you have finished.", "2c"]]},
+    "2a": {"s": "Like a patient animal. It lets me rest a hand on it. That is all the feeling I need."},
+    "2b": {"s": "The Court sends a clerk with questions already written. I answer what the water says and leave the clerk's paper unread.", "n": "3"},
+    "2c": {"s": "Then wait. Waiting suits steady things, and you are almost steady."},
+    "3": {"s": "Steady water is honest water. The next one is coming up the stair, so stand where I can hear you."}
+   }
+  },
+  {
+   "npc": "nerienne_frostmere",
+   "id": "B4_nerienne_frostmere_1",
+   "when": {"notflag": "nerienne_readings_talk"},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "A reading is simple. Hands on the basin, three breaths of silence, then the omen read aloud. The meaning is my guess, and the Queen pays for my guesses.", "o": [["I trust your guesses, Lady Nerienne.", "2a"], ["Your guesses are for sale. I doubt them.", "2b"], ["I will hear the omen, not your meaning.", "2c"]]},
+    "2a": {"s": "Trust is expensive at court. I am glad you bring your own purse.", "set": {"flag": "nerienne_omen_trust"}, "n": "3"},
+    "2b": {"s": "Good. Doubt costs less, and it keeps a seer honest. Keep yours sharp.", "set": {"flag": "nerienne_omen_doubt"}, "n": "3"},
+    "2c": {"s": "Sensible. The omen is the river's, and the words are mine. Keep them apart, as I do.", "n": "3"},
+    "3": {"s": "The meaning is always mine. The omen does not come with a court seal, whatever the clerks say.", "set": {"flag": "nerienne_readings_talk"}}
+   }
+  },
+  {
+   "npc": "nerienne_frostmere",
+   "id": "B4_nerienne_frostmere_2",
+   "when": {"flow": ["torrent"]},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Torrent. Hands out of the basin and well back from the pool. The roar is loud, and the court is louder. Keep your voice low.", "o": [["Will the court blame you for this one?", "2a"], ["What should the Wardens hear first?", "2b"], ["I will step back and say nothing.", "2c"]]},
+    "2a": {"s": "The court blames whoever stands nearest the basin. Today that is me. It praises the same person when the weather is kind."},
+    "2b": {"s": "The Wardens should hear the bell, not my tone. Tell them the water spoke, and let the bell say the rest.", "n": "3"},
+    "2c": {"s": "Wise. Silence is the one thing the roar cannot take from you."},
+    "3": {"s": "Then go up, and do not stop on the stair to be brave. Bravery is what the ropes are for.", "set": {"flag": "nerienne_torrent_told"}}
+   }
+  },
+  {
+   "npc": "ilun_tarrow",
+   "id": "B4_ilun_tarrow_1",
+   "when": {"notflag": "ilun_readings_talk"},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Hands on the basin, and say nothing for three breaths. I got it wrong twice this morning. The water picks an omen, I read it out, and the meaning is my best guess.", "o": [["Then I trust your reading. Go on.", "2a"], ["Then I doubt you, and the water too.", "2b"], ["Let me check the page myself.", "2c"]]},
+    "2a": {"s": "Oh! Thank you. I will write that down, then write it again, in case I am wrong.", "set": {"flag": "ilun_omen_trust"}, "n": "3"},
+    "2b": {"s": "That is honest. I doubt myself every morning, so you are in good company.", "set": {"flag": "ilun_omen_doubt"}, "n": "3"},
+    "2c": {"s": "Yes, check. The page is in the cupboard under the bell. Mind the broken step.", "n": "3"},
+    "3": {"s": "The water chooses and I read. The meaning is a guess, and I am still learning which of my guesses are good.", "set": {"flag": "ilun_readings_talk"}}
+   }
+  },
+  {
+   "npc": "ilun_tarrow",
+   "id": "B4_ilun_tarrow_2",
+   "when": {"flow": ["torrent"]},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Torrent. I have the page open and my hands are shaking. Hands out of the basin. Step back, please, I mean it this time.", "o": [["Who rings the bell, you or the seer?", "2a"], ["Are Court people coming up here today?", "2b"], ["Will you read with me while I wait?", "2c"]]},
+    "2a": {"s": "The seer rings the bell. I hold the rope while they count. Mostly I hold my breath."},
+    "2b": {"s": "A clerk came with a seal. The clerk writes the page for the court. I write mine for the river, and the two are not always the same.", "set": {"flag": "ilun_court_clerk"}, "n": "3"},
+    "2c": {"s": "Yes, please. A witness is good for the nerves, and mine need all the help they can get."},
+    "3": {"s": "I am not supposed to say that out loud. Please forget I did, and keep your voice down."}
+   }
+  },
+  {
+   "npc": "sefa_deepwell",
+   "id": "B4_sefa_deepwell_1",
+   "when": {"notflag": "sefa_readings_talk"},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Hands on the rail, not the basin, because the basin sits on rock. Say nothing for three breaths. Then the river gives an omen and I say it out loud. The meaning is my guess, same as anyone's.", "o": [["I will trust your guess. You have earned it.", "2a"], ["Your guess is no better than mine.", "2b"], ["Read it, then. I will keep my counsel.", "2c"]]},
+    "2a": {"s": "Earned? Maybe. Keep that trust tied up like the boat, and check it again in the morning.", "set": {"flag": "sefa_omen_trust"}, "n": "3"},
+    "2b": {"s": "Probably so. Doubt is cheap, and I charge nothing for it. Keep the oar in the boat.", "set": {"flag": "sefa_omen_doubt"}, "n": "3"},
+    "2c": {"s": "Suit yourself. Counsel floats better than gossip.", "n": "3"},
+    "3": {"s": "The river says the omen. The seer says the meaning, and the seer can be wrong. Tie the boat before you think about it.", "set": {"flag": "sefa_readings_talk"}}
+   }
+  },
+  {
+   "npc": "sefa_deepwell",
+   "id": "B4_sefa_deepwell_2",
+   "when": {"flow": ["still"]},
+   "start": "1",
+   "nodes": {
+    "1": {"s": "Still water. Glass, all the way down. No splashing, three breaths, or I will know you did it.", "o": [["What does the glass show you?", "2a"], ["Is the Court sending people down here?", "2b"], ["I will sit quiet in the boat.", "2c"]]},
+    "2a": {"s": "Mostly fish, and the bottom of my own purse. Still water shows everything except the cause."},
+    "2b": {"s": "The Court sent a man with a ledger. He wanted readings priced by the foot. I told him the river charges by the day.", "set": {"flag": "sefa_court_ledger"}, "n": "3"},
+    "2c": {"s": "Good. Quiet is the boat's favourite thing. Mind your feet on the lower steps."},
+    "3": {"s": "He did not like it. Tell the landing the price stays where it is."}
+   }
+  }
+ ]
+}

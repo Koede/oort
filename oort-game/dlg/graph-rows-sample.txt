@@ -1,0 +1,172 @@
+===== farmers-and-bakers.md
+| EXCH_WHEAT_LATE | 1 | FARM_JORY | "The wheat is a week behind, and the river has not helped." | 2 |
+| EXCH_WHEAT_LATE | 2a (choice: "What has the river got to do with wheat?") | FARM_JORY | "Everything, friend. Wet ground, slow stalks." | END |
+| EXCH_WHEAT_LATE | 2b (choice: "Can I help bring it in?") | FARM_JORY | "Row four needs cutting. Take the sickle and mind the rope." | sets flag helped_harvest, END |
+| EXCH_WHEAT_LATE | 2c (choice: "Is it an omen?") | FARM_JORY | "Ask the Seer. I only grow the stuff." | END |
+| EXCH_SEED_BLESSING | 1 | FARM_WENNA | "Will you bless the seed before you walk the rows?" | 2 |
+| EXCH_SEED_BLESSING | 2a (choice: "Yes, what is the blessing?") | FARM_WENNA | "Touch the furrow and say steady three times. If the water answers, you are blessed." | END |
+| EXCH_SEED_BLESSING | 2b (choice: "I do not believe in that.") | FARM_WENNA | "Good. Then the seed will not mind either." | END |
+| EXCH_SEED_BLESSING | 2c (choice: "Which flow is it today?") | FARM_WENNA | "Read the gauge bell yourself. It tells everyone, and I like to hear it first." | END |
+| EXCH_GRAIN_FOR_FLOUR | 1 | MILL_MARTA | "Wheat in, flour out. Bring me the sacks and I will grind them." | 2 |
+| EXCH_GRAIN_FOR_FLOUR | 2a (choice: "How long does grinding take?") | MILL_MARTA | "Till the sails turn three times. Less if the wind is kind." | END |
+| EXCH_GRAIN_FOR_FLOUR | 2b (choice: "Why has the mill stopped?") | MILL_MARTA | "The wind dropped, or the gears are sulking. Both are common." | END |
+| EXCH_GRAIN_FOR_FLOUR | 2c (choice: "Will there be bread tomorrow?") | MILL_MARTA | "If the sails turn and the baker is up before the bell." | END |
+| EXCH_LOAVES_BEFORE_DAWN | 1 | BAKE_DUNSTAN | "Bread is short today. I can give you a heel of yesterday's, or I can give you a lie." | 2 |
+| EXCH_LOAVES_BEFORE_DAWN | 2a (choice: "Give me the heel.") | BAKE_DUNSTAN | "Honest bread. Dry, but honest." | END |
+| EXCH_LOAVES_BEFORE_DAWN | 2b (choice: "What is the lie?") | BAKE_DUNSTAN | "Tomorrow's loaves, with extra salt, at today's price." | END |
+| EXCH_LOAVES_BEFORE_DAWN | 2c (choice: "Why is bread short?") | BAKE_DUNSTAN | "The windmill sails are stuck, and hungry people do not wait for breakfast." | END |
+===== queen-and-court.md
+| QF_01 | Ysmeine | "Stand where the light falls. Yes, there. The cold does not bother you? Good. Most visitors shiver for an hour and lie for the second." | QF_02 |
+| QF_02 | Ysmeine | "You are the one Selvari has been walking about the cliffs. She says you look at the stones as if they owe you money." | QF_03 |
+| QF_03 | Ysmeine | "I rule Oort. The river rules me, and I pretend otherwise in public. That is most of statecraft." | QF_04 |
+| QF_04 | Ysmeine | "Tell me your name. I will decide afterwards whether to remember it." | QF_05 |
+| QF_05 | Ysmeine | "\[PLAYER_NAME\]. Now, you have watched the bricks going up on the lower ledges. Do you know what they cost?" | QF_CHOICE |
+| QF_CHOICE | Player | A: "Stone is cheap here. The river gives it." B: "Tell me the cost, Majesty." C: "I would rather not guess." | A to QF_06A, B to QF_06B, C to QF_06C |
+| QF_06A | Ysmeine | "Cheap is a word for things that do not hunger. Stone costs us men on ladders." | QF_07 |
+| QF_06B | Ysmeine | "Days. Eight of them for one house, and the bread does not wait for the house." | QF_07 |
+| QF_06C | Ysmeine | "Wise, or cowardly. The river will tell us which." | QF_07 |
+| QF_07 | Ysmeine | "Go down to the cave mouths before the next flow turns. Read the water yourself. My court reads it for me, and I trust them about as far as I can throw the gorge." | QF_END |
+| QF_END | Ysmeine | "Come back when the river has said something worth hearing. Until then, keep to the paths." | end |
+| QX1_01 | Ysmeine | "What do you make of my city, \[PLAYER_NAME\]? Be honest. I have many flatterers and few eyes." | QX1_CHOICE |
+| QX1_CHOICE | Player | A: "It is alive. Nothing here waits to be told where to stand." B: "Crowded, and proud of it." C: "It is crooked, and I like it that way." D: "Majesty, it needs a plan." | A to 01A, B to 01B, C to 01C, D to 01D |
+| QX1_01A | Ysmeine | "Alive. Yes. A city that grows can also grow teeth. Be careful what you feed it." | Flag Q_CITY_VIEW = alive |
+| QX1_01B | Ysmeine | "Crowded is honest. Proud is the cliff's doing, not mine." | Flag Q_CITY_VIEW = crowded |
+| QX1_01C | Ysmeine | "So does the river. I suspect you two would get on." | Flag Q_CITY_VIEW = crooked |
+| QX1_01D | Ysmeine | "A plan? The city has been planning itself for three hundred years and still gets lost on the stairs. Bring me a better idea than mine and I shall consider it." | Flag Q_CITY_VIEW = plan |
+| QX2_01 | Ysmeine | "The caves. Tell me what the water said when you read it. Not what the scholars wrote down. What you heard." | QX2_CHOICE |
+| QX2_CHOICE | Player | A: "It was Swift, and it sounded like a warning." B: "Still. Quiet, almost frightened." C: "I do not trust my own ears down there." D (only if the reading was Vivid): "The forecast says the harvest will dip." | A to 02A, B to 02B, C to 02C, D to 02D |
+| QX2_02A | Ysmeine | "Then you heard more than most. Do not tell the court yet. They will want to commission something." | Flag Q_CAVE_HEARD = warning |
+| QX2_02B | Ysmeine | "Still is never quiet to the ones who listen. Good." | Flag Q_CAVE_HEARD = still |
+| QX2_02C | Ysmeine | "Nobody should. That is why we pay wardens to stand at the mouths." | Flag Q_CAVE_HEARD = unsure |
+| QX2_02D | Ysmeine | "Then I shall have the granaries opened before the dip. Thank you, \[PLAYER_NAME\]. Do not thank me back." | Flag Q_GRANARY = open |
+| QX3_01 | Ysmeine | "Do you believe the omens, or only the readings? I am told the difference matters." | QX3_CHOICE |
+| QX3_CHOICE | Player | A: "The omens are true. The river never lies." B: "I believe what the town needs to hear." C: "I think they are a comfort, nothing more." D: "Majesty, are they ever wrong?" | A to 03A, B to 03B, C to 03C, D to 03D |
+| QX3_03A | Ysmeine | "The river does not lie. People do, and then they quote the river." | Flag Q_OMEN_FAITH = high |
+| QX3_03B | Ysmeine | "A dangerous creed, and a useful one. I hold it too, in private." | Flag Q_OMEN_FAITH = pragmatic |
+| QX3_03C | Ysmeine | "Comfort is not nothing. It is most of what we have." | Flag Q_OMEN_FAITH = low |
+| QX3_03D | Ysmeine | "Never the same twice. That is the whole joke, and the whole trouble." | Flag Q_OMEN_FAITH = curious |
+| QX4_01 | Ysmeine | "The domed tower on the crown. Should it rise before the eastern houses, or after? My steward and my chancellor are not speaking to each other over it." | QX4_CHOICE |
+| QX4_CHOICE | Player | A: "Houses first. People before stone." B: "The tower. The city should look up." C: "Let the workers decide." | A to 04A, B to 04B, C to 04C |
+| QX4_04A | Ysmeine | "Sensible. Sensible wins elections and loses cathedrals." | Flag Q_TOWER_VOTE = houses |
+| QX4_04B | Ysmeine | "Vanity. I like it. Start it on a Swift reading, or wait for Torrent, and see what the court says." | Flag Q_TOWER_VOTE = tower |
+| QX4_04C | Ysmeine | "The workers would build it lower and faster. You may be right. I will think about it at dusk." | Flag Q_TOWER_VOTE = workers |
+| QX5_01 | Ysmeine | "The bakery closes by noon and the quarry cart is late. Tell me who is hungry, because I have stopped being able to count it." | QX5_CHOICE |
+| QX5_CHOICE | Player | A: "The workers on the eastern ledge are short of bread." B: "Stone is the real trouble. The walls wait." C: "I do not know. I can find out." | A to 05A, B to 05B, C to 05C |
+| QX5_05A | Ysmeine | "Then they shall have bread from the royal store. Let it be known it was the queen who fed them, and then let them forget who." | Flag Q_BREAD_PRIORITY = workers |
+| QX5_05B | Ysmeine | "Walls wait for nobody. I shall send the steward down with a cart and a sharp tongue." | Flag Q_BREAD_PRIORITY = stone |
+| QX5_05C | Ysmeine | "Do. And bring me the answer, not the rumour." | Flag Q_SHORTAGE_TASK = open |
+| QX6_01 | Ysmeine | "Last question before you go. Do you think the river is kind to us?" | QX6_CHOICE |
+| QX6_CHOICE | Player | A: "No. It is honest, which is rarer." B: "Yes. It gave us a city." C: "I think it is waiting for something." | A to 06A, B to 06B, C to 06C |
+| QX6_06A | Ysmeine | "Honest. I shall have that carved somewhere. Probably my own tomb, and nobody will ever read it." | Flag Q_RIVER_VIEW = honest |
+| QX6_06B | Ysmeine | "It gave us a cliff and a great deal of trouble. We made the city ourselves. I like to remember that." | Flag Q_RIVER_VIEW = kind |
+| QX6_06C | Ysmeine | "So do I. I have been waiting for it since I was crowned. It has not yet deigned to say what." | Flag Q_RIVER_VIEW = waiting |
+| QX6_END | Ysmeine | "Go on, then. The stairs have opinions, and so do I." | end |
+| STW_B1 | 01 | Steward | "Shall I move the masons to the tower today, or keep them on the houses?" | CHOICE |
+| STW_B1 | CHOICE | Player | A: "Houses. People first." B: "The tower. Make the city look up." C: "Whatever the carts can carry." | A, B or C |
+| STW_B1 | 01A | Steward | "Houses. The masons will grumble, the families will thank them, and the tower will keep." | Flag STW_ALLOC = houses |
+| STW_B1 | 01B | Steward | "The tower needs stone we do not have. I shall note your vanity in the ledger." | Flag STW_ALLOC = tower |
+| STW_B1 | 01C | Steward | "A sensible answer, which is to say an unhelpful one. Very well, the carts it is." | Flag STW_ALLOC = carts |
+| STW_B2 | 01 | Steward | "The Daily Loaf is short. Do I ration the workers or the scholars?" | CHOICE |
+| STW_B2 | CHOICE | Player | A: "Workers. Scholars can read on empty stomachs." B: "Neither. Find more wheat." C: "Share it evenly." | A, B or C |
+| STW_B2 | 01A | Steward | "Brave, and I suspect the scholars will say so in their ink." | Flag STW_RATION = workers |
+| STW_B2 | 01B | Steward | "Wheat is the one thing I cannot order from the river." | Flag STW_RATION = none |
+| STW_B2 | 01C | Steward | "Evenly means nobody is full. Still, it is the only word the court will accept in writing." | Flag STW_RATION = even |
+| STW_B3 | 01 | Steward | "A porter says his cart was empty, yet he was paid for a full one. Do I dock him?" | CHOICE |
+| STW_B3 | CHOICE | Player | A: "No. Find out who emptied it." B: "Yes. Wages are wages." C: "Ask the Brass Fish. They know everything." | A, B or C |
+| STW_B3 | 01A | Steward | "Good. I shall find out, and then I shall stop being fair for an afternoon." | Flag STW_PORTER = investigate |
+| STW_B3 | 01B | Steward | "Harsh. The porters will remember, and so will the cart." | Flag STW_PORTER = dock |
+| STW_B3 | 01C | Steward | "They do, which is why they never pay the tab." | Flag STW_PORTER = deferred |
+| HER_B1 | 01 | Herald | "Shall I proclaim the new bell now, or keep it a secret until the river rings it for us?" | CHOICE |
+| HER_B1 | CHOICE | Player | A: "Proclaim it. The town should hear." B: "Keep it quiet." C: "Read it to me first." | A, B or C |
+| HER_B1 | 01A | Herald | "Good. Loudest first, quietest later. That is the herald's creed." | Flag HER_BELL = proclaimed |
+| HER_B1 | 01B | Herald | "Oh, how the chancellor will weep with relief." | Flag HER_BELL = secret |
+| HER_B1 | 01C | Herald | "A rehearsal! I shall be insufferable and quite correct." | Flag HER_BELL = rehearsed |
+| HER_B2 | 01 | Herald | "There are rumours a Swift reading will close the market. Shall I announce it?" | CHOICE |
+| HER_B2 | CHOICE | Player | A: "Announce it. Better they hear it from you than from the water." B: "No, it would start a panic." | A or B |
+| HER_B2 | 01A | Herald | "Then I shall be the bad news, and the market will forgive the bearer." | Flag HER_RUMOUR = announced |
+| HER_B2 | 01B | Herald | "Panic is bad for the bakery and worse for my voice." | Flag HER_RUMOUR = hushed |
+| HER_B3 | 01 | Herald | "Wardens want a cave mouth closed for the day. Shall I proclaim the closure?" | CHOICE |
+| HER_B3 | CHOICE | Player | A: "Yes. Keep the careless out." B: "Ask them to leave it open for one diviner." | A or B |
+| HER_B3 | 01A | Herald | "Wise. The careless are very hard to proclaim to." | Flag HER_CAVE = closed |
+| HER_B3 | 01B | Herald | "One diviner. You are very persuasive for a visitor with no title." | Flag HER_CAVE = open |
+| CHA_B1 | 01 | Chancellor | "Should the town give a tenth of its reading coin to the tower?" | CHOICE |
+| CHA_B1 | CHOICE | Player | A: "Yes, a tenth." B: "No, the town has enough." C: "Ask the Queen." | A, B or C |
+| CHA_B1 | 01A | Chancellor | "A tenth is generous in a Still season. Count carefully." | Flag CHA_TITHE = tenth |
+| CHA_B1 | 01B | Chancellor | "Enough is a word I have never seen in a ledger." | Flag CHA_TITHE = none |
+| CHA_B1 | 01C | Chancellor | "The Queen says ask me. Round and round, as the Patient Wheel would say." | Flag CHA_TITHE = deferred |
+| CHA_B2 | 01 | Chancellor | "A builder owes three days' wage to Garrow Cobbler. Shall the treasury cover it?" | CHOICE |
+| CHA_B2 | CHOICE | Player | A: "Cover it. Keep the wall standing." B: "He must pay himself." C: "Show me the sums first." | A, B or C |
+| CHA_B2 | 01A | Chancellor | "Covered. The wall will thank you, and the ledger will sulk." | Flag CHA_DEBT = covered |
+| CHA_B2 | 01B | Chancellor | "Quite right. Then the builder will remember who did not help." | Flag CHA_DEBT = refused |
+| CHA_B2 | 01C | Chancellor | "Good. I like a visitor who reads the columns." | Flag CHA_DEBT = reviewing |
+| CHA_B3 | 01 | Chancellor | "Can a reading be used to price the grain?" | CHOICE |
+| CHA_B3 | CHOICE | Player | A: "Yes. A Swift reading ought to raise it." B: "No. The river is not a merchant." | A or B |
+| CHA_B3 | 01A | Chancellor | "Yes, and the merchants will raise it twice to be sure." | Flag CHA_PRICE = river |
+| CHA_B3 | 01B | Chancellor | "Quite right. The merchants are, and they will ignore you anyway." | Flag CHA_PRICE = none |
+===== merchants-and-artisans.md
+| A1 | Pepper, salt, or the jar that once belonged to a seer. You choose, and I choose the price. | Show me the jar. | A2a |
+| A1 |  | Just the pepper. | A2b |
+| A1 |  | Leave. | end |
+| A2a | The seer's jar. Empty as an apology. Twelve coin, and I'm sure you'll enjoy the company. | Twelve. Done. | end (sale) |
+| A2a |  | Eight. | A3 |
+| A3 | Ten, and a story. | Ten, and the story. | end (sale) |
+| A3 |  | Keep your story. | end |
+| A2b | Good. Pepper keeps the bread honest. Four coin. | Done. | end (sale) |
+| A2b |  | Two. | A3b |
+| A3b | Three, and you get the story. | Fine, three. | end (sale) |
+| A3b |  | No. | end |
+| B1 | A bell for your house? Brass, not tin. Tin lies in the wet. | What do you need? | B2a |
+| B1 |  | Too dear. | B2b |
+| B2a | Your hand in the fire first. I need to see you can hold still. | Gladly. | end (commission) |
+| B2a |  | Not today. | end |
+| B2b | Then carry a tin one and cry at the first Torrent. | Fine, brass. | end (commission) |
+| B2b |  | Keep your bell. | end |
+| C1 | You want the river's news or a lamp? On a Swift day, one costs the same as the other. | The river's news. | C2a |
+| C1 |  | A lamp, please. | C2b |
+| C2a | The Turning Current, they say. A change is near, so be ready to move. Lamp too? | Yes, a lamp. | end (sale) |
+| C2a |  | Keep your news. | end |
+| C2b | Oil or wax? Wax for readers, tallow for the rest. | Wax. | end (sale) |
+| C2b |  | Tallow. I'm no reader. | end (sale) |
+| D1 | Stand still. You look like you've been in the gorge. | I was in the gorge. | D2a |
+| D1 |  | Make me look like a Warden. | D2b |
+| D2a | Then the cloak needs a hood that buttons. The wind here is rude. | Button it. | end (commission) |
+| D2a |  | Plain is fine. | end |
+| D2b | Grey wool, blue thread, and no fuss. Three fittings. | Agreed. | end (commission) |
+| D2b |  | Too many fittings. | end |
+===== seers.md
+### Exchange 1: omen trust (Aurelith Voss)
+Trigger: exchange.omen_trust, after the first greeting.
+- <b>aurelith.n1</b>: "You want me to tell you what the water means. Or do you want to know whether to trust me when I do?"
+  - Reply A: "Tell me what it means." goes to <b>aurelith.n2a</b>. No flag.
+  - Reply B: "Whether to trust you." goes to <b>aurelith.n2b</b>. Sets flag trust_aurelith = 1.
+  - Reply C: "Neither. I will read it myself." goes to <b>aurelith.n2c</b>. Sets flag self_read = 1.
+- <b>aurelith.n2a</b>: "The water means what it means. That is how it stays honest."
+- <b>aurelith.n2b</b>: "Good. Trust is a slow flow. Watch what I do when the water surprises me."
+- <b>aurelith.n2c</b>: "Then go. Read it with your own eyes, and come back when your eyes lie to you."
+### Exchange 2: the bell (Caldris)
+Trigger: exchange.torrent_bell, player stands at the bell during a Torrent.
+- <b>caldris.n1</b>: "Do you want the bell rung? Say yes and I will ring it. Say no and I will ring it anyway."
+  - Reply A: "Ring it now." goes to <b>caldris.n2a</b>. Sets flag town_alerted = 1.
+  - Reply B: "Let me warn the town first." goes to <b>caldris.n2b</b>. Sets flag warned_town = 1.
+  - Reply C: "Ring it softly." goes to <b>caldris.n2c</b>. No flag.
+- <b>caldris.n2a</b>: "Hah! Good. Hold your ears and hold your breath."
+- <b>caldris.n2b</b>: "Clever. Run. Then come back and tell me how fast the bakers moved."
+- <b>caldris.n2c</b>: "Softly is not a word this bell knows. I will try for you."
+### Exchange 3: the veil (Ysolt the Veiled)
+Trigger: exchange.veil, player asks to see her face.
+- <b>ysolt.n1</b>: "You want to see what I hide. Everyone does. The pool does not."
+  - Reply A: "I will wait until you show me." goes to <b>ysolt.n2a</b>. Sets flag patient_with_ysolt = 1.
+  - Reply B: "Why do you hide it?" goes to <b>ysolt.n2b</b>. No flag.
+  - Reply C: "Forget it." goes to <b>ysolt.n2c</b>. No flag.
+- <b>ysolt.n2a</b>: "Patient. Then you will be the first to see it, when I am ready."
+- <b>ysolt.n2b</b>: "Because the river looks back through the eyes it finds open."
+- <b>ysolt.n2c</b>: "Then leave the question in my hands. They are warm."
+### Exchange 4: the Queen's question (Nerienne Frostmere)
+Trigger: exchange.court, after Queen Ysmeine has visited the shrine.
+- <b>nerienne.n1</b>: "The Queen asks whether the Torrent will come. Do I tell her yes, or the truth?"
+  - Reply A: "Tell her the truth." goes to <b>nerienne.n2a</b>. Sets flag honest_with_court = 1.
+  - Reply B: "Tell her yes." goes to <b>nerienne.n2b</b>. Sets flag lied_to_court = 1.
+  - Reply C: "Tell her to ask the water." goes to <b>nerienne.n2c</b>. No flag.
+- <b>nerienne.n2a</b>: "Then the court will be angry, and the river will be happy. Good. Rare."
+- <b>nerienne.n2b</b>: "A lie that comes true is still a lie. I shall remember that you offered it."
+- <b>nerienne.n2c</b>: "She will laugh, and then she will go and ask. That is the Queen's great weakness and her great virtue."

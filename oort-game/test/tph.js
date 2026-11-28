@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:900,height:600}});
+p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));p.on('console',m=>{if(/pack|arn/.test(m.text()))console.log('C',m.text().slice(0,200))});
+await p.route('**/three.min.js',r=>r.fulfill({path:'three.min.js',contentType:'text/javascript'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.route('http://oort.test/**',r=>{const f=path.join(process.cwd(),new URL(r.request().url()).pathname);if(fs.existsSync(f))r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.json')?'application/json':'application/octet-stream'});else r.fulfill({status:404,body:''})});
+await p.goto('http://oort.test/kingdom-of-oort.html?new&seed=20261126');await p.waitForTimeout(5000);await p.evaluate(()=>__oort.start());await p.waitForTimeout(14000);
+await p.evaluate(()=>document.querySelectorAll('#say,#hud,#log').forEach(e=>e.style.display='none'));
+for(const [n,lx,lz,tx,tz,pi] of JSON.parse(process.argv[2])){await p.evaluate(([lx,lz,tx,tz,pi])=>{const o=__oort,R=o.home.group,a=R.localToWorld(new THREE.Vector3(lx,0,lz)),t=R.localToWorld(new THREE.Vector3(tx,0,tz));o.PL.x=a.x;o.PL.z=a.z;o.PL.y=a.y+.06;o.PL.vy=0;o.setYaw(Math.atan2(-(t.x-a.x),-(t.z-a.z)),pi)},[lx,lz,tx,tz,pi]);await p.waitForTimeout(3000);await p.screenshot({path:'ph_'+n+'.png'})}
+await b.close()})()

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Interiors preview</title></head><body style="margin:0;background:#111;color:#ddd;font:12px sans-serif"><canvas id=c></canvas>
+<script src="three.min.js"></script><script src="GLTFLoader.js"></script><script src="enter.js"></script><script src="interiors2.js"></script>
+<script>
+// Headless preview of interiors2 rooms, built through enter.js exactly as the game's pocket rooms are (shell, layout re-flood, build).
+// URL: ?rooms=kind:W:D:seed:tier:story,... &t=tile px. Each room gives two tiles: a cutaway from above and the view from the doorway.
+// Pack pieces are framed like the game's loader (top node keeps rotation and scale, drops translation; re-centred, base at y 0).
+const Q=new URLSearchParams(location.search),T=+(Q.get('t')||520);
+const FILES={'interior.furniture':'pp/interior.furniture.glb','prop.merchant.set':'pp/prop.merchant.set.glb','decor.props':'pp/decor.props.glb','prop.armor_rack':'pp/prop.armor_rack.glb','prop.swords':'pp/prop.swords.glb'};
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(T,Math.round(T*.75));R.outputEncoding=THREE.sRGBEncoding;
+const L=new THREE.GLTFLoader(),packs={};
+const load=u=>new Promise(r=>L.load(u,g=>r(g),undefined,()=>r(null)));
+async function pack(a){if(packs[a])return packs[a];const g=await load(FILES[a]);const by={};if(g){const J=g.parser.json;for(const[o,v]of g.parser.associations){if(v&&v.type==='nodes'&&J.nodes[v.index].name)by[J.nodes[v.index].name]=by[J.nodes[v.index].name]||o}}return packs[a]={g,by}}
+const miss=new Set();
+async function piece(it){const p=await pack(it.a),o=it.id===it.a?p.g&&p.g.scene:p.by[it.id.replace(/^@/,'')];if(!o){miss.add(it.id);return null}
+ const c=o.clone(true);c.position.set(0,0,0);c.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(c),m=b.getCenter(new THREE.Vector3());c.position.set(-m.x,-b.min.y,-m.z);
+ const w=new THREE.Group();w.add(c);w.scale.setScalar(it.s);return w}
+async function room(spec){const[kind,W,D,seed,tier,story]=spec.split(':');const org={x:0,y:-120,z:0},w=+W,d=+D;
+ const rm={kind,x0:-w/2,x1:w/2,z0:org.z-d/2,z1:org.z+d/2,y:org.y+.1,door:{side:'S',c:0,w:ENTER.DW},seed:+seed,key:spec,W:w,D:d};
+ INTERIORS2.resolve=()=>({tier:tier===''||tier==null?undefined:+tier,story:story||undefined});
+ const sh=ENTER.shell(rm),lay=ENTER.layout(rm,{INTERIORS:INTERIORS2}),fur=INTERIORS2.furnish({kind,x0:rm.x0,x1:rm.x1,z0:rm.z0,z1:rm.z1,y:rm.y,door:rm.door,seed:rm.seed},{wallT:ENTER.T});
+ const pal=fur.palette,S=new THREE.Scene();S.background=new THREE.Color(0x0e0d0c);
+ S.add(new THREE.HemisphereLight(0xfff4e0,0x3a3028,.32));const sun=new THREE.DirectionalLight(0xfff0d8,.22);sun.position.set(3,8,5);S.add(sun);
+ const pend=[];const B=ENTER.build(THREE,sh,lay.items,{place:(it,g)=>{if(it.key==='light'){const l=new THREE.PointLight(it.light.color,it.light.i*1.6,it.light.d,1.6);l.position.set(it.x,it.y,it.z);g.add(l);return}
+   pend.push(piece(it).then(o=>{if(!o){const e=it.fb;o=new THREE.Mesh(new THREE.BoxGeometry(e.w,e.h,e.d),new THREE.MeshLambertMaterial({color:0xff00ff}));o.position.y=e.h/2;const gg=new THREE.Group;gg.add(o);o=gg}o.position.set(it.x,it.y,it.z);o.rotation.y=it.ry;g.add(o)}))}});
+ // shell colours from the palette (glue does the same)
+ B.group.traverse(n=>{const r=n.userData&&n.userData.role;if(!n.isMesh||!r)return;const c=r==='wall'?pal.wall:r==='floor'?pal.floor:r==='beam'?pal.beam:r==='trim'?pal.trim:r==='ceil'?pal.beam:null;if(c!=null){n.material=new THREE.MeshLambertMaterial({color:c});n.material.color.convertSRGBToLinear()}});
+ S.add(B.group);await Promise.all(pend);
+ for(const l of B.lights)l.intensity*=1.4;
+ return{S,B,rm,sh,lay,fur}}
+async function go(){const specs=Q.get('rooms').split(',');const C=document.getElementById('c'),H=Math.round(T*.75);C.width=2*T;C.height=specs.length*H;const x=C.getContext('2d');const info=[];
+ for(let i=0;i<specs.length;i++){const{S,B,rm,sh,lay,fur}=await room(specs[i]);const cam=new THREE.PerspectiveCamera(50,T/H,.05,100),cy=rm.y,cz=(rm.z0+rm.z1)/2;
+  // cutaway: hide ceiling, beams and the door wall
+  const hid=[];B.group.traverse(n=>{const r=n.userData&&n.userData.role;if(n.isMesh&&(r==='ceil'||r==='beam'||(r==='wall'||r==='trim'||r==='daylight')&&n.position.z>rm.z1-.6)){n.visible=false;hid.push(n)}});
+  const span=Math.max(rm.x1-rm.x0,rm.z1-rm.z0);cam.position.set(0,cy+span*1.05,rm.z1+span*.55);cam.lookAt(0,cy,cz+.2);R.render(S,cam);x.drawImage(R.domElement,0,i*H);
+  for(const n of hid)n.visible=true;B.group.traverse(n=>{const r=n.userData&&n.userData.role;if(n.isMesh&&r==='daylight')n.visible=false});
+  const cam2=new THREE.PerspectiveCamera(72,T/H,.05,100);cam2.position.set(sh.spawn.x,cy+1.6,rm.z1-ENTER.T-.15);cam2.lookAt(0,cy+1.0,rm.z0);R.render(S,cam2);x.drawImage(R.domElement,T,i*H);
+  x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,i*H,T,20);x.fillStyle='#fff';x.font='bold 13px sans-serif';
+  x.fillText(`${fur.kind}  tier ${fur.tier}  ${fur.story}  ${rm.W}x${rm.D} m  seed ${rm.seed}  items ${lay.items.length}  reach ${lay.reach.toFixed(2)}`,6,i*H+14);
+  info.push({spec:specs[i],items:lay.items.length,reach:lay.reach,dropped:lay.dropped})}
+ window.INFO={info,miss:[...miss]};document.title='done'}
+go().catch(e=>{console.log('ERR',e.stack);document.title='done'});
+</script></body></html>

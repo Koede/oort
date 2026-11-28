@@ -1,0 +1,27 @@
+A spec, hamlet start                                           pop1y    63 pop2y   394 pop5y  2003 built5y  1156 coin/head  192.. 298 idle 0.80 relief 114
+B spec, live-game start (76)                                   pop1y   524 pop2y  1702 pop5y  2003 built5y  1530 coin/head  223.. 298 idle 0.86 relief  35
+C live-code numbers (fee 8/head, floor 60, old pilgrim rule)   pop1y   175 pop2y  1338 pop5y  2004 built5y  1422 coin/head  245.. 990 idle 0.83 relief   0
+D recommended tuning                                           pop1y   113 pop2y  1029 pop5y  2003 built5y  1429 coin/head  199.. 290 idle 0.81 relief   2
+D2 tuning plus hearth spill, cover 2, import slope 1.6 (tested, not recommended) pop1y    97 pop2y   855 pop5y  2003 built5y  1370 coin/head  182.. 372 idle 0.81 relief   2
+E queen paid from day 1                                        pop1y    46 pop2y   143 pop5y  2003 built5y  1018 coin/head  224.. 298 idle 0.80 relief 570
+F no tools, no artificer                                       pop1y    69 pop2y   500 pop5y  2003 built5y  1042 coin/head  192.. 299 idle 0.77 relief  66
+G tools only (no artificer)                                    pop1y    63 pop2y   394 pop5y  2003 built5y  1139 coin/head  192.. 299 idle 0.80 relief 114
+H no bazaar projects                                           pop1y    63 pop2y   384 pop5y  2003 built5y  1146 coin/head  192.. 298 idle 0.80 relief 114
+I bazaar fully Crown funded                                    pop1y    63 pop2y   378 pop5y  2003 built5y  1149 coin/head  192.. 298 idle 0.80 relief 114
+J idle crews unpaid                                            pop1y    86 pop2y   886 pop5y  2003 built5y  1291 coin/head  191.. 281 idle 0.82 relief  13
+K immigration gated on funded jobs (idle<35%)                  pop1y    50 pop2y   141 pop5y   512 built5y   971 coin/head  185.. 317 idle 0.46 relief  90
+L reading fees collapse to 20% for 60 days (day 1000)          pop1y    63 pop2y   394 pop5y  2003 built5y  1156 coin/head  192.. 298 idle 0.80 relief 153
+M 10-day famine (day 500)                                      pop1y    63 pop2y   348 pop5y  2003 built5y  1142 coin/head  192.. 298 idle 0.80 relief 114
+N fee 1.5 dr/head                                              pop1y    57 pop2y   184 pop5y  2003 built5y   881 coin/head  181.. 292 idle 0.81 relief 584
+O fee 2.3 dr/head                                              pop1y    62 pop2y   219 pop5y  2003 built5y  1009 coin/head  184.. 295 idle 0.81 relief 201
+P fee 4.7 dr/head                                              pop1y    85 pop2y   925 pop5y  2003 built5y  1322 coin/head  202.. 314 idle 0.81 relief  24
+Q fee 6 dr/head                                                pop1y   100 pop2y  1108 pop5y  2003 built5y  1363 coin/head  216.. 335 idle 0.81 relief   9
+R no newcomer coin                                             pop1y    63 pop2y   370 pop5y  2003 built5y  1150 coin/head  190.. 298 idle 0.80 relief 116
+S tight money: fee 1.0, no pilgrims                            pop1y    52 pop2y   165 pop5y  2003 built5y   840 coin/head  156.. 260 idle 0.81 relief 3498
+T very tight: fee 0.5, no pilgrims                             pop1y    52 pop2y   158 pop5y  2003 built5y   836 coin/head  152.. 258 idle 0.81 relief 3519
+U 12 sites at once                                             pop1y    63 pop2y   394 pop5y  2003 built5y  1216 coin/head  192.. 299 idle 0.79 relief 114
+V 16 sites at once                                             pop1y    63 pop2y   394 pop5y  2003 built5y  1216 coin/head  192.. 299 idle 0.79 relief 114
+W tower fee boost +50%                                         pop1y    63 pop2y   726 pop5y  2003 built5y  1250 coin/head  194.. 310 idle 0.79 relief  90
+X tight money, hamlet floor unscaled                           pop1y    52 pop2y   165 pop5y  2003 built5y   840 coin/head  156.. 260 idle 0.81 relief 3498
+Y tight money, floor scaled                                    pop1y    52 pop2y   155 pop5y  2004 built5y   831 coin/head  156.. 260 idle 0.81 relief 3448
+done
