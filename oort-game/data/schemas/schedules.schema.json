@@ -1,0 +1,33 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Schedules, traits and classes",
+ "type": "object",
+ "properties": {
+  "locations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "templates": {
+   "type": "object"
+  },
+  "classes": {
+   "type": "array"
+  },
+  "activities": {
+   "type": "array"
+  },
+  "traits": {
+   "type": "array"
+  }
+ },
+ "required": [
+  "locations",
+  "templates",
+  "classes",
+  "activities",
+  "traits"
+ ],
+ "additionalProperties": true
+}

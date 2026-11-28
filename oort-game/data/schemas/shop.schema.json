@@ -1,0 +1,116 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Shop",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "trade": {
+   "type": "string"
+  },
+  "keeper": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "where": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "closes": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "greet": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+    "description": "string key into strings/<lang>.json"
+   }
+  },
+  "bye": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+    "description": "string key into strings/<lang>.json"
+   }
+  },
+  "warn": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "closed_line": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "haggle": {
+   "type": "object",
+   "properties": {
+    "success": {
+     "type": "string",
+     "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+     "description": "string key into strings/<lang>.json"
+    },
+    "fail": {
+     "type": "string",
+     "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+     "description": "string key into strings/<lang>.json"
+    },
+    "rude": {
+     "type": "string",
+     "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+     "description": "string key into strings/<lang>.json"
+    },
+    "generous": {
+     "type": "string",
+     "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+     "description": "string key into strings/<lang>.json"
+    }
+   },
+   "additionalProperties": false
+  },
+  "stock": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "item": {
+      "type": "string",
+      "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+     },
+     "price_mult": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10
+     },
+     "line": {
+      "type": "string",
+      "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+      "description": "string key into strings/<lang>.json"
+     }
+    },
+    "required": [
+     "item"
+    ]
+   }
+  }
+ },
+ "required": [
+  "id",
+  "name",
+  "stock"
+ ],
+ "additionalProperties": true
+}

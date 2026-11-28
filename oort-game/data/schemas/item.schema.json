@@ -1,0 +1,61 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Item",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "tags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "price_td": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 0,
+   "description": "base price in tenth-drips (10 td = 1 drip); null = unpriced"
+  },
+  "price_source": {
+   "type": "string"
+  },
+  "tier": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 5
+  },
+  "sell_td": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "haggle_pct": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 100
+  },
+  "access": {
+   "type": "string"
+  },
+  "flag": {
+   "type": "string"
+  },
+  "catalogued": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "id",
+  "name"
+ ],
+ "additionalProperties": true
+}

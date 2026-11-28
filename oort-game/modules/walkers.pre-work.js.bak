@@ -1,0 +1,267 @@
+// ---------- walkers.js: footpaths that form under walkers, buildings that appear mid-play, Lagrangian routes, households (Forest, 27 Nov 2026) ----------
+// Pure module. Under node: module.exports (walkers.test.js). In the game it is inlined as a classic script (const WALKERS).
+// Model (1 m cells):
+//  - Every cell holds at most one walker (reservations). A walker reserves the cell it steps into (and both corner cells for a diagonal step) before it moves.
+//    Two walkers can therefore never stand in neighbouring cells, so the closest any two can get is one metre (cell centres, no jitter).
+//    Zero overlap is a property of the model, and walkers.test.js checks it on random runs.
+//  - WEAR: each step onto a cell adds wear. Level 1 at 6, level 2 (footpath) at 40, level 3 at 140 (same thresholds as paths.js). Worn cells are cheaper to walk.
+//  - LAGRANGIAN ROUTES: a walker's route minimises  sum(length * (1 + kappa*traffic)) + mu * sum(traffic) + congestion, with the wear discount applied.
+//    mu is the Lagrange multiplier on a traffic budget. After each route, mu moves by subgradient ascent: mu <- max(0, mu + eta*(avgTraffic - budget)).
+//  - BUILDINGS: placed only on free cells (never under a walker). Routes that cross a new building are recomputed. Worn cells can be built on, so a forming path shifts.
+//  - HOUSEHOLDS: every walker has a home, a role (hauler or worker) and a shop. The day is split into slots; the slot decides the goal cell.
+//    Haulers cycle depot -> shop -> depot; workers stay at their shop by day and sleep at home.
+// Every random number is hash(seed, id, k, ...). No Math.random.
+const WALKERS=(function(){
+const hsh=(a,b,c,d)=>{let h=(a^Math.imul((b|0)+1,0x9E3779B1)^Math.imul((c|0)+7,0x85ebca6b)^Math.imul((d|0)+13,0xc2b2ae35))>>>0;h=Math.imul(h^h>>>15,0x85ebca6b);h=Math.imul(h^h>>>13,0xc2b2ae35);return((h^h>>>16)>>>0)/4294967296};
+const cfg={
+ W:48,H:34,           // town size in cells (1 m each)
+ kappa:0.3,           // congestion weight on short-term traffic
+ footDisc:0.75,       // a fully formed footpath costs a quarter of a bare step (highways)
+ footWear:25,         // wear at which a cell is a full highway cell
+ mu0:0.1,             // starting Lagrange multiplier
+ budget:1.0,          // traffic budget per cell (what the multiplier defends)
+ eta:0.02,            // dual step size
+ muMax:2,             // the multiplier is capped so routes can always reach their goal
+ trafficDecay:0.1,    // per second (crowding fades in seconds)
+ wearDecay:0.0003,    // per second: unused ground wears back (half-life about 40 game minutes; a path nobody uses fades over weeks)
+ turnCost:0.35,       // extra cost of a turn of 90 degrees (45 degrees costs about a third of that, 180 degrees twice it): people cut corners, so paths spread sideways
+ buildGap:2,        // cells of free ground kept around each building
+ buildTime:60,       // s for one builder to raise a new building (more builders on a site share the work, up to 3)
+ builderShare:0.3,   // share of workers who are builders (they go to a site when one is open)
+ buildRate:0.6,      // share of new buildings that are houses (the rest are shops)        // cells of free ground kept between one building and the next, so streets and yards fit between them
+ errandMax:1,        // errands per walker per game day (a visit to any building at a seeded slot), so desire lines form between many pairs
+ speed:1.5,           // cells per second
+ waitMax:0.5,         // s blocked before a reroute around the blocker
+ queueCost:0.6,       // cost of entering a cell another walker holds
+};
+// eight headings: index = the step's (dx,dy); TURN[a*8+b] is 1 - cos(angle between headings a and b), 0 for the same heading
+const DIRS8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+const DIR_INDEX=new Int8Array(9);for(let k=0;k<8;k++){const[x,y]=DIRS8[k];DIR_INDEX[(x+1)*3+(y+1)]=k}
+const TURN=new Float64Array(64);
+for(let a=0;a<8;a++)for(let b=0;b<8;b++){const[ax,ay]=DIRS8[a],[bx,by]=DIRS8[b];const cos=(ax*bx+ay*by)/(Math.hypot(ax,ay)*Math.hypot(bx,by));TURN[a*8+b]=1-cos}
+// ---------- binary heap for Dijkstra ----------
+function Heap(){this.k=[];this.v=[]}
+Heap.prototype.push=function(key,val){const k=this.k,v=this.v;let i=k.length;k.push(key);v.push(val);while(i>0){const p=(i-1)>>1;if(k[p]<=key)break;k[i]=k[p];v[i]=v[p];i=p}k[i]=key;v[i]=val};
+Heap.prototype.pop=function(){const k=this.k,v=this.v;const top=v[0],lk=k.pop(),lv=v.pop();const n=k.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&k[c+1]<k[c])c++;if(k[c]>=lk)break;k[i]=k[c];v[i]=v[c];i=c}k[i]=lk;v[i]=lv}return top};
+Heap.prototype.size=function(){return this.k.length};
+
+class Town{
+ constructor(seed,opts){
+  opts=opts||{};this.seed=seed|0;this.W=opts.W||cfg.W;this.H=opts.H||cfg.H;const n=this.W*this.H;
+  this.solid=new Uint8Array(n);this.wear=new Float32Array(n);this.traffic=new Float32Array(n);
+  this.owner=new Int32Array(n).fill(-1);this.mu=cfg.mu0;this.buildings=[];this.walkers=[];this.doors=new Set();this.sites=[];this.depots=[];this.shops=[];this.houses=[];this.t=0;this.dayLen=opts.dayLen||240;this.built=0;this.ctr=0;
+  this.muTrace=[];
+ }
+ idx(i,j){return j*this.W+i}
+ xy(c){return[c%this.W,(c/this.W)|0]}
+ inside(i,j){return i>=0&&j>=0&&i<this.W&&j<this.H}
+ level(c){const w=this.wear[c];return w>=140?3:w>=40?2:w>=6?1:0}
+ // 8-connected neighbours with the step cost (diagonals cost sqrt2 and need both corner cells free of buildings)
+ nbrs(c,who){const[i,j]=this.xy(c),out=[];for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const ni=i+dx,nj=j+dy;if(!this.inside(ni,nj))continue;
+  const n=this.idx(ni,nj);if(this.solid[n])continue;
+  if(dx&&dy){const k1=this.idx(i+dx,j),k2=this.idx(i,j+dy);if(this.solid[k1]||this.solid[k2])continue;
+   // a diagonal needs both corners free of other walkers as well (planning sees the same rule the mover checks)
+   const o1=this.owner[k1],o2=this.owner[k2];if((o1>=0&&o1!==who)||(o2>=0&&o2!==who))continue}
+  out.push([n,dx&&dy?Math.SQRT2:1,dx,dy])}return out}
+ // edge cost for entering cell `to` from a step of length len, for walker `who`
+ edge(to,len,who){
+  // traffic is the short-term crowd (decays fast); wear is the long-term footpath (the discount grows with it, up to footWear)
+  const tr=this.traffic[to];let c=len*(1+cfg.kappa*tr)*(1-cfg.footDisc*Math.min(1,this.wear[to]/cfg.footWear))+this.mu*tr;
+  const ow=this.owner[to];if(ow>=0&&ow!==who)c+=cfg.queueCost;
+  return c;
+ }
+ // Lagrangian route from cell `from` to cell `to` for walker `who`. forbid: Set of cells that may not be used. Returns cell indices after `from`, or [] if none.
+ route(from,to,who,forbid){
+  if(from===to)return[];
+  const n=this.W*this.H,S=n*8;
+  const D=new Float64Array(S).fill(Infinity),P=new Int32Array(S).fill(-1);
+  const h=new Heap();
+  for(let d=0;d<8;d++){D[from*8+d]=0;h.push(0,from*8+d)}   // the first step has no turn cost
+  let goal=-1;
+  while(h.size()){const dist=h.k[0],st=h.pop();if(dist>D[st])continue;const u=(st/8)|0,d=st%8;
+   if(u===to){goal=st;break}
+   for(const[v,len,dx,dy]of this.nbrs(u,who)){
+    if(forbid&&forbid.has(v)&&v!==to)continue;
+    const nd=DIR_INDEX[(dx+1)*3+(dy+1)];
+    const c=dist+this.edge(v,len,who)+(d===8?0:TURN[d*8+nd]*cfg.turnCost);
+    const ns=v*8+nd;if(c<D[ns]){D[ns]=c;P[ns]=st;h.push(c,ns)}
+   }
+  }
+  if(goal<0)return[];
+  const cells=[];let st=goal;while(st>=0){cells.push((st/8)|0);st=P[st]}
+  cells.reverse();const out=cells.slice(1);
+  // Lagrangian dual step: pull mu toward the traffic budget along this route
+  let sum=0;for(const c of out)sum+=this.traffic[c];const avg=sum/out.length;
+  this.mu=Math.min(cfg.muMax,Math.max(0,this.mu+cfg.eta*(avg-cfg.budget)));
+  return out;
+ }
+ // place a building footprint (w x h cells) with its top-left at (i,j). Only free cells; never under a walker. Returns id or -1.
+ addBuilding(kind,i,j,w,h){
+  const cells=[];for(let y=j;y<j+h;y++)for(let x=i;x<i+w;x++){if(!this.inside(x,y))return-1;const c=this.idx(x,y);if(this.solid[c]||this.owner[c]>=0||this.doors.has(c))return-1;cells.push(c)}
+  const door=this.inside(i,j+h)?this.idx(i,j+h):-1;if(door<0||this.solid[door]||this.owner[door]>=0)return-1;   // a building needs its door cell free
+  // keep buildGap cells of free ground around every building (spreads the town out)
+  const g=cfg.buildGap;for(let y=j-g;y<j+h+g;y++)for(let x=i-g;x<i+w+g;x++){if(!this.inside(x,y))continue;if(this.solid[this.idx(x,y)])return-1}
+  for(const c of cells)this.solid[c]=1;
+  const spots=[];for(let r=0;r<3;r++)for(let x=i-1;x<i+w+1;x++){if(!this.inside(x,j+h+r))continue;spots.push(this.idx(x,j+h+r))}
+  const id=this.buildings.length;this.buildings.push({id,kind,i,j,w,h,cells,door,spots,done:true,progress:1});this.doors.add(door);this.built++;
+  // every walker whose route crosses the new building must re-route
+  for(const wk of this.walkers){if(wk.route.some(c=>this.solid[c]))wk.route=[];if(wk.next>=0&&this.solid[wk.next]){wk.next=-1;wk.route=[];wk.prog=0}}
+  return id;
+ }
+ // commission a new building: it is placed now (solid, so routes change at once) but finished only when builders have raised it.
+ // Its kind is seeded: houses and shops. A finished house brings a new walker.
+ grow(){
+  const k=this.ctr++;const cand=[];
+  // new buildings go beside existing paths: score the trodden ground in a two-cell ring around the footprint, and
+  // penalise ground under the footprint itself (the path stays open, the building sits next to it)
+  const ringWear=(i,j)=>{let r=0;for(let y=j-2;y<=j+3;y++)for(let x=i-2;x<=i+3;x++){if(x>=i&&x<=i+1&&y>=j&&y<=j+1)continue;if(this.inside(x,y))r+=this.wear[this.idx(x,y)]}return r};
+  const footWear=(i,j)=>this.wear[this.idx(i,j)]+this.wear[this.idx(i+1,j)]+this.wear[this.idx(i,j+1)]+this.wear[this.idx(i+1,j+1)];
+  // first choice: a bare footprint with a trodden cell within two cells. Before any paths exist (the first minutes), any bare spot.
+  for(let pass=0;pass<2&&!cand.length;pass++)
+  for(let t=0;t<300;t++){const i=(hsh(this.seed,k,t,1)*(this.W-3))|0,j=(hsh(this.seed,k,t,2)*(this.H-3))|0;
+   if(!this.inside(i+1,j+1))continue;
+   if(footWear(i,j)>=6)continue;                       // the footprint itself must be bare ground: paths stay open
+   const rw=ringWear(i,j);if(pass===0&&rw<=0)continue;
+   cand.push([rw+hsh(this.seed,k,t,3)*2,i,j])}
+  cand.sort((a,b)=>b[0]-a[0]);
+  const kind=hsh(this.seed,k,40,1)<cfg.buildRate?'house':'shop';
+  for(const[,i,j]of cand){
+   const id=this.addBuilding(kind,i,j,2,2);
+   if(id>=0){const b=this.buildings[id];b.done=false;b.progress=0;this.sites.push(id);return id}
+  }
+  return-1;
+ }
+ // one builder adds progress while standing in the site's spots; up to three share the work
+ buildStep(dt){
+  for(const id of this.sites.slice()){
+   const b=this.buildings[id];if(b.done)continue;
+   let n=0;for(const w of this.walkers)if(w.builder&&w.next<0&&b.spots.includes(w.cell))n++;
+   if(n===0)continue;
+   b.progress+=Math.min(n,3)*dt/cfg.buildTime;
+   if(b.progress>=1)this.finish(id);
+  }
+ }
+ // a finished building: a house gets a new walker who prefers the trails already worn; a shop joins the haulers' rounds
+ finish(id){
+  const b=this.buildings[id];b.done=true;b.progress=1;this.sites=this.sites.filter(x=>x!==id);
+  if(b.kind==='house'){const nid=this.walkers.length?Math.max(...this.walkers.map(w=>w.id))+1:0;this.spawnFor(id,nid);this.houses.push(id)}
+  else{this.shops.push(id);for(const w of this.walkers)if(w.role==='hauler'){w.shopBs.push(id);w.shopList.push(b.door)}}
+ }
+ // town size for a number of houses (about 110 cells per house, a little wider than tall)
+ static townSize(houses){const area=Math.max(1,houses)*110,H=Math.ceil(Math.sqrt(area/1.4)),W=Math.ceil(H*1.4);return{W,H}}
+// place the starting town: one depot, `shops` shops and enough houses for the walkers, then spawn walkers on their home doors
+ populate(nWalkers,shops){
+  // one house per walker to start, so the town opens with one person per house
+  const put=(kind,i,j)=>this.addBuilding(kind,i,j,2,2);
+  const depot=put('depot',Math.floor(this.W/2)-1,Math.floor(this.H/2)-1);if(depot<0)throw new Error('no room for depot');
+  this.depots.push(depot);
+  const shopIds=[];for(let k=0;k<shops;k++){const i=4+((hsh(this.seed,k,7,1)*(this.W-10))|0),j=4+((hsh(this.seed,k,7,2)*(this.H-10))|0);let id=put('shop',i,j);if(id>=0)shopIds.push(id)}
+  this.shops=shopIds;
+  const houseIds=[];
+  for(let k=0;k<nWalkers*6&&houseIds.length<nWalkers;k++){const i=2+((hsh(this.seed,k,8,1)*(this.W-6))|0),j=2+((hsh(this.seed,k,8,2)*(this.H-6))|0);const id=put('house',i,j);if(id>=0)houseIds.push(id)}
+  this.houses=houseIds;
+  for(let k=0;k<houseIds.length;k++)this.spawnFor(houseIds[k],k);
+ }
+ // a walker living in house bid. Home and shop come from the town's current lists; roles and builders are seeded by walker id.
+ spawnFor(bid,id){
+  const depot=this.depots[0],doorOf=b=>this.buildings[b].door;
+  const shopIds=this.shops.length?this.shops:[depot];
+  const role=hsh(this.seed,id,9,1)<0.45?'hauler':'worker';
+  const shopB=shopIds[id%shopIds.length];
+  const w=this.addWalker(id,doorOf(bid),doorOf(shopB),role);
+  w.homeB=bid;w.depotB=depot;w.depot=doorOf(depot);w.shopB=shopB;w.shop=doorOf(shopB);
+  w.shopBs=shopIds.slice();w.shopList=shopIds.map(doorOf);
+  w.builder=role==='worker'&&hsh(this.seed,id,30,1)<cfg.builderShare;
+  const c=this.spotFor(bid,w,w.home);w.cell=c;this.owner[c]=id;
+  return w;
+ }
+ // a free standing cell in building bid's spots (the walker's own cell if it already stands in one); falls back to fallback
+ spotFor(bid,w,fallback){
+  if(bid<0)return this.owner[fallback]<0||this.owner[fallback]===w.id?fallback:this.freeNear(fallback);
+  const sp=this.buildings[bid].spots,n=sp.length;
+  for(let k=0;k<n;k++){const c=sp[(w.id+k)%n];if(!this.solid[c]&&(this.owner[c]<0||this.owner[c]===w.id))return c}
+  return this.freeNear(sp[0]);   // all spots taken: the nearest free cell, never a shared one
+ }
+ // nearest walkable, unowned cell to c (breadth first)
+ freeNear(c){const seen=new Set([c]),q=[c];while(q.length){const u=q.shift();if(!this.solid[u]&&this.owner[u]<0&&!this.doors.has(u)||(!this.solid[u]&&this.owner[u]<0&&u===c))return u;const[i,j]=this.xy(u);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const ni=i+dx,nj=j+dy;if(!this.inside(ni,nj))continue;const n=this.idx(ni,nj);if(!seen.has(n)){seen.add(n);q.push(n)}}}return c}
+ // seeded spawn of a walker: home and shop are free cells (houses and shops are built first, so they exist)
+ addWalker(id,home,shop,role){
+  const w={id,home,shop,role,depot:-1,shopList:[],cell:-1,next:-1,route:[],prog:0,wait:0,x:0,y:0,ox:0,oy:0,arrived:0,ctr:0,moving:false,corners:null};
+  this.walkers.push(w);return w;
+ }
+ // the cell a walker wants at this point of the day (households and routine)
+ desired(w){
+  const f=(this.t/this.dayLen)%1;
+  const slot=(f*8)|0;   // 8 slots a day
+  // errand: one seeded visit to any building per day, in the working part of the day
+  const day=Math.floor(this.t/this.dayLen);
+  if(cfg.errandMax>0&&f>=0.22&&f<0.82&&slot===((hsh(this.seed,w.id,day,21)*8)|0)&&this.buildings.length){
+   const bid=(hsh(this.seed,w.id,day,22)*this.buildings.length)|0;
+   return this.spotFor(bid,w,this.buildings[bid].door);
+  }
+  if(w.role==='hauler'){
+   if(f<0.12||f>=0.92)return this.spotFor(w.homeB,w,w.home);
+   const k=slot%2===0?w.depotB:w.shopBs[((slot/2)|0)%w.shopBs.length];
+   return this.spotFor(k,w,k===w.depotB?w.depot:w.shop);
+  }
+  // worker: home at night; by day a builder works the first open site, anyone else stays at their shop
+  if(f<0.22||f>=0.82)return this.spotFor(w.homeB,w,w.home);
+  if(w.builder&&this.sites.length){const site=this.sites[0];return this.spotFor(site,w,this.buildings[site].door)}
+  return this.spotFor(w.shopB,w,w.shop);
+ }
+ // one simulation step of length dt (s)
+ step(dt){
+  this.t+=dt;
+  const decay=Math.exp(-cfg.trafficDecay*dt);for(let c=0;c<this.traffic.length;c++)this.traffic[c]*=decay;
+  const wd=Math.exp(-cfg.wearDecay*dt);for(let c=0;c<this.wear.length;c++)this.wear[c]*=wd;
+  for(const w of this.walkers)this.tick(w,dt);
+  this.buildStep(dt);
+  for(const w of this.walkers)this.place(w,dt);
+ }
+ tick(w,dt){
+  if(w.next>=0){
+   // moving: progress along the edge
+   const[ax,ay]=this.xy(w.cell),[bx,by]=this.xy(w.next);const len=Math.hypot(bx-ax,by-ay);
+   w.prog+=cfg.speed*dt/len;w.moving=true;
+   if(w.prog>=1){
+    // arrive: release the cell left and the corners of a diagonal, keep the new cell
+    this.owner[w.cell]=-1;if(bx!==ax&&by!==ay){this.owner[this.idx(ax,by)]=-1;this.owner[this.idx(bx,ay)]=-1}
+    w.cell=w.next;w.next=-1;w.prog=0;w.route.shift();
+    this.wear[w.cell]+=1;this.traffic[w.cell]+=1;w.moving=false;
+   }
+   return;
+  }
+  const goal=this.desired(w);
+  if(w.cell===goal&&!w.route.length){w.moving=false;w.wait=0;return}
+  if(!w.route.length){w.route=this.route(w.cell,goal,w.id,null);if(!w.route.length){w.wait+=dt;return}}
+  const n=w.route[0];
+  if(this.solid[n]){w.route=[];return}
+  // the step needs the new cell (and both corners of a diagonal) free
+  const[ax,ay]=this.xy(w.cell),[bx,by]=this.xy(n);const need=[n];
+  if(bx!==ax&&by!==ay)need.push(this.idx(ax,by),this.idx(bx,ay));
+  if(need.every(c=>this.owner[c]<0||this.owner[c]===w.id)){
+   for(const c of need)this.owner[c]=w.id;w.next=n;w.prog=0;w.wait=0;
+   if(need.length>1)w.corners=need.slice(1);else w.corners=null;
+  }else{
+   w.wait+=dt;
+   if(w.wait>cfg.waitMax){
+    const forbid=new Set();for(const c of need)if(this.owner[c]>=0&&this.owner[c]!==w.id)forbid.add(c);
+    w.route=this.route(w.cell,goal,w.id,forbid);w.wait=0;
+    if(!w.route.length){w.wait=-cfg.waitMax}      // no way round for now: wait longer before trying again
+   }
+  }
+ }
+ // position: the cell centre, lerped along the current step. No jitter: the organic look comes from the routes and the worn ground.
+ place(w,dt){
+  const[ax,ay]=this.xy(w.cell);let x=ax+0.5,y=ay+0.5;
+  if(w.next>=0){const[bx,by]=this.xy(w.next);x=x+(bx-ax)*w.prog;y=y+(by-ay)*w.prog}
+  w.x=x;w.y=y;
+ }
+}
+// the centre-to-centre distance check used by the tests and the demo: smallest distance between any two walkers
+function closestPair(town){let best=Infinity,pair=null;const W=town.walkers;
+ for(let i=0;i<W.length;i++)for(let j=i+1;j<W.length;j++){const d=Math.hypot(W[i].x-W[j].x,W[i].y-W[j].y);if(d<best){best=d;pair=[i,j]}}
+ return{d:best,pair}}
+return{cfg,Town,Heap,closestPair,hsh};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=WALKERS;

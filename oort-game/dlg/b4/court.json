@@ -1,0 +1,725 @@
+{
+ "graphs": [
+  {
+   "npc": "queen_ysmeine",
+   "id": "B4_queen_ysmeine_1",
+   "when": {
+    "flag": "Q_STONE_VIEW",
+    "notflag": "queen_ret_stone"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "You again. I have been thinking about the stone. You had an opinion of it. I did not tell you what I made of the opinion.",
+     "set": {
+      "flag": "queen_ret_stone"
+     },
+     "o": [
+      [
+       "Then tell me, Majesty.",
+       "2a"
+      ],
+      [
+       "Did the masons say anything?",
+       "2b"
+      ],
+      [
+       "Is the ledge still standing?",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "I made nothing of it. That is the answer I give when I have made a great deal. Walk with me to the window.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "The masons say stone is honest and mortar is a rumour. They have not said it where the court can hear.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Standing. Leaning, but standing. Like most things in Oort, and most of its officials.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Below, the court argues over the same ledge in three tongues. I would swap all three for one plain sentence from the river.",
+     "o": [
+      [
+       "The river speaks plainly enough.",
+       "4a"
+      ],
+      [
+       "Perhaps the court is not wrong to argue.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "To you, perhaps. Selvari says the same. I notice the seers do not.",
+     "set": {
+      "flag": "queen_seer_doubt"
+     }
+    },
+    "4b": {
+     "s": "Arguing is how they avoid deciding. I have watched it for years. Still, I will not stop them."
+    }
+   }
+  },
+  {
+   "npc": "queen_ysmeine",
+   "id": "B4_queen_ysmeine_2",
+   "when": {
+    "flag": "Q_CAVE_HEARD",
+    "notflag": "queen_ret_cave"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "I kept thinking of what you heard below. The seers say the readings are theirs to keep. I told them water belongs to whoever gets wet.",
+     "set": {
+      "flag": "queen_ret_cave"
+     },
+     "o": [
+      [
+       "Did that please them?",
+       "2a"
+      ],
+      [
+       "What do the seers fear?",
+       "2b"
+      ],
+      [
+       "The caves belong to everyone.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "They smiled. A seer's smile is a locked door with a flower on it.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "That a stranger will say aloud what they have written down in careful ink. The ink is very careful, traveller.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Not in the Tower, they do not. Do not repeat that in the halls. I mean it kindly.",
+     "n": "3"
+    },
+    "3": {
+     "s": "One more thing. Some in my court mutter about the tower on the crown, and about the old stone beneath it. I do not know why they lower their voices.",
+     "o": [
+      [
+       "The omens may answer that.",
+       "4a",
+       {
+        "flag": "Q_OMEN_FAITH"
+       }
+      ],
+      [
+       "The city I saw was alive. It will hold.",
+       "4b",
+       {
+        "flag": "Q_CITY_VIEW"
+       }
+      ],
+      [
+       "You voted for the tower, once.",
+       "4c",
+       {
+        "flag": "Q_TOWER_VOTE"
+       }
+      ],
+      [
+       "I shall keep my ears open.",
+       "4d"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "You said you leaned on omens. Then lean gently. Omens bruise.",
+     "set": {
+      "flag": "queen_omen_warned"
+     }
+    },
+    "4b": {
+     "s": "You called it so. I remember. I am asking you to be right.",
+     "set": {
+      "flag": "queen_city_trust"
+     }
+    },
+    "4c": {
+     "s": "I asked you, and you answered. Do not be flattered. A queen collects answers as the river collects stones.",
+     "set": {
+      "flag": "queen_tower_pressed"
+     }
+    },
+    "4d": {
+     "s": "Do. Ears are cheaper than ministers, and rarely as loud."
+    }
+   }
+  },
+  {
+   "npc": "queen_ysmeine",
+   "id": "B4_queen_ysmeine_3",
+   "when": {
+    "flag": "city_pop_high",
+    "notflag": "queen_ret_festival"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Listen. That is the whole city singing, or the whole city drunk. The festival is on, and I may not stand it for long.",
+     "set": {
+      "flag": "queen_ret_festival"
+     },
+     "o": [
+      [
+       "Come down and join them.",
+       "2a"
+      ],
+      [
+       "Are you not glad of the crowd?",
+       "2b"
+      ],
+      [
+       "I will stand it with you.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Queens do not come down. Queens are carried, and complain. Ask the herald.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Glad is a thin word. There are more mouths than I have bread for, and every one of them is smiling at me.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Then stand there, where the lamps reach. We will be two quiet stones in a loud river.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Tonight the court dances and the seers pray. I cannot tell the two apart from up here. Take a shell for the first cup, on the crown.",
+     "o": [
+      [
+       "Take the shell (10 dr).",
+       "4a"
+      ],
+      [
+       "Keep it. Drink to the city.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "A shell. A whole one. The city will talk of it for a week.",
+     "set": {
+      "flag": "queen_festival_shell"
+     }
+    },
+    "4b": {
+     "s": "Then I drink to a city that does not need me. It would be the first time I was glad of the lie."
+    }
+   }
+  },
+  {
+   "npc": "queen_ysmeine",
+   "id": "B4_queen_ysmeine_4",
+   "when": {
+    "flow": [
+     "torrent"
+    ],
+    "notflag": "queen_ret_torrent"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Torrent. Hear it? The glass hums. I told the court to stay calm and they are all running.",
+     "set": {
+      "flag": "queen_ret_torrent"
+     },
+     "o": [
+      [
+       "Shall I go to the gorge rail?",
+       "2a"
+      ],
+      [
+       "You sound afraid, Majesty.",
+       "2b"
+      ],
+      [
+       "Torrent is only loud.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "The herald holds it. Go to the cave mouths if you must go anywhere. The water is truest when it is loudest.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "I am. Say it quietly. A queen afraid in Torrent is a river calling in the dark.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Loud is how it clears its throat. What it says next is what frightens me.",
+     "n": "3"
+    },
+    "3": {
+     "s": "My court will ask what the river means. The seers will answer first, and well, and I will not believe a word. Why is that?",
+     "o": [
+      [
+       "They answer too quickly.",
+       "4a"
+      ],
+      [
+       "Maybe they know something.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Yes. Quickness is a kind of hiding. Remember that, traveller.",
+     "set": {
+      "flag": "queen_seer_quick"
+     }
+    },
+    "4b": {
+     "s": "Perhaps. Something under their feet, I sometimes think. Go. The stair is slick in Torrent."
+    }
+   }
+  },
+  {
+   "npc": "STW",
+   "id": "B4_STW_1",
+   "when": {
+    "notflag": "stw_ret_count"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Stone, timber, bread. I counted twice. Both counts were wrong in different directions. Care to guess which of us is off?",
+     "set": {
+      "flag": "stw_ret_count"
+     },
+     "o": [
+      [
+       "The carts.",
+       "2a"
+      ],
+      [
+       "The count.",
+       "2b"
+      ],
+      [
+       "The river.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Carts do not lie. They only arrive late, which is worse.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "I would be offended, but it is usually true.",
+     "set": {
+      "flag": "stw_humble"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "Do not tell the Queen. She believes it already.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Whatever the cause, I need a hand with the lower ledge. Do you have an afternoon?"
+    }
+   }
+  },
+  {
+   "npc": "STW",
+   "id": "B4_STW_2",
+   "when": {
+    "flag": "Q_TOWER_VOTE",
+    "notflag": "stw_ret_tower"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "The Queen has made up her mind on the tower. I would call it a mercy if she had not also made up mine.",
+     "set": {
+      "flag": "stw_ret_tower"
+     },
+     "o": [
+      [
+       "The tower needs stone you lack.",
+       "2a"
+      ],
+      [
+       "The seers want it, do they not?",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Lack. A small word for a large pit. I shall find the stone. It will be someone else's stone.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "The seers want many things. They ask for them in whispers, which is how I know the price is high.",
+     "set": {
+      "flag": "stw_seers_noted"
+     },
+     "n": "3"
+    },
+    "3": {
+     "s": "Foundations first, whatever the court says. Stone on bad ground is only an expensive hole."
+    }
+   }
+  },
+  {
+   "npc": "STW",
+   "id": "B4_STW_3",
+   "when": {
+    "flow": [
+     "steady",
+     "still"
+    ],
+    "notflag": "stw_ret_ration"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Quiet day, quiet stores, and I have not yet found the missing sack. Do you hear me looking for trouble?",
+     "set": {
+      "flag": "stw_ret_ration"
+     },
+     "o": [
+      [
+       "Take the day off.",
+       "2a"
+      ],
+      [
+       "I will help you look.",
+       "2b"
+      ],
+      [
+       "Trouble finds you.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "A day off. I have a ledger for that, between funerals and floods.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Good. Start at the bakery. The sack is a flour sack, and flour is always somewhere.",
+     "set": {
+      "flag": "stw_sack_hunt"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "It does. It knocks politely first, and I never answer in time.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Mind the planks on your way out. They have rehearsed a fall."
+    }
+   }
+  },
+  {
+   "npc": "HER",
+   "id": "B4_HER_1",
+   "when": {
+    "notflag": "her_ret_speech"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Three speeches, and the Queen will pick none. Would you hear a fourth? I wrote it standing in the draught.",
+     "set": {
+      "flag": "her_ret_speech"
+     },
+     "o": [
+      [
+       "Read it.",
+       "2a"
+      ],
+      [
+       "Keep it short.",
+       "2b"
+      ],
+      [
+       "Not today.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "People of Oort! The river wakes, and so do you. Please wake quietly, the Queen is thinking. It lacks a final line.",
+     "set": {
+      "flag": "her_speech_heard"
+     },
+     "n": "3"
+    },
+    "2b": {
+     "s": "Short. Yes. 'Oort stands.' Four words. Chancellor Hask will say it costs three too many.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Of course. Speeches are like bread. Best fresh, and always rejected.",
+     "n": "3"
+    },
+    "3": {
+     "s": "If you hear anything worth proclaiming below, bring it to me first. I do like to be the one who knew."
+    }
+   }
+  },
+  {
+   "npc": "HER",
+   "id": "B4_HER_2",
+   "when": {
+    "flow": [
+     "torrent"
+    ],
+    "notflag": "her_ret_torrent"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Torrent! The rail is closed, the bell is rung, and I have no voice left to proclaim any of it. Do you read lips?",
+     "set": {
+      "flag": "her_ret_torrent"
+     },
+     "o": [
+      [
+       "Badly.",
+       "2a"
+      ],
+      [
+       "I will carry the word for you.",
+       "2b"
+      ],
+      [
+       "Sit down, Herald.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Then we shall communicate in gestures, like merchants and ghosts.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "You? An unannounced stranger on the stair? Splendid. Tell the lower ledge: away from the edge, and the river keep them.",
+     "set": {
+      "flag": "her_carried_word"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "I cannot. A herald seated is a rumour.",
+     "n": "3"
+    },
+    "3": {
+     "s": "The seers went up the tower early today, before the bell. I proclaimed nothing about it. A herald knows when not to."
+    }
+   }
+  },
+  {
+   "npc": "HER",
+   "id": "B4_HER_3",
+   "when": {
+    "flag": "Q_OMEN_FAITH",
+    "notflag": "her_ret_omen"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "The Queen asked me whether I believe the omens. I said I proclaim them. She said that was not an answer.",
+     "set": {
+      "flag": "her_ret_omen"
+     },
+     "o": [
+      [
+       "Do you believe them?",
+       "2a"
+      ],
+      [
+       "What does the court say?",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "I believe in the bell. It rings when told. An omen rings when it likes.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "The court says what it should. The seers say what they must. Between them there is a gap, and I stand in it with a trumpet.",
+     "set": {
+      "flag": "her_gap_noted"
+     },
+     "n": "3"
+    },
+    "3": {
+     "s": "Do not tell the Queen I said so. Protocol forbids it, and so does fear."
+    }
+   }
+  },
+  {
+   "npc": "CHA",
+   "id": "B4_CHA_1",
+   "when": {
+    "notflag": "cha_ret_ledger"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "I audited the tower accounts this morning. They balance, which is the first thing about them that worries me.",
+     "set": {
+      "flag": "cha_ret_ledger"
+     },
+     "o": [
+      [
+       "Perhaps they are honest.",
+       "2a"
+      ],
+      [
+       "What does it cost?",
+       "2b"
+      ],
+      [
+       "Who keeps them?",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Honest accounts have a mess in them. These are neat as a seer's sleeve.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Too much for a spire, too little for a miracle. The sums refuse to say what the gap is for.",
+     "set": {
+      "flag": "cha_gap_noted"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "The seers, and they keep them well. I would keep them worse, to be believed.",
+     "n": "3"
+    },
+    "3": {
+     "s": "The Queen trusts me with money, not with riddles. I would rather be paid in riddles."
+    }
+   }
+  },
+  {
+   "npc": "CHA",
+   "id": "B4_CHA_2",
+   "when": {
+    "flag": "Q_TOWER_VOTE",
+    "notflag": "cha_ret_tower"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "The tower vote is in. I wrote the figure on a slip and burned the slip. Sometimes a number is best kept warm.",
+     "set": {
+      "flag": "cha_ret_tower"
+     },
+     "o": [
+      [
+       "Is it that bad?",
+       "2a"
+      ],
+      [
+       "Burning ledgers is a crime.",
+       "2b"
+      ],
+      [
+       "Tell me when it is safe.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Not bad. Odd. Odd is worse.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "A slip is not a ledger. The law is a very small door.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "It is never safe. But I shall tell you. You are the only one who asks quietly.",
+     "set": {
+      "flag": "cha_trust"
+     },
+     "n": "3"
+    },
+    "3": {
+     "s": "Spend carefully, traveller. A ring spent twice is a ring nobody found."
+    }
+   }
+  },
+  {
+   "npc": "CHA",
+   "id": "B4_CHA_3",
+   "when": {
+    "flow": [
+     "torrent",
+     "swift"
+    ],
+    "notflag": "cha_ret_oil"
+   },
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Lamp oil doubled by noon. The merchants say the river told them. I would like to read that reading, if it exists.",
+     "set": {
+      "flag": "cha_ret_oil"
+     },
+     "o": [
+      [
+       "I could ask the diviners.",
+       "2a"
+      ],
+      [
+       "Pay it. Lamps are lives.",
+       "2b"
+      ],
+      [
+       "Refuse. They are gouging.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Ask the diviners, yes. But ask the Archive too. The seers will give you an answer. The Archive will give you a number.",
+     "set": {
+      "flag": "cha_asked_archive"
+     },
+     "n": "3"
+    },
+    "2b": {
+     "s": "Lamps are lives. Lives, I am told, are also costly. I shall pay, and curse quietly.",
+     "n": "3"
+    },
+    "2c": {
+     "s": "Gouging is a hard word for a hard week. I will argue it, and lose.",
+     "n": "3"
+    },
+    "3": {
+     "s": "If the river is honest this season, the price will fall by Steady. If it is not, the price is the least of our troubles."
+    }
+   }
+  }
+ ]
+}

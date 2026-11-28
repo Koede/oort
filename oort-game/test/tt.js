@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1100,height:650}});
+p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));p.on('console',m=>{if(/pool|conserved/.test(m.text()))console.log('WARN',m.text())});
+await p.route('**/three.min.js',r=>r.fulfill({path:'three.min.js',contentType:'text/javascript'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());await p.goto('file://'+process.cwd()+'/kingdom-of-oort.html?seed='+(process.env.SEED||20261126));await p.waitForTimeout(4000);await p.evaluate(()=>__oort.start());await p.waitForTimeout(1500);
+const views=process.argv.slice(2).length?JSON.parse(process.argv[2]):[['air',0,60,90,0,-.45],['airN',0,-20,70,0,-.35],['sawpit',-112,-44,0,0,-.1],['mill',112,-68,0,0,-.05],['gorge',60,-40,8,.6,-.15]];
+for(const [n,x,z,up,yaw,pt] of views){await p.evaluate(([x,z,up,yaw,pt])=>{const o=__oort;o.PL.x=x;o.PL.z=z;o.PL.y=o.hAt(x,z)+up;o.PL.vy=0;o.setYaw(yaw,pt);window._hold=[x,z,o.PL.y]},[x,z,up,yaw,pt]);await p.waitForTimeout(3500);await p.evaluate(()=>{const o=__oort,h=window._hold;o.PL.x=h[0];o.PL.z=h[1];o.PL.y=h[2];o.PL.vy=0});await p.screenshot({path:'v_'+n+'.png'})}
+console.log(await p.evaluate(()=>__oort.lots.length+' lots, built '+__oort.lots.filter(l=>l.done).length));
+await b.close()})()

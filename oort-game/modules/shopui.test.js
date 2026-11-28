@@ -1,0 +1,23 @@
+// Headless tests for shopui.js (pure builders). Run: node oort-game/modules/shopui.test.js
+const SU=require('./shopui.js');let fails=0;const ok=(c,t)=>{if(!c){fails++;console.log('FAIL',t)}else console.log('ok  ',t)};
+ok(SU.kind('m')==='menu'&&SU.kind('g')==='goods'&&SU.kind('s3')==='good'&&SU.kind('y1')==='bought'&&SU.kind('p')==='prices','node ids map to kinds');
+ok(SU.kind('h')==='haggle'&&SU.kind('b01')==='haggle'&&SU.kind('b22')==='haggle'&&SU.kind('c1')==='haggle'&&SU.kind('w')==='haggle','haggle ids map to haggle');
+ok(SU.kind('b')==='bye','goodbye is bye');
+ok(JSON.stringify(SU.splitGood('Bread · 3 shells'))===JSON.stringify(['Bread','3 shells']),'price split on last " · "');
+ok(JSON.stringify(SU.splitGood('Plain'))===JSON.stringify(['Plain','']),'no price stays whole');
+ok(SU.pips({fails:1}).left===2&&SU.pips(null).left===3&&SU.pips({fails:3}).left===0,'patience pips count down');
+ok(SU.pips({won:1}).won&&SU.pips({lock:1}).lock,'won and lock flags');
+ok(SU.stake('Lowball')===30&&SU.stake('Small ask')===5&&SU.stake('Nope')===null,'stake percentages from B4 bids');
+const m=SU.buildOpts('menu',[['Look at the goods','g'],['How are prices today?','p'],['Haggle','h'],['Goodbye','b']]);
+ok(m.includes('shop-menu')&&m.includes('shop-link')&&m.split('class="dopt').length-1===4,'menu: 4 options, goodbye is a link');
+ok(m.includes('data-i="3"')&&m.includes('data-i="0"'),'option indexes kept for dlgKey');
+const g=SU.buildOpts('goods',[['Bread · 3 shells','y0'],['Back','g'] ]);
+ok(g.includes('shop-list')&&g.includes('class="pr"')&&g.includes('3 shells'),'goods: price column');
+const hg=SU.buildOpts('haggle',[['Lowball','b00'],['Fair','b01'],['Small ask','b02'],['Leave it','w']]);
+ok(hg.includes('up to 30% off')&&hg.includes('up to 5% off')&&!/Leave it<\/span><small/.test(hg),'haggle: stake shown on bids only');
+ok(SU.buildMeter({left:2,max:3,won:false,lock:false}).includes('aria-label="2 of 3 left"'),'meter labels pips');
+ok(SU.buildMeter({won:true}, .15).includes('15%'),'won meter shows the discount seal');
+ok(SU.buildMeter({lock:true}).includes('No more bargaining'),'lock meter says so');
+const x=SU.buildOpts('good',[['<script>','s'] ]);ok(!x.includes('<script>')&&x.includes('&lt;script&gt;'),'option text is escaped');
+ok(!/Math\.random|rnd\(/.test(require('fs').readFileSync(__dirname+'/shopui.js','utf8').replace(/\/\/.*$/mg,'')),'no random');
+console.log(fails?fails+' FAILED':'all passed');process.exit(fails?1:0);

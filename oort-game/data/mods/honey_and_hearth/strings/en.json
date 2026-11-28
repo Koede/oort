@@ -1,0 +1,15 @@
+{
+ "x.honey_and_hearth.item_honey.label": "Cliff honey",
+ "x.honey_and_hearth.shop_bee_stall.name": "Ione's Bee Stall",
+ "x.honey_and_hearth.shop_bee_stall.where": "Rope-and-Lantern Market, south corner",
+ "x.honey_and_hearth.shop_bee_stall.closes": "Dusk",
+ "x.honey_and_hearth.shop_bee_stall.honey_line": "Dark and slow. The bees work the gorge flowers and ask for nothing.",
+ "x.honey_and_hearth.npc_ione.name": "Ione Beeswax",
+ "x.honey_and_hearth.npc_ione.greet": "Mind the hives. They have opinions about hats.",
+ "x.honey_and_hearth.npc_ione.idle": "The river rose and so did the bees. Both will be back by dusk.",
+ "x.honey_and_hearth.quest_sweet.title": "A Jar for the Fourth Ledge",
+ "x.honey_and_hearth.quest_sweet.pitch": "Dunstan wants honey for the sweet buns and will not ask. Carry a jar to him before he burns another tray.",
+ "x.honey_and_hearth.quest_sweet.step_01": "Take a jar of honey from Ione",
+ "x.honey_and_hearth.quest_sweet.step_02": "Bring it to Dunstan at the Daily Loaf",
+ "x.honey_and_hearth.quest_sweet.done": "Sweet buns by noon. Tell nobody it was bought."
+}

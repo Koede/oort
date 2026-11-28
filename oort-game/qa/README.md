@@ -1,0 +1,21 @@
+# oort-game/qa
+
+Test scripts for the Kingdom of Oort game. Read TEST-PLAN.md first.
+
+- `lib.js`: shared boot (serves three.js locally, exposes the renderer as `window.__R`), recorder, save.
+- `smoke.js`, `perf.js`, `econ.js`: the three suites. Run with `node`, from this folder.
+- `probe.js`: scratch diagnostics.
+- `results/`: JSON output per run. `perf-baseline.json` is the regression reference.
+- `builds/`: copy of the built game used for the first run (reproducibility).
+
+Setup: Node 18+ and Playwright (`require('playwright')` works from any directory in cloud sessions). Do not run `playwright install`.
+
+## Visual review shots (qa/shots.js)
+
+Run the shot tool on a build before you report a visual change done, then look at the picture for the spot your change touches.
+
+- Run: `OORT_HTML=/path/to/built/kingdom-of-oort.html node qa/shots.js` (from oort-game). Name spots to run only those: `node qa/shots.js plaza ledger`.
+- Output in `qa/shots/`: one PNG per spot, `contact-sheet.png` (all spots in one picture), `manifest.json` (status per spot: ok, missing, or error, plus the build's date and the notes).
+- A spot marked `missing` means its feature is not in that build yet (for example the Goals tab). A spot marked `error` means something threw, read the note.
+- Add a spot by adding one line to `qa/shots.config.js` (fields are documented at the top of that file). Use fixed coordinates, because lot names change between runs.
+- Speed: about 10 s to boot with software WebGL, about 1 minute for the full run. Shots are 1280x720; set `SHOT_SCALE=2` for detail.

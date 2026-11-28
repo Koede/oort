@@ -1,0 +1,393 @@
+{
+ "when": "2026-11-26T16:35:14.736Z",
+ "views": {
+  "spawn": {
+   "n": 12,
+   "med": 350,
+   "p95": 433.39999999999964,
+   "p99": 433.39999999999964,
+   "max": 433.39999999999964,
+   "calls": 405,
+   "tris": 327581,
+   "geoms": 279,
+   "textures": 57,
+   "heapMB": 57.506561279296875
+  },
+  "plaza": {
+   "n": 22,
+   "med": 183.29999999999927,
+   "p95": 216.70000000000073,
+   "p99": 266.6000000000022,
+   "max": 266.6000000000022,
+   "calls": 89,
+   "tris": 200388,
+   "geoms": 280,
+   "textures": 58,
+   "heapMB": 57.506561279296875
+  },
+  "home": {
+   "n": 9,
+   "med": 433.40000000000146,
+   "p95": 516.6000000000022,
+   "p99": 516.6000000000022,
+   "max": 516.6000000000022,
+   "calls": 356,
+   "tris": 286447,
+   "geoms": 296,
+   "textures": 59,
+   "heapMB": 57.506561279296875
+  },
+  "hill": {
+   "n": 24,
+   "med": 183.29999999999927,
+   "p95": 200,
+   "p99": 200,
+   "max": 200,
+   "calls": 93,
+   "tris": 209994,
+   "geoms": 296,
+   "textures": 59,
+   "heapMB": 57.506561279296875
+  },
+  "crown": {
+   "n": 34,
+   "med": 116.69999999999709,
+   "p95": 133.40000000000146,
+   "p99": 150,
+   "max": 150,
+   "calls": 505,
+   "tris": 286073,
+   "geoms": 327,
+   "textures": 60,
+   "heapMB": 57.506561279296875
+  },
+  "yard": {
+   "n": 26,
+   "med": 166.59999999999854,
+   "p95": 200.10000000000582,
+   "p99": 216.70000000000437,
+   "max": 216.70000000000437,
+   "calls": 58,
+   "tris": 169534,
+   "geoms": 332,
+   "textures": 62,
+   "heapMB": 57.506561279296875
+  },
+  "fields": {
+   "n": 33,
+   "med": 116.70000000000437,
+   "p95": 133.40000000000146,
+   "p99": 150,
+   "max": 150,
+   "calls": 107,
+   "tris": 133340,
+   "geoms": 335,
+   "textures": 63,
+   "heapMB": 57.506561279296875
+  },
+  "quarry": {
+   "n": 47,
+   "med": 83.39999999999418,
+   "p95": 100.09999999999854,
+   "p99": 116.69999999999709,
+   "max": 116.69999999999709,
+   "calls": 29,
+   "tris": 105763,
+   "geoms": 339,
+   "textures": 64,
+   "heapMB": 57.506561279296875
+  },
+  "site": {
+   "n": 26,
+   "med": 166.59999999999854,
+   "p95": 183.40000000000146,
+   "p99": 200,
+   "max": 200,
+   "calls": 114,
+   "tris": 220650,
+   "geoms": 339,
+   "textures": 64,
+   "heapMB": 57.506561279296875
+  }
+ },
+ "late": {
+  "grow": {
+   "ms": 3303.9000000000233,
+   "H": 1551,
+   "built": 8,
+   "ag": 39
+  },
+  "plaza": {
+   "n": 20,
+   "med": 216.60000000000582,
+   "p95": 216.70000000001164,
+   "p99": 216.70000000001164,
+   "max": 216.70000000001164,
+   "calls": 115,
+   "tris": 332036,
+   "geoms": 509,
+   "textures": 69,
+   "heapMB": 57.506561279296875
+  },
+  "site": {
+   "n": 16,
+   "med": 266.59999999999127,
+   "p95": 283.40000000000873,
+   "p99": 283.40000000000873,
+   "max": 283.40000000000873,
+   "calls": 371,
+   "tris": 760554,
+   "geoms": 516,
+   "textures": 76,
+   "heapMB": 57.506561279296875
+  },
+  "hill": {
+   "n": 17,
+   "med": 250,
+   "p95": 266.6999999999971,
+   "p99": 266.6999999999971,
+   "max": 266.6999999999971,
+   "calls": 150,
+   "tris": 538586,
+   "geoms": 516,
+   "textures": 76,
+   "heapMB": 57.506561279296875
+  }
+ },
+ "summary": {
+  "total": 32,
+  "pass": 30,
+  "fail": 2,
+  "skip": 0,
+  "failed": [
+   "PF-spawn",
+   "PF-crown"
+  ]
+ },
+ "rows": [
+  {
+   "id": "PF-spawn",
+   "pri": "P0",
+   "name": "spawn: draw calls under 400",
+   "pass": false,
+   "detail": "calls 405, tris 0.33M, median 350 ms, p99 433 ms, geoms 279, tex 57"
+  },
+  {
+   "id": "PF-spawn-tri",
+   "pri": "P1",
+   "name": "spawn: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.33M"
+  },
+  {
+   "id": "PF-plaza",
+   "pri": "P0",
+   "name": "plaza: draw calls under 400",
+   "pass": true,
+   "detail": "calls 89, tris 0.20M, median 183 ms, p99 267 ms, geoms 280, tex 58"
+  },
+  {
+   "id": "PF-plaza-tri",
+   "pri": "P1",
+   "name": "plaza: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.20M"
+  },
+  {
+   "id": "PF-plaza-reg",
+   "pri": "P1",
+   "name": "plaza: median frame time within 25% of baseline",
+   "pass": true,
+   "detail": "x1.00"
+  },
+  {
+   "id": "PF-home",
+   "pri": "P0",
+   "name": "home: draw calls under 400",
+   "pass": true,
+   "detail": "calls 356, tris 0.29M, median 433 ms, p99 517 ms, geoms 296, tex 59"
+  },
+  {
+   "id": "PF-home-tri",
+   "pri": "P1",
+   "name": "home: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.29M"
+  },
+  {
+   "id": "PF-home-reg",
+   "pri": "P1",
+   "name": "home: median frame time within 25% of baseline",
+   "pass": true,
+   "detail": "x1.04"
+  },
+  {
+   "id": "PF-hill",
+   "pri": "P0",
+   "name": "hill: draw calls under 400",
+   "pass": true,
+   "detail": "calls 93, tris 0.21M, median 183 ms, p99 200 ms, geoms 296, tex 59"
+  },
+  {
+   "id": "PF-hill-tri",
+   "pri": "P1",
+   "name": "hill: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.21M"
+  },
+  {
+   "id": "PF-hill-reg",
+   "pri": "P1",
+   "name": "hill: median frame time within 25% of baseline",
+   "pass": true,
+   "detail": "x1.10"
+  },
+  {
+   "id": "PF-crown",
+   "pri": "P0",
+   "name": "crown: draw calls under 400",
+   "pass": false,
+   "detail": "calls 505, tris 0.29M, median 117 ms, p99 150 ms, geoms 327, tex 60"
+  },
+  {
+   "id": "PF-crown-tri",
+   "pri": "P1",
+   "name": "crown: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.29M"
+  },
+  {
+   "id": "PF-crown-reg",
+   "pri": "P1",
+   "name": "crown: median frame time within 25% of baseline",
+   "pass": true,
+   "detail": "x1.00"
+  },
+  {
+   "id": "PF-yard",
+   "pri": "P0",
+   "name": "yard: draw calls under 400",
+   "pass": true,
+   "detail": "calls 58, tris 0.17M, median 167 ms, p99 217 ms, geoms 332, tex 62"
+  },
+  {
+   "id": "PF-yard-tri",
+   "pri": "P1",
+   "name": "yard: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.17M"
+  },
+  {
+   "id": "PF-yard-reg",
+   "pri": "P1",
+   "name": "yard: median frame time within 25% of baseline",
+   "pass": true,
+   "detail": "x1.00"
+  },
+  {
+   "id": "PF-fields",
+   "pri": "P0",
+   "name": "fields: draw calls under 400",
+   "pass": true,
+   "detail": "calls 107, tris 0.13M, median 117 ms, p99 150 ms, geoms 335, tex 63"
+  },
+  {
+   "id": "PF-fields-tri",
+   "pri": "P1",
+   "name": "fields: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.13M"
+  },
+  {
+   "id": "PF-fields-reg",
+   "pri": "P1",
+   "name": "fields: median frame time within 25% of baseline",
+   "pass": true,
+   "detail": "x0.88"
+  },
+  {
+   "id": "PF-quarry",
+   "pri": "P0",
+   "name": "quarry: draw calls under 400",
+   "pass": true,
+   "detail": "calls 29, tris 0.11M, median 83 ms, p99 117 ms, geoms 339, tex 64"
+  },
+  {
+   "id": "PF-quarry-tri",
+   "pri": "P1",
+   "name": "quarry: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.11M"
+  },
+  {
+   "id": "PF-quarry-reg",
+   "pri": "P1",
+   "name": "quarry: median frame time within 25% of baseline",
+   "pass": true,
+   "detail": "x1.00"
+  },
+  {
+   "id": "PF-site",
+   "pri": "P0",
+   "name": "site: draw calls under 400",
+   "pass": true,
+   "detail": "calls 114, tris 0.22M, median 167 ms, p99 200 ms, geoms 339, tex 64"
+  },
+  {
+   "id": "PF-site-tri",
+   "pri": "P1",
+   "name": "site: triangles under 2.5M",
+   "pass": true,
+   "detail": "0.22M"
+  },
+  {
+   "id": "PF-site-reg",
+   "pri": "P1",
+   "name": "site: median frame time within 25% of baseline",
+   "pass": true,
+   "detail": "x1.00"
+  },
+  {
+   "id": "PF-mem",
+   "pri": "P1",
+   "name": "Geometries, textures and JS heap inside budget",
+   "pass": true,
+   "detail": "geoms 280, tex 58, heap 58 MB"
+  },
+  {
+   "id": "PF-late-plaza",
+   "pri": "P0",
+   "name": "after 40 days, plaza: draw calls under 400",
+   "pass": true,
+   "detail": "calls 115, tris 0.33M, geoms 509 (was 280), heap 58 MB (was 58)"
+  },
+  {
+   "id": "PF-late-site",
+   "pri": "P0",
+   "name": "after 40 days, site: draw calls under 400",
+   "pass": true,
+   "detail": "calls 371, tris 0.76M, geoms 516 (was 339), heap 58 MB (was 58)"
+  },
+  {
+   "id": "PF-late-hill",
+   "pri": "P0",
+   "name": "after 40 days, hill: draw calls under 400",
+   "pass": true,
+   "detail": "calls 150, tris 0.54M, geoms 516 (was 296), heap 58 MB (was 58)"
+  },
+  {
+   "id": "PF-leak",
+   "pri": "P1",
+   "name": "geometry count grows by under 600 over 40 days (dispose check)",
+   "pass": true,
+   "detail": "+229"
+  },
+  {
+   "id": "PF-err",
+   "pri": "P0",
+   "name": "No page errors during perf run",
+   "pass": true,
+   "detail": "console.error: Failed to load resource: net::ERR_FAILED"
+  }
+ ]
+}

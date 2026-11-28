@@ -1,0 +1,48 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Omen",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "flow": {
+   "type": "string",
+   "enum": [
+    "still",
+    "steady",
+    "swift",
+    "torrent"
+   ]
+  },
+  "pattern": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 16
+  },
+  "title": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "verse": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "meaning": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  }
+ },
+ "required": [
+  "id",
+  "flow",
+  "title",
+  "verse",
+  "meaning"
+ ],
+ "additionalProperties": true
+}

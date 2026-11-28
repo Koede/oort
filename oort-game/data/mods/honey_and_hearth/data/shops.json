@@ -1,0 +1,19 @@
+{
+ "records": [
+  {
+   "id": "honey_and_hearth:bee_stall",
+   "name": "x.honey_and_hearth.shop_bee_stall.name",
+   "trade": "Beekeeper",
+   "keeper": "honey_and_hearth:ione_beeswax",
+   "where": "x.honey_and_hearth.shop_bee_stall.where",
+   "closes": "x.honey_and_hearth.shop_bee_stall.closes",
+   "stock": [
+    {
+     "item": "honey_and_hearth:honey",
+     "price_mult": 1.0,
+     "line": "x.honey_and_hearth.shop_bee_stall.honey_line"
+    }
+   ]
+  }
+ ]
+}

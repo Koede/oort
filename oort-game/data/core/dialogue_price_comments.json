@@ -1,0 +1,34 @@
+[
+ {
+  "kind": "cheap",
+  "texts": [
+   "dlg.shops.price_cheap.01",
+   "dlg.shops.price_cheap.02",
+   "dlg.shops.price_cheap.03"
+  ]
+ },
+ {
+  "kind": "dear",
+  "texts": [
+   "dlg.shops.price_dear.01",
+   "dlg.shops.price_dear.02",
+   "dlg.shops.price_dear.03"
+  ]
+ },
+ {
+  "kind": "shortage",
+  "texts": [
+   "dlg.shops.price_shortage.01",
+   "dlg.shops.price_shortage.02",
+   "dlg.shops.price_shortage.03"
+  ]
+ },
+ {
+  "kind": "glut",
+  "texts": [
+   "dlg.shops.price_glut.01",
+   "dlg.shops.price_glut.02",
+   "dlg.shops.price_glut.03"
+  ]
+ }
+]

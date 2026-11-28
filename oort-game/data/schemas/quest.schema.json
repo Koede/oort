@@ -1,0 +1,98 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Quest",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "title": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "giver": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "pitch": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "completion": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "steps": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+      "description": "string key into strings/<lang>.json"
+     }
+    },
+    "required": [
+     "text"
+    ]
+   }
+  },
+  "reward": {
+   "type": "object",
+   "properties": {
+    "drips": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "text": {
+     "type": "string",
+     "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+     "description": "string key into strings/<lang>.json"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "item": {
+        "type": "string",
+        "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+       },
+       "count": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "required": [
+       "item",
+       "count"
+      ]
+     }
+    },
+    "standing": {
+     "type": "object",
+     "properties": {
+      "with": {
+       "type": "string"
+      },
+      "amount": {
+       "type": "integer"
+      }
+     }
+    }
+   }
+  }
+ },
+ "required": [
+  "id",
+  "title",
+  "steps"
+ ],
+ "additionalProperties": true
+}

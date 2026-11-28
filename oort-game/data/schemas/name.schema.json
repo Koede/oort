@@ -1,0 +1,40 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Name pool",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "pool": {
+   "type": "string"
+  },
+  "policy": {
+   "type": "string",
+   "enum": [
+    "keep",
+    "translate",
+    "transcreate"
+   ]
+  },
+  "first": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "last": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "id",
+  "pool",
+  "policy"
+ ],
+ "additionalProperties": true
+}

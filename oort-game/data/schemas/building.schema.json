@@ -1,0 +1,135 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Building",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^([a-z0-9_]+:)?[A-Za-z0-9_\\-]+$"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "group": {
+   "type": "string"
+  },
+  "tier": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 5
+  },
+  "pieces": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 0
+  },
+  "footprint_m": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "cost_dr": {
+   "type": "object",
+   "properties": {
+    "total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "materials": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "wages": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "total"
+   ]
+  },
+  "crew": {
+   "type": "object",
+   "properties": {
+    "builders": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "days": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "builders",
+    "days"
+   ]
+  },
+  "jobs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "role": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "wage_dr": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "profit_dr": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "station": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     }
+    },
+    "required": [
+     "role",
+     "count"
+    ]
+   }
+  },
+  "effect": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z0-9_\\-]+)+$",
+   "description": "string key into strings/<lang>.json"
+  },
+  "unlock_pop": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "effort": {
+   "type": "string",
+   "enum": [
+    "S",
+    "M",
+    "L"
+   ]
+  }
+ },
+ "required": [
+  "id",
+  "name"
+ ],
+ "additionalProperties": true
+}

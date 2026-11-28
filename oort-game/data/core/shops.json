@@ -1,0 +1,671 @@
+[
+ {
+  "id": "SHP-01",
+  "name": "bld.shp_01.label",
+  "trade": "Bakery",
+  "keeper": "BAKE_DUNSTAN",
+  "keeper_name": "Dunstan Flour",
+  "where": "place.shops.shp_01.where",
+  "closes": "dlg.shops.shp_01.closes",
+  "greet": [
+   "dlg.shops.shp_01.greet.01",
+   "dlg.shops.shp_01.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_01.bye.01",
+   "dlg.shops.shp_01.bye.02"
+  ],
+  "warn": "dlg.shops.shp_01.warn",
+  "closed_line": "dlg.shops.shp_01.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_01.haggle.success",
+   "fail": "dlg.shops.shp_01.haggle.fail",
+   "rude": "dlg.shops.shp_01.haggle.rude",
+   "generous": "dlg.shops.shp_01.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "bread",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_01.stock.bread"
+   },
+   {
+    "item": "flour",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_01.stock.flour"
+   },
+   {
+    "item": "wheat",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_01.stock.wheat"
+   },
+   {
+    "item": "oat_cake",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_01.stock.oat_cake"
+   },
+   {
+    "item": "hard_biscuit",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_01.stock.hard_biscuit"
+   },
+   {
+    "item": "sweet_bun",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_01.stock.sweet_bun"
+   },
+   {
+    "item": "grain_sack",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_01.stock.grain_sack"
+   },
+   {
+    "item": "bread_knife",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_01.stock.bread_knife"
+   }
+  ]
+ },
+ {
+  "id": "SHP-02",
+  "name": "bld.shp_02.label",
+  "trade": "Chandler",
+  "keeper": "merch_moira_candlewick",
+  "keeper_name": "Moira Candlewick",
+  "where": "place.shops.shp_02.where",
+  "closes": "dlg.shops.shp_02.closes",
+  "greet": [
+   "dlg.shops.shp_02.greet.01",
+   "dlg.shops.shp_02.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_02.bye.01",
+   "dlg.shops.shp_02.bye.02"
+  ],
+  "warn": "dlg.shops.shp_02.warn",
+  "closed_line": "dlg.shops.shp_02.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_02.haggle.success",
+   "fail": "dlg.shops.shp_02.haggle.fail",
+   "rude": "dlg.shops.shp_02.haggle.rude",
+   "generous": "dlg.shops.shp_02.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "tallow_candle",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_02.stock.tallow_candle"
+   },
+   {
+    "item": "lamp_oil",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_02.stock.lamp_oil"
+   },
+   {
+    "item": "wick",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_02.stock.wick"
+   },
+   {
+    "item": "wax_taper",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_02.stock.wax_taper"
+   },
+   {
+    "item": "beeswax_block",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_02.stock.beeswax_block"
+   },
+   {
+    "item": "snuffer",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_02.stock.snuffer"
+   },
+   {
+    "item": "candle_box",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_02.stock.candle_box"
+   },
+   {
+    "item": "hand_lantern",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_02.stock.hand_lantern"
+   }
+  ]
+ },
+ {
+  "id": "SHP-03",
+  "name": "bld.shp_03.label",
+  "trade": "Dyer",
+  "keeper": "merch_fenwick_dye",
+  "keeper_name": "Fenwick Dye",
+  "where": "place.shops.shp_03.where",
+  "closes": "dlg.shops.shp_03.closes",
+  "greet": [
+   "dlg.shops.shp_03.greet.01",
+   "dlg.shops.shp_03.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_03.bye.01",
+   "dlg.shops.shp_03.bye.02"
+  ],
+  "warn": "dlg.shops.shp_03.warn",
+  "closed_line": "dlg.shops.shp_03.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_03.haggle.success",
+   "fail": "dlg.shops.shp_03.haggle.fail",
+   "rude": "dlg.shops.shp_03.haggle.rude",
+   "generous": "dlg.shops.shp_03.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "blue_dye",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_03.stock.blue_dye"
+   },
+   {
+    "item": "teal_cloth",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_03.stock.teal_cloth"
+   },
+   {
+    "item": "ochre_dye",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_03.stock.ochre_dye"
+   },
+   {
+    "item": "madder_red",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_03.stock.madder_red"
+   },
+   {
+    "item": "cream_wool",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_03.stock.cream_wool"
+   },
+   {
+    "item": "indigo_cloth",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_03.stock.indigo_cloth"
+   },
+   {
+    "item": "dyers_apron",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_03.stock.dyers_apron"
+   },
+   {
+    "item": "scroll_ink",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_03.stock.scroll_ink"
+   }
+  ]
+ },
+ {
+  "id": "SHP-04",
+  "name": "bld.shp_04.label",
+  "trade": "Tailor",
+  "keeper": "merch_sabela_quickthread",
+  "keeper_name": "Sabela Quickthread",
+  "where": "place.shops.shp_04.where",
+  "closes": "dlg.shops.shp_04.closes",
+  "greet": [
+   "dlg.shops.shp_04.greet.01",
+   "dlg.shops.shp_04.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_04.bye.01",
+   "dlg.shops.shp_04.bye.02"
+  ],
+  "warn": "dlg.shops.shp_04.warn",
+  "closed_line": "dlg.shops.shp_04.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_04.haggle.success",
+   "fail": "dlg.shops.shp_04.haggle.fail",
+   "rude": "dlg.shops.shp_04.haggle.rude",
+   "generous": "dlg.shops.shp_04.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "silver_thread",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_04.stock.silver_thread"
+   },
+   {
+    "item": "work_tunic",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_04.stock.work_tunic"
+   },
+   {
+    "item": "leather_apron",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_04.stock.leather_apron"
+   },
+   {
+    "item": "satchel",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_04.stock.satchel"
+   },
+   {
+    "item": "hard_cap",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_04.stock.hard_cap"
+   },
+   {
+    "item": "cloak",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_04.stock.cloak"
+   },
+   {
+    "item": "embroidery_sampler",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_04.stock.embroidery_sampler"
+   },
+   {
+    "item": "water_glyph_ribbon",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_04.stock.water_glyph_ribbon"
+   }
+  ]
+ },
+ {
+  "id": "SHP-05",
+  "name": "bld.shp_05.label",
+  "trade": "Cobbler and ropemaker",
+  "keeper": "merch_garrow_cobbler",
+  "keeper_name": "Garrow Cobbler",
+  "where": "place.shops.shp_05.where",
+  "closes": "dlg.shops.shp_05.closes",
+  "greet": [
+   "dlg.shops.shp_05.greet.01",
+   "dlg.shops.shp_05.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_05.bye.01",
+   "dlg.shops.shp_05.bye.02"
+  ],
+  "warn": "dlg.shops.shp_05.warn",
+  "closed_line": "dlg.shops.shp_05.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_05.haggle.success",
+   "fail": "dlg.shops.shp_05.haggle.fail",
+   "rude": "dlg.shops.shp_05.haggle.rude",
+   "generous": "dlg.shops.shp_05.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "rope",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_05.stock.rope"
+   },
+   {
+    "item": "hod",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_05.stock.hod"
+   },
+   {
+    "item": "trowel",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_05.stock.trowel"
+   },
+   {
+    "item": "boots",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_05.stock.boots"
+   },
+   {
+    "item": "leather_harness",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_05.stock.leather_harness"
+   },
+   {
+    "item": "wooden_clog",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_05.stock.wooden_clog"
+   },
+   {
+    "item": "pulley_block",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_05.stock.pulley_block"
+   },
+   {
+    "item": "knot_book",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_05.stock.knot_book"
+   }
+  ]
+ },
+ {
+  "id": "SHP-06",
+  "name": "bld.shp_06.label",
+  "trade": "Brass-smith",
+  "keeper": "merch_jasper_brightbrass",
+  "keeper_name": "Jasper Brightbrass",
+  "where": "place.shops.shp_06.where",
+  "closes": "dlg.shops.shp_06.closes",
+  "greet": [
+   "dlg.shops.shp_06.greet.01",
+   "dlg.shops.shp_06.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_06.bye.01",
+   "dlg.shops.shp_06.bye.02"
+  ],
+  "warn": "dlg.shops.shp_06.warn",
+  "closed_line": "dlg.shops.shp_06.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_06.haggle.success",
+   "fail": "dlg.shops.shp_06.haggle.fail",
+   "rude": "dlg.shops.shp_06.haggle.rude",
+   "generous": "dlg.shops.shp_06.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "divining_coin",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_06.stock.divining_coin"
+   },
+   {
+    "item": "brass_notch_plate",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_06.stock.brass_notch_plate"
+   },
+   {
+    "item": "lamp_hook",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_06.stock.lamp_hook"
+   },
+   {
+    "item": "bell_clapper",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_06.stock.bell_clapper"
+   },
+   {
+    "item": "chisel",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_06.stock.chisel"
+   },
+   {
+    "item": "brass_ring",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_06.stock.brass_ring"
+   },
+   {
+    "item": "pocket_gauge",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_06.stock.pocket_gauge"
+   },
+   {
+    "item": "toll_stamp",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_06.stock.toll_stamp"
+   }
+  ]
+ },
+ {
+  "id": "SHP-07",
+  "name": "bld.shp_07.label",
+  "trade": "Glassblower",
+  "keeper": "merch_nym_glassblower",
+  "keeper_name": "Nym Glassblower",
+  "where": "place.shops.shp_07.where",
+  "closes": "dlg.shops.shp_07.closes",
+  "greet": [
+   "dlg.shops.shp_07.greet.01",
+   "dlg.shops.shp_07.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_07.bye.01",
+   "dlg.shops.shp_07.bye.02"
+  ],
+  "warn": "dlg.shops.shp_07.warn",
+  "closed_line": "dlg.shops.shp_07.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_07.haggle.success",
+   "fail": "dlg.shops.shp_07.haggle.fail",
+   "rude": "dlg.shops.shp_07.haggle.rude",
+   "generous": "dlg.shops.shp_07.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "river_glass",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_07.stock.river_glass"
+   },
+   {
+    "item": "glass_bead",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_07.stock.glass_bead"
+   },
+   {
+    "item": "flask",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_07.stock.flask"
+   },
+   {
+    "item": "glass_lens",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_07.stock.glass_lens"
+   },
+   {
+    "item": "bottle",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_07.stock.bottle"
+   },
+   {
+    "item": "lantern_glass",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_07.stock.lantern_glass"
+   },
+   {
+    "item": "glass_rod",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_07.stock.glass_rod"
+   },
+   {
+    "item": "pale_glass_bowl",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_07.stock.pale_glass_bowl"
+   }
+  ]
+ },
+ {
+  "id": "SHP-08",
+  "name": "bld.shp_08.label",
+  "trade": "Spicer",
+  "keeper": "merch_odalys_spice_and_salt",
+  "keeper_name": "Odalys Spice-and-Salt",
+  "where": "place.shops.shp_08.where",
+  "closes": "dlg.shops.shp_08.closes",
+  "greet": [
+   "dlg.shops.shp_08.greet.01",
+   "dlg.shops.shp_08.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_08.bye.01",
+   "dlg.shops.shp_08.bye.02"
+  ],
+  "warn": "dlg.shops.shp_08.warn",
+  "closed_line": "dlg.shops.shp_08.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_08.haggle.success",
+   "fail": "dlg.shops.shp_08.haggle.fail",
+   "rude": "dlg.shops.shp_08.haggle.rude",
+   "generous": "dlg.shops.shp_08.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "salt",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_08.stock.salt"
+   },
+   {
+    "item": "dried_herbs",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_08.stock.dried_herbs"
+   },
+   {
+    "item": "saffron",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_08.stock.saffron"
+   },
+   {
+    "item": "pepper",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_08.stock.pepper"
+   },
+   {
+    "item": "honey",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_08.stock.honey"
+   },
+   {
+    "item": "pickled_fish",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_08.stock.pickled_fish"
+   },
+   {
+    "item": "vinegar",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_08.stock.vinegar"
+   },
+   {
+    "item": "lamp_oil",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_08.stock.lamp_oil"
+   }
+  ]
+ },
+ {
+  "id": "SHP-09",
+  "name": "bld.shp_09.label",
+  "trade": "Potter",
+  "keeper": "merch_tobias_pottle",
+  "keeper_name": "Tobias Pottle",
+  "where": "place.shops.shp_09.where",
+  "closes": "dlg.shops.shp_09.closes",
+  "greet": [
+   "dlg.shops.shp_09.greet.01",
+   "dlg.shops.shp_09.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_09.bye.01",
+   "dlg.shops.shp_09.bye.02"
+  ],
+  "warn": "dlg.shops.shp_09.warn",
+  "closed_line": "dlg.shops.shp_09.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_09.haggle.success",
+   "fail": "dlg.shops.shp_09.haggle.fail",
+   "rude": "dlg.shops.shp_09.haggle.rude",
+   "generous": "dlg.shops.shp_09.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "clay_jar",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_09.stock.clay_jar"
+   },
+   {
+    "item": "water_jug",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_09.stock.water_jug"
+   },
+   {
+    "item": "lidded_pot",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_09.stock.lidded_pot"
+   },
+   {
+    "item": "drinking_cup",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_09.stock.drinking_cup"
+   },
+   {
+    "item": "serving_bowl",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_09.stock.serving_bowl"
+   },
+   {
+    "item": "oil_jar",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_09.stock.oil_jar"
+   },
+   {
+    "item": "roof_tile",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_09.stock.roof_tile"
+   },
+   {
+    "item": "cooking_pot",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_09.stock.cooking_pot"
+   }
+  ]
+ },
+ {
+  "id": "SHP-10",
+  "name": "bld.shp_10.label",
+  "trade": "Lanternkeeper",
+  "keeper_name": "Pim Lanternwright",
+  "where": "place.shops.shp_10.where",
+  "closes": "dlg.shops.shp_10.closes",
+  "greet": [
+   "dlg.shops.shp_10.greet.01",
+   "dlg.shops.shp_10.greet.02"
+  ],
+  "bye": [
+   "dlg.shops.shp_10.bye.01",
+   "dlg.shops.shp_10.bye.02"
+  ],
+  "warn": "dlg.shops.shp_10.warn",
+  "closed_line": "dlg.shops.shp_10.closed",
+  "haggle": {
+   "success": "dlg.shops.shp_10.haggle.success",
+   "fail": "dlg.shops.shp_10.haggle.fail",
+   "rude": "dlg.shops.shp_10.haggle.rude",
+   "generous": "dlg.shops.shp_10.haggle.generous"
+  },
+  "stock": [
+   {
+    "item": "hand_lantern",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_10.stock.hand_lantern"
+   },
+   {
+    "item": "lantern_glass",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_10.stock.lantern_glass"
+   },
+   {
+    "item": "rope",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_10.stock.rope"
+   },
+   {
+    "item": "lamp_oil",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_10.stock.lamp_oil"
+   },
+   {
+    "item": "wick",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_10.stock.wick"
+   },
+   {
+    "item": "paper_lantern",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_10.stock.paper_lantern"
+   },
+   {
+    "item": "cloth_shade",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_10.stock.cloth_shade"
+   },
+   {
+    "item": "lamp_post_cap",
+    "price_mult": 1.0,
+    "line": "dlg.shops.shp_10.stock.lamp_post_cap"
+   }
+  ]
+ }
+]

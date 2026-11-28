@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
+const modSrc=fs.readFileSync('/mnt/project-files/oort-game/modules/gulls.js','utf8');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1000,height:640},deviceScaleFactor:1});
+p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n').slice(1,3).join('|')));
+p.on('console',m=>{if(/rror|arn|gull|GLS/.test(m.text())&&!/\[pack\]/.test(m.text()))console.log('C',m.text().slice(0,300))});
+await p.route('**/three.min.js',r=>r.fulfill({path:'three.min.js',contentType:'text/javascript'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.route('http://oort.test/**',r=>{const f=path.join(process.cwd(),new URL(r.request().url()).pathname);if(fs.existsSync(f))r.fulfill({body:fs.readFileSync(f),contentType:f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.glb')?'model/gltf-binary':f.endsWith('.png')?'image/png':'application/json'});else r.fulfill({status:404,body:''})});
+await p.goto('http://oort.test/kingdom-of-oort.html?new&seed=20261126');await p.waitForTimeout(5000);await p.evaluate(()=>__oort.start());await p.waitForTimeout(6000);
+await p.evaluate(()=>document.querySelectorAll('#say,#hud,#log').forEach(e=>e.style.display='none'));
+await p.addScriptTag({content:modSrc});
+const info=await p.evaluate(()=>{const o=__oort;const tpl=o.PKL.anim.find(a=>a.bird).w;
+  o.PKL.anim.filter(a=>a.bird).forEach(a=>o.scene.remove(a.w));
+  const r=GLS.init({THREE:THREE,scene:o.scene,template:tpl,hAt:o.hAt,low:0,seed:20261126});
+  if(!r)return 'init failed';
+  GLS.setContext({hour:10,month:5,wx:'clear'});
+  const posts=[{id:'post1',x:-1.2,z:23},{id:'post2',x:1.2,z:23},{id:'post3',x:-1.2,z:27},{id:'post4',x:1.2,z:27},{id:'post5',x:-1.2,z:31},{id:'post6',x:1.2,z:31}];
+  GLS.setPerches(()=>posts.concat(o.FI.boats.map(bt=>({id:bt.id,x:bt.x,z:bt.z,h:1.4}))));
+  window.__gl=setInterval(()=>GLS.frame(1/30),33);
+  return {keys:(()=>{const u=GLS.units[0];const gs=guBirdGroups(u.pivot.children[0]);return Object.keys(gs).map(k=>k+":"+gs[k].length+(gs[k][0].visible?"*":""))})(),scale:GLS.unitScale,center:GLS.unitCenter,dur:GLS.dur,boats:o.FI.boats.map(b=>[b.id,b.x,b.z])};});
+console.log(JSON.stringify(info));
+await p.waitForTimeout(parseInt(process.env.WAIT||"15000"));
+const st=await p.evaluate(()=>{const mats=[];GLS.units[0].pivot.traverse(m=>{if(m.isMesh)mats.push([m.name,m.material.name,m.material.color.getHexString(),m.visible,m.parent.visible])});return {mats,modes:GLS.units.map(u=>[u.g.mode,u.g.flapping,u.action.timeScale.toFixed(2)])}});console.log(JSON.stringify(st));
+const cam=process.argv[2]?JSON.parse(process.argv[2]):[["cove",-8,1.7,4,0,-0.15]];
+for(const [n,x,y,z,yaw,pitch] of cam){await p.evaluate(([x,y,z,yaw,pitch])=>{const o=__oort;o.PL.x=x;o.PL.z=z;o.PL.y=y;o.PL.vy=0;o.setYaw(yaw,pitch)},[x,y,z,yaw,pitch]);await p.waitForTimeout(2500);await p.screenshot({path:'gl_'+n+'.png'})}
+await b.close()})();

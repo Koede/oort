@@ -1,0 +1,140 @@
+[
+ {
+  "id": "talk.npc",
+  "trigger": "Within 2.5 m of a townsfolk, facing them",
+  "label": "ixn.prompt.talk_npc.label",
+  "tip": "ixn.prompt.talk_npc.tip"
+ },
+ {
+  "id": "talk.seer",
+  "trigger": "Within 2.5 m of a seer",
+  "label": "ixn.prompt.talk_seer.label",
+  "tip": "ixn.prompt.talk_seer.tip"
+ },
+ {
+  "id": "read.flow",
+  "trigger": "At the Gauge Pillar",
+  "label": "ixn.prompt.read_flow.label",
+  "tip": "ixn.prompt.read_flow.tip"
+ },
+ {
+  "id": "read.pool",
+  "trigger": "At the Still Pool basin",
+  "label": "ixn.prompt.read_pool.label",
+  "tip": "ixn.prompt.read_pool.tip"
+ },
+ {
+  "id": "cave.enter",
+  "trigger": "At a cave mouth, warden not blocking",
+  "label": "ixn.prompt.cave_enter.label",
+  "tip": "ixn.prompt.cave_enter.tip"
+ },
+ {
+  "id": "cave.blocked",
+  "trigger": "At a cave mouth, warden blocking",
+  "label": "ixn.prompt.cave_blocked.label",
+  "tip": "ixn.prompt.cave_blocked.tip"
+ },
+ {
+  "id": "ladder.climb",
+  "trigger": "At the foot of a ladder",
+  "label": "ixn.prompt.ladder_climb.label",
+  "tip": "ixn.prompt.ladder_climb.tip"
+ },
+ {
+  "id": "ladder.descend",
+  "trigger": "At the top of a ladder",
+  "label": "ixn.prompt.ladder_descend.label",
+  "tip": "ixn.prompt.ladder_descend.tip"
+ },
+ {
+  "id": "builder.watch",
+  "trigger": "Within 4 m of a builder on a site",
+  "label": "ixn.prompt.builder_watch.label",
+  "tip": "ixn.prompt.builder_watch.tip"
+ },
+ {
+  "id": "builder.help",
+  "trigger": "Within 2 m of a site with a short hod",
+  "label": "ixn.prompt.builder_help.label",
+  "tip": "ixn.prompt.builder_help.tip"
+ },
+ {
+  "id": "site.inspect",
+  "trigger": "At a building under construction",
+  "label": "ixn.prompt.site_inspect.label",
+  "tip": "ixn.prompt.site_inspect.tip"
+ },
+ {
+  "id": "house.enter",
+  "trigger": "At the player's front door",
+  "label": "ixn.prompt.house_enter.label",
+  "tip": "ixn.prompt.house_enter.tip"
+ },
+ {
+  "id": "house.exit",
+  "trigger": "At the inside of the front door",
+  "label": "ixn.prompt.house_exit.label",
+  "tip": "ixn.prompt.house_exit.tip"
+ },
+ {
+  "id": "house.item",
+  "trigger": "At one of the 13 house items",
+  "label": "ixn.prompt.house_item.label",
+  "tip": "ixn.prompt.house_item.tip"
+ },
+ {
+  "id": "pool.bath",
+  "trigger": "At the divining pool (bathroom)",
+  "label": "ixn.prompt.pool_bath.label",
+  "tip": "ixn.prompt.pool_bath.tip"
+ },
+ {
+  "id": "stair.up",
+  "trigger": "At a stair or stone step",
+  "label": "ixn.prompt.stair_up.label",
+  "tip": "ixn.prompt.stair_up.tip"
+ },
+ {
+  "id": "stair.down",
+  "trigger": "At a stair or stone step",
+  "label": "ixn.prompt.stair_down.label",
+  "tip": "ixn.prompt.stair_down.tip"
+ },
+ {
+  "id": "path.follow",
+  "trigger": "On a worn footpath",
+  "label": "ixn.prompt.path_follow.label",
+  "tip": "ixn.prompt.path_follow.tip"
+ },
+ {
+  "id": "item.pickup",
+  "trigger": "Within 1.5 m of a loose item",
+  "label": "ixn.prompt.item_pickup.label",
+  "tip": "ixn.prompt.item_pickup.tip"
+ },
+ {
+  "id": "item.drop",
+  "trigger": "While holding an item",
+  "label": "ixn.prompt.item_drop.label",
+  "tip": "ixn.prompt.item_drop.tip"
+ },
+ {
+  "id": "cart.load",
+  "trigger": "At a cart with an empty bed",
+  "label": "ixn.prompt.cart_load.label",
+  "tip": "ixn.prompt.cart_load.tip"
+ },
+ {
+  "id": "shop.bargain",
+  "trigger": "At a merchant's stall",
+  "label": "ixn.prompt.shop_bargain.label",
+  "tip": "ixn.prompt.shop_bargain.tip"
+ },
+ {
+  "id": "bell.ring",
+  "trigger": "At the Gauge Pillar bell, when unlocked",
+  "label": "ixn.prompt.bell_ring.label",
+  "tip": "ixn.prompt.bell_ring.tip"
+ }
+]

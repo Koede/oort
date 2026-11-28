@@ -1,0 +1,797 @@
+{
+ "graphs": [
+  {
+   "npc": "merch_fenwick_dye",
+   "id": "B4_merch_fenwick_dye_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Madder root came up on the last cart, and half of it is mouldy. The other half is my whole season.",
+     "o": [
+      [
+       "Where does madder come from?",
+       "2a"
+      ],
+      [
+       "Shall I carry some for you?",
+       "2b"
+      ],
+      [
+       "Not my business.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "The flats past the windmill. Farmers keep it in sand, the way they keep their tempers. Ask at the mill gate.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Would you? The sack is by the vat door. Lift by the neck, not the middle, or it all goes blue down your boots.",
+     "set": {
+      "flag": "fenwick_madder_carried"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "Suit yourself. The vats don't care who stains them."
+    },
+    "3": {
+     "s": "Good hands. Now go, before the vat sees you eyeing it."
+    }
+   }
+  },
+  {
+   "npc": "merch_fenwick_dye",
+   "id": "B4_merch_fenwick_dye_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Swift water pushed the Ledge pool up the drain. My blue came out grey this morning, and I'm not talking about the sky.",
+     "o": [
+      [
+       "Is someone fouling the pool?",
+       "2a"
+      ],
+      [
+       "Sounds like bad dye.",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Hollin on the lower row draws his blue from the same pool, and he keeps a shed full of buckets. Think on that.",
+     "o": [
+      [
+       "Did you tell the Wardens?",
+       "3a"
+      ],
+      [
+       "Thanks. I'll keep an eye.",
+       "3b"
+      ]
+     ]
+    },
+    "2b": {
+     "s": "Bad dye, he says. Blue is never bad. Blue is only tired."
+    },
+    "3a": {
+     "s": "Wardens? They sent a boy with a clipboard. Hollin sends me a bucket of mud every week. Keep your hands clean of it.",
+     "set": {
+      "flag": "fenwick_hollin_reported"
+     }
+    },
+    "3b": {
+     "s": "Keep both eyes open, and your boots too. Blue never washes out, and neither do rumours."
+    }
+   },
+   "when": {
+    "flow": [
+     "swift",
+     "torrent"
+    ]
+   }
+  },
+  {
+   "npc": "merch_sabela_quickthread",
+   "id": "B4_merch_sabela_quickthread_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "The silver wire comes up from Brightbrass, drawn thin by Jasper, who charges me for the drawing and then complains about silver.",
+     "o": [
+      [
+       "Does the wire go to the Court?",
+       "2a"
+      ],
+      [
+       "Silver is silver, surely.",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Most of it. The Court pays in gold and its seamstresses pay in opinions. The rest of the wire goes on the Wardens' hems.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Silver is silver until the damp gets in. Wet wire goes black on the seam, and then nobody wants it.",
+     "set": {
+      "flag": "sabela_damp_wire"
+     },
+     "n": "3"
+    },
+    "3": {
+     "s": "The Wardens' cloaks need mending before the next Torrent. Take a spool of grey to the gate and say Sabela sent you.",
+     "o": [
+      [
+       "I'll take it to the gate.",
+       "4a"
+      ],
+      [
+       "Not my errand.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Good. Bring me back their names, so I know who to charge for the fuss.",
+     "set": {
+      "flag": "sabela_wardens_spool"
+     }
+    },
+    "4b": {
+     "s": "Then the Wardens can sew their own. They'd like that less than they like me."
+    }
+   }
+  },
+  {
+   "npc": "merch_sabela_quickthread",
+   "id": "B4_merch_sabela_quickthread_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Silk from the flats came up soaked on the Swift water, and half the bolts smell of the river. Marrick on the lower row sold hers dry.",
+     "o": [
+      [
+       "How did Marrick keep hers dry?",
+       "2a"
+      ],
+      [
+       "Silk smells, that's all.",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Her carter takes the high road past the windmill, with a tarp over the load. Her patterns come that way too. She copies my cuffs and sells them at half the price.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Smell is a fact, friend, and the Court can smell a fact from the bottom stair.",
+     "n": "3"
+    },
+    "3": {
+     "s": "I'd rather you didn't pass that round. Though if someone copied my cuffs, I'd want them to know I noticed.",
+     "o": [
+      [
+       "I'll keep it quiet.",
+       "4a"
+      ],
+      [
+       "Tell Marrick I know.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Thank you. Hems hold better when the gossip keeps still.",
+     "set": {
+      "flag": "sabela_marrick_quiet"
+     }
+    },
+    "4b": {
+     "s": "Don't. She'll hear it the way you said it, and sell it by the yard.",
+     "set": {
+      "flag": "sabela_marrick_warned"
+     }
+    }
+   },
+   "when": {
+    "flow": [
+     "swift"
+    ]
+   }
+  },
+  {
+   "npc": "merch_garrow_cobbler",
+   "id": "B4_merch_garrow_cobbler_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Leather came up from the tanner on the flats, and the hemp for my rope is short. Two carts this month, and both late.",
+     "o": [
+      [
+       "Where does the hemp come from?",
+       "2a"
+      ],
+      [
+       "I'll help with the cart.",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "The ropewalk under the Third Stair, where the damp keeps the hemp soft and the ropemaker sour. Fine rope, bad temper.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Good. The late cart is stuck on the lower path with a broken wheel. Bring the leather up, and I'll owe you a heel.",
+     "set": {
+      "flag": "garrow_cart_helped"
+     },
+     "n": "3"
+    },
+    "3": {
+     "s": "Rope holds, leather holds, and the stairs keep their score. Walk slow."
+    }
+   }
+  },
+  {
+   "npc": "merch_garrow_cobbler",
+   "id": "B4_merch_garrow_cobbler_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "There's a new cobbler up at the Third Stair with a sign that reads Boots for the Cliff. His soles are stitched with string and hope.",
+     "o": [
+      [
+       "Who buys from him?",
+       "2a"
+      ],
+      [
+       "Is he any good?",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Tourists, the young Wardens who want to look fast, and the alderman's nephew, who buys whatever is shiny.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "He can stitch. He cannot stop. A boot that doesn't stop on the third landing is no boot at all.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Shall I tell him a shoe that falls off on the stair makes a poor advertisement? Or shall I let the stair do it?",
+     "o": [
+      [
+       "Tell him, Garrow.",
+       "4a"
+      ],
+      [
+       "Let the stair teach him.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Then I'll chalk it on his door. He'll think the stair wrote it.",
+     "set": {
+      "flag": "garrow_brannoch_warned"
+     }
+    },
+    "4b": {
+     "s": "Patience. The stair is the only honest judge on this cliff."
+    }
+   },
+   "when": {
+    "time": [
+     "dusk"
+    ]
+   }
+  },
+  {
+   "npc": "merch_moira_candlewick",
+   "id": "B4_merch_moira_candlewick_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Beeswax comes down from the Fourth Ledge hives, and this month the boat is stuck at the lower landing. No wax, no readers.",
+     "o": [
+      [
+       "Who keeps the hives?",
+       "2a"
+      ],
+      [
+       "Shall I go and see?",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Honey people. They sell their wax to me and their honey to Odalys, who says she grew it herself.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Bless you. Ask for Dorran at the landing, and say Candlewick sent you before he sees the mud on your boots.",
+     "set": {
+      "flag": "moira_wax_boat"
+     },
+     "n": "3"
+    },
+    "3": {
+     "s": "A candle is a promise of light. Keep the promise and the readers come back."
+    }
+   }
+  },
+  {
+   "npc": "merch_moira_candlewick",
+   "id": "B4_merch_moira_candlewick_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Pim Lanternwright has put his stall in the north corner and cut his lantern price to nothing. On a Torrent day the whole market is his.",
+     "o": [
+      [
+       "Is he cutting in the wrong places?",
+       "2a"
+      ],
+      [
+       "Why don't you cut yours?",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "He buys his glass from Nym and his wick from somewhere cheap. My shelf is lighter every week, and I'd bet my last wick it's my wick.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "A cut lamp burns dim, and a cut candle lies about its length. I'd rather be honest and dear.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Pim counts his lanterns at night. I count my customers. Only one of us is sleeping well.",
+     "o": [
+      [
+       "I'll watch his stall, then.",
+       "4a"
+      ],
+      [
+       "Sounds like his problem.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Watch his wick. If it came off my shelf, bring it back and I'll give you a candle for the trouble.",
+     "set": {
+      "flag": "moira_pim_wick"
+     }
+    },
+    "4b": {
+     "s": "Only until the lamps are dark. Then it's everybody's problem."
+    }
+   },
+   "when": {
+    "flow": [
+     "torrent"
+    ]
+   }
+  },
+  {
+   "npc": "merch_jasper_brightbrass",
+   "id": "B4_merch_jasper_brightbrass_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Copper comes down from the old ridge mine by mule, and the tin is worse. Half of it is wet by the time it reaches my door.",
+     "o": [
+      [
+       "Where does the tin come from?",
+       "2a"
+      ],
+      [
+       "Can I fetch the charcoal?",
+       "2b"
+      ],
+      [
+       "Not my problem.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "The lower terraces, where the river has to be crossed twice. Every crossing costs a day of patience and a bag of tin.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Charcoal from the Fourth Ledge kilns. Bring a full bag, not a half, and say it is for the forge. They'll know what I mean.",
+     "set": {
+      "flag": "jasper_charcoal_fetched"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "Then mind the forge door on your way out. It's hot, and it's rude."
+    },
+    "3": {
+     "s": "Good. One more bag and the forge will forgive the last three."
+    }
+   }
+  },
+  {
+   "npc": "merch_jasper_brightbrass",
+   "id": "B4_merch_jasper_brightbrass_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "On Torrent days my forge shuts early, but the tinker on the lower stair doesn't. He sells tin fittings to anyone who asks nicely.",
+     "o": [
+      [
+       "Tin fittings are cheaper?",
+       "2a"
+      ],
+      [
+       "Why don't you shut up shop too?",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Cheaper and wrong. A tin hinge sings for a week, then it's dust. My hinges outlive the doors they hang on.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "A brass hinge waits for nobody. I'd rather the river wait for me.",
+     "n": "3"
+    },
+    "3": {
+     "s": "If you pass the tinker's cart on the lower stair, tell him his tin is an insult to the bell.",
+     "o": [
+      [
+       "I'll pass that on.",
+       "4a"
+      ],
+      [
+       "Leave him be.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Good. Let him think the bell is talking about him. It is.",
+     "set": {
+      "flag": "jasper_tinker_insulted"
+     }
+    },
+    "4b": {
+     "s": "Suit yourself. Tin lies in the wet, and so does its maker."
+    }
+   },
+   "when": {
+    "flow": [
+     "swift",
+     "torrent"
+    ]
+   }
+  },
+  {
+   "npc": "merch_nym_glassblower",
+   "id": "B4_merch_nym_glassblower_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "The sand for river glass comes off the bar below the cliff. It's only fit to use when the water is Still. Swift water carries the good grains off down the gorge.",
+     "o": [
+      [
+       "Where do you get it now?",
+       "2a"
+      ],
+      [
+       "I can fetch a bucket.",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Old buckets from the bar, sieved twice. The new sand is grey and sulks in the furnace.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "A bucket from the bar, dry, and not from the top layer. The top is what the river gave up.",
+     "set": {
+      "flag": "nym_sand_bucket"
+     },
+     "n": "3"
+    },
+    "3": {
+     "s": "Carry it level. Sand shifts, and so does everyone's mood on the stair.",
+     "o": [
+      [
+       "Anything else I can do?",
+       "4a"
+      ],
+      [
+       "That's the lot.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "A lantern glass for Pim's stall, if you're passing. He pays on the day, which is more than most.",
+     "set": {
+      "flag": "nym_glass_for_pim"
+     }
+    },
+    "4b": {
+     "s": "Then sit a while. The furnace likes company, and I like the quiet."
+    }
+   },
+   "when": {
+    "flow": [
+     "still",
+     "steady"
+    ]
+   }
+  },
+  {
+   "npc": "merch_nym_glassblower",
+   "id": "B4_merch_nym_glassblower_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Odalys is calling her spice jars river glass in the market. They're green bottles from the Lower Plaza, and the bubbles give them away.",
+     "o": [
+      [
+       "Are you sure of that?",
+       "2a"
+      ],
+      [
+       "Why tell me?",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Hold one to the dawn light. River glass keeps its colour. Bottle drinks it.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Because a good story should be told right. Glass is honest about what's in it. Mostly.",
+     "n": "3"
+    },
+    "3": {
+     "s": "I'd rather she sold them as bottles than lied about the river. Shall I write her a note?",
+     "o": [
+      [
+       "Write the note.",
+       "4a"
+      ],
+      [
+       "Let her sell her lies.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Good. Dawn light will do the talking. It always does.",
+     "set": {
+      "flag": "nym_odalys_note"
+     }
+    },
+    "4b": {
+     "s": "The dawn catches everyone who hides behind a pretty colour."
+    }
+   },
+   "when": {
+    "time": [
+     "dawn"
+    ]
+   }
+  },
+  {
+   "npc": "merch_odalys_spice_and_salt",
+   "id": "B4_merch_odalys_spice_and_salt_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Saffron comes over the ridge from the far valleys, and the salt from the flats. This season the ridge road is churned to mud and the cart is late.",
+     "o": [
+      [
+       "Who brings the saffron?",
+       "2a"
+      ],
+      [
+       "Shall I escort the cart?",
+       "2b"
+      ],
+      [
+       "Save your breath for selling.",
+       "2c"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "A caravan of two mules and a man who weighs his own sweat. He charges by the pinch and by the hour.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "A warden at the ridge gate would help, but wardens don't walk for coin. Walk with the cart and I'll say your name at the Court.",
+     "set": {
+      "flag": "odalys_saffron_escort"
+     },
+     "n": "3"
+    },
+    "2c": {
+     "s": "Breath is free. Saffron is not. Enjoy your silence."
+    },
+    "3": {
+     "s": "The cart wants a traveller and a spare pair of hands. Go, before the sun thinks better of it."
+    }
+   }
+  },
+  {
+   "npc": "merch_odalys_spice_and_salt",
+   "id": "B4_merch_odalys_spice_and_salt_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Moira's lamp oil is half nut and half the river, if you ask the men who carry it. She sells it at the price of the pure.",
+     "o": [
+      [
+       "Is that true?",
+       "2a"
+      ],
+      [
+       "Oil is oil.",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Ask the jars. Her oil goes cloudy in the cold, and mine stays clear. Judge for yourself, and judge before the Court does.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "It is, and so is salt. One of them keeps the bread honest.",
+     "n": "3"
+    },
+    "3": {
+     "s": "I'll not say it to Moira's face. She'd sell me a candle with an apology thrown in.",
+     "o": [
+      [
+       "Pass it on, then.",
+       "4a"
+      ],
+      [
+       "Keep it to yourself.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Only to someone who asks twice. Nobody asks twice in this market.",
+     "set": {
+      "flag": "odalys_moira_oil_rumour"
+     }
+    },
+    "4b": {
+     "s": "Wise. Gossip is cheaper than oil, and it burns just as fast."
+    }
+   },
+   "when": {
+    "time": [
+     "day"
+    ]
+   }
+  },
+  {
+   "npc": "merch_tobias_pottle",
+   "id": "B4_merch_tobias_pottle_1",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "The clay pit is flooding. Three days and the good mud is gone, and the kiln will eat the poor stuff and crack.",
+     "o": [
+      [
+       "What do you need?",
+       "2a"
+      ],
+      [
+       "How did the pit flood?",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Firing sand from the Ledge, dry and sieved. My bowls need it under the glaze, or they sweat in the kiln.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "The river came over the old bank. That bank is older than the windmill, and it has opinions.",
+     "n": "3"
+    },
+    "3": {
+     "s": "I can't carry sand and clay both. Bring a sack of firing sand, and I'll remember it in the glaze.",
+     "o": [
+      [
+       "I'll fetch the sand.",
+       "4a"
+      ],
+      [
+       "Not this week.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Good. Bring it to the pit gate and tell the carter the honest potter sent you. He'll grumble, and then he'll unload.",
+     "set": {
+      "flag": "tobias_sand_owed"
+     }
+    },
+    "4b": {
+     "s": "Then the good mud stays in the pit, and the bowls stay ugly."
+    }
+   },
+   "when": {
+    "flow": [
+     "torrent"
+    ]
+   }
+  },
+  {
+   "npc": "merch_tobias_pottle",
+   "id": "B4_merch_tobias_pottle_2",
+   "start": "1",
+   "nodes": {
+    "1": {
+     "s": "Fenwick's blue runs down past my pit, and now my white clay has a blue vein in it. I make bowls, not bruises.",
+     "o": [
+      [
+       "Is it really that bad?",
+       "2a"
+      ],
+      [
+       "Dye washes out, surely.",
+       "2b"
+      ]
+     ]
+    },
+    "2a": {
+     "s": "Hold a bowl to the light. There's a line the colour of his boots. Eight vats, and a drain that runs to the wrong place.",
+     "n": "3"
+    },
+    "2b": {
+     "s": "Blue doesn't wash out, friend. Fenwick says so himself, loudly, at the top of the steps.",
+     "n": "3"
+    },
+    "3": {
+     "s": "I won't shout at him. But a word from a man with a loud voice might get the drain moved.",
+     "o": [
+      [
+       "I'll tell him.",
+       "4a"
+      ],
+      [
+       "Let the clay take it.",
+       "4b"
+      ]
+     ]
+    },
+    "4a": {
+     "s": "Then tell him gently. He'll shout back, but he'll move the drain.",
+     "set": {
+      "flag": "tobias_fenwick_runoff"
+     }
+    },
+    "4b": {
+     "s": "Clay forgives most things. It has forgiven me thirty years of temper."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+const {chromium}=require('playwright'),fs=require('fs');
+const src=fs.readFileSync('/mnt/project-files/oort-game/modules/interiors.js','utf8');
+const I=require('/mnt/project-files/oort-game/modules/interiors.js');
+const rooms=[];for(const k of I.kinds)for(const s of[1,2,3,7])for(const p of[0,1])rooms.push({kind:k,x0:-17.3,x1:-10.7,z0:-11.5,z1:-4.5,y:0,seed:s,priv:!!p,door:{side:'E',c:-8,w:1.4}});
+const run=`(rooms)=>rooms.map(r=>JSON.stringify(INTERIORS.furnish(r,{private:r.priv})))`;
+(async()=>{const b=await chromium.launch(),pg=await b.newPage();
+await pg.addScriptTag({content:src.replace('if(typeof module','if(false&&typeof module')});
+const br=await pg.evaluate(eval(run).toString().length?new Function('return '+run)():0,rooms);
+const nd=rooms.map(r=>JSON.stringify(I.furnish(r,{private:r.priv})));
+let diff=0;nd.forEach((x,i)=>{if(x!==br[i])diff++});console.log(rooms.length,'rooms, differ:',diff);await b.close()})();

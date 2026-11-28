@@ -1,0 +1,296 @@
+[
+ {
+  "id": "q01",
+  "title": "quest.hooks.q01.title",
+  "giver": "wk_tilda",
+  "giver_name": "Tilda Sawpit",
+  "pitch": "quest.hooks.q01.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q01.step.01"
+   },
+   {
+    "text": "quest.hooks.q01.step.02"
+   },
+   {
+    "text": "quest.hooks.q01.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q01.completion",
+  "reward": {
+   "drips": 20,
+   "text": "quest.hooks.q01.reward",
+   "standing": {
+    "with": "sawpit",
+    "amount": 1
+   }
+  }
+ },
+ {
+  "id": "q02",
+  "title": "quest.hooks.q02.title",
+  "giver": "BAKE_DUNSTAN",
+  "giver_name": "Dunstan Flour",
+  "pitch": "quest.hooks.q02.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q02.step.01"
+   },
+   {
+    "text": "quest.hooks.q02.step.02"
+   },
+   {
+    "text": "quest.hooks.q02.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q02.completion",
+  "reward": {
+   "drips": 15,
+   "text": "quest.hooks.q02.reward",
+   "items": [
+    {
+     "item": "bread",
+     "count": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "q03",
+  "title": "quest.hooks.q03.title",
+  "giver": "ilvene_marrowmere",
+  "giver_name": "Ilvene Marrowmere",
+  "pitch": "quest.hooks.q03.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q03.step.01"
+   },
+   {
+    "text": "quest.hooks.q03.step.02"
+   },
+   {
+    "text": "quest.hooks.q03.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q03.completion",
+  "reward": {
+   "drips": 0,
+   "text": "quest.hooks.q03.reward"
+  }
+ },
+ {
+  "id": "q04",
+  "title": "quest.hooks.q04.title",
+  "giver": "taver",
+  "giver_name": "Warden Taver Coldwater",
+  "pitch": "quest.hooks.q04.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q04.step.01"
+   },
+   {
+    "text": "quest.hooks.q04.step.02"
+   },
+   {
+    "text": "quest.hooks.q04.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q04.completion",
+  "reward": {
+   "drips": 30,
+   "text": "quest.hooks.q04.reward"
+  }
+ },
+ {
+  "id": "q05",
+  "title": "quest.hooks.q05.title",
+  "giver": "wk_brannoc",
+  "giver_name": "Brannoc Stonehand",
+  "pitch": "quest.hooks.q05.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q05.step.01"
+   },
+   {
+    "text": "quest.hooks.q05.step.02"
+   },
+   {
+    "text": "quest.hooks.q05.step.03"
+   },
+   {
+    "text": "quest.hooks.q05.step.04"
+   }
+  ],
+  "completion": "quest.hooks.q05.completion",
+  "reward": {
+   "drips": 25,
+   "text": "quest.hooks.q05.reward"
+  }
+ },
+ {
+  "id": "q06",
+  "title": "quest.hooks.q06.title",
+  "giver": "nerienne_frostmere",
+  "giver_name": "Lady Nerienne Frostmere",
+  "pitch": "quest.hooks.q06.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q06.step.01"
+   },
+   {
+    "text": "quest.hooks.q06.step.02"
+   },
+   {
+    "text": "quest.hooks.q06.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q06.completion",
+  "reward": {
+   "drips": 0,
+   "text": "quest.hooks.q06.reward"
+  }
+ },
+ {
+  "id": "q07",
+  "title": "quest.hooks.q07.title",
+  "giver_name": "Seer Caldris",
+  "pitch": "quest.hooks.q07.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q07.step.01"
+   },
+   {
+    "text": "quest.hooks.q07.step.02"
+   },
+   {
+    "text": "quest.hooks.q07.step.03"
+   },
+   {
+    "text": "quest.hooks.q07.step.04"
+   }
+  ],
+  "completion": "quest.hooks.q07.completion",
+  "reward": {
+   "drips": 20,
+   "text": "quest.hooks.q07.reward"
+  }
+ },
+ {
+  "id": "q08",
+  "title": "quest.hooks.q08.title",
+  "giver": "wk_hob",
+  "giver_name": "Hob Quarryman",
+  "pitch": "quest.hooks.q08.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q08.step.01"
+   },
+   {
+    "text": "quest.hooks.q08.step.02"
+   },
+   {
+    "text": "quest.hooks.q08.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q08.completion",
+  "reward": {
+   "drips": 0,
+   "text": "quest.hooks.q08.reward"
+  }
+ },
+ {
+  "id": "q09",
+  "title": "quest.hooks.q09.title",
+  "giver": "merch_moira_candlewick",
+  "giver_name": "Moira Candlewick",
+  "pitch": "quest.hooks.q09.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q09.step.01"
+   },
+   {
+    "text": "quest.hooks.q09.step.02"
+   },
+   {
+    "text": "quest.hooks.q09.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q09.completion",
+  "reward": {
+   "drips": 15,
+   "text": "quest.hooks.q09.reward"
+  }
+ },
+ {
+  "id": "q10",
+  "title": "quest.hooks.q10.title",
+  "giver": "wk_jory",
+  "giver_name": "Jory Cartwheel",
+  "pitch": "quest.hooks.q10.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q10.step.01"
+   },
+   {
+    "text": "quest.hooks.q10.step.02"
+   },
+   {
+    "text": "quest.hooks.q10.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q10.completion",
+  "reward": {
+   "drips": 20,
+   "text": "quest.hooks.q10.reward"
+  }
+ },
+ {
+  "id": "q11",
+  "title": "quest.hooks.q11.title",
+  "giver": "merch_odalys_spice_and_salt",
+  "giver_name": "Odalys Spice-and-Salt",
+  "pitch": "quest.hooks.q11.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q11.step.01"
+   },
+   {
+    "text": "quest.hooks.q11.step.02"
+   },
+   {
+    "text": "quest.hooks.q11.step.03"
+   }
+  ],
+  "completion": "quest.hooks.q11.completion",
+  "reward": {
+   "drips": 25,
+   "text": "quest.hooks.q11.reward"
+  }
+ },
+ {
+  "id": "q12",
+  "title": "quest.hooks.q12.title",
+  "giver": "STW",
+  "giver_name": "Steward Halvard Oake",
+  "pitch": "quest.hooks.q12.pitch",
+  "steps": [
+   {
+    "text": "quest.hooks.q12.step.01"
+   },
+   {
+    "text": "quest.hooks.q12.step.02"
+   },
+   {
+    "text": "quest.hooks.q12.step.03"
+   },
+   {
+    "text": "quest.hooks.q12.step.04"
+   }
+  ],
+  "completion": "quest.hooks.q12.completion",
+  "reward": {
+   "drips": 40,
+   "text": "quest.hooks.q12.reward"
+  }
+ }
+]

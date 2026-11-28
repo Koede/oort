@@ -1,0 +1,1490 @@
+[
+ {
+  "id": "bark_001",
+  "page": "ambient-barks",
+  "when": "amb:time:dawn",
+  "text": "bark.ambient_barks.001"
+ },
+ {
+  "id": "bark_002",
+  "page": "ambient-barks",
+  "when": "amb:time:dawn",
+  "text": "bark.ambient_barks.002"
+ },
+ {
+  "id": "bark_003",
+  "page": "ambient-barks",
+  "when": "amb:time:dawn",
+  "text": "bark.ambient_barks.003"
+ },
+ {
+  "id": "bark_004",
+  "page": "ambient-barks",
+  "when": "amb:time:dawn",
+  "text": "bark.ambient_barks.004"
+ },
+ {
+  "id": "bark_005",
+  "page": "ambient-barks",
+  "when": "amb:time:day",
+  "text": "bark.ambient_barks.005"
+ },
+ {
+  "id": "bark_006",
+  "page": "ambient-barks",
+  "when": "amb:time:day",
+  "text": "bark.ambient_barks.006"
+ },
+ {
+  "id": "bark_007",
+  "page": "ambient-barks",
+  "when": "amb:time:day",
+  "text": "bark.ambient_barks.007"
+ },
+ {
+  "id": "bark_008",
+  "page": "ambient-barks",
+  "when": "amb:time:day",
+  "text": "bark.ambient_barks.008"
+ },
+ {
+  "id": "bark_009",
+  "page": "ambient-barks",
+  "when": "amb:time:dusk",
+  "text": "bark.ambient_barks.009"
+ },
+ {
+  "id": "bark_010",
+  "page": "ambient-barks",
+  "when": "amb:time:dusk",
+  "text": "bark.ambient_barks.010"
+ },
+ {
+  "id": "bark_011",
+  "page": "ambient-barks",
+  "when": "amb:time:dusk",
+  "text": "bark.ambient_barks.011"
+ },
+ {
+  "id": "bark_012",
+  "page": "ambient-barks",
+  "when": "amb:time:dusk",
+  "text": "bark.ambient_barks.012"
+ },
+ {
+  "id": "bark_013",
+  "page": "ambient-barks",
+  "when": "amb:time:night",
+  "text": "bark.ambient_barks.013"
+ },
+ {
+  "id": "bark_014",
+  "page": "ambient-barks",
+  "when": "amb:time:night",
+  "text": "bark.ambient_barks.014"
+ },
+ {
+  "id": "bark_015",
+  "page": "ambient-barks",
+  "when": "amb:time:night",
+  "text": "bark.ambient_barks.015"
+ },
+ {
+  "id": "bark_016",
+  "page": "ambient-barks",
+  "when": "amb:time:night",
+  "text": "bark.ambient_barks.016"
+ },
+ {
+  "id": "bark_017",
+  "page": "ambient-barks",
+  "when": "amb:weather:rain",
+  "text": "bark.ambient_barks.017"
+ },
+ {
+  "id": "bark_018",
+  "page": "ambient-barks",
+  "when": "amb:weather:rain",
+  "text": "bark.ambient_barks.018"
+ },
+ {
+  "id": "bark_019",
+  "page": "ambient-barks",
+  "when": "amb:weather:rain",
+  "text": "bark.ambient_barks.019"
+ },
+ {
+  "id": "bark_020",
+  "page": "ambient-barks",
+  "when": "amb:weather:rain",
+  "text": "bark.ambient_barks.020"
+ },
+ {
+  "id": "bark_021",
+  "page": "ambient-barks",
+  "when": "amb:weather:fog",
+  "text": "bark.ambient_barks.021"
+ },
+ {
+  "id": "bark_022",
+  "page": "ambient-barks",
+  "when": "amb:weather:fog",
+  "text": "bark.ambient_barks.022"
+ },
+ {
+  "id": "bark_023",
+  "page": "ambient-barks",
+  "when": "amb:weather:fog",
+  "text": "bark.ambient_barks.023"
+ },
+ {
+  "id": "bark_024",
+  "page": "ambient-barks",
+  "when": "amb:player",
+  "text": "bark.ambient_barks.024"
+ },
+ {
+  "id": "bark_025",
+  "page": "ambient-barks",
+  "when": "amb:player",
+  "text": "bark.ambient_barks.025"
+ },
+ {
+  "id": "bark_026",
+  "page": "ambient-barks",
+  "when": "amb:player",
+  "text": "bark.ambient_barks.026"
+ },
+ {
+  "id": "bark_027",
+  "page": "ambient-barks",
+  "when": "amb:player",
+  "text": "bark.ambient_barks.027"
+ },
+ {
+  "id": "bark_028",
+  "page": "ambient-barks",
+  "when": "amb:site",
+  "text": "bark.ambient_barks.028"
+ },
+ {
+  "id": "bark_029",
+  "page": "ambient-barks",
+  "when": "amb:site",
+  "text": "bark.ambient_barks.029"
+ },
+ {
+  "id": "bark_030",
+  "page": "ambient-barks",
+  "when": "amb:site",
+  "text": "bark.ambient_barks.030"
+ },
+ {
+  "id": "bark_031",
+  "page": "ambient-barks",
+  "when": "amb:site",
+  "text": "bark.ambient_barks.031"
+ },
+ {
+  "id": "bark_032",
+  "page": "ambient-barks",
+  "when": "amb:house_complete",
+  "text": "bark.ambient_barks.032"
+ },
+ {
+  "id": "bark_033",
+  "page": "ambient-barks",
+  "when": "amb:house_complete",
+  "text": "bark.ambient_barks.033"
+ },
+ {
+  "id": "bark_034",
+  "page": "ambient-barks",
+  "when": "amb:house_complete",
+  "text": "bark.ambient_barks.034"
+ },
+ {
+  "id": "bark_035",
+  "page": "ambient-barks",
+  "when": "amb:house_complete",
+  "text": "bark.ambient_barks.035"
+ },
+ {
+  "id": "bark_036",
+  "page": "ambient-barks",
+  "when": "amb:flow:still",
+  "text": "bark.ambient_barks.036"
+ },
+ {
+  "id": "bark_037",
+  "page": "ambient-barks",
+  "when": "amb:flow:still",
+  "text": "bark.ambient_barks.037"
+ },
+ {
+  "id": "bark_038",
+  "page": "ambient-barks",
+  "when": "amb:flow:still",
+  "text": "bark.ambient_barks.038"
+ },
+ {
+  "id": "bark_039",
+  "page": "ambient-barks",
+  "when": "amb:flow:steady",
+  "text": "bark.ambient_barks.039"
+ },
+ {
+  "id": "bark_040",
+  "page": "ambient-barks",
+  "when": "amb:flow:steady",
+  "text": "bark.ambient_barks.040"
+ },
+ {
+  "id": "bark_041",
+  "page": "ambient-barks",
+  "when": "amb:flow:steady",
+  "text": "bark.ambient_barks.041"
+ },
+ {
+  "id": "bark_042",
+  "page": "ambient-barks",
+  "when": "amb:flow:swift",
+  "text": "bark.ambient_barks.042"
+ },
+ {
+  "id": "bark_043",
+  "page": "ambient-barks",
+  "when": "amb:flow:swift",
+  "text": "bark.ambient_barks.043"
+ },
+ {
+  "id": "bark_044",
+  "page": "ambient-barks",
+  "when": "amb:flow:swift",
+  "text": "bark.ambient_barks.044"
+ },
+ {
+  "id": "bark_045",
+  "page": "ambient-barks",
+  "when": "amb:flow:torrent",
+  "text": "bark.ambient_barks.045"
+ },
+ {
+  "id": "bark_046",
+  "page": "ambient-barks",
+  "when": "amb:flow:torrent",
+  "text": "bark.ambient_barks.046"
+ },
+ {
+  "id": "bark_047",
+  "page": "ambient-barks",
+  "when": "amb:flow:torrent",
+  "text": "bark.ambient_barks.047"
+ },
+ {
+  "id": "bark_048",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.048"
+ },
+ {
+  "id": "bark_049",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.049"
+ },
+ {
+  "id": "bark_050",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.050"
+ },
+ {
+  "id": "bark_051",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.051"
+ },
+ {
+  "id": "bark_052",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.052"
+ },
+ {
+  "id": "bark_053",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.053"
+ },
+ {
+  "id": "bark_054",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.054"
+ },
+ {
+  "id": "bark_055",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.055"
+ },
+ {
+  "id": "bark_056",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.056"
+ },
+ {
+  "id": "bark_057",
+  "page": "ambient-barks",
+  "when": "amb:child",
+  "text": "bark.ambient_barks.057"
+ },
+ {
+  "id": "bark_058",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.058"
+ },
+ {
+  "id": "bark_059",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.059"
+ },
+ {
+  "id": "bark_060",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.060"
+ },
+ {
+  "id": "bark_061",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.061"
+ },
+ {
+  "id": "bark_062",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.062"
+ },
+ {
+  "id": "bark_063",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.063"
+ },
+ {
+  "id": "bark_064",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.064"
+ },
+ {
+  "id": "bark_065",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.065"
+ },
+ {
+  "id": "bark_066",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.066"
+ },
+ {
+  "id": "bark_067",
+  "page": "ambient-barks",
+  "when": "amb:elder",
+  "text": "bark.ambient_barks.067"
+ },
+ {
+  "id": "bark_068",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.068"
+ },
+ {
+  "id": "bark_069",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.069"
+ },
+ {
+  "id": "bark_070",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.070"
+ },
+ {
+  "id": "bark_071",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.071"
+ },
+ {
+  "id": "bark_072",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.072"
+ },
+ {
+  "id": "bark_073",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.073"
+ },
+ {
+  "id": "bark_074",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.074"
+ },
+ {
+  "id": "bark_075",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.075"
+ },
+ {
+  "id": "bark_076",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.076"
+ },
+ {
+  "id": "bark_077",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.077"
+ },
+ {
+  "id": "bark_078",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.078"
+ },
+ {
+  "id": "bark_079",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.079"
+ },
+ {
+  "id": "bark_080",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.080"
+ },
+ {
+  "id": "bark_081",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.081"
+ },
+ {
+  "id": "bark_082",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.082"
+ },
+ {
+  "id": "bark_083",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.083"
+ },
+ {
+  "id": "bark_084",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.084"
+ },
+ {
+  "id": "bark_085",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.085"
+ },
+ {
+  "id": "bark_086",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.086"
+ },
+ {
+  "id": "bark_087",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.087"
+ },
+ {
+  "id": "bark_088",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.088"
+ },
+ {
+  "id": "bark_089",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.089"
+ },
+ {
+  "id": "bark_090",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.090"
+ },
+ {
+  "id": "bark_091",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.091"
+ },
+ {
+  "id": "bark_092",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.092"
+ },
+ {
+  "id": "bark_093",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.093"
+ },
+ {
+  "id": "bark_094",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.094"
+ },
+ {
+  "id": "bark_095",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.095"
+ },
+ {
+  "id": "bark_096",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.096"
+ },
+ {
+  "id": "bark_097",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.097"
+ },
+ {
+  "id": "bark_098",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.098"
+ },
+ {
+  "id": "bark_099",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.099"
+ },
+ {
+  "id": "bark_100",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.100"
+ },
+ {
+  "id": "bark_101",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.101"
+ },
+ {
+  "id": "bark_102",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.102"
+ },
+ {
+  "id": "bark_103",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.103"
+ },
+ {
+  "id": "bark_104",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.104"
+ },
+ {
+  "id": "bark_105",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.105"
+ },
+ {
+  "id": "bark_106",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.106"
+ },
+ {
+  "id": "bark_107",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.107"
+ },
+ {
+  "id": "bark_108",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.108"
+ },
+ {
+  "id": "bark_109",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.109"
+ },
+ {
+  "id": "bark_110",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.110"
+ },
+ {
+  "id": "bark_111",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.111"
+ },
+ {
+  "id": "bark_112",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.112"
+ },
+ {
+  "id": "bark_113",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.113"
+ },
+ {
+  "id": "bark_114",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.114"
+ },
+ {
+  "id": "bark_115",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.115"
+ },
+ {
+  "id": "bark_116",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.116"
+ },
+ {
+  "id": "bark_117",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.117"
+ },
+ {
+  "id": "bark_118",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.118"
+ },
+ {
+  "id": "bark_119",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.119"
+ },
+ {
+  "id": "bark_120",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.120"
+ },
+ {
+  "id": "bark_121",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.121"
+ },
+ {
+  "id": "bark_122",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.122"
+ },
+ {
+  "id": "bark_123",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.123"
+ },
+ {
+  "id": "bark_124",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.124"
+ },
+ {
+  "id": "bark_125",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.125"
+ },
+ {
+  "id": "bark_126",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.126"
+ },
+ {
+  "id": "bark_127",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.127"
+ },
+ {
+  "id": "bark_128",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.128"
+ },
+ {
+  "id": "bark_129",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.129"
+ },
+ {
+  "id": "bark_130",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.130"
+ },
+ {
+  "id": "bark_131",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.131"
+ },
+ {
+  "id": "bark_132",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.132"
+ },
+ {
+  "id": "bark_133",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.133"
+ },
+ {
+  "id": "bark_134",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.134"
+ },
+ {
+  "id": "bark_135",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.135"
+ },
+ {
+  "id": "bark_136",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.136"
+ },
+ {
+  "id": "bark_137",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.137"
+ },
+ {
+  "id": "bark_138",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.138"
+ },
+ {
+  "id": "bark_139",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.139"
+ },
+ {
+  "id": "bark_140",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.140"
+ },
+ {
+  "id": "bark_141",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.141"
+ },
+ {
+  "id": "bark_142",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.142"
+ },
+ {
+  "id": "bark_143",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.143"
+ },
+ {
+  "id": "bark_144",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.144"
+ },
+ {
+  "id": "bark_145",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.145"
+ },
+ {
+  "id": "bark_146",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.146"
+ },
+ {
+  "id": "bark_147",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.147"
+ },
+ {
+  "id": "bark_148",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.148"
+ },
+ {
+  "id": "bark_149",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.149"
+ },
+ {
+  "id": "bark_150",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.150"
+ },
+ {
+  "id": "bark_151",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.151"
+ },
+ {
+  "id": "bark_152",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.152"
+ },
+ {
+  "id": "bark_153",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.153"
+ },
+ {
+  "id": "bark_154",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.154"
+ },
+ {
+  "id": "bark_155",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.155"
+ },
+ {
+  "id": "bark_156",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.156"
+ },
+ {
+  "id": "bark_157",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.157"
+ },
+ {
+  "id": "bark_158",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.158"
+ },
+ {
+  "id": "bark_159",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.159"
+ },
+ {
+  "id": "bark_160",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.160"
+ },
+ {
+  "id": "bark_161",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.161"
+ },
+ {
+  "id": "bark_162",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.162"
+ },
+ {
+  "id": "bark_163",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.163"
+ },
+ {
+  "id": "bark_164",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.164"
+ },
+ {
+  "id": "bark_165",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.165"
+ },
+ {
+  "id": "bark_166",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.166"
+ },
+ {
+  "id": "bark_167",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.167"
+ },
+ {
+  "id": "bark_168",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.168"
+ },
+ {
+  "id": "bark_169",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.169"
+ },
+ {
+  "id": "bark_170",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.170"
+ },
+ {
+  "id": "bark_171",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.171"
+ },
+ {
+  "id": "bark_172",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.172"
+ },
+ {
+  "id": "bark_173",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.173"
+ },
+ {
+  "id": "bark_174",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.174"
+ },
+ {
+  "id": "bark_175",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.175"
+ },
+ {
+  "id": "bark_176",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.176"
+ },
+ {
+  "id": "bark_177",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.177"
+ },
+ {
+  "id": "bark_178",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.178"
+ },
+ {
+  "id": "bark_179",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.179"
+ },
+ {
+  "id": "bark_180",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.180"
+ },
+ {
+  "id": "bark_181",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.181"
+ },
+ {
+  "id": "bark_182",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.182"
+ },
+ {
+  "id": "bark_183",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.183"
+ },
+ {
+  "id": "bark_184",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.184"
+ },
+ {
+  "id": "bark_185",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.185"
+ },
+ {
+  "id": "bark_186",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.186"
+ },
+ {
+  "id": "bark_187",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.187"
+ },
+ {
+  "id": "bark_188",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.188"
+ },
+ {
+  "id": "bark_189",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.189"
+ },
+ {
+  "id": "bark_190",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.190"
+ },
+ {
+  "id": "bark_191",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.191"
+ },
+ {
+  "id": "bark_192",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.192"
+ },
+ {
+  "id": "bark_193",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.193"
+ },
+ {
+  "id": "bark_194",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.194"
+ },
+ {
+  "id": "bark_195",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.195"
+ },
+ {
+  "id": "bark_196",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.196"
+ },
+ {
+  "id": "bark_197",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.197"
+ },
+ {
+  "id": "bark_198",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.198"
+ },
+ {
+  "id": "bark_199",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.199"
+ },
+ {
+  "id": "bark_200",
+  "page": "construction-chatter",
+  "when": "bark:shortage:stone",
+  "text": "bark.construction_chatter.200"
+ },
+ {
+  "id": "bark_201",
+  "page": "construction-chatter",
+  "when": "bark:shortage:stone",
+  "text": "bark.construction_chatter.201"
+ },
+ {
+  "id": "bark_202",
+  "page": "construction-chatter",
+  "when": "bark:shortage:timber",
+  "text": "bark.construction_chatter.202"
+ },
+ {
+  "id": "bark_203",
+  "page": "construction-chatter",
+  "when": "bark:shortage:timber",
+  "text": "bark.construction_chatter.203"
+ },
+ {
+  "id": "bark_204",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.204"
+ },
+ {
+  "id": "bark_205",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.205"
+ },
+ {
+  "id": "bark_206",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.206"
+ },
+ {
+  "id": "bark_207",
+  "page": "construction-chatter",
+  "when": "bark:mishap",
+  "text": "bark.construction_chatter.207"
+ },
+ {
+  "id": "bark_208",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.208"
+ },
+ {
+  "id": "bark_209",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.209"
+ },
+ {
+  "id": "bark_210",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.210"
+ },
+ {
+  "id": "bark_211",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.211"
+ },
+ {
+  "id": "bark_212",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.212"
+ },
+ {
+  "id": "bark_213",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.213"
+ },
+ {
+  "id": "bark_214",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.214"
+ },
+ {
+  "id": "bark_215",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.215"
+ },
+ {
+  "id": "bark_216",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.216"
+ },
+ {
+  "id": "bark_217",
+  "page": "construction-chatter",
+  "when": "bark:house_complete",
+  "text": "bark.construction_chatter.217"
+ },
+ {
+  "id": "bark_218",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.218"
+ },
+ {
+  "id": "bark_219",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.219"
+ },
+ {
+  "id": "bark_220",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.220"
+ },
+ {
+  "id": "bark_221",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.221"
+ },
+ {
+  "id": "bark_222",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.222"
+ },
+ {
+  "id": "bark_223",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.223"
+ },
+ {
+  "id": "bark_224",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.224"
+ },
+ {
+  "id": "bark_225",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.225"
+ },
+ {
+  "id": "bark_226",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.226"
+ },
+ {
+  "id": "bark_227",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.227"
+ },
+ {
+  "id": "bark_228",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.228"
+ },
+ {
+  "id": "bark_229",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.229"
+ },
+ {
+  "id": "bark_230",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.230"
+ },
+ {
+  "id": "bark_231",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.231"
+ },
+ {
+  "id": "bark_232",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.232"
+ },
+ {
+  "id": "bark_233",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.233"
+ },
+ {
+  "id": "bark_234",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.234"
+ },
+ {
+  "id": "bark_235",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.235"
+ },
+ {
+  "id": "bark_236",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.236"
+ },
+ {
+  "id": "bark_237",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.237"
+ },
+ {
+  "id": "bark_238",
+  "page": "construction-chatter",
+  "when": "bark:work",
+  "text": "bark.construction_chatter.238"
+ },
+ {
+  "id": "bark_239",
+  "page": "workers",
+  "when": "bark:hod",
+  "text": "bark.workers.239"
+ },
+ {
+  "id": "bark_240",
+  "page": "workers",
+  "when": "bark:ladder",
+  "text": "bark.workers.240"
+ },
+ {
+  "id": "bark_241",
+  "page": "workers",
+  "when": "bark:brick",
+  "text": "bark.workers.241"
+ },
+ {
+  "id": "bark_242",
+  "page": "workers",
+  "when": "bark:shortage:stone",
+  "text": "bark.workers.242"
+ },
+ {
+  "id": "bark_243",
+  "page": "workers",
+  "when": "bark:shortage:timber",
+  "text": "bark.workers.243"
+ },
+ {
+  "id": "bark_244",
+  "page": "workers",
+  "when": "bark:hungry",
+  "text": "bark.workers.244"
+ },
+ {
+  "id": "bark_245",
+  "page": "workers",
+  "when": "bark:house",
+  "text": "bark.workers.245"
+ },
+ {
+  "id": "bark_246",
+  "page": "workers",
+  "when": "bark:brick",
+  "text": "bark.workers.246"
+ },
+ {
+  "id": "bark_247",
+  "page": "workers",
+  "when": "bark:ladder",
+  "text": "bark.workers.247"
+ },
+ {
+  "id": "bark_248",
+  "page": "workers",
+  "when": "bark:hod",
+  "text": "bark.workers.248"
+ }
+]

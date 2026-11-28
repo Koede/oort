@@ -1,0 +1,37 @@
+# ADOPT: Divination part 2 (`modules/divine2.js`)
+
+27 Nov 2026. Implements Design "Seers, Omens and River Flow" v1.0 build ranks 7 to 10: Tower desk and fees, price and event hooks, Ripple Tome, seer ranks with the FEE_BASE reputation, and Named Omens. It extends the `DIV` object from `divine.js` in place (wrapping `dawn`, `finish`, `tell`, `cardOf`, `price`, `workMul`, `save`, `load`, `reset`), so `divine.js` and its UI need no edits. Headless tests: `node modules/test-divine2.js` (75 checks, all pass); `node modules/test-divine.js` still passes. No edits to `src/` or `build.py`. Every number is a tuning guess. No rule looks at a day number.
+
+One two-token change was made to `divine.js`: its return list now also exports `likelyWeather` and `WX_BASE` (the Tome's T5 weather word uses them; divine2 degrades to no weather if they are missing).
+
+## Wiring (core thread)
+1. **build.py**: inline `modules/divine2.js` immediately AFTER `modules/divine.js`, same insertion point (before the seeding marker). It declares `const DIV2` (an alias of the same `DIV`). It needs no new `OORT.on` or save section: it rides on the existing `DIV.dawn`, `DIV.save` (adds a `d2` block), `DIV.load` and `DIV.reset`, which divine.js already registers (order 47). Old saves load clean.
+2. **Money**: uses the existing `DIV.ENV.pay` (mint) for desk fees and `DIV.ENV.sink` for offerings. Desk fees are a mint valve; the lowland client pays the desk 15 percent more and that goes to `DIV.seersChest()` (a counter only, no coin moves).
+3. **Desk and Tome positions**: set `DIV.DESK_POS = {x,z,y,r}` at the Tower desk and `DIV.TOME_POS` at the home study table. Until set, the two acts sit at 1e9 and never show. Or ignore the acts and call `DIV.openDesk()` and `DIV.openTome()` from your own interaction. `DIV.desk.view()` and `DIV.rank()` return plain data for HUD_PRICEBOARD, TOWER_DESK and the rank line.
+4. **Sim hooks** (all optional and small):
+   - `DIV.price('bread'|'oil')` now includes the Torrent history (below). `DIV.priceBoard()` gives `{bread:{mul,arrow},oil:{...},line}` for the shop boards.
+   - `DIV.marketTithe()` is 0.9 on a Slow Day, else 1. `DIV.levy()` returns `{perHead:1, minStation:3}` during a Torrent levy, else null. `DIV.events()` lists active event ids for today.
+   - `DIV.workMul()` now also knows the public bell (below).
+   - Events are emitted through `OORT.emit`: `desk.posted`, `desk.sold`, `rank.up`, `event.fired`, `omen.named` (`DIV.ENV.emit` overrides for tests).
+5. **Quests**: call `DIV.addFavour(n)` for seer quests. It is the only way favour is minted besides readings and tellings.
+6. **Named Omens**: a script raises one by calling `DIV.named.arm(key)` BEFORE the player reads that day, or by emitting the engine events `tutorial.firstReading`, `festival.start` with `{id:'F13'}` (Gauge Tolling) or `seer.ritual`; divine2 subscribes to those. Keys: `tutorial.firstReading` (once per save), `festival.F13`, `seer.ritual`. Anything else does nothing. The Seers' Book record carries `named`.
+7. **Optional**: `DIV.ENV.vividBy(day)` and `DIV.ENV.npcCaves(from,to)` let NPC seers count toward the Seers' Fair and the weekly reputation. Both default to the player alone.
+
+## What each piece does
+- **Seer rank** (soft, no currency). Favour points = full readings + 2 per telling + quest favour. 3 points is Known (Reader), 15 is Trusted (Gauge-keeper), and Trusted plus 20 Vivid readings is a Roll-seer, with a name on the Seers' Roll. Hearer has the public bell and the pool. Quick read stays at 10 full readings (D3).
+- **Tower desk** (Reader and up): up to 3 requests a day, each for a different visited cave (the Murmur counts as visited), seeded per day. Minimum clarity is Faint 15 percent, Clear 60, Vivid 25. The fee is posted and paid exactly: `round(6 x clarity x flow factor x (1 plus Gauge-keeper 10 percent) x (1 plus reputation) x windfall)`. A reading fills one request, only for its own cave, only today, and only if it meets the minimum. Unsold requests lapse at dawn at no cost.
+- **Public bell** (Gauge-keeper): a free telling of a Clear or better town reading, once a day. It does not use the day's telling and the Court fee stays available. Crews work at x0.8125 in a Torrent (halfway between untold and told to the Workers), and a scaffold accident is still possible. Moves Wardens and Workers favour counters.
+- **Roll-seer**: `DIV.sharedReading(ci)` gives one free pip once a day, as a seer reads beside you.
+- **Prices**: after a Torrent, flood bread x1.08 a day for 3 days (cap x1.32), bounty bread x0.94 (floor x0.85), lamp oil x1.2 for 3 days from the Torrent day. A merchant told after Still still gives x0.95 bread.
+- **Events**: Slow Day every third Still day in a row (tithe x0.9). Reading windfall on the second Swift or Torrent day in a row (desk fees x1.25 the next day). Torrent levy from the second Torrent day in a row. Seers' Fair after 5 days in a row with a Vivid reading by anyone (cosmetic, lamps and a brass cue are the core thread's to hook on `event.fired`).
+- **Reputation**: every 7 game days, if the player read Clear or better at least 5 distinct caves (scaled to the number of caves: the game has 2, so both), desk fees rise 2 percent, cap 10; under 3 (scaled: none, with 2 caves) they fall 2 percent, floor 0. The week is a rolling window from the first dawn, not a calendar week.
+- **Ripple Tome** (ST33, T3 to T5, 70/80/90 percent): `DIV.tome.bind(cave, tier)` at the Bindery, `DIV.tome.hint()` once a day at home. Always within one step, a faded neighbour step beside it, T5 adds a likely weather word, labelled "give or take a step". It cannot be told (D4) and it keeps score against the real river (`DIV.tome.stats()`). A hint is stable for the day (seeded), so reloading does not reroll it.
+- **Named Omens**: the 16 Content Bible omens, each mapped to its nearest pattern omen. Arming one replaces that cave's omen id and signal pattern for the day with the mapped omen's, so the card, the signals, the capped variance and the weather weight all agree; only the words on the card change. Torrent picks only omens that agree with the flood coin, and no named omen repeats back to back. Never played on a normal day (tested over 2,000 days).
+
+## Tests run (test-divine2.js)
+Same seed same desk; requests at most 3, distinct, visited only, exact fee formula; exact payout once; no double sale, wrong cave, stale day, or low clarity; 60-day soak with every reading Vivid in both caves plus the Court tell averages 40 dr a day, best day 62 dr, under the cap; ranks and the 20-Vivid gate; bell once a day without using the telling; price tables and caps; events identical at day offsets 40 and 7000 (no calendar triggers); reputation up, cap, down, floor; Tome 69.6, 79.9, 90.2 percent exact and always within one step; Named Omens never on a normal day and Torrent agreement over 4,000 armed days; save, load, reset and old-save loading; divine.js Torrent coin and forecast checks unchanged. Panels smoke-tested in Chromium with no console errors. Not tested inside the live game build (the core thread owns that).
+
+## Still open
+- Sinks beyond the offering (rope hire 2 dr for deep caves, lamp oil 1 dr a night for the reading lamp) are not built; they need the caves' deep rooms.
+- Named Omens for scripted days need the festival and tutorial scripts to raise them (step 6). Festival F13 is keyed by id, not by date.
+- Home divining pool verse (HOUSE_13) and the Seers' Roll display on a wall are still follow-ups.
