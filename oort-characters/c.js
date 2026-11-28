@@ -1,0 +1,8 @@
+// character close-ups: node c.js <sel>:<dist>:<angle>:<pitch>:<h> ...   sel = guide|queen|worker|scholar|...
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:700,height:900}});
+p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()=='error'&&!/ERR_FAILED/.test(m.text()))console.log('C',m.text().slice(0,400))});
+await p.route('**/three.min.js',r=>r.fulfill({path:'three.min.js',contentType:'text/javascript'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());await p.goto('file://'+process.cwd()+'/kingdom-of-oort.html');await p.waitForTimeout(4000);await p.evaluate(()=>__oort.start());await p.waitForTimeout(1200);
+await p.addStyleTag({content:'body>*:not(canvas){display:none!important}'});let n=0;
+for(const s of process.argv.slice(2)){const[sel,d,ang,pit,h,idx]=s.split(':');await p.evaluate(([sel,d,ang,pit,h,idx])=>{const o=__oort,L=o.agents.filter(a=>a.cls===sel),a=L[(+idx||0)%L.length];a.path=[];a.mv=0;window.__f=a;const r=a.g.rotation.y+(+ang||0),D=+d||2.2;o.PL.x=a.x+Math.sin(r)*D;o.PL.z=a.z+Math.cos(r)*D;o.PL.y=a.y+(+h||0);o.PL.vy=0;o.setYaw(r,+pit||0)},[sel,d,ang,pit,h,idx]);await p.waitForTimeout(5000);
+ await p.evaluate(([d,ang,pit,h])=>{const o=__oort,a=window.__f,r=a.g.rotation.y+(+ang||0),D=+d||2.2;o.PL.x=a.x+Math.sin(r)*D;o.PL.z=a.z+Math.cos(r)*D;o.PL.y=a.y+(+h||0);o.setYaw(r,+pit||0)},[d,ang,pit,h]);await p.waitForTimeout(500);await p.screenshot({path:'c'+(n++)+'.png'})}
+await b.close()})()
