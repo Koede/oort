@@ -102,9 +102,17 @@ if(typeof OORT!=='undefined'&&typeof FS!=='undefined'&&typeof lots!=='undefined'
  // routines: 'Z' (the plaza point that festival, market and social rows resolve to) follows the site for the day
  if(window.__RT&&__RT.state&&__RT.state.ctx&&__RT.state.ctx.where){const w=__RT.state.ctx.where;Object.defineProperty(w,'Z',{configurable:true,enumerable:true,get(){const c=centre();return c?[c.x,c.z]:Z0},set(v){}})}
  // the bunting ring and lamps: the festival's own decor draws at the plaza or the quay; elsewhere this draws the same ring at the site
- const _dec=FS.E.decor;let MY_G=null;
- FS.E.decor=(on,kit,id,at)=>{try{if(MY_G){scene.remove(MY_G);MY_G.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});MY_G=null}}catch(e){}
-  const s=on?cur():null;if(!on||!s||!s.moved||s.kind==='quay'){_dec&&_dec(on,kit,id,at);if(!on)FST.endDay();return}
+ // small props per site kind, original box geometry: a stage where a speaker or court stands, long tables for shared meals, little canopied stalls for fairs
+ const PROPS={castle:'stage',tower:'stage',hillside:'stage',archive:'stage',meadow:'tables',mill:'tables',quay:'tables',pool:'tables',wall:'tables',cave:'stalls',gorge:'stalls',post:'stalls',sawpit:'stalls',plaza:'stalls'};
+ function props(s,id,col){const g=new THREE.Group(),kind=PROPS[s.kind]||'tables',ang=Math.atan2(-14-s.z,0-s.x),M=(c,w,h,d,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(s.x+x,hAt(s.x+x,s.z+z)+y,s.z+z);m.rotation.y=ry||0;g.add(m);return m};
+  const wood=0x8a6a44,cloth=col.getHex(),cream=0xf2ead8;
+  if(kind==='stage'){M(wood,7,.5,4,0,.25,0);M(wood,7,2.6,.3,0,1.8,-1.9);M(cloth,6.4,.5,.1,0,2.7,-1.7);M(wood,.3,.9,.3,-3.2,.95,2.2);M(wood,.3,.9,.3,3.2,.95,2.2);M(cloth,1.6,.9,.1,0,.8,2.05)}
+  else if(kind==='tables'){for(let i=0;i<4;i++){const x=(i-1.5)*3.4;M(wood,2.8,.12,.9,x,.85,3);M(cream,2.9,.04,1,x,.93,3);M(wood,2.8,.45,.35,x,.45,4.1);M(wood,2.8,.45,.35,x,.45,1.9)}}
+  else{for(let i=0;i<4;i++){const x=(i-1.5)*4.2,z=-3+(i%2)*1.2;M(wood,.18,2.2,.18,x-1,1.1,z);M(wood,.18,2.2,.18,x+1,1.1,z);M(wood,2.4,.9,1,x,.5,z-.3);const r=M(i%2?cloth:cream,2.8,.16,1.8,x,2.3,z);r.rotation.x=.18}}
+  g.rotation.y=0;return g}
+ const _dec=FS.E.decor;let MY_G=null,MY_P=null;
+ FS.E.decor=(on,kit,id,at)=>{try{if(MY_G){scene.remove(MY_G);MY_G.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});MY_G=null}if(MY_P){scene.remove(MY_P);MY_P.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});MY_P=null}}catch(e){}
+  const s=on?cur():null;if(!on||!s||!s.moved||s.kind==='quay'){_dec&&_dec(on,kit,id,at);if(!on)FST.endDay();else if(s&&s.moved){try{MY_P=props({x:s.x,z:s.z-2,kind:s.kind},id,new THREE.Color(0x4a9ab8));scene.add(MY_P)}catch(e){}}return}
   _dec&&_dec(false,kit,id,at);
   try{const P={x:s.x,z:s.z},R=Math.max(6,s.r*.9),N=Math.max(6,Math.round(R*.6)),H=3.4,KC={F03:0xffc060,F05:0xdfe8f2,F10:0xd0503c,F11:0xffb84c,F16:0x7a68a8,F01:0x4a78c8,F04:0xe8d29a},col=new THREE.Color(KC[id]||0xffc060),col2=new THREE.Color(0xf2ead8),g=new THREE.Group(),pos=[],cl=[],post=[],top=[];
    for(let i=0;i<N;i++){const a=i/N*Math.PI*2,x=P.x+Math.cos(a)*R,z=P.z+Math.sin(a)*R;top.push([x,hAt(x,z)+H,z]);post.push([x,hAt(x,z),z,x,hAt(x,z)+H,z])}
@@ -114,7 +122,7 @@ if(typeof OORT!=='undefined'&&typeof FS!=='undefined'&&typeof lots!=='undefined'
    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));
    g.add(new THREE.Mesh(bg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})));
    const lp=[];for(const t of top)lp.push(t[0],t[1]+.25,t[2]);const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));g.add(new THREE.Points(lg,new THREE.PointsMaterial({color:0xffd890,size:.6,fog:false})));
-   scene.add(g);MY_G=g}catch(e){}};
+   scene.add(g);MY_G=g;MY_P=props(s,id,col);scene.add(MY_P)}catch(e){}};
  // wear: while a festival is open every footstep on the ground counts half, and a cell gains at most WEAR_CAP from the day (a path shows at tread 6)
  if(typeof walk==='function'&&typeof CJ==='function'&&typeof tread!=='undefined'){const _walk=walk;
   walk=function(x,z,amt){const U=OORT.festival;if(!U||!U.open||z>-1.5)return _walk(x,z,amt);const a=FST.wearGate(FST.S.wear,CJ(z)*GW+CI(x),amt);if(a>0)_walk(x,z,a)}}
