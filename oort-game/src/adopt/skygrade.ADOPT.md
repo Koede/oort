@@ -9,7 +9,7 @@ Adopt file: `oort-game/src/adopt/skygrade.py`. build.py runs it after `look-grou
 - **Sun**: key colour from the table (warm at the golden hours), a glow and a small disc painted in the sky shader, and a warm bounce into the hemisphere ground colour.
 - **Golden-hour light**: sun and hemisphere intensity get a lift of up to +0.6 and +0.3 around 06:30 and 18:12. Before this the town was nearly black under a bright gold sky.
 - **Stars** fade in once `night` passes 0.55, so none show at 18:12 (the paintings have none) and all show by 19:30.
-- **Seasons** (`SKGM`, read from `SZ.u.seasonT`, so no day-number trigger): winter is pale, cool and desaturated; spring is clear and slightly cool; summer is the deepest blue with a warm golden hour; autumn adds amber haze at the horizon. Tints fade with night. The change is deliberately subtle (a few points of colour).
+- **Seasons** (`SKGM`, read from `SZ.u.seasonT`, so no day-number trigger): winter is pale, cool and desaturated; spring is clear and slightly cool; summer is the deepest blue with a warm golden hour; autumn adds amber haze at the horizon. Tints fade with night. Strengthened on Forest's 3 Dec card (winter clearly grey and cold, autumn amber, summer deep blue).
 - QA hook: set `window.OORT_SKY={season:0..1}` to force a season (seasonT, 0 is the winter_snow month). Normal play never sets it.
 
 ## Not done
