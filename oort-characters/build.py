@@ -1,0 +1,16 @@
+s=open('base.html').read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1,(a[:50],s.count(a)); s=s.replace(a,b)
+rep('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>','<script type="application/json" id="mdl">'+open('pack.json').read()+'</script>\n<script type="application/json" id="npcatlas">'+open('/mnt/project-files/oort-characters/npc/npc-atlas.json').read()+'</script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>'+open('/mnt/project-files/oort-characters/npc/oort-npc.js',encoding='utf8').read()+'</script>')
+rep('function addAgent(a,x,z,o){',open('chars.js').read()+'function addAgent(a,x,z,o){')
+rep("else a.ra.rotation.z=a.la.rotation.z=0}}","else a.ra.rotation.z=a.la.rotation.z=0}hiPose(a,dt)}")
+rep("a.carry=part(GB,0xe9e1d0,g,0,1.1,.42,.5,.24,.3);a.carry.visible=false}","a.carry=part(GB,0xe9e1d0,g,0,1.1,.42,.5,.24,.3);a.carry.visible=false;a.carry.keep=1}")
+rep("g.add(a.orb);","g.add(a.orb);a.orb.keep=1;")
+rep("a.name=nm();return a}","a.npcSeed=Math.imul((window.npcN=(window.npcN||0)+1),2654435761)>>>0;if(cls==='common'){const r=rnd();if(r<.18){a.kid=1;g.scale.multiplyScalar(.7)}else if(r<.34)a.old=1}a.name=nm();return a}")
+rep('<script type="application/json" id="mdl">','<script type="application/json" id="dlgdata">'+open('dialogue.json',encoding='utf8').read().replace('</','<\\/')+'</script>\n<script type="application/json" id="mdl">')
+rep("function talk(a){let s;if(a===el)return guideE();",open('dlg.js').read()+"function talk0(a){let s;if(a===el)return guideE();")
+rep("if(e.code>='Digit1'&&e.code<='Digit7')tp(+e.code[5]-1);","if(e.code>='Digit1'&&e.code<='Digit7'){if(!dlgKey(+e.code[5]-1))tp(+e.code[5]-1)}")
+rep("if(sayT>0){sayT-=dt;if(sayT<=0)$('say').hidden=true}","dlgTick(dt);if(sayT>0){sayT-=dt;if(sayT<=0)$('say').hidden=true}")
+rep('<script type="application/json" id="dlgdata">','<script>'+open('/mnt/project-files/house/oort-house.js',encoding='utf8').read()+'</script>\n<script type="application/json" id="dlgdata">')
+open('kingdom-of-oort.html','w').write(s);print(len(s)//1024,'K')
