@@ -22,6 +22,13 @@ module.exports = {
   hour: 13,                // default hour of day (13 = early afternoon)
   viewport: { width: 1280, height: 720 },
   spots: [
+    { id: 'green-day4', title: 'The Green on day 4, from the south spoke', days: 4, hour: 14, at: { x: 0, z: -40 }, look: [0, 1.5, -66], wait: 1500 },
+    { id: 'green-side', title: 'The Green, from the east, benches and planters', days: 4, hour: 15, at: { x: 22, z: -58 }, look: [-4, 1, -68], wait: 1500 },
+    { id: 'green-birds', title: 'The Green, pigeons by the basin', days: 4, hour: 12, at: { x: 5, z: -56 }, look: [-3, .4, -66], wait: 1500 },
+    { id: 'green-dusk', title: 'The Green at dusk, lamps lit', days: 4, hour: 19.6, at: { x: 0, z: -42 }, look: [0, 1.5, -66], wait: 1500 },
+    { id: 'selvari-near', title: 'Selvari near (4 m)', days: 1, hour: 11, at: { x: 11.5, z: -3.6 }, look: [10, 1.3, -7], wait: 1200 },
+    { id: 'selvari-far', title: 'Selvari far (about 55 m)', days: 1, hour: 11, at: { x: 52, z: -10 }, look: [10, 1.3, -7], wait: 1200 },
+    // Hanging Streets batch 1 (balconies): finish two now if the town has none yet, then look from the Floor and from a deck
     { id: 'house-start', title: 'Your house at the start', days: 1, tp: 0, look: [11.5, -20] },
     { id: 'plaza', title: 'The plaza', tp: 1, look: [29, -18] },
     { id: 'cliff-terrace', title: 'A cliff terrace above the town', at: { x: -6, z: -70 }, look: [-6, -40] },
