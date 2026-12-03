@@ -282,3 +282,24 @@ rep("OORT.on('tick','footsink',FStick,{order:46});", "OORT.on('tick','footsink',
 rep("for(let k=0;k<=n;k++){const s=S[b.a+k],t=k/n;T.push({x:s.x,z:s.z,nx:s.nx,nz:s.nz,y:deck(t)})}",
     "for(let k=0;k<=n;k++){const s=S[b.a+k],t=k/n;T.push({x:s.x,z:s.z,nx:s.nx,nz:s.nz,y:deck(t)})}"
     "if(typeof WPbridge==='function'&&n>=1)for(const[e0,e1,sfx]of[[T[0],T[1],'a'],[T[n],T[n-1],'b']])WPbridge({id:'hl:'+rid+':'+b.a+':'+sfx,x:e0.x,z:e0.z,y:e0.y,dx:e0.x-e1.x,dz:e0.z-e1.z,w:hw,kind:'hl'});")
+
+# ---- round 3 (Forest, 3 Dec): walkers prefer existing paths, more strongly the higher the tier ----
+# Each townsperson route gets a path tolerance tau in [0,1]: 60% fixed per person (npcSeed), 40% per trip (destination cell
+# and day), from a hash, so no new random stream and no wobble while walking. Cost of a path cell of tier t is
+# GND[0]*(1-S[t]*(1-V[t]*tau)): dirt (tier 1) varies widely (some people cut across the grass), gravel less, cobbles hardly
+# at all (everyone keeps to the road). Other astar callers (seeding, builders, quest arrows) keep the old GND table.
+_WP_PREF = r"""
+var WPtau=-1,WPG=new Float32Array(4),WPPREF={S:[0,.55,.55,.62],V:[0,.95,.45,.12],trip:.4,diag:.2};
+function WPhash(n){n=(n^61)^(n>>>16);n=Math.imul(n,9);n^=n>>>4;n=Math.imul(n,0x27d4eb2d);n^=n>>>15;return (n>>>0)/4294967296}
+function WPtauOf(a,tx,tz){const s=(a&&a.npcSeed||7)>>>0,d=(typeof OORT!=='undefined'&&OORT.clock&&OORT.clock.day)|0,c=(CJ(tz)*GW+CI(tx))|0;
+ return (1-WPPREF.trip)*WPhash(s*7919+13)+WPPREF.trip*WPhash((s^Math.imul(c+1,2654435761)^Math.imul(d+1,40503))>>>0)}
+function WPgnd(){if(!(WPtau>=0))return GND;const S=WPPREF.S,V=WPPREF.V;WPG[0]=GND[0];for(let t=1;t<4;t++)WPG[t]=GND[0]*(1-S[t]*(1-V[t]*WPtau));return WPG}
+window.__wppref={cfg:WPPREF,tauOf:(a,x,z)=>WPtauOf(a,x,z),gnd:t=>{const o=WPtau;WPtau=t;const g=Array.from(WPgnd());WPtau=o;return g},set tau(t){WPtau=t},get tau(){return WPtau}};
+"""
+rep("function route(a,tx,tz,ty){RB=(((a.npcSeed||7)>>>3)%1000/1000-.5)*.16;", _WP_PREF + "function route(a,tx,tz,ty){RB=(((a.npcSeed||7)>>>3)%1000/1000-.5)*.16;WPtau=WPtauOf(a,tx,tz);")
+rep("RB=0;PATHW.dual(", "RB=0;WPtau=-1;PATHW.dual(")
+rep("const pwk=PATHW.cfg.kappa,pwm=PATHW.mu,pwt=PATHW.cfg.turn;", "const pwk=PATHW.cfg.kappa,pwm=PATHW.mu,pwt=PATHW.cfg.turn,GNDw=typeof WPgnd==='function'?WPgnd():GND;")
+rep("gc=GND[lvA[c]]", "gc=GNDw[lvA[c]]")
+rep("(GND[lvA[n]]+gc)", "(GNDw[lvA[n]]+gc)")
+rep("const dh=Math.abs(hg[n]-hc),L=PQ_L[d],tr=tread[n]/140,", "const dh=Math.abs(hg[n]-hc),L=PQ_L[d],tr=tread[n]/140,dg=d>=4&&WPtau>=0&&(lvA[c]>=2)!==(lvA[n]>=2)?WPPREF.diag*L*(1-.5*WPtau):0,")
+rep("ng=g+(dh>2.3?280+L:L*(GNDw[lvA[n]]+gc)", "ng=g+dg+(dh>2.3?280+L:L*(GNDw[lvA[n]]+gc)")

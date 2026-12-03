@@ -25,5 +25,7 @@ const {boot,begin,Rec}=require('../lib');
   const atDeck=__oort.hAt(x1+.1,z0),back=W.field(x1-4,z0),mid=W.field(x0+6,z0);return{ok:1,gap:Math.abs(atDeck-y-.06),rise:atDeck-g,rg:mid.rg,dis:mid.off}});
  if(r2.ok){R.check('WP8','P0','bridge hook: path rises to the deck with no step',r2.gap<.08&&r2.rise>.3,`deck gap ${r2.gap.toFixed(3)} m, rise ${r2.rise.toFixed(2)} m`);
   R.check('WP9','P1','disused path regrows (grass returns over the old rut)',r2.rg>.3,`regrowth ${r2.rg.toFixed(2)}, offset ${r2.dis.toFixed(3)} m`)}else R.check('WP8','P0','bridge hook present',0,'no __wornpath.bridge/edge');
+ const r3=await p.evaluate(()=>{const P=window.__wppref;if(!P)return{ok:0};const a={npcSeed:12345},t=[0,.5,1].map(x=>P.gnd(x));return{ok:1,t,tau:P.tauOf(a,10,-100),tau2:P.tauOf(a,10,-100)}});
+ if(r3.ok){const[g0,g5,g1]=r3.t;R.check('WP10','P0','path preference: higher tiers pull harder, tolerance only softens dirt most',g0[3]<g0[2]&&g0[2]<=g0[1]&&g0[1]<g0[0]&&(g1[1]-g0[1])>(g1[3]-g0[3])&&r3.tau===r3.tau2&&r3.tau>=0&&r3.tau<=1,`tier costs at tolerance 0: ${Array.from(g0).map(v=>v.toFixed(2))}, at 1: ${Array.from(g1).map(v=>v.toFixed(2))}`)}else R.check('WP10','P0','path preference hook present',0,'no __wppref');
  const bad=errs.filter(e=>!/ERR_FAILED|Fetch API|URL scheme|fonts\.g|net::/.test(e));R.check('WP7','P0','no page errors',!bad.length,bad.slice(0,2).join(' | '));
  console.log(JSON.stringify(R.summary()));await b.close();process.exit(R.summary().fail?1:0)})().catch(e=>{console.error(e);process.exit(1)});

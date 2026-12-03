@@ -7,7 +7,7 @@ Test, in a scratch copy of src (see src/adopt/README.md):
 
     OORT_ADOPT=./adopt python3 build.py
     node qa/check.js <built.html>
-    OORT_HTML=<built.html> node qa/wornpath/wornpath-test.js       # 9 checks
+    OORT_HTML=<built.html> node qa/wornpath/wornpath-test.js       # 10 checks
     OORT_HTML=<built.html> node qa/wornpath/wornpath-review.js     # visual review frames into qa/wornpath/shots/
 
 ## What Forest asked for
@@ -70,6 +70,23 @@ threshold slabs (stone bridges) or a timber sleeper and posts (timber), and the 
 ### Round 2 cost (swiftshader)
 - Chunk rebuild mean 3.3 ms, max 11.5 ms in the test; review strip 79k triangles, 31 meshes. Sim step unchanged in kind
   (one counter per cell step; pave scan every 0.5 s).
+
+## Round 3 (3 Dec): walkers prefer paths
+Forest: walkers prefer existing paths with some variance, and stick to them more as the tier rises; on dirt they can still
+deviate. On a paved road they follow it to about where their goal lies off to the side and then leave it (any angle).
+- Only townsperson and player routes (`route()`, the calls that carry an agent) are affected. Seeding, builders and quest arrows
+  keep the old ground table, so existing layouts and tests do not move.
+- Each route gets a path tolerance `tau` in [0,1]: 60% fixed per person (`npcSeed` hash) and 40% per trip (destination cell and
+  day hash). No new random stream and no wobble while walking; variance comes from who walks and where to.
+- Cost of a path cell of tier t is `GND[0]*(1-S[t]*(1-V[t]*tau))`, with `S=[0,.55,.55,.62]`, `V=[0,.95,.45,.12]`: dirt barely pulls
+  at high tau (some people cut across the grass), gravel pulls most people, cobbles pull everyone. A mild extra cost (`diag`=.2)
+  on diagonal steps between road and non-road makes walkers join and leave a road cleanly instead of sawtoothing.
+- Tuning: `__wppref.cfg` (S, V, trip, diag). Probe `qa/wornpath/pref-probe.js` (share of route on the road per tier) and
+  `pref-trace.js` (draws 8 walkers' routes per tier into a png). In a 24 m detour test the share of walkers who stay on the road
+  was dirt 14%, gravel 77%, cobbles 100%; the straight-line route used 8%.
+- Extra anchors: `function route(a,tx,tz,ty){RB=`, `RB=0;PATHW.dual(`, `const pwk=PATHW.cfg.kappa,pwm=PATHW.mu,pwt=PATHW.cfg.turn;`,
+  `gc=GND[lvA[c]]`, `(GND[lvA[n]]+gc)`, `const dh=Math.abs(hg[n]-hc),L=PQ_L[d],tr=tread[n]/140,`, `ng=g+(dh>2.3?280+L:L*(GNDw[lvA[n]]+gc)`
+  (the last relies on the two before it having run first).
 
 ## Anchors (all must match once)
 - footsink text: `const FSD_MAX=.045,`, `function FScell(c){`, `function hAt(x,z){return FShAt0(x,z)-FSdip(x,z)}`,
