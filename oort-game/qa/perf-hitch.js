@@ -37,8 +37,10 @@ const BUD={calls:400,tris:2.5e6};
  for(const ph of PHASES){
   if(ph.teleport)await p.evaluate(v=>{const o=__oort;o.PL.x=v[0];o.PL.y=o.hAt(v[0],v[2]);o.PL.z=v[2];o.PL.vy=0},ph.teleport);
   const secs=ph.secs*SECS;
-  const rec=p.evaluate(secs=>new Promise(res=>{const gaps=[];let last=performance.now();const end=last+secs*1000;
-    const f=t=>{gaps.push(t-last);last=t;if(t<end)requestAnimationFrame(f);else{const i=__R.info.render,m=__R.info.memory;res({gaps,calls:i.calls,tris:i.triangles,geoms:m.geometries,tex:m.textures})}};requestAnimationFrame(f)}),secs*1000+4000);
+  // the page-side promise also resolves on a watchdog, so a stalled frame loop cannot hang the run
+  const rec=p.evaluate(secs=>new Promise(res=>{const gaps=[];let last=performance.now(),fin=false;const end=last+secs*1000;
+    const done=()=>{if(fin)return;fin=true;const i=__R.info.render,m=__R.info.memory;res({gaps,calls:i.calls,tris:i.triangles,geoms:m.geometries,tex:m.textures})};
+    const f=t=>{if(fin)return;gaps.push(t-last);last=t;if(t<end)requestAnimationFrame(f);else done()};requestAnimationFrame(f);setTimeout(done,secs*1000+3000)}),secs*1000);
   let look=null;
   if(ph.look){look=(async()=>{for(const yaw of ph.look){await p.evaluate(y=>__oort.setYaw(y,-.1),yaw);await p.waitForTimeout(secs*1000/ph.look.length)}})()}
   for(const k of ph.keys||[])await p.keyboard.down(k);
