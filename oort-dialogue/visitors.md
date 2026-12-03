@@ -104,9 +104,9 @@ Twelve visiting and travelling characters who arrive over time. Each has a look 
 7. "You seem clever. Would you like a job with better pay?"
 8. "Keep your secrets. I have plenty of my own."<br /><b>Branch A (the offer):</b> He offers the player a bribe for the pool's secrets. Yes: the player gains coin, but Greyhaven learns of a flaw. No: he shrugs, and his next report paints the town as weak.<br /><b>Branch B (the ledger):</b> He asks to read the town's ledgers. Yes: he leaves a false record and the steward notices (+suspicion). No: he is escorted to the gate by a warden.<br /><b>Branch C (the exposure):</b> The warden accuses him. Yes: the player gives him up, and the town gains trust and a reward. No: the player lets him go, and he returns later with a bigger offer.<br /><b>Offers:</b> Trade intel, a rival's secrets, a bribe. <b>Asks:</b> Ledgers, the pool's secrets, a way into the warehouse.
 
-## 9. Aelindra Nightbough, night elf caravan mistress
+## 9. Aelindra Nightbough, Lanternborn caravan mistress
 
-<b>Look:</b> Tall and silver-pale, hair like dark moss braided with glowing threads, a long cloak of dusk-blue silk, a staff of hollow birch with a pale lantern.<br /><b>Backstory:</b> Leader of a night elf caravan from the deep forests beyond the mountains. Her people trade in moonleaf, starlight wax and silent bells. They avoid the sun, and the caravan moves only at night.<br /><b>Why she came:</b> To trade moonleaf for the town's stone and iron, and to scout the cave rivers for a safe route underground.<br /><b>Greeting:</b> "We came by moonlight, as our people always do. Do you have a quiet place where we may set down our packs?"<br /><b>Talk lines:</b>
+<b>Look:</b> Tall and silver-pale, hair like dark moss braided with glowing threads, a long cloak of dusk-blue silk, a staff of hollow birch with a pale lantern.<br /><b>Backstory:</b> Leader of a Lanternborn caravan from the deep forests beyond the mountains. Her people trade in moonleaf, starlight wax and silent bells. They avoid the sun, and the caravan moves only at night.<br /><b>Why she came:</b> To trade moonleaf for the town's stone and iron, and to scout the cave rivers for a safe route underground.<br /><b>Greeting:</b> "We came by moonlight, as our people always do. Do you have a quiet place where we may set down our packs?"<br /><b>Talk lines:</b>
 
 1. "Your stone is loud in the day. At night it hums, and we like that."
 2. "Moonleaf grows only where no bell has rung. Please keep your bells quiet near our camp."
@@ -117,9 +117,9 @@ Twelve visiting and travelling characters who arrive over time. Each has a look 
 7. "We do not sleep. We rest in shadow, and we listen."
 8. "The swift water is dangerous to us. Let us cross it only at your bridges."<br /><b>Branch A (the trade):</b> She offers moonleaf for iron. Yes: the forge gains a bonus and the caravan stays a season. No: she packs up and leaves at moonrise.<br /><b>Branch B (the route):</b> She asks to use the cave rivers as a secret road. Yes: a night path unlocks, but the town's bells must be silent after dusk. No: she takes the long mountain road and the trip is slower.<br /><b>Branch C (the wax):</b> She teaches smokeless wax. Yes: the seers' candles stop smoking (+cleanliness). No: she trades the recipe elsewhere.<br /><b>Offers:</b> Moonleaf, starlight wax, a night route. <b>Asks:</b> Iron, quiet bells, a safe camp.
 
-## 10. Pell Lanternfoot, night elf caravan porter
+## 10. Pell Lanternfoot, Lanternborn caravan porter
 
-<b>Look:</b> Small and quick, a lantern on a chain, a patchy green cloak, bare feet, freckles like moss spots.<br /><b>Backstory:</b> Youngest of the night elf caravan, hired to carry the lanterns. He is curious and cannot keep quiet, which Aelindra finds trying.<br /><b>Why he came:</b> To see the stone city and learn to carry something heavier than a lantern.<br /><b>Greeting:</b> "Oh! You have stairs! Lots of stairs! Can I carry something? Anything! Please?"<br /><b>Talk lines:</b>
+<b>Look:</b> Small and quick, a lantern on a chain, a patchy green cloak, bare feet, freckles like moss spots.<br /><b>Backstory:</b> Youngest of the Lanternborn caravan, hired to carry the lanterns. He is curious and cannot keep quiet, which Aelindra finds trying.<br /><b>Why he came:</b> To see the stone city and learn to carry something heavier than a lantern.<br /><b>Greeting:</b> "Oh! You have stairs! Lots of stairs! Can I carry something? Anything! Please?"<br /><b>Talk lines:</b>
 
 1. "My lantern is the only one in our caravan that does not flicker. I polish it every morning."
 2. "The brick dust tickles my nose. I like it."
