@@ -48,7 +48,7 @@ rep("if(PG.hot>20){PG.capK=Math.max(PG.capMin,PG.capK*.92);PG.hot=0}","if(PG.hot
 _TGW_JS = r"""
 // ---------- adopt group: towngrow (stalled growth fixes, 3 Dec review #118 #119 #120) ----------
 const TGW=(function(){
- const CFG={stoneRich:2400,beamRich:400,civicKeep:1,idleW:.2,homeW:2,subscribe:true,reliefShare:.01,reliefMin:20,stoneLow:300,woodLow:60,idleStone:2400,glutStone:6000,idleBeam:150,share:true,stipend:.3,homeFee:40};   // tuning guesses
+ const CFG={stoneRich:2400,beamRich:400,civicKeep:1,idleW:.2,homeW:2,subscribe:true,reliefShare:.01,reliefMin:20,stoneLow:300,woodLow:60,idleStone:2400,glutStone:6000,idleBeam:150,share:true,stipend:.3,homeFee:40,taperAt:1000};   // tuning guesses
  const S={retasked:0,moved:0,subs:0,subDr:0,stone:0,wood:0,shareDr:0,log:[]};
  const isHome=L=>!!L&&L.kind==='hall'&&!L.lodge&&!L.castle&&!L.tallUp;   // a new storey adds no beds, so it waits behind homes
  const cap=()=>{const b=EF.bl();return 8+b*(4+Math.min(3,b/10|0))+(window.__OV?__OV.free():0)};
@@ -127,8 +127,10 @@ const TGW=(function(){
  // (#177) the founder's share: the Crown pays the player a small share as the town grows. A dawn stipend per townsperson and a fee for each finished home,
  // scaled by the difficulty valve (Gentle 1, Standard .9, Hard .8 from econtune), paid only while the Chest stays above its relief line. Money moves only through pay().
  const valve=()=>{try{const B=window.__EBAL;return B&&B.cfg&&B.cfg.diff?(B.cfg.diff[B.diff()]||{valve:1}).valve:1}catch(e){return 1}};
+ // taper: full share while the purse is under 1,000 dr (the Steady curve), then it eases off so a rich late game grows gently
+ const taper=()=>{try{const p=EC.player.v/DR;return p<=CFG.taperAt?1:Math.max(.15,Math.pow(CFG.taperAt/p,1.5))}catch(e){return 1}};
  const chestOk=n=>{try{return EC.chest.v-n>3*ecPayroll()*DR}catch(e){return false}};
- function share(n,why){if(!CFG.share||typeof EC==='undefined'||!EC||!EC.player)return 0;n=Math.round(n*valve()*DR);if(n<1||!chestOk(n))return 0;const g=pay(EC.chest,EC.player,n,why,1)||0;S.shareDr+=g/DR;return g}
+ function share(n,why){if(!CFG.share||typeof EC==='undefined'||!EC||!EC.player)return 0;n=Math.round(n*valve()*taper()*DR);if(n<1||!chestOk(n))return 0;const g=pay(EC.chest,EC.player,n,why,1)||0;S.shareDr+=g/DR;return g}
  function stipend(){const p=agents.filter(a=>!a.kid).length;share(CFG.stipend*p,"Founder's share")}
  function homeDone(L){if(!lots.seeded||!L||L.kind!=='hall'||!L.done)return;const g=share(CFG.homeFee,"Founder's share: "+(L.name||'a new home'));
   if(g>0)say(`Day ${day}: <b>${L.name}</b> is finished. The Crown sends you ${Math.round(g/DR)} dr, your founder's share.`)}
