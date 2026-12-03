@@ -76,7 +76,7 @@ _ECAUSE_JS = r"""
  function rows(){const R=[];const c=chestWhyNow();if(c)R.push(['Chest, lately','',c]);
   for(const e of[...S.recent].filter(x=>x.ref!=='chest').slice(-4).reverse())R.push(['Lately','Day '+e.d,e.text]);return R}
  // ---- Tower cover (late game): the Tower Fund went to -1,000 and worse while the Hearth Fund sat on 3,000 or more. A spare Hearth pays the Tower's IOUs back, a quarter of the spare a dawn.
- function towerCover(){if(!EC||!lots.seeded||EC.tower.v>=0)return;const fl=3*(4*BAND.builder+2*BAND.porter+600*EC.P.brick)*dr(),spare=EC.hearth.v-2*fl;if(spare<=0)return;
+ function towerCover(){if(!EC||!lots.seeded||EC.tower.v>=0)return;const keep=2*(4*BAND.builder+2*BAND.porter+600*EC.P.brick)*dr(),spare=EC.hearth.v-keep;if(spare<=0)return;
   const g=pay(EC.hearth,EC.tower,Math.min(-EC.tower.v,Math.max(dr(),spare*.25)),'Hearth cover for the Tower');if(g>0){S.tcover=(S.tcover||0)+g;if(!S.tcDay||today()-S.tcDay>=7){S.tcDay=today();note('tower','The Hearth Fund has been lending the Tower Fund coin to clear what the Great Tower owes the yards.','tower',D(g))}}}
  // ---- gossip (townsfolk with no business of their own tell the player, no quest is touched) ----
  const TPL={works:['Folk at the yard say {t}','They are saying {t}'],chest:['I hear {t}','Word at the gate is that {t}'],price:['The stall-holders grumble that {t}','At the stalls they say {t}'],share:['The Crown has not forgotten its founder: {t}']};
