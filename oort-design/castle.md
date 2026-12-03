@@ -1,3 +1,5 @@
+> Decision (Forest, 3 Dec 2026): the Court stays. The Queen and court can appear in town (castle, Great Hall, plaza), reversing "distant crown only". Nothing in this design is cut.
+
 # Design: The Castle on the Hill (Crown Works)
 
 Version 1.0, 26 Nov 2026. Specialist: castle design thread (Sonnet). Requested by Forest. Every number marked TG is a tuning guess. Plain words, no day numbers: stages open from city state, never from a date.

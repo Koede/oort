@@ -1,3 +1,5 @@
+> Decision (Forest, 3 Dec 2026): the Court stays. The Queen and court can appear in town (castle, Great Hall, plaza), reversing "distant crown only". Nothing in this design is cut.
+
 # Design: Narrative Arc and Quest Structure
 
 Version 1.0, 26 Nov 2026. Design only, no game code and no edits to the live game. Every number marked TG is a tuning guess that nobody has playtested. Effort: S is under a day, M is two to four days, L is a week or more.
