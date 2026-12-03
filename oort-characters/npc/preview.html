@@ -1,0 +1,178 @@
+<title>Oort Townsfolk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a full-height stage (WebGL) with a slim control rail above it; the stage is the page. */
+:root{
+  --bg:#eef0f4; --panel:#ffffff; --fg:#1d2433; --muted:#5d6678; --line:#d5d9e2;
+  --brass:#a87a2c; --cyan:#1f8fac; --stage:#9fb0c8;
+  --display:"Marcellus","Cinzel",Georgia,serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121722;--panel:#1a2030;--fg:#e6e9f0;--muted:#9aa3b6;--line:#2c3446;--brass:#d6aa5c;--cyan:#4fc6e4;--stage:#2a3348;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121722;--panel:#1a2030;--fg:#e6e9f0;--muted:#9aa3b6;--line:#2c3446;--brass:#d6aa5c;--cyan:#4fc6e4;--stage:#2a3348;color-scheme:dark}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;gap:10px;box-sizing:border-box}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font-family:var(--display);font-weight:400;font-size:1.6rem;margin:0;letter-spacing:.02em}
+h1 small{font-family:var(--body);font-size:.8rem;color:var(--muted);letter-spacing:0;margin-left:8px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs button,.ctl button{font:500 .85rem var(--body);border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--brass);color:var(--brass)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.85rem}
+.ctl label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.ctl select,.ctl input{font:400 .85rem var(--body);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.ctl input[type=number]{width:6.5em}
+#stage{position:relative;flex:1;min-height:320px;border-radius:10px;overflow:hidden;background:var(--stage)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#stats{position:absolute;left:10px;top:10px;font:400 .75rem/1.5 var(--mono);background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--fg);padding:6px 10px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:pre}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:1.2rem;color:var(--fg)}
+#roster{font:400 .78rem/1.55 var(--mono);color:var(--muted);max-height:9.5em;overflow:auto;margin:0;padding:0;list-style:none;columns:2 26em}
+#roster b{color:var(--brass);font-weight:400}
+.hint{color:var(--muted);font-size:.8rem}
+</style>
+
+<header>
+  <h1>Oort Townsfolk <small>NPC builder preview &middot; VRoid bases A, B, C</small></h1>
+  <div class="tabs" role="group" aria-label="View">
+    <button id="tCrowd" aria-pressed="true">Crowd</button>
+    <button id="tGal" aria-pressed="false">Gallery</button>
+  </div>
+</header>
+
+<div class="ctl" id="ctlCrowd">
+  <label>People <select id="nPeople"><option>24</option><option selected>40</option><option>60</option></select></label>
+  <label><input type="checkbox" id="olC"> Outlines</label>
+  <button id="reCrowd">New crowd</button>
+  <span class="hint">Drag to orbit, scroll or pinch to zoom. Close people use full detail, distant ones switch to lighter models.</span>
+</div>
+<div class="ctl" id="ctlGal" hidden>
+  <label>Class <select id="gCls"><option value="all">One of each</option></select></label>
+  <label>Age <select id="gAge"><option value="mix">Mixed</option><option value="adult">Adults</option><option value="child">Children</option><option value="elder">Elders</option></select></label>
+  <label>Seed <input type="number" id="gSeed" value="11"></label>
+  <button id="gRoll">Reroll</button>
+  <label><input type="checkbox" id="gFace"> Faces close up</label>
+  <label><input type="checkbox" id="olG"> Outlines</label>
+  <span class="hint">Drag sideways to pan when the lineup is wider than the screen.</span>
+</div>
+
+<div id="stage"><div id="load">Loading townsfolk&hellip;</div><div id="stats" hidden></div></div>
+<ul id="roster" aria-label="Who is shown"></ul>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="oort-npc.js"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id), st=$('stage');
+let P,AT;
+try{[P,AT]=await Promise.all([fetch('pack.json').then(r=>r.json()),fetch('npc-atlas.json').then(r=>r.json())]);await OortNPC.init(P,AT)}
+catch(e){$('load').textContent='Could not load the character data: '+e.message;return}
+$('load').hidden=true;$('stats').hidden=false;
+for(const c of OortNPC.classes){const o=document.createElement('option');o.value=c;o.textContent=c[0].toUpperCase()+c.slice(1);$('gCls').appendChild(o)}
+
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));st.appendChild(R.domElement);
+
+function lights(S){S.add(new THREE.HemisphereLight(0xc8d0f0,0x40382c,.75));const d=new THREE.DirectionalLight(0xfff1d6,.9);d.position.set(4,8,6);S.add(d)}
+
+// ---------- crowd ----------
+const SC=new THREE.Scene;SC.background=new THREE.Color(0x9fb0c8);SC.fog=new THREE.Fog(0x9fb0c8,30,70);lights(SC);
+{const g=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshLambertMaterial({color:0xb9ab92}));g.rotation.x=-Math.PI/2;SC.add(g);
+ const p=new THREE.Mesh(new THREE.RingGeometry(5.6,6.2,64),new THREE.MeshLambertMaterial({color:0x8a7a62}));p.rotation.x=-Math.PI/2;p.position.y=.01;SC.add(p);
+ const w=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.8,.6,32),new THREE.MeshLambertMaterial({color:0xc9bfa8}));w.position.y=.3;SC.add(w);
+ const pil=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,3.2,12),new THREE.MeshLambertMaterial({color:0xc79a4b}));pil.position.y=1.9;SC.add(pil);
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(.32,24,16),new THREE.MeshBasicMaterial({color:0x33c8e8}));orb.position.y=3.7;SC.add(orb)}
+const cam=new THREE.PerspectiveCamera(40,1,.05,120);let orbit={yaw:.6,pitch:.32,dist:12};
+let crowd=[];const LODD=[9,22];
+function rnd(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function newCrowd(){
+  for(const a of crowd)for(const C of a.c)C&&C.dispose();crowd=[];
+  const N=+$('nPeople').value,r=rnd(Date.now()&0xffff),ages=['adult','adult','adult','adult','child','elder'];
+  for(let i=0;i<N;i++){
+    const g=OortNPC.genome((r()*1e9)|0,{age:ages[(r()*ages.length)|0]});
+    const rad=2.6+r()*14,ang=r()*Math.PI*2,dir=r()<.5?1:-1,spd=(g.age==='elder'?.55:g.age==='child'?1.0:.8)*(0.8+r()*.4);
+    crowd.push({g,c:[null,null,null],cur:-1,rad,ang,dir,spd,stand:r()<.25,t0:r()*10});
+  }
+}
+function want(a,d){return d<LODD[0]?0:d<LODD[1]?1:2}
+function setLod(a,l,ol){
+  if(a.cur===l&&a.ol===ol)return;
+  if(a.ol!==ol){for(const C of a.c)C&&C.dispose();a.c=[null,null,null];a.ol=ol}
+  if(a.cur>=0&&a.c[a.cur])SC.remove(a.c[a.cur].root);
+  if(!a.c[l])a.c[l]=OortNPC.build(a.g,{lod:l,outline:ol&&l<2});
+  SC.add(a.c[l].root);a.cur=l;
+}
+let buildBudget=0;
+
+// ---------- gallery ----------
+const SG=new THREE.Scene;SG.background=new THREE.Color(0x9fb0c8);lights(SG);
+{const g=new THREE.Mesh(new THREE.PlaneGeometry(40,10),new THREE.MeshLambertMaterial({color:0xb9ab92}));g.rotation.x=-Math.PI/2;SG.add(g)}
+const camG=new THREE.PerspectiveCamera(22,1,.05,80);let gal=[],galPan=0,galMax=0;
+function newGallery(){
+  for(const C of gal)C.dispose();gal=[];
+  const cls=$('gCls').value,age=$('gAge').value,seed=+$('gSeed').value||1,ol=$('olG').checked;
+  const list=cls==='all'?OortNPC.classes.slice():Array(8).fill(cls);
+  const ages=['adult','adult','child','elder'];
+  list.forEach((c,i)=>{const g=OortNPC.genome(seed*1013+i*7919,{cls:c,age:age==='mix'?ages[(seed+i)%4]:age});const C=OortNPC.build(g,{lod:0,outline:ol});C.root.position.x=(i-(list.length-1)/2)*.78;SG.add(C.root);gal.push(C)});
+  $('roster').innerHTML=gal.map((C,i)=>'<li><b>'+(i+1)+'</b> '+OortNPC.describe(C.genome).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>').join('');
+  frameGallery();
+}
+function frameGallery(){
+  const n=gal.length,w=n*.78,face=$('gFace').checked,asp=camG.aspect;
+  const fov=camG.fov*Math.PI/180,hw=Math.tan(fov/2);
+  const needW=(w/2+.4)/(hw*asp),needH=(face?.3:1.0)/hw;
+  const d=Math.max(needH,Math.min(needW,needH*(face?1.6:2.4)));
+  galMax=Math.max(0,w/2+.4-hw*asp*d);galPan=Math.max(-galMax,Math.min(galMax,galPan));
+  const cy=face?1.33:Math.max(.9,hw*d*.62);camG.position.set(galPan,cy+.05,d);camG.lookAt(galPan,cy,0);
+}
+
+// ---------- shared ----------
+let mode='crowd';
+function size(){const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);cam.aspect=camG.aspect=w/h;cam.updateProjectionMatrix();camG.updateProjectionMatrix();if(gal.length)frameGallery()}
+new ResizeObserver(size).observe(st);size();
+function setMode(m){mode=m;$('tCrowd').setAttribute('aria-pressed',m==='crowd');$('tGal').setAttribute('aria-pressed',m==='gal');$('ctlCrowd').hidden=m!=='crowd';$('ctlGal').hidden=m!=='gal';$('roster').hidden=m!=='gal';if(m==='gal'&&!gal.length)newGallery()}
+$('tCrowd').onclick=()=>setMode('crowd');$('tGal').onclick=()=>setMode('gal');
+$('reCrowd').onclick=newCrowd;$('nPeople').onchange=newCrowd;
+$('gRoll').onclick=()=>{$('gSeed').value=(Math.random()*9999)|0;newGallery()};
+for(const id of ['gCls','gAge','gSeed','olG'])$(id).onchange=newGallery;$('gFace').onchange=frameGallery;
+
+// orbit input (crowd)
+let drag=null;const pts=new Map();
+R.domElement.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];
+  if(pts.size===2){const o=[...pts.values()],d0=Math.hypot(o[0][0]-o[1][0],o[0][1]-o[1][1]);pts.set(e.pointerId,[e.clientX,e.clientY]);const n=[...pts.values()],d1=Math.hypot(n[0][0]-n[1][0],n[0][1]-n[1][1]);orbit.dist=Math.min(40,Math.max(2,orbit.dist*d0/Math.max(1,d1)));return}
+  pts.set(e.pointerId,[e.clientX,e.clientY]);if(mode==='gal'){galPan-=dx*.004*camG.position.z/4;frameGallery();return}orbit.yaw-=dx*.006;orbit.pitch=Math.min(1.3,Math.max(.03,orbit.pitch+dy*.004))});
+const up=e=>pts.delete(e.pointerId);R.domElement.addEventListener('pointerup',up);R.domElement.addEventListener('pointercancel',up);
+R.domElement.addEventListener('wheel',e=>{e.preventDefault();orbit.dist=Math.min(40,Math.max(2,orbit.dist*Math.exp(e.deltaY*.001)))},{passive:false});
+
+newCrowd();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock=new THREE.Clock();let fpsT=0,fpsN=0,fps=0;
+function frame(){
+  const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
+  fpsN++;fpsT+=dt;if(fpsT>.5){fps=fpsN/fpsT;fpsN=0;fpsT=0}
+  if(mode==='crowd'){
+    const ty=1.2;cam.position.set(Math.sin(orbit.yaw)*Math.cos(orbit.pitch)*orbit.dist,ty+Math.sin(orbit.pitch)*orbit.dist,Math.cos(orbit.yaw)*Math.cos(orbit.pitch)*orbit.dist);cam.lookAt(0,ty,0);
+    const ol=$('olC').checked,cnt=[0,0,0];buildBudget=3;
+    for(const a of crowd){
+      if(!a.stand&&!reduce)a.ang+=a.dir*a.spd*dt/a.rad;
+      const x=Math.cos(a.ang)*a.rad,z=Math.sin(a.ang)*a.rad,d=Math.hypot(cam.position.x-x,cam.position.y-1,cam.position.z-z);
+      let l=want(a,d);
+      if(a.cur<0||(l!==a.cur||a.ol!==ol)){if(a.c[l]&&a.ol===ol)setLod(a,l,ol);else if(buildBudget>0){buildBudget--;setLod(a,l,ol)}}
+      const C=a.c[a.cur];if(!C)continue;cnt[a.cur]++;
+      C.root.position.set(x,0,z);C.root.rotation.y=a.stand?-a.ang+Math.PI*.5+1.2:(a.dir>0?-a.ang:-a.ang+Math.PI);
+      OortNPC.pose(C,reduce?1:t+a.t0,{walk:a.stand||reduce?0:Math.min(1,a.spd*1.1),talk:a.stand&&Math.sin(t*.6+a.t0)>.3});
+    }
+    R.render(SC,cam);
+    $('stats').textContent=`people ${crowd.length}  \u00b7  full ${cnt[0]}  light ${cnt[1]}  far ${cnt[2]}\ndraw calls ${R.info.render.calls}  \u00b7  triangles ${(R.info.render.triangles/1000).toFixed(0)}k  \u00b7  ${fps.toFixed(0)} fps`;
+  }else{
+    for(const C of gal)OortNPC.pose(C,reduce?1:t,{walk:0,smile:.4});
+    R.render(SG,camG);
+    const tri=gal.reduce((s,C)=>s+C.stats.tris,0);
+    $('stats').textContent=`${gal.length} people at full detail\n${(tri/gal.length/1000).toFixed(1)}k triangles and ${gal[0]?gal[0].stats.calls:2} draw calls each`;
+  }
+  requestAnimationFrame(frame);
+}
+frame();window.__ready=true;
+})();
+</script>
