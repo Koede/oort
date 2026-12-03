@@ -76,7 +76,7 @@ Never player-facing: the word "magic" (say Ripple Tome, reading or omen). Sung w
 ## 6. OPEN conflicts (two readings each)
 
 1. **Castle Tower. DECIDED by Forest (3 Dec): a separate castle on the summit plateau, with the Tower inside its walls.** Open since 27 Nov, now closed. Previously: (a) the Great Diviner Tower with the Court in its crown, (b) a separate summit castle.
-2. **Queen's name.** Legend 4 names Queen Maudrenne. (a) Every ruler takes the name Ysmeine (History Year 104), so Legend 4 becomes Ysmeine. (b) Maudrenne was an earlier queen.
+2. **Queen's name. DECIDED by Forest (3 Dec): Maudrenne was an earlier queen.** Legend 4 keeps Maudrenne as an earlier ruler; every later ruler takes the name Ysmeine (History Year 104). Previously: (a) every ruler is Ysmeine, (b) Maudrenne was an earlier queen.
 3. **Caldris. DECIDED by Forest (3 Dec): amend Legend 11.** The Year 24 comet seer takes another name; Caldris the Elder stays the first High Seer in History Year 83. Previously: (a) two people, (b) amend Legend 11.
 4. **Masons and walls. DECIDED by Forest (3 Dec): hodmen lay walls.** Masons only dress stone (CDX-010 stays as written). History Year 31 is revised so the Guild lays walls only through its hodmen. Previously: (a) amend CDX-010, (b) hodmen lay walls.
 5. **Cave mouths. DECIDED by Forest (3 Dec): iron grates.** CDX-031 is revised so the cave mouths are iron grates (the lore-expansion proposal). Previously: (a) keep the tall cliff arches, (b) iron grates.
