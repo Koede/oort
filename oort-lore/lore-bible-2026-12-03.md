@@ -81,7 +81,7 @@ Never player-facing: the word "magic" (say Ripple Tome, reading or omen). Sung w
 4. **Masons and walls.** CDX-010 says masons dress stone and do not build walls. History Year 31 has the Guild laying walls. (a) Amend CDX-010. (b) Hodmen lay walls under the Guild.
 5. **Cave mouths. DECIDED by Forest (3 Dec): iron grates.** CDX-031 is revised so the cave mouths are iron grates (the lore-expansion proposal). Previously: (a) keep the tall cliff arches, (b) iron grates.
 6. **Lowhollow entrance. DECIDED by Forest (3 Dec): enter from the third landing of the lower stair.** CDX-029 and Legend 6 are revised to match. Previously: (a) keep the cliff stairs, (b) third landing.
-7. **Codex id collision.** codex-faiths uses CDX-111 to 115; creatures-lore uses CDX-112 to 118. (a) Creatures move to CDX-116 on. (b) Faiths move to CDX-119 on, free since the Quiet House was removed. Only unwired entries may move.
+7. **Codex id collision. DECIDED by Forest (3 Dec): faiths move to CDX-119 on.** codex-faiths.md CDX-111 to 115 are renumbered from CDX-119 on; creatures keep CDX-112 to 118. Only unwired entries move. Previously: (a) creatures move to CDX-116 on, (b) faiths move to CDX-119 on.
 8. **The Stirring Ink.** Timeline 52: twelve hours before the river woke, Year 141. CDX-099: a day before the Swift. (a) Use the timeline. (b) Use CDX-099.
 9. **Brass Fish name.** Legend 9 says the ore; History Year 44 and CDX-033 say the fish. (a) The fish. (b) The ore.
 10. **Home pool name.** The Style Guide calls the home pool "divining pool". (a) Keep both names. (b) Use Still Pool for both.
