@@ -10,7 +10,7 @@ def zcrep(a, b, n):  # like rep(), for an anchor that exists n times
 # ---- 1. Relaxed (40 real minutes) is the default day length; a saved choice in Settings still wins ----
 rep("let DAY=1200;", r"""let DAY=2400;
 // WK: the work-rate factor. Every work timer counted in seconds was tuned (and every QA run measured) on a 1200 s day, so a day of any other length
-// scales those timers by 1200/DAY and a game day delivers the same at any day length. Day-based systems (grain, smith, calendar, seasons, festivals,
+// scales those timers by 1200/DAY and a game day delivers about the same at any day length (a steeper exponent was tried and did not tighten the purse curve). Day-based systems (grain, smith, calendar, seasons, festivals,
 // payday, wages, weather) already count in game days and need nothing.
 const WK=()=>1200/DAY;
 // ---------- zclock: seeded helpers ----------
@@ -29,8 +29,7 @@ function zcEvery(k,lo,hi){ZC.n[k]=(ZC.n[k]||0)+1;if(ZC.nxt[k]==null)ZC.nxt[k]=zc
 """)
 rep("var STG={o:{dayLen:1200,pace:1,", "var STG={o:{dayLen:2400,pace:1,")
 rep("Object.assign(k,{dayLen:1200,pace:1,", "Object.assign(k,{dayLen:2400,pace:1,")
-rep("const STG_DAYS=[[480,'Brisk (8 min)'],[1200,'Standard (20 min)'],[2400,'Long (40 min)'],[3600,'Leisurely (60 min)']];",
-    "const STG_DAYS=[[480,'Brisk (8 min)'],[1200,'Standard (20 min)'],[2400,'Relaxed (40 min)'],[3600,'Leisurely (60 min)']];")
+rep("[2400,'Long (40 min)']", "[2400,'Relaxed (40 min)']")  # only the 2400 entry, so a rename of the other labels elsewhere does not break this
 
 # ---- 2. work timers run in game time (builders laying a piece, every trade's work cycle incl. the farmer copy of it in grain.js) ----
 rep("else if(a.st==='place'){a.t-=dt;if(a.t<=0){place(", "else if(a.st==='place'){a.t-=dt*WK();if(a.t<=0){place(")
