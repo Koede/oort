@@ -79,7 +79,7 @@ Never player-facing: the word "magic" (say Ripple Tome, reading or omen). Sung w
 2. **Queen's name.** Legend 4 names Queen Maudrenne. (a) Every ruler takes the name Ysmeine (History Year 104), so Legend 4 becomes Ysmeine. (b) Maudrenne was an earlier queen.
 3. **Caldris.** History Year 83 has Caldris the Elder as first High Seer. Legend 11 has a seer Caldris at the Year 24 comet. (a) Two people. (b) Amend Legend 11 to another seer.
 4. **Masons and walls.** CDX-010 says masons dress stone and do not build walls. History Year 31 has the Guild laying walls. (a) Amend CDX-010. (b) Hodmen lay walls under the Guild.
-5. **Cave mouths.** CDX-031 has tall cliff arches. (a) Keep them. (b) Replace them with an iron grate (lore-expansion proposal).
+5. **Cave mouths. DECIDED by Forest (3 Dec): iron grates.** CDX-031 is revised so the cave mouths are iron grates (the lore-expansion proposal). Previously: (a) keep the tall cliff arches, (b) iron grates.
 6. **Lowhollow entrance.** CDX-029 and Legend 6 put the stairs in the cliff. (a) Keep them. (b) Enter from the third landing of the lower stair.
 7. **Codex id collision.** codex-faiths uses CDX-111 to 115; creatures-lore uses CDX-112 to 118. (a) Creatures move to CDX-116 on. (b) Faiths move to CDX-119 on, free since the Quiet House was removed. Only unwired entries may move.
 8. **The Stirring Ink.** Timeline 52: twelve hours before the river woke, Year 141. CDX-099: a day before the Swift. (a) Use the timeline. (b) Use CDX-099.
