@@ -14,13 +14,13 @@ _ECP_JS = r"""
  // the sky and the calendar today: weather from OORT.weather, season from the festival calendar, festival from OORT.festival
  P.env=function(){const W=(typeof OORT!=='undefined'&&OORT.weather)||{},F=(typeof OORT!=='undefined'&&OORT.festival)||{};
   const mo=W.month==null?4:W.month|0,season=F.season||SEASON_OF[mo%12]||'spring';
-  return{season,snow:!!W.snow,rain:+W.rain||0,open:!!F.open,visitors:+F.visitors||0,crowd:+F.crowd||1,festName:(F.cur&&F.cur.name)||''}};
+  return{season,snow:!!W.snow,rain:+W.rain||0,open:!!F.open,visitors:+F.visitors||0,crowd:+F.crowd||1,festName:(F.cur&&F.cur.name)||'',mode:F.mode||''}};
  // how many pilgrims come today: the same base as before (omen and built size), then season, weather and festival; a seeded 10 percent wobble per day
  P.count=function(pop){const env=P.env();
   const om=(typeof omen!=='undefined'&&typeof step==='function')?step(omen.f):1,omenMul=om===0?.8:om===3?.7:1;
   const b=typeof built==='number'?built:0,base=.15*pop*omenMul*(1+Math.min(30,.08*b)/40);
   const sea=SEASON_MUL[env.season]||1,wx=env.snow?.45:env.rain>.6?.7:env.rain>.2?.9:1;
-  const fest=env.open?Math.min(.5*pop,Math.max(0,env.visitors*env.crowd*.5)):0;
+  const fest=env.open&&env.mode!=='quiet'?Math.min(.5*pop,Math.max(0,.15*pop*env.visitors*env.crowd)):0;   // festival visit is a multiplier (0.5 to 1.4), not a head count: a gathering adds about one extra day's pilgrims
   const wob=.9+.2*hash('pil',day,'n');
   const n=Math.max(0,Math.round(base*sea*wx*wob+fest));
   const why=[];if(wx<1)why.push(env.snow?'snow kept some away':'rain kept some away');if(sea<1)why.push('winter is quiet');if(sea>1)why.push('the '+env.season+' pilgrimage');if(fest>0)why.push('the '+(env.festName||'festival')+' drew extra visitors');

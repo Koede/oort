@@ -2,9 +2,9 @@
 const {boot,begin,Rec,HTML}=require('./lib');
 (async()=>{const R=new Rec(),{b,p,errs,warns}=await boot();await begin(p,1500);
 const T=await p.evaluate(()=>{const o=__oort,out={},W=OORT.weather,F=OORT.festival,P=window.__ECP,pop=o.agents.length;
- const keepW={rain:W.rain,snow:W.snow,kind:W.kind,month:W.month},keepF={open:F.open,visitors:F.visitors,crowd:F.crowd,season:F.season,cur:F.cur};
+ const keepW={rain:W.rain,snow:W.snow,kind:W.kind,month:W.month},keepF={open:F.open,visitors:F.visitors,crowd:F.crowd,mode:F.mode,season:F.season,cur:F.cur};
  const setW=(o2)=>Object.assign(W,{rain:0,snow:false,kind:'dry',month:4},o2);
- const setF=(o2)=>Object.assign(F,{open:false,visitors:1,crowd:1,season:'spring',cur:null},o2);
+ const setF=(o2)=>Object.assign(F,{open:false,visitors:1,crowd:1,mode:null,season:'spring',cur:null},o2);
  const count=()=>P.count(200);// a town of 200 so the counts are not all 0 or 1
  // 1. dry spring day baseline, then the same day in snow and in heavy rain
  setF({});setW({});const dry=count();
@@ -13,7 +13,7 @@ const T=await p.evaluate(()=>{const o=__oort,out={},W=OORT.weather,F=OORT.festiv
  setW({});
  out.dry=dry;out.snow=snow;out.storm=storm;
  // 2. a festival with visitors adds to the day; the ledger reason names it
- setF({open:true,visitors:40,crowd:1,cur:{name:'Lantern Night'}});const fest=count();out.fest=fest;out.festWhy=P.why;
+ setF({open:true,visitors:1.2,crowd:1,mode:'gathering',cur:{name:'Lantern Night'}});const fest=count();out.fest=fest;out.festWhy=P.why;
  setF({});
  // 3. same day, same state, same answer (seeded, not Math.random)
  out.repeat=count()===count();

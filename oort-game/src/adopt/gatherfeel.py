@@ -17,6 +17,7 @@ function gfsLab(n,c){const base=(c.ok?'Gather at the ':'The ')+n.def.name.toLowe
 function gfsNudge(k){try{if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;pitch-=k;setTimeout(()=>{try{pitch+=k*.6}catch(e){}},90)}catch(e){}}
 function gfsStrike(n){const c=gatherCheck(n);if(!c.ok)return c.why;
  const t=gfsNow();let p=gfsS.prog[n.i];if(p&&t-p.t>6){p=null;delete gfsS.prog[n.i]}
+ if(p&&t-p.t<.25)return;   // key auto-repeat or mashing inside a quarter second: not a strike (holding E must not skip the swing)
  const clean=!!p&&Math.abs(t-p.t-gfsBeat)<=gfsWin;
  if(!p){p={k:0,clean:0,t:t};gfsS.prog[n.i]=p}
  p.k++;p.t=t;if(clean)p.clean++;
@@ -25,7 +26,7 @@ function gfsStrike(n){const c=gatherCheck(n);if(!c.ok)return c.why;
  delete gfsS.prog[n.i];
  const r=gather(n.i);if(!r.ok)return r.why;
  let line=r.text;
- gfsS.streak=p.clean>=Math.ceil(need*.6)?gfsS.streak+1:0;gfsS.best=Math.max(gfsS.best,gfsS.streak);
+ gfsS.streak=need>1&&p.clean>=Math.min(need-1,Math.ceil(need*.6))?gfsS.streak+1:0;gfsS.best=Math.max(gfsS.best,gfsS.streak);
  if(gfsS.streak>=3){add(n.def.raw,1);line+=' A streak of '+gfsS.streak+' clean swings brings one more.'}
  if(hsh(seed(),n.i,S.visits[n.i]|0,71)<.05){add(n.def.raw,1);line+=' A glint in the broken face: one more.'}
  return line}

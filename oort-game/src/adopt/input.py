@@ -11,3 +11,5 @@ function tp(i){tpI=i;const t=TP[i];let x=t[0],z=t[2];if(t[1]>-2&&!tpcClear(x,z))
  PL.x=x;PL.y=t[1]>-2?hAt(x,z):t[1];PL.z=z;PL.vy=0;""")
 # 3. input (#56): nothing ever called MMAP.toggle(), so the minimap could not be opened from the keyboard (M), a pad (Select) or the touch Map button. Bind M once, outside text fields, ignoring key repeat.
 rep("function interact(){if(cur&&cur.fn)","addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat&&started&&typeof MMAP!=='undefined'&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))){e.preventDefault();MMAP.toggle()}});\nfunction interact(){if(cur&&cur.fn)")
+# 4. remappable (audit fix): the M binding above was hard-wired and not in Settings. Add it to the remap list (canonical KeyM) so it can be moved, shows in the key page, and the pad/touch KeyM events and other actions cannot collide with it silently.
+rep("['quest','Quest trail',['KeyJ']],['hud','Full chronicle and keys',['KeyH']]];","['quest','Quest trail',['KeyJ']],['hud','Full chronicle and keys',['KeyH']],['map','Minimap',['KeyM']]];")

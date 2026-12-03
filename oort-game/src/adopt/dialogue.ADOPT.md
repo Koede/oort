@@ -10,7 +10,7 @@ One file: `src/adopt/dialogue.py`. No edits to `src/build.py`, `src/dlg.js`, `sr
 
 ### #42 Class dialogue reacts to state
 - The talk pool (`hot` versus `idle`) and the line picks use `dlgERoll(a, ...)`, seeded by the person's `npcSeed`, the day and the talk count. The bark timing and picks use a running counter on the same hash. `dlg.js` has no `Math.random` left.
-- The weather tag was a constant `'weather:clear'`, so the 64 rain, fog and wind lines never fired. `dlgEWx()` reads `OORT.weather`: wind when gust >= .5, fog when rain >= .7 (the weather module has no separate fog state, so heavy grey rain stands in for it), rain when rain >= .3, else clear.
+- The weather tag was a constant `'weather:clear'`, so the 64 rain, fog and wind lines never fired. `dlgEWx()` reads `OORT.weather`: wind when gust >= .5, fog when rain >= .5 (U.fog is only 1+1.4*rain; gust is >= .6 whenever rain > .7, so a .7 fog cut was unreachable), rain when rain >= .3, else clear.
 - Hunger, shortage, flow step, time of day and house-complete were already wired and are unchanged.
 
 ### #44 Selvari's eight-stop tour with reactive lines

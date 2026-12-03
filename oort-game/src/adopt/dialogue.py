@@ -12,10 +12,10 @@ function dlgERoll(o,...k){const sd=o?(o.npcSeed!=null?o.npcSeed:(o.id||o.name||'
  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
  h^=h>>>16;h=Math.imul(h,2246822507)>>>0;h^=h>>>13;return(h>>>0)/4294967296}
 let dlgEBN=0;
-// weather as dialogue sees it: the weather module has no separate fog or wind trigger, so heavy grey rain is fog
+// weather as dialogue sees it: the weather module has no separate fog or wind trigger, so grey rain from .5 up (below the gust threshold, which starts above .7) is fog
 // and a gusting storm is wind. Lines tagged weather:rain, weather:fog and weather:wind now have a way to fire.
 function dlgEWx(){const w=typeof OORT!=='undefined'&&OORT.weather;if(!w)return'weather:clear';
- if(w.gust>=.5)return'weather:wind';if(w.rain>=.7)return'weather:fog';if(w.rain>=.3)return'weather:rain';return'weather:clear'}
+ if(w.gust>=.5)return'weather:wind';if(w.rain>=.5)return'weather:fog';if(w.rain>=.3)return'weather:rain';return'weather:clear'}
 // reactive tour lines: the first line whose condition holds is used at arrival; otherwise the written SPEECH line plays.
 // Conditions read live state (rain, flow, shortage, hunger, night, buildings finished, city size). Each line is Selvari's own.
 const DLGE_STOP={
