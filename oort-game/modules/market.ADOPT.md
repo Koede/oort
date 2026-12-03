@@ -33,3 +33,6 @@ Nothing to edit. Glue registers the dawn hook (order 70), save, E act at the arc
 ## Not done
 - Stallholders are not people: the stalls are ledger lines, not walkers. Buyers are counted, not routed.
 - The hall does not move the open Market price with its own sales (the existing `CRAFT.sell` demand does that).
+
+## Spacing (45 m)
+No two of the four new sites (workshop, inn, shrine, market) may be closer than 45 m. `choose` skips any candidate within 45 m of an entry in the shared list `window.BT_SITES` ({x,z}, created if missing). `pickSite` registers the chosen site once (one entry per module); `load` registers a resumed site, and `reset` removes the entry. Order matters: picks are made in glue order (workshop, inn, shrine, market via `placeAll`), so later modules avoid earlier ones; the order is fixed and the result stays deterministic for a seed. On resume, loaded sites register first, then any missing site is picked.

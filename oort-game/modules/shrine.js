@@ -24,11 +24,16 @@ const bal=p=>p?(p.v!==undefined?p.v:(p.coin||0)):0;
 const payDr=(from,to,dr,why)=>{if(!ENV.pay||!from||!to)return 0;const td=Math.round(dr*DRv());if(td<=0)return 0;return ENV.pay(from,to,td,why||'',0)/DRv()};
 const tillOf=(key,name)=>{const E=ECv();if(!E||!E.till)return null;return E.till[key]||(E.till[key]={n:name,v:0})};   // EC.till is summed by ecSum, so coin stays counted and saved with the economy
 // ---- site choice: a seeded stream picks the lot for this town (no Math.random). P: {kind,hw,hd,at:{x,z},rmin,rmax,tries,minLot,score(n,x,z,d)} ----
-function choose(P){const E=ENV;if(!E.ok||!E.near)return null;const sd=wseed(),k=hs(P.kind),r=Math.hypot(P.hw,P.hd)+(P.pad==null?1.5:P.pad),C=[];
+var BTSITE_OWN=null;   // this module's entry in window.BT_SITES (the 45 m rule between the four new building types)
+function btRegSite(s){if(!s||typeof s.x!=='number'||typeof s.z!=='number')return;const L=window.BT_SITES||(window.BT_SITES=[]);if(BTSITE_OWN&&L.indexOf(BTSITE_OWN)>=0){BTSITE_OWN.x=s.x;BTSITE_OWN.z=s.z;return}BTSITE_OWN={x:s.x,z:s.z};L.push(BTSITE_OWN)}
+function btUnregSite(){const L=window.BT_SITES,i=L&&BTSITE_OWN?L.indexOf(BTSITE_OWN):-1;if(i>=0)L.splice(i,1);BTSITE_OWN=null}
+function choose(P){let r=choose1(P,45,1);if(!r)r=choose1(P,38,1.5);if(!r)r=choose1(P,30,2.2);return r} // 3 Dec: seed 7 found no inn lot; widen the ring and ease the 45 m rule in steps
+function choose1(P0,SEP,GROW){const E=ENV,P=Object.assign({},P0,{rmax:P0.rmax*GROW,tries:(P0.tries||420)*(GROW>1?2:1)});if(!E.ok||!E.near)return null;const sd=wseed(),k=hs(P.kind),r=Math.hypot(P.hw,P.hd)+(P.pad==null?1.5:P.pad),C=[];
  for(let i=0;i<(P.tries||420);i++){
   const a=hsh(sd,k,i,1)*6.283185,d=P.rmin+(P.rmax-P.rmin)*Math.sqrt(hsh(sd,k,i,2));
   const x=Math.round((P.at.x+Math.cos(a)*d)*2)/2,z=Math.round((P.at.z+Math.sin(a)*d)*2)/2;
   if(!E.ok(x,z,r))continue;
+  if((window.BT_SITES||[]).some(s=>Math.hypot(x-s.x,z-s.z)<SEP))continue;   // 45 m between the four new building sites
   const n=E.near(x,z,r);if(n.lot<(P.minLot==null?4:P.minLot))continue;
   C.push({x,z,n,sc:P.score(n,x,z,d)+.35*hsh(sd,k,i,3)})}   // the seeded jitter makes each town differ
  C.sort((p,q)=>q.sc-p.sc);let best=null;
@@ -120,7 +125,8 @@ const WORDS=['The bell is still. The wind is not.','Lamp oil and a little warmth
 const S={site:null,open:0,name:'',stats:{offered:0,given:0,rung:0,visits:0},owed:0,lastDay:-1,line:'',visitDay:-1};
 let GRP=null,STK=null,LOT=null,CLAIM=null,RIB=[],BELL=null;
 // ---- the lot: quiet (far from houses, off the Still Pool), a little higher than its surroundings, near a footpath end but not on it, door to the path ----
-function pickSite(){const E=ENV,c=safe(()=>E.center(),{x:0,z:-66}),pool=safe(()=>E.anchor('pool'),{x:25,z:-24.5});
+function pickSite(){const s=btPick();if(s)btRegSite(s);return s}
+function btPick(){const E=ENV,c=safe(()=>E.center(),{x:0,z:-66}),pool=safe(()=>E.anchor('pool'),{x:25,z:-24.5});
  return choose({kind:cfg.kind,hw:cfg.hw+2.4,hd:cfg.hd+4.2,at:c,rmin:28,rmax:78,tries:700,minLot:cfg.standoff,
   score:(n,x,z,d)=>{const pd=Math.hypot(x-pool.x,z-pool.z);if(pd<cfg.poolAvoid||n.plaza<cfg.quietFrom)return-50;return(n.path?2.6-Math.abs(n.path.d-9)*.14:0)+Math.min(3,Math.max(0,n.h-n.hAround)*3.2)+Math.min(2.4,(n.lot-cfg.standoff)*.08)-(n.slope<.5?0:.8)-d*.03}})}
 function nameOf(){return pickN(NA,hsh(wseed(),hs(cfg.kind),0,401))}
@@ -196,8 +202,8 @@ function lots(){return S.open&&LOT?[LOT]:[]}
 function save(){return{v:1,site:S.site,open:S.open,name:S.name,stats:S.stats,owed:S.owed,lastDay:S.lastDay}}
 function load(d){d=d||{};const o=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
  S.site=d.site&&typeof d.site.x==='number'&&typeof d.site.z==='number'?{x:+d.site.x,z:+d.site.z,rot:+d.site.rot||0,score:+d.site.score||0,path:d.site.path==null?null:+d.site.path}:null;S.open=d.open?1:0;S.name=String(d.name||'').slice(0,40);
- S.stats=Object.assign({offered:0,given:0,rung:0,visits:0},o(d.stats));S.owed=Math.max(0,+d.owed||0);S.lastDay=d.lastDay==null?-1:d.lastDay|0;unshow();CLAIM=null;place()}
-function reset(){unshow();if(CLAIM&&CLAIM.release)CLAIM.release();CLAIM=null;Object.assign(S,{site:null,open:0,name:'',stats:{offered:0,given:0,rung:0,visits:0},owed:0,lastDay:-1,line:''})}
+ S.stats=Object.assign({offered:0,given:0,rung:0,visits:0},o(d.stats));S.owed=Math.max(0,+d.owed||0);S.lastDay=d.lastDay==null?-1:d.lastDay|0;unshow();CLAIM=null;if(S.site)btRegSite(S.site);else btUnregSite();place()}
+function reset(){btUnregSite();unshow();if(CLAIM&&CLAIM.release)CLAIM.release();CLAIM=null;Object.assign(S,{site:null,open:0,name:'',stats:{offered:0,given:0,rung:0,visits:0},owed:0,lastDay:-1,line:''})}
 const ledger=()=>S.open?S.line||S.name+' is open.':S.site?'A shrine plot is staked on the quiet ground above the town.':'';
 return{cfg,ENV,S,forceOpen,pickSite,build,place,show,dawn,doOpen,offer,ring,offerLabel,bellLabel,lots,save,load,reset,ledger,frame,glowTick,site:()=>S.site,door:()=>LOT&&LOT.door,group:()=>GRP,lot:()=>LOT,kit:{hsh,hs,choose,bake,mat,tex,box}}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BTSHRINE;

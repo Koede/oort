@@ -43,6 +43,7 @@ function install(){
     const dry=d0>=cfg.dFrom&&d0<cfg.dTo;
     const pin=()=>{W.rain=0;W.kind='dry';W.name='dry';W.snow=false;W.wet=0;W.farmWater=0;W.gust=0;S.pins++};
     let n=0;
+    if(dry)S.dryDays=(S.dryDays||0)+1;   // counted here: the game keeps no per-year dry-dawn counter (economy yr has none)
     while(C.day===d0&&n<cfg.maxSteps){if(dry)pin();o.sim(.12);n++;if(dry)pin()}
     // one read-only sample at the day boundary
     const sn=OORT.save.snapshot().sections;
@@ -63,7 +64,7 @@ function install(){
     const odLag=P.chest.v<0&&od==='ok';
     return{day:d0,endDay:C.day,steps:n,pop:o.agents.length,od,odLag,lim,chestDr:+(P.chest.v/10).toFixed(1),
       nanN:bad.length+coinBad,bad:bad.slice(0,5),coinBad,neg,pvN:pv.length,pv:pv.slice(0,3),
-      dry:sn.economy.data.yr.dry,harvestQ:+sn.setbacks.data.harvest.q.toFixed(3),
+      dry:S.dryDays||0,harvestQ:+sn.setbacks.data.harvest.q.toFixed(3),
       raids:SB.S.stats.raids,repelled:SB.S.stats.repelled,pending:!!SB.S.pending,pins:S.pins};
   };
 }
@@ -95,7 +96,7 @@ async function runSeed(seed){
     const inWin=samples.filter(s=>s.day>=DFROM&&s.day<DTO);
     const at=d=>samples.find(s=>s.day>=d);
     const a=at(DFROM),z=at(DTO);
-    const dryDays=a&&z&&z.day>=DTO?z.dry-a.dry:null;   // economy yr.dry counts dry dawns in months 2 to 7 (the drought window)
+    const dryDays=a&&z&&z.day>=DTO?z.dry-a.dry:null;   // drought days the soak pinned dry (counted in the loop)
     const raids=RAIDS.map(rd=>{const r=raidRec[rd];return{day:rd,sched:r?r.sched:null,resolved:r?r.resolved:null}});
     const pops=samples.map(s=>s.pop);
     const trace=samples.filter((s,i)=>i%50===0||s.day===DFROM||s.day===DTO||RAIDS.includes(s.day)||i===samples.length-1).map(s=>({day:s.day,pop:s.pop,od:s.od,chestDr:s.chestDr,harvestQ:s.harvestQ,dry:s.dry,raids:s.raids,repelled:s.repelled,steps:s.steps}));

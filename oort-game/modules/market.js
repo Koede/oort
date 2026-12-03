@@ -25,11 +25,16 @@ const bal=p=>p?(p.v!==undefined?p.v:(p.coin||0)):0;
 const payDr=(from,to,dr,why)=>{if(!ENV.pay||!from||!to)return 0;const td=Math.round(dr*DRv());if(td<=0)return 0;return ENV.pay(from,to,td,why||'',0)/DRv()};
 const tillOf=(key,name)=>{const E=ECv();if(!E||!E.till)return null;return E.till[key]||(E.till[key]={n:name,v:0})};   // EC.till is summed by ecSum, so coin stays counted and saved with the economy
 // ---- site choice: a seeded stream picks the lot for this town (no Math.random). P: {kind,hw,hd,at:{x,z},rmin,rmax,tries,minLot,score(n,x,z,d)} ----
-function choose(P){const E=ENV;if(!E.ok||!E.near)return null;const sd=wseed(),k=hs(P.kind),r=Math.hypot(P.hw,P.hd)+(P.pad==null?1.5:P.pad),C=[];
+var BTSITE_OWN=null;   // this module's entry in window.BT_SITES (the 45 m rule between the four new building types)
+function btRegSite(s){if(!s||typeof s.x!=='number'||typeof s.z!=='number')return;const L=window.BT_SITES||(window.BT_SITES=[]);if(BTSITE_OWN&&L.indexOf(BTSITE_OWN)>=0){BTSITE_OWN.x=s.x;BTSITE_OWN.z=s.z;return}BTSITE_OWN={x:s.x,z:s.z};L.push(BTSITE_OWN)}
+function btUnregSite(){const L=window.BT_SITES,i=L&&BTSITE_OWN?L.indexOf(BTSITE_OWN):-1;if(i>=0)L.splice(i,1);BTSITE_OWN=null}
+function choose(P){let r=choose1(P,45,1);if(!r)r=choose1(P,38,1.5);if(!r)r=choose1(P,30,2.2);return r} // 3 Dec: seed 7 found no inn lot; widen the ring and ease the 45 m rule in steps
+function choose1(P0,SEP,GROW){const E=ENV,P=Object.assign({},P0,{rmax:P0.rmax*GROW,tries:(P0.tries||420)*(GROW>1?2:1)});if(!E.ok||!E.near)return null;const sd=wseed(),k=hs(P.kind),r=Math.hypot(P.hw,P.hd)+(P.pad==null?1.5:P.pad),C=[];
  for(let i=0;i<(P.tries||420);i++){
   const a=hsh(sd,k,i,1)*6.283185,d=P.rmin+(P.rmax-P.rmin)*Math.sqrt(hsh(sd,k,i,2));
   const x=Math.round((P.at.x+Math.cos(a)*d)*2)/2,z=Math.round((P.at.z+Math.sin(a)*d)*2)/2;
   if(!E.ok(x,z,r))continue;
+  if((window.BT_SITES||[]).some(s=>Math.hypot(x-s.x,z-s.z)<SEP))continue;   // 45 m between the four new building sites
   const n=E.near(x,z,r);if(n.lot<(P.minLot==null?4:P.minLot))continue;
   C.push({x,z,n,sc:P.score(n,x,z,d)+.35*hsh(sd,k,i,3)})}   // the seeded jitter makes each town differ
  C.sort((p,q)=>q.sc-p.sc);let best=null;
@@ -122,7 +127,8 @@ const CATCOL={food:0xd9b25a,cloth:0x3f6f9a,tool:0x8d8f94,light:0xe8c070,brass:0x
 const S={site:null,open:0,name:'',clerk:null,stalls:[],stats:{sold:0,takings:0,tolls:0,wages:0,held:0,cut:0},owed:0,lastDay:-1,pick:0,line:''};
 let GRP=null,STK=null,LOT=null,CLAIM=null;
 // ---- the lot: just outside the Market Ring (the Ring and its stall band are marked solid by the game), beside a footpath, door to the path ----
-function pickSite(){const E=ENV,c=safe(()=>E.center(),{x:0,z:-66});
+function pickSite(){const s=btPick();if(s)btRegSite(s);return s}
+function btPick(){const E=ENV,c=safe(()=>E.center(),{x:0,z:-66});
  return choose({kind:cfg.kind,hw:cfg.hw+1.4,hd:cfg.hd+cfg.arcade+1,at:c,rmin:30,rmax:58,tries:600,minLot:4,
   score:(n,x,z,d)=>(n.path?3.4-Math.abs(n.path.d-7)*.2:0)+(n.lot<16?.8:0)-Math.abs(d-38)*.07+(n.slope<.5?.8:0)})}
 function nameOf(){return pickN(NA,hsh(wseed(),hs(cfg.kind),0,401))}
@@ -225,8 +231,8 @@ function load(d){d=d||{};const o=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:
  S.clerk=d.clerk&&d.clerk.name?{name:String(d.clerk.name),days:d.clerk.days|0}:null;
  S.stalls=(Array.isArray(d.stalls)?d.stalls:[]).slice(0,cfg.stalls).map((q,i)=>({id:i,cat:String(q&&q.cat||'food'),wares:(Array.isArray(q&&q.wares)?q.wares:[]).map(String).slice(0,4),mk:clamp(+(q&&q.mk)||0,-.2,.4),cloth:(q&&q.cloth|0)%6,sold:(q&&q.sold|0)||0,take:+(q&&q.take)||0}));
  S.stats=Object.assign({sold:0,takings:0,tolls:0,wages:0,held:0,cut:0},o(d.stats));S.owed=Math.max(0,+d.owed||0);S.lastDay=d.lastDay==null?-1:d.lastDay|0;S.pick=d.pick|0;
- if(S.clerk){const w=clerkAgent();if(w)w.btw=cfg.kind}unshow();CLAIM=null;place()}
-function reset(){unshow();if(CLAIM&&CLAIM.release)CLAIM.release();CLAIM=null;Object.assign(S,{site:null,open:0,name:'',clerk:null,stalls:[],stats:{sold:0,takings:0,tolls:0,wages:0,held:0,cut:0},owed:0,lastDay:-1,pick:0,line:''})}
+ if(S.clerk){const w=clerkAgent();if(w)w.btw=cfg.kind}unshow();CLAIM=null;if(S.site)btRegSite(S.site);else btUnregSite();place()}
+function reset(){btUnregSite();unshow();if(CLAIM&&CLAIM.release)CLAIM.release();CLAIM=null;Object.assign(S,{site:null,open:0,name:'',clerk:null,stalls:[],stats:{sold:0,takings:0,tolls:0,wages:0,held:0,cut:0},owed:0,lastDay:-1,pick:0,line:''})}
 const ledger=()=>S.open?S.line||S.name+' is open.':S.site?'A market hall plot is staked, waiting for the town to grow.':'';
 return{cfg,ENV,S,forceOpen,pickSite,build,place,show,dawn,doOpen,buy,label,openNow,featured,seedStalls,stallPrice,lots,save,load,reset,ledger,wage,level,frame,glowTick,site:()=>S.site,door:()=>LOT&&LOT.door,group:()=>GRP,lot:()=>LOT,kit:{hsh,hs,choose,bake,mat,tex,box}}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BTMARKET;

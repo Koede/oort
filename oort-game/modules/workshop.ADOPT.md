@@ -36,3 +36,6 @@ Nothing to edit. The adoption file inlines `workshop.js` before `OORT.init`, fil
 - The worker is abstract: no routine walks them between home and bench (the interior shows the nearest townsperson as keeper).
 - The Crafting book's rented benches (CRAFT.WS) are separate from this building.
 - Numbers are guesses (see the Forest decisions in the issue report).
+
+## Spacing (45 m)
+No two of the four new sites (workshop, inn, shrine, market) may be closer than 45 m. `choose` skips any candidate within 45 m of an entry in the shared list `window.BT_SITES` ({x,z}, created if missing). `pickSite` registers the chosen site once (one entry per module); `load` registers a resumed site, and `reset` removes the entry. Order matters: picks are made in glue order (workshop, inn, shrine, market via `placeAll`), so later modules avoid earlier ones; the order is fixed and the result stays deterministic for a seed. On resume, loaded sites register first, then any missing site is picked.
