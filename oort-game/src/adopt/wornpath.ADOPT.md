@@ -7,7 +7,7 @@ Test, in a scratch copy of src (see src/adopt/README.md):
 
     OORT_ADOPT=./adopt python3 build.py
     node qa/check.js <built.html>
-    OORT_HTML=<built.html> node qa/wornpath/wornpath-test.js       # 7 checks
+    OORT_HTML=<built.html> node qa/wornpath/wornpath-test.js       # 9 checks
     OORT_HTML=<built.html> node qa/wornpath/wornpath-review.js     # visual review frames into qa/wornpath/shots/
 
 ## What Forest asked for
@@ -40,6 +40,36 @@ Test, in a scratch copy of src (see src/adopt/README.md):
   untrodden ground.
 - **Footsink.** Its stage and lamp logic stay. Its coarse 4.5 cm vertex sink (`FSD_MAX`) and its painted strips (`FScell`) are
   switched off, since this module replaces both.
+
+## Round 2 (3 Dec): refinements and bridges
+- **Soil lip.** A low 2 cm berm of pushed-out soil along each rut edge, so the edge reads as dug, not painted.
+- **Cart ruts.** Traffic from carts and mounts (`a.cart||a.mounted||a.mount`) is counted per edge (`ct`); busy cart edges get
+  two wheel grooves about 0.9 m apart in the rut floor.
+- **Soil colour.** Low-frequency world-space variation from warm brown to grey loam, so long paths are not one flat colour.
+- **Weather.** Rain (`OORT.weather.wet`) darkens earth and gravel and fills the deepest parts of ruts with patchy puddles
+  that have a bright rim. Snow (`SZ.u.snow`) settles in hollows first; trodden and paved lines stay as grey compacted snow
+  with mud showing through.
+- **Regrowth.** Each edge remembers its peak wear (`pk`, slow decay). When traffic drops, grass and moss come back over the old
+  rut, with tufts and a few wild flowers; the shallow trough stays as a faint line. It reopens if people use it again.
+- **Paved roads.** Tier 3 has a slight crown (1.4 cm), kerb stones raised 2 cm along the edges, and moss in some outer joints.
+- **LOD.** Each patch has a half-resolution index used beyond 70 m. Stones within 78 m, tufts and pebbles within 56 m.
+
+### Bridge to path connectors
+Where a path meets a bridge end, the rut eases up into a landing apron at deck height, with a stone abutment and worn
+threshold slabs (stone bridges) or a timber sleeper and posts (timber), and the path continues with no gap or step.
+- Public hook for any present or future bridge: `WPbridge({id, x, z, y, dx, dz, w, kind})`. `x,z` is the deck end, `y` the
+  deck top, `dx,dz` points away from the deck onto land, `w` the half width, `kind` `'stone'|'timber'|'hl'`. Calling it again
+  with the same id moves it. It is picked up within 4 s (or at once via `__wornpath.flush()`).
+- Found automatically every 4 s: `WG.bridges` ends, uwlinks/uwconn deck ends and stair feet in `UPW.conns`.
+- hill.js bridges call the hook from `hlBridge` (one rep, below) with kind `'hl'`: threshold stones only, no apron, since those
+  decks already meet the ground.
+
+### Extra anchor (round 2)
+- hill.js: `for(let k=0;k<=n;k++){const s=S[b.a+k],t=k/n;T.push({x:s.x,z:s.z,nx:s.nx,nz:s.nz,y:deck(t)})}`
+
+### Round 2 cost (swiftshader)
+- Chunk rebuild mean 3.3 ms, max 11.5 ms in the test; review strip 79k triangles, 31 meshes. Sim step unchanged in kind
+  (one counter per cell step; pave scan every 0.5 s).
 
 ## Anchors (all must match once)
 - footsink text: `const FSD_MAX=.045,`, `function FScell(c){`, `function hAt(x,z){return FShAt0(x,z)-FSdip(x,z)}`,
