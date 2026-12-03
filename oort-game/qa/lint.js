@@ -37,7 +37,7 @@ function sources() {
 function scan() {
   const hits = [];
   for (const s of sources()) {
-    if (TEST_FILE.test(s.rel) || COSMETIC_FILE.test(s.name)) continue;
+    if (TEST_FILE.test(s.rel) || COSMETIC_FILE.test(s.name) || /\.pre[-.]/.test(s.name)) continue;  // backups of old versions are not built
     const lines = fs.readFileSync(s.full, 'utf8').split('\n');
     lines.forEach((raw, i) => {
       if (/cosmetic/.test(raw)) return;
