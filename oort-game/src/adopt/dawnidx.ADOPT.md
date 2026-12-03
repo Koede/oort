@@ -28,7 +28,7 @@ Equivalence: `EQ=1` in `contprobe.js` compares the new `blocked` with the origin
 ## Not changed
 
 - A* budget (`PQ`), wander logic, settle and avoid are untouched. No collider is added, removed or moved.
-- Remaining cost on the first day is per-walker steering (wander aim, `clear` sampling, `wnNear`), about 9 to 10 ms per step through working hours at 600 people. That is a separate change to the walker code.
+- Remaining cost on the first day is per-walker steering (`settle`, `avoid`, `wnNear`), and it grows with crowd density. In the probe, all 600 people wait in about 9 one-metre cells at the Diviners' Gate (mean distance 2.3 m from their centre), so each walker looks at about 580 neighbours every step. A subset prefilter (only neighbours inside 0.9 R, same order) was tested and is exact, but gave no gain in that state, so it is not included. Lowering that cost needs a behaviour choice: spread arrivals on the plaza, or cap the neighbour list per walker. Both change how crowds move.
 
 ## Tests
 
