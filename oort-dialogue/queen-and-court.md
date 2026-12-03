@@ -213,7 +213,7 @@ Each court figure has a greeting, six talk lines and three branching exchanges.
 | Id | Trigger | Line |
 | --- | --- | --- |
 | CHA\_G01 | Greeting | "A visitor. Excellent. Visitors are the only people who never ask for a loan." |
-| CHA\_T01 | Idle | "The treasury is full of divining coin and very little else. It is an elegant problem, and I hate it." |
+| CHA\_T01 | Idle | "The treasury is full of drips and very little else. It is an elegant problem, and I hate it." |
 | CHA\_T02 | Idle | "Every stone we cut is written in the ledger twice: once for the wall and once for the wage. The wage always comes second." |
 | CHA\_T03 | Idle | "I keep the Archive's books. Eleven thousand readings, and not one of them balances." |
 | CHA\_T04 | Still day, bread short | "Bread costs more when the river is Still. Bread costs even more when nobody buys it, because they are all waiting for a reading." |
