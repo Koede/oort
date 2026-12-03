@@ -8,7 +8,7 @@ Group file: `oort-game/src/adopt/econc.py` (one file, runs in build.py through t
 - **#24 is not changed here.** adopt/tolls.py already sets the playtest midpoints (beam 2.25, brick 1.15) from Forest's 27 Nov QoL decision. Spec (caravans.js BASE: cypress plank 4, cut stone 2) vs midpoint is a decision for Forest.
 
 ## Known
-- E4 in economy.test.js fails when someone is ill: `setbacks.mods().workMul` clamps the mood part at 0.8, then illness (`sickMul`) multiplies on top, so the total can read 0.77. Needs a call: let illness stack under the floor, or cap the total.
+- E4 in economy.test.js: illness (`sickMul`) stacks under the mood floor on purpose. Mood alone floors work speed at 0.8; an ill worker on top reads about 0.77. Illness is rare and elders-only, so this is accepted (coordinator, 3 Dec). E4 now allows 0.75 to 0.85.
 
 ## Rules kept
 - Coin moves only through pay() and mint(); ecSum() stays conserved (test C6).
