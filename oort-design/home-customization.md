@@ -354,7 +354,7 @@ New save fields:
 
 ## 11. Selvari, the home guide
 
-Forest wants house customization and upgrades done by talking to the elf NPC. **Chosen NPC: Selvari Nightbloom**, the night elf guide and companion (Game Bible, Content Bible, selvari.md). She already guides the player at no pay, already has house lines (COMP-05) and builder lines (COMP-15, COMP-16), and has the elf look in the character sheets. If Forest meant another elf, the menu below works with any NPC id.
+Forest wants house customization and upgrades done by talking to the elf NPC. **Chosen NPC: Selvari Nightbloom**, the Lanternborn guide and companion (Game Bible, Content Bible, selvari.md). She already guides the player at no pay, already has house lines (COMP-05) and builder lines (COMP-15, COMP-16), and has the elf look in the character sheets. If Forest meant another elf, the menu below works with any NPC id.
 
 Money and class follow the Simulation Core Spec v1.2 (section 10A, https://app.notion.com/p/424cdca3772a81f69fa9f7cf9e60e590): drips (dr), shells (10 dr) and rings (100 dr), prices from 10A.5, wages from 10A.4, and the player is not on the Station ladder, so shop access follows favour and coin.
 

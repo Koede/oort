@@ -7732,7 +7732,7 @@
   "id": "aelindra_nightbough",
   "name": "name.visitors.aelindra_nightbough",
   "page": "visitors",
-  "trade": "night elf caravan mistress",
+  "trade": "Lanternborn caravan mistress",
   "lines": [
    {
     "when": "greet",
@@ -7779,7 +7779,7 @@
   "id": "pell_lanternfoot",
   "name": "name.visitors.pell_lanternfoot",
   "page": "visitors",
-  "trade": "night elf caravan porter",
+  "trade": "Lanternborn caravan porter",
   "lines": [
    {
     "when": "greet",

@@ -1,4 +1,4 @@
-> Draft v1.0, 26 Nov 2026. Selvari Nightbloom, night elf guide and companion. Ready for a developer to wire in. Voice and lore follow the <mention url="https://app.notion.com/p/424cdca3772a8108b17afc66b0f8e9a0">Content Bible</mention>.
+> Draft v1.0, 26 Nov 2026. Selvari Nightbloom, Lanternborn guide and companion. Ready for a developer to wire in. Voice and lore follow the <mention url="https://app.notion.com/p/424cdca3772a8108b17afc66b0f8e9a0">Content Bible</mention>.
 
 ## How to read this page
 
