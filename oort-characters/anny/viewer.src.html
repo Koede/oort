@@ -1,0 +1,60 @@
+<title>Selvari on Anny</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed 3D stage, a slim control rail at the bottom, a spec card top-left that folds on phones. One night-sky look in every theme. */
+:root{
+  --night:#0d1030; --night2:#1b2160; --ink:#e9e6ff; --muted:#a9a6d6; --brass:#d9a441; --teal:#3fc7c0; --line:rgba(217,164,65,.35); --card:rgba(13,16,48,.78);
+  --display:"Cormorant SC",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.card{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));width:min(330px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;backdrop-filter:blur(6px);font-size:13px;line-height:1.45}
+.card h1{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:.04em;margin:0;color:var(--brass);text-wrap:balance}
+.card .sub{color:var(--muted);margin:2px 0 10px}
+.card summary{cursor:pointer;color:var(--teal);font-size:12px;letter-spacing:.06em;text-transform:uppercase;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;margin:8px 0}
+td{padding:2px 0;border-bottom:1px solid rgba(169,166,214,.15)}
+td:last-child,td:nth-child(2){text-align:right;padding-left:10px}
+tr.tot td{color:var(--brass);border-bottom:none;font-weight:500}
+.live{font-family:var(--mono);font-size:12px;color:var(--teal)}
+.note{color:var(--muted);font-size:12px;margin:8px 0 0}
+.rail{position:fixed;left:0;right:0;bottom:0;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(13,16,48,.92),rgba(13,16,48,0))}
+button{font:500 13px var(--body);color:var(--ink);background:rgba(27,33,96,.85);border:1px solid var(--line);border-radius:4px;padding:7px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--brass);color:var(--night);border-color:var(--brass)}
+label{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+input[type=range]{accent-color:var(--brass);width:110px}
+#err{position:fixed;inset:auto 16px 80px;color:#ffb4a8;font-family:var(--mono);font-size:12px}
+@media (max-width:560px){.card{font-size:12px}.card h1{font-size:22px}}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<div id="stage"></div>
+<div class="card">
+  <h1>Selvari Nightbloom</h1>
+  <div class="sub">Night elf guide, built on an Anny body (CC0). Drag to orbit, scroll or pinch to zoom.</div>
+  <details id="spec" open>
+    <summary>Cost and parts</summary>
+    <table id="parts"></table>
+    <div class="live" id="live">measuring…</div>
+    <p class="note">The walk is the game's own walk formula (legs, knees, arm swing, bob) mapped onto Anny's game-engine skeleton. Idle uses the game's breathing, head look, gesture and blink timings. Breathing and the Build slider are Anny blend shapes exported in the glTF.</p>
+  </details>
+</div>
+<div class="rail" role="toolbar" aria-label="Animation controls">
+  <button id="bWalk" aria-pressed="true">Walk</button>
+  <button id="bIdle" aria-pressed="false">Idle</button>
+  <button id="bTurn" aria-pressed="false">Turntable</button>
+  <label for="sBuild">Build <input id="sBuild" type="range" min="0" max="1" step="0.01" value="0"></label>
+  <label for="sSpeed">Speed <input id="sSpeed" type="range" min="0.6" max="2.4" step="0.05" value="1.4"></label>
+</div>
+<div id="err" hidden></div>
+<script type="application/octet-stream" id="glb">__GLB__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+__APP__
+</script>

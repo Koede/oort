@@ -1,0 +1,2777 @@
+{
+ "schema": "oort.festivals.v1",
+ "calendar": {
+  "daysPerMonth": 30,
+  "months": 12,
+  "daysPerYear": 360,
+  "weekdays": [
+   "Bellday",
+   "Loafday",
+   "Ropeday",
+   "Stairday",
+   "Lampday",
+   "Wheelday",
+   "Restday"
+  ]
+ },
+ "vocabulary": [
+  "plaza.mode",
+  "decor",
+  "market",
+  "shops",
+  "npc.task",
+  "work.rate",
+  "music",
+  "sfx",
+  "light",
+  "visitors.mult",
+  "food",
+  "minigame",
+  "choice",
+  "reward",
+  "flag"
+ ],
+ "festivals": [
+  {
+   "id": "F01",
+   "name": "New Reading",
+   "date": {
+    "month": 1,
+    "day": 1
+   },
+   "mode": "gathering",
+   "cast": [
+    "Steward Halvard Oake",
+    "Seer Caldris",
+    "Jory Cartwheel (bell rigger)",
+    "every household"
+   ],
+   "keepsake": "Blue rail cloth (home trim)",
+   "timeline": [
+    {
+     "t": "04:30",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "blue_rail_cloth",
+       "on": true
+      },
+      {
+       "op": "light",
+       "at": "plaza.rail",
+       "level": "burn_past_sunrise"
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "crowd"
+       ],
+       "task": "gather",
+       "at": "plaza.floor",
+       "arrive": "05:00"
+      },
+      {
+       "op": "music",
+       "cue": "silence_held"
+      }
+     ]
+    },
+    {
+     "t": "05:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Jory Cartwheel"
+       ],
+       "task": "ring_bell",
+       "at": "gaugePillar",
+       "count": 2,
+       "gap_s": 8
+      },
+      {
+       "op": "sfx",
+       "id": "bell_toll_x2",
+       "at": "gaugePillar"
+      },
+      {
+       "op": "music",
+       "cue": "bell_then_held_silence"
+      }
+     ]
+    },
+    {
+     "t": "05:20",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Steward Halvard Oake"
+       ],
+       "task": "speak",
+       "at": "plaza.stage",
+       "line": "steward_dawn_F01"
+      },
+      {
+       "op": "flag",
+       "key": "omen_draw_open",
+       "value": true
+      }
+     ]
+    },
+    {
+     "t": "06:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F01_omen",
+       "prompt": "Your house draws its omen from the pool.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Read it aloud at the rail",
+         "fx": {
+          "omen": "drawn",
+          "rep_scholars": 1,
+          "mood": 2
+         }
+        },
+        {
+         "k": "B",
+         "label": "Keep it in your own house log",
+         "fx": {
+          "omen": "drawn",
+          "private": true
+         }
+        },
+        {
+         "k": "C",
+         "label": "Let the Steward read it for you",
+         "fx": {
+          "omen": "drawn",
+          "rep_court": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "08:00",
+     "do": [
+      {
+       "op": "market",
+       "tempStalls": "fold_by_noon",
+       "hours": [
+        8,
+        20
+       ],
+       "stallCapMult": 1.0
+      },
+      {
+       "op": "food",
+       "at": "ringEdge",
+       "items": [
+        "honey-oat bread",
+        "warm cider"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8,
+       "note": "festival gift"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Bell rings softer, omens read in whispers (music: bell_soft + held_silence_long), day runs to 22:00.",
+    "Torrent": "Bell cracks its note (sfx bell_crack). Steward reads from the Tower crown, crowd gathers at 04:00. Choice C only."
+   },
+   "hours": [
+    4.5,
+    22
+   ],
+   "visitors": 1.2,
+   "worker_rate": 0.5,
+   "hook": "Omens drawn here feed the Omen Library draw; the drawn omen id is stored on the house for F16 comparison."
+  },
+  {
+   "id": "F02",
+   "name": "Held Breath Vigil",
+   "date": {
+    "month": 1,
+    "day": 15
+   },
+   "mode": "quiet",
+   "cast": [
+    "Seers",
+    "scholars",
+    "anyone at the water",
+    "Seer Ysolt the Veiled"
+   ],
+   "keepsake": "Plain wool shawl (cosmetic outfit slot)",
+   "timeline": [
+    {
+     "t": "05:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "muffled_bell",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "gauge_cloth",
+       "on": true
+      },
+      {
+       "op": "market",
+       "closed": true,
+       "tavernOpen": true
+      },
+      {
+       "op": "work.rate",
+       "rate": 0.0
+      },
+      {
+       "op": "music",
+       "cue": "wet_cloth_on_stone",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "06:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Seer Ysolt the Veiled",
+        "scholars"
+       ],
+       "task": "sit_by_water",
+       "at": "stillPool",
+       "radius": 6
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "crowd"
+       ],
+       "task": "quiet_walk",
+       "at": "stillPool"
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F02_sit",
+       "prompt": "The pool is sat beside, not read.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Sit by the water for an hour",
+         "fx": {
+          "mood": 3,
+          "hunger": 0,
+          "ribbon": true,
+          "sound": "reed_pipe"
+         }
+        },
+        {
+         "k": "B",
+         "label": "Carry porridge to the sitters",
+         "fx": {
+          "bread_stock": -5,
+          "rep_scholars": 1,
+          "mood": 2
+         }
+        },
+        {
+         "k": "C",
+         "label": "Keep the stairs quiet for the wardens",
+         "fx": {
+          "rep_wardens": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "music",
+       "cue": "one_reed_pipe"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Vigil runs as written.",
+    "Torrent": "Vigil cut short at the first rail alarm. Town goes to the rail (npc.gather cliffRail). Choice A unavailable."
+   },
+   "hours": [
+    5,
+    20
+   ],
+   "visitors": 0.5,
+   "worker_rate": 0.0,
+   "hook": "Only festival with zero work and zero trade. Wardens still patrol. Hunger still ticks, so cooks work."
+  },
+  {
+   "id": "F03",
+   "name": "Night of Lamps",
+   "date": {
+    "month": 2,
+    "day": 7
+   },
+   "mode": "quiet",
+   "cast": [
+    "Wardens (lead)",
+    "families",
+    "Warden Taver Coldwater",
+    "Moira Candlewick (oil at cost)"
+   ],
+   "keepsake": "Step lamp (placeable at home entrance)",
+   "timeline": [
+    {
+     "t": "15:00",
+     "do": [
+      {
+       "op": "shops",
+       "lamp_oil_price": 0.6,
+       "note": "at cost"
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "families"
+       ],
+       "task": "collect_lamps",
+       "at": "chandler"
+      }
+     ]
+    },
+    {
+     "t": "17:30",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Wardens"
+       ],
+       "task": "lead_procession",
+       "at": "cliffRail",
+       "steps": "all",
+       "gap_s": 3
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "families"
+       ],
+       "task": "place_lamp",
+       "at": "cliffRail.step"
+      }
+     ]
+    },
+    {
+     "t": "18:30",
+     "do": [
+      {
+       "op": "light",
+       "at": "cliffRail",
+       "level": "lamps_each_step"
+      },
+      {
+       "op": "music",
+       "cue": "low_drum_per_step",
+       "loop": true
+      },
+      {
+       "op": "sfx",
+       "id": "drum_beat",
+       "at": "cliffRail.step"
+      }
+     ]
+    },
+    {
+     "t": "19:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F03_lamp",
+       "prompt": "A lamp for those who did not come back up.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Place a lamp on a step",
+         "fx": {
+          "lamp_oil": -1,
+          "mood": 3,
+          "ribbon": true
+         }
+        },
+        {
+         "k": "B",
+         "label": "Light a lamp at the Still Pool",
+         "fx": {
+          "lamp_oil": -1,
+          "rep_scholars": 1
+         }
+        },
+        {
+         "k": "C",
+         "label": "Carry lamp oil to the lower stairs",
+         "fx": {
+          "lamp_oil": -3,
+          "rep_wardens": 1,
+          "mood": 2
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "22:00",
+     "do": [
+      {
+       "op": "light",
+       "at": "cliffRail",
+       "level": "burn_low"
+      },
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Lamps burn low and steady, one extra lamp at the Still Pool.",
+    "Torrent": "Lamps put out against spray; lower stairs lit by torch (decor torch_rail)."
+   },
+   "hours": [
+    15,
+    23
+   ],
+   "visitors": 0.6,
+   "worker_rate": 0.3,
+   "oil_use": "one flask per lit step lamp, from Crown oil stock, imported if short (10A.7 valve 3)"
+  },
+  {
+   "id": "F04",
+   "name": "Bread Blessing",
+   "date": {
+    "month": 2,
+    "day": 28
+   },
+   "mode": "fair",
+   "cast": [
+    "Dunstan Flour",
+    "Marta Millwheel",
+    "bakers",
+    "millers",
+    "porters"
+   ],
+   "keepsake": "Rope-dressed windmill sail (miniature)",
+   "timeline": [
+    {
+     "t": "05:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "windmill_rope_dress",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "ledge_tables",
+       "on": true
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "bakers"
+       ],
+       "task": "bake_batch",
+       "at": "bakery",
+       "extra_batch": 1
+      }
+     ]
+    },
+    {
+     "t": "09:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Marta Millwheel"
+       ],
+       "task": "bless_loaf",
+       "at": "fourthLedge"
+      },
+      {
+       "op": "music",
+       "cue": "flutes_slow_round",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "market",
+       "stallCapMult": 2.0,
+       "overflowTo": "fourthLedge"
+      },
+      {
+       "op": "food",
+       "at": "fourthLedge",
+       "items": [
+        "fresh loaves",
+        "butter",
+        "goat cheese"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "11:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F04_bread",
+       "prompt": "First loaves are shared on the Fourth Ledge.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Carry loaves to the ledge tables",
+         "fx": {
+          "bread_stock": -10,
+          "mood": 5,
+          "rep_court": 0,
+          "ribbon": true
+         }
+        },
+        {
+         "k": "B",
+         "label": "Join the slow round dance",
+         "fx": {
+          "mood": 6,
+          "game": "round_dance"
+         }
+        },
+        {
+         "k": "C",
+         "label": "Buy a blessed loaf for the house",
+         "fx": {
+          "dr": -1,
+          "item": "blessed_loaf",
+          "home_buff": "bread_keeps_5_days"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Loaves rise slowly, one batch short (bread_stock -10 at start).",
+    "Torrent": "Windmill shut. Bread comes from Daily Loaf stores. Blessing moves indoors to the bakery yard."
+   },
+   "hours": [
+    5,
+    21
+   ],
+   "visitors": 1.3,
+   "worker_rate": 0.5,
+   "hook": "Winter wheat first loaves: the Bread Blessing day is a harvest-chain milestone for farmers (add a harvest_bonus +10% bread for 3 days)."
+  },
+  {
+   "id": "F05",
+   "name": "Ice Queen's Court",
+   "date": {
+    "month": 3,
+    "day": 9
+   },
+   "mode": "gathering",
+   "cast": [
+    "Queen Ysmeine",
+    "Chancellor Ondrel Hask",
+    "Herald Tovrin Ells",
+    "Steward Halvard Oake",
+    "petitioners"
+   ],
+   "keepsake": "Pale silk ribbon (outfit slot)",
+   "timeline": [
+    {
+     "t": "07:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "tower_banners",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "pale_silk_crown",
+       "on": true
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "petitioners"
+       ],
+       "task": "queue",
+       "at": "tower.stair"
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Queen Ysmeine"
+       ],
+       "task": "hold_audience",
+       "at": "tower.crown"
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "Herald Tovrin Ells"
+       ],
+       "task": "read_petitions",
+       "at": "tower.crown"
+      },
+      {
+       "op": "music",
+       "cue": "harp_and_high_bell",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "11:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F05_petition",
+       "prompt": "The Queen hears every petition. Read yours aloud?",
+       "options": [
+        {
+         "k": "A",
+         "label": "Petition for the wardens (rails and stairs)",
+         "fx": {
+          "rep_wardens": 1,
+          "rep_court": 1,
+          "queued": "works_priority:stairs"
+         }
+        },
+        {
+         "k": "B",
+         "label": "Petition for the Archive (paper and candles)",
+         "fx": {
+          "rep_scholars": 1,
+          "rep_court": 1,
+          "queued": "goods:paper"
+         }
+        },
+        {
+         "k": "C",
+         "label": "Petition for the market (Torrent levy relief)",
+         "fx": {
+          "rep_court": 1,
+          "queued": "levy_cut_next_torrent:5pt->3pt"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "14:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Queen Ysmeine"
+       ],
+       "task": "depart",
+       "at": "tower.crown"
+      },
+      {
+       "op": "sfx",
+       "id": "high_bell",
+       "at": null
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Petitions go to the crown more slowly; Court waits (audience runs to 16:00).",
+    "Torrent": "Audience moves to the Festival Stage in the plaza. Queen speaks in the spray. Mode becomes gathering with stage in use."
+   },
+   "hours": [
+    7,
+    18
+   ],
+   "visitors": 1.4,
+   "worker_rate": 0.7,
+   "hook": "Choice results are queued boons, one per year. The queued item gets resolved by the Steward's next Review (10A.10). Pale Court visitors \u00d72 (F05 is the Pale Court's friend day)."
+  },
+  {
+   "id": "F06",
+   "name": "First Cut",
+   "date": {
+    "month": 3,
+    "day": 21
+   },
+   "mode": "elsewhere",
+   "cast": [
+    "Tilda Sawpit",
+    "Gerrit Lowbrick",
+    "sawyers",
+    "carpenters",
+    "children"
+   ],
+   "keepsake": "Saw-cut toy cypress (home shelf)",
+   "timeline": [
+    {
+     "t": "07:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "sawdust_stair",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "rope_over_pit",
+       "on": true
+      },
+      {
+       "op": "market",
+       "themedStall": "saw_cut_toys"
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Tilda Sawpit"
+       ],
+       "task": "first_cut",
+       "at": "sawpit",
+       "pairs": 2
+      },
+      {
+       "op": "music",
+       "cue": "saw_rhythm_drum",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "10:30",
+     "do": [
+      {
+       "op": "minigame",
+       "id": "two_man_saw"
+      },
+      {
+       "op": "choice",
+       "id": "F06_cut",
+       "prompt": "One up, one down.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Take the top handle",
+         "fx": {
+          "timber": "+3 planks",
+          "mood": 3
+         }
+        },
+        {
+         "k": "B",
+         "label": "Take the pit handle",
+         "fx": {
+          "timber": "+3 planks",
+          "mood": 3,
+          "ribbon": true
+         }
+        },
+        {
+         "k": "C",
+         "label": "Judge the pairs",
+         "fx": {
+          "rep_scholars": 0,
+          "rep_wardens": 1,
+          "mood": 2
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 10,
+       "note": "best cut prize if game won",
+       "cap": 15
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Clean, slow cuts. Extra planks for the scaffold (+6 planks).",
+    "Torrent": "Sawpit floods. No cutting. First cut made on the next Still day (carry flag first_cut_pending)."
+   },
+   "hours": [
+    7,
+    20
+   ],
+   "visitors": 1.0,
+   "worker_rate": 0.6,
+   "hook": "Timber stock is raised by 6 planks (= ~24 dr base) from Crown works budget goods, not minted."
+  },
+  {
+   "id": "F07",
+   "name": "Mirror Pool Day",
+   "date": {
+    "month": 4,
+    "day": 5
+   },
+   "mode": "gathering",
+   "cast": [
+    "Seer Ysolt the Veiled",
+    "Seer Caldris",
+    "Maelis Inkwater",
+    "Thessaly Quill",
+    "crowd"
+   ],
+   "keepsake": "Candle in a basin dish (house decor)",
+   "timeline": [
+    {
+     "t": "08:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "pool_hall_candles",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "basin_benches",
+       "on": true
+      },
+      {
+       "op": "market",
+       "foldTemp": "noon"
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Seer Ysolt the Veiled",
+        "Seer Caldris"
+       ],
+       "task": "read_pool_public",
+       "at": "stillPoolHall"
+      },
+      {
+       "op": "music",
+       "cue": "lute_chant_quiet",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "12:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "scholars",
+        "seers"
+       ],
+       "task": "argue_results",
+       "at": "stillPoolHall",
+       "hall": "open"
+      }
+     ]
+    },
+    {
+     "t": "13:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F07_read",
+       "prompt": "The pool is read in the open hall.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Argue for the seer's reading",
+         "fx": {
+          "rep_scholars": 0,
+          "mood": 3,
+          "result": "seer_view"
+         }
+        },
+        {
+         "k": "B",
+         "label": "Argue for the scholar's reading",
+         "fx": {
+          "rep_scholars": 1,
+          "result": "scholar_view"
+         }
+        },
+        {
+         "k": "C",
+         "label": "Tell your own Vivid reading",
+         "fx": {
+          "reading_to_court": true,
+          "dr": 40,
+          "limit": "once_a_day"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Pool reads clear. Two extra omens drawn free (omen:draw x2).",
+    "Torrent": "Pool churns. Readings cancelled. Crowd sent to the Tower steps."
+   },
+   "hours": [
+    8,
+    19
+   ],
+   "visitors": 1.2,
+   "worker_rate": 0.7,
+   "hook": "Choice C reuses TE054 (Reading windfall): 40 dr, once a day. No new coin."
+  },
+  {
+   "id": "F08",
+   "name": "Topping Out",
+   "date": {
+    "month": 4,
+    "day": 18
+   },
+   "mode": "elsewhere",
+   "cast": [
+    "Brannoc Stonehand",
+    "Hob Quarryman",
+    "Orrin Hod",
+    "masons",
+    "hodmen"
+   ],
+   "keepsake": "Garland flag (home roof trim)",
+   "timeline": [
+    {
+     "t": "06:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "scaffold_garland",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "flag_on_cap",
+       "on": true
+      },
+      {
+       "op": "market",
+       "themedStall": "hard_cheese_ale"
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "masons"
+       ],
+       "task": "finish_wall",
+       "at": "largest_wall.site"
+      }
+     ]
+    },
+    {
+     "t": "14:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "hodmen"
+       ],
+       "task": "race_up_scaffold",
+       "at": "largest_wall.site",
+       "heats": 2
+      },
+      {
+       "op": "music",
+       "cue": "hammer_rhythm_cheer",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "14:30",
+     "do": [
+      {
+       "op": "minigame",
+       "id": "hod_race"
+      },
+      {
+       "op": "choice",
+       "id": "F08_race",
+       "prompt": "The loser carries the last stone.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Run the hod race",
+         "fx": {
+          "game": "hod_race",
+          "win_dr": 20,
+          "lose": "carry last stone (3 min walk, mood +2)"
+         }
+        },
+        {
+         "k": "B",
+         "label": "Bet a loaf on a hodman",
+         "fx": {
+          "bread_stock": -1,
+          "win_bread": 3
+         }
+        },
+        {
+         "k": "C",
+         "label": "Carry the garland up",
+         "fx": {
+          "mood": 5,
+          "rep_wardens": 0,
+          "ribbon": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:30",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "masons"
+       ],
+       "task": "cap_wall",
+       "at": "largest_wall.site"
+      },
+      {
+       "op": "flag",
+       "key": "wall_topped_out",
+       "value": true
+      },
+      {
+       "op": "sfx",
+       "id": "cheer_big",
+       "at": null
+      }
+     ]
+    },
+    {
+     "t": "18:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 10,
+       "cap": 20
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Masons finish early. Wall tops out at dusk (extra 200 bricks laid).",
+    "Torrent": "Scaffolds struck, stone moved to high ground. Topping postponed to next Steady day."
+   },
+   "hours": [
+    6,
+    22
+   ],
+   "visitors": 1.0,
+   "worker_rate": 0.9,
+   "hook": "Only festival where work continues at 0.9. The topping-out makes the wall count as finished for planner purposes and adds a 'Topped' plaque to the building."
+  },
+  {
+   "id": "F09",
+   "name": "Silver Fish Run",
+   "date": {
+    "month": 5,
+    "day": 12
+   },
+   "mode": "elsewhere",
+   "cast": [
+    "Warden Taver Coldwater",
+    "Warden Illian Seth",
+    "young workers",
+    "Sefa Deepwell"
+   ],
+   "keepsake": "Silver thread bracelet (outfit slot)",
+   "timeline": [
+    {
+     "t": "07:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "silver_thread_stairs",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "cave_mouth_wreath",
+       "on": true
+      },
+      {
+       "op": "market",
+       "themedStall": "silver_thread"
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "young workers",
+        "wardens"
+       ],
+       "task": "line_up",
+       "at": "caveMouth"
+      },
+      {
+       "op": "music",
+       "cue": "fast_drum_horns",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "10:30",
+     "do": [
+      {
+       "op": "minigame",
+       "id": "gorge_stair_race"
+      },
+      {
+       "op": "choice",
+       "id": "F09_run",
+       "prompt": "The silver fish is loose at the cave mouth.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Race the gorge stairs",
+         "fx": {
+          "game": "gorge_stair_race",
+          "win_dr": 25,
+          "win_item": "silver_fish_charm"
+         }
+        },
+        {
+         "k": "B",
+         "label": "Wait at the finish with water",
+         "fx": {
+          "rep_wardens": 1,
+          "mood": 3
+         }
+        },
+        {
+         "k": "C",
+         "label": "Bet a shell on a runner",
+         "fx": {
+          "dr": -10,
+          "win_dr": 30,
+          "odds": "3:1"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "14:00",
+     "do": [
+      {
+       "op": "sfx",
+       "id": "fish_release",
+       "at": "caveMouth"
+      },
+      {
+       "op": "flag",
+       "key": "fish_found",
+       "value": false
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Calm water, fish catch doubled (fish stock +10).",
+    "Torrent": "Race stops at the first bend. Silver fish released early at 09:00."
+   },
+   "hours": [
+    7,
+    20
+   ],
+   "visitors": 1.1,
+   "worker_rate": 0.6,
+   "hook": "Bet C is a closed pool: stakes go to the Hearth Fund, winnings come from the pool, never minted. TE040 duplicates this name (see section 8)."
+  },
+  {
+   "id": "F10",
+   "name": "Dye Day",
+   "date": {
+    "month": 5,
+    "day": 30
+   },
+   "mode": "fair",
+   "cast": [
+    "Fenwick Dye",
+    "Sabela Quickthread",
+    "dyers",
+    "merchants"
+   ],
+   "keepsake": "Dye-day banner (home banner, three colours)",
+   "timeline": [
+    {
+     "t": "06:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "blue_red_saffron_banners",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "canopy_dye_sails",
+       "on": true
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "dyers"
+       ],
+       "task": "hang_cloth",
+       "at": "every_rail"
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "market",
+       "stallCapMult": 2.0,
+       "tempStalls": "on"
+      },
+      {
+       "op": "shops",
+       "dye_price_mult": 0.9
+      }
+     ]
+    },
+    {
+     "t": "12:00",
+     "do": [
+      {
+       "op": "food",
+       "at": "stallRing",
+       "items": [
+        "saffron rice",
+        "berries"
+       ]
+      },
+      {
+       "op": "music",
+       "cue": "pipes_tambourine",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "13:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F10_dye",
+       "prompt": "The town takes new colours for the season.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Choose blue (Still)",
+         "fx": {
+          "season_tint": "blue",
+          "mood": 3
+         }
+        },
+        {
+         "k": "B",
+         "label": "Choose red (Torrent)",
+         "fx": {
+          "season_tint": "red",
+          "mood": 2,
+          "rep_wardens": 1
+         }
+        },
+        {
+         "k": "C",
+         "label": "Choose saffron (hope)",
+         "fx": {
+          "season_tint": "saffron",
+          "mood": 4
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      },
+      {
+       "op": "flag",
+       "key": "season_tint_applied",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Dye sets slowly, colours bold (banner sat 0.2 higher).",
+    "Torrent": "Dye runs into the river. Cloth hung inside the Still Pool hall. Fair mode closes at 15:00."
+   },
+   "hours": [
+    6,
+    22
+   ],
+   "visitors": 1.3,
+   "worker_rate": 0.4,
+   "hook": "Choice sets the season's rail colour tint for all hung cloth until the next Dye Day; purely cosmetic, stored as one enum."
+  },
+  {
+   "id": "F11",
+   "name": "Rope-and-Lantern Fair",
+   "date": {
+    "month": 6,
+    "day": 14
+   },
+   "mode": "fair",
+   "cast": [
+    "Odalys Spice-and-Salt",
+    "Bess Tallow",
+    "pedlars",
+    "Sabela Quickthread"
+   ],
+   "keepsake": "Lantern on a rope (home string lamp)",
+   "timeline": [
+    {
+     "t": "07:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "lantern_ropes_overhead",
+       "on": true
+      },
+      {
+       "op": "market",
+       "stallCapMult": 2.0,
+       "tempStalls": "on"
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "pedlars"
+       ],
+       "task": "pitch",
+       "at": "festivalFloor.edge"
+      }
+     ]
+    },
+    {
+     "t": "09:00",
+     "do": [
+      {
+       "op": "music",
+       "cue": "street_fiddle_pedlar_songs",
+       "loop": true
+      },
+      {
+       "op": "food",
+       "at": "marketSteps",
+       "items": [
+        "pies",
+        "spiced cider",
+        "glass sweets"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "12:00",
+     "do": [
+      {
+       "op": "visitors.mult",
+       "mult": 1.5
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "crowd"
+       ],
+       "task": "browse",
+       "at": "stallRing"
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "market",
+       "nightMarket": true,
+       "lanternMasts": "lit"
+      },
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    },
+    {
+     "t": "17:30",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F11_fair",
+       "prompt": "Stalls on every step. A pitch of your own?",
+       "options": [
+        {
+         "k": "A",
+         "label": "Rent a pitch for the day (5 dr)",
+         "fx": {
+          "dr": -5,
+          "pitch": "player_pitch_ST18",
+          "sales_mult": 1.2
+         }
+        },
+        {
+         "k": "B",
+         "label": "Buy a fair token bundle (10 dr) for sweets",
+         "fx": {
+          "dr": -10,
+          "item": "fair_tokens_x6",
+          "mood": 4
+         }
+        },
+        {
+         "k": "C",
+         "label": "Walk the fair and haggle",
+         "fx": {
+          "haggle_discount": 0.1,
+          "mood": 2
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Quiet fair, prices fall by a tenth.",
+    "Torrent": "Fair moves to the Tower steps. Stall prices double. Plaza mostly empty save the fountain crowd."
+   },
+   "hours": [
+    7,
+    23
+   ],
+   "visitors": 1.5,
+   "worker_rate": 0.4,
+   "hook": "Pilgrim inflow x1.5 (10A.7 valve 2). Each visitor spends ~15 dr, a real inflow of about +1,000 dr over the day at 300 people (TG), which repays most of the wage bonus."
+  },
+  {
+   "id": "F12",
+   "name": "Wardens' Oath",
+   "date": {
+    "month": 6,
+    "day": 25
+   },
+   "mode": "elsewhere",
+   "cast": [
+    "Warden Taver Coldwater",
+    "Warden Pell Greywater",
+    "Captain Rhosyn Ironstep",
+    "new wardens",
+    "families"
+   ],
+   "keepsake": "Blue lamp (placeable)",
+   "timeline": [
+    {
+     "t": "16:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "cave_mouth_bare",
+       "on": true
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "new wardens"
+       ],
+       "task": "line_up",
+       "at": "caveMouth"
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "families"
+       ],
+       "task": "gather",
+       "at": "caveMouth",
+       "radius": 15
+      }
+     ]
+    },
+    {
+     "t": "18:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Captain Rhosyn Ironstep"
+       ],
+       "task": "lead_oath",
+       "at": "caveMouth"
+      },
+      {
+       "op": "music",
+       "cue": "one_drum_chant"
+      }
+     ]
+    },
+    {
+     "t": "18:30",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Warden Pell Greywater"
+       ],
+       "task": "light_blue_lamp",
+       "at": "wardensPost"
+      },
+      {
+       "op": "light",
+       "at": "caveMouth",
+       "level": "blue_row"
+      }
+     ]
+    },
+    {
+     "t": "19:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F12_oath",
+       "prompt": "The new wardens swear to keep the paths, the people and the blue lamp.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Stand with the families",
+         "fx": {
+          "rep_wardens": 1,
+          "mood": 3
+         }
+        },
+        {
+         "k": "B",
+         "label": "Offer lamp oil to the Post",
+         "fx": {
+          "lamp_oil": -2,
+          "rep_wardens": 2
+         }
+        },
+        {
+         "k": "C",
+         "label": "Ask for a warden escort home",
+         "fx": {
+          "safe_walk_night": true,
+          "rep_wardens": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "20:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Oath read in full, slow and plain (adds 10 minutes).",
+    "Torrent": "Oath shortened. Wardens swear on the rail. Blue lamp lit from the rail post."
+   },
+   "hours": [
+    16,
+    21
+   ],
+   "visitors": 1.0,
+   "worker_rate": 0.9,
+   "hook": "Warden headcount event: +2 wardens appear on dusk-lamp rota the next day (cosmetic roster change, no payroll change)."
+  },
+  {
+   "id": "F13",
+   "name": "Gauge Tolling",
+   "date": {
+    "month": 7,
+    "day": 3
+   },
+   "mode": "gathering",
+   "cast": [
+    "Jory Cartwheel",
+    "Steward Halvard Oake",
+    "bell crew",
+    "everyone"
+   ],
+   "keepsake": "Bell-rope fob (outfit slot)",
+   "timeline": [
+    {
+     "t": "09:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "pillar_bunting",
+       "on": true
+      },
+      {
+       "op": "market",
+       "foldTemp": "noon"
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "crowd"
+       ],
+       "task": "gather",
+       "at": "gaugePillar",
+       "radius": 18
+      }
+     ]
+    },
+    {
+     "t": "11:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "bell crew",
+        "crowd"
+       ],
+       "task": "rope_turns",
+       "at": "gaugePillar",
+       "turns": 3
+      }
+     ]
+    },
+    {
+     "t": "12:00",
+     "do": [
+      {
+       "op": "minigame",
+       "id": "bell_rope_timing"
+      },
+      {
+       "op": "music",
+       "cue": "full_peal",
+       "loop": false
+      }
+     ]
+    },
+    {
+     "t": "12:10",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F13_peal",
+       "prompt": "The whole town takes a turn on the rope.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Take a turn on the rope",
+         "fx": {
+          "game": "bell_rope_timing",
+          "win_dr": 10,
+          "mood": 5,
+          "ribbon": true
+         }
+        },
+        {
+         "k": "B",
+         "label": "Stand with the Steward",
+         "fx": {
+          "rep_court": 1,
+          "mood": 2
+         }
+        },
+        {
+         "k": "C",
+         "label": "Keep the rope clear for the wardens",
+         "fx": {
+          "rep_wardens": 1,
+          "safe_crowd": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      },
+      {
+       "op": "flag",
+       "key": "bell_age_reset_partial",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Peal soft and short.",
+    "Torrent": "Peal full and loud. Every bell on the cliff joins in (sfx all_bells)."
+   },
+   "hours": [
+    9,
+    20
+   ],
+   "visitors": 1.2,
+   "worker_rate": 0.6,
+   "hook": "Ringing counts toward bell_age (TE020 trigger). Peal adds 20 to rung count."
+  },
+  {
+   "id": "F14",
+   "name": "Gorge Watch",
+   "date": {
+    "month": 7,
+    "day": 22
+   },
+   "mode": "quiet",
+   "cast": [
+    "Warden Illian Seth",
+    "Captain Rhosyn Ironstep",
+    "workers on the rails",
+    "wardens"
+   ],
+   "keepsake": "Sandbag stool (home seat)",
+   "timeline": [
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "torches_on_rail",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "sandbags_on_banks",
+       "on": true
+      },
+      {
+       "op": "market",
+       "hours": [
+        7,
+        16
+       ]
+      },
+      {
+       "op": "food",
+       "at": "railPosts",
+       "items": [
+        "dry biscuit",
+        "water"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "19:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "wardens",
+        "workers"
+       ],
+       "task": "watch_rail",
+       "at": "cliffRail",
+       "posts": 8
+      },
+      {
+       "op": "music",
+       "cue": "low_drum_rail_bells",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "21:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F14_watch",
+       "prompt": "Eight rail posts, two sandbag lines.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Take a rail post for two hours",
+         "fx": {
+          "rep_wardens": 1,
+          "mood": 2,
+          "ribbon": true
+         }
+        },
+        {
+         "k": "B",
+         "label": "Carry sandbags to the banks",
+         "fx": {
+          "stone_stock": 0,
+          "rep_wardens": 1,
+          "hunger": 0
+         }
+        },
+        {
+         "k": "C",
+         "label": "Bring broth and biscuit to the posts",
+         "fx": {
+          "bread_stock": -8,
+          "mood": 4,
+          "rep_wardens": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "23:30",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Calm watch. Wardens rest in turn (no event).",
+    "Torrent": "Real defence. Extra guard, rails lit, banks sandbagged. Counts as TE046-style foam risk: lower ledge planks may be swept."
+   },
+   "hours": [
+    17,
+    24
+   ],
+   "visitors": 0.5,
+   "worker_rate": 0.3,
+   "hook": "On Torrent the watch becomes a real hazard window: fire TE046 Foam crown with 100% chance the next dawn if not already drawn."
+  },
+  {
+   "id": "F15",
+   "name": "Candle and Ink",
+   "date": {
+    "month": 8,
+    "day": 9
+   },
+   "mode": "elsewhere",
+   "cast": [
+    "Maelis Inkwater",
+    "Thessaly Quill",
+    "Ilvene Marrowmere",
+    "Cassim Veyl",
+    "children"
+   ],
+   "keepsake": "Archive candle (house candle)",
+   "timeline": [
+    {
+     "t": "08:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "archive_doors_open",
+       "on": true
+      },
+      {
+       "op": "market",
+       "themedStall": "candles"
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "scholars",
+        "copyists"
+       ],
+       "task": "copy_readings",
+       "at": "archive",
+       "desks": 12
+      },
+      {
+       "op": "music",
+       "cue": "quiet_reading_aloud",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "12:00",
+     "do": [
+      {
+       "op": "shops",
+       "candle_wick_price": 0.5
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "Archive staff"
+       ],
+       "task": "hand_out_candles",
+       "at": "every_house"
+      }
+     ]
+    },
+    {
+     "t": "14:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F15_copy",
+       "prompt": "The Archive takes copies of the year's readings.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Copy a reading for the Archive",
+         "fx": {
+          "rep_scholars": 1,
+          "ribbon": true,
+          "copy": "reading"
+         }
+        },
+        {
+         "k": "B",
+         "label": "Carry candles to the far houses",
+         "fx": {
+          "rep_scholars": 0,
+          "mood": 3,
+          "houses_lit": true
+         }
+        },
+        {
+         "k": "C",
+         "label": "Read a copied page aloud to the children",
+         "fx": {
+          "mood": 4,
+          "rep_scholars": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      },
+      {
+       "op": "flag",
+       "key": "candles_in_windows_tonight",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Copying goes fast. More readings archived (+3 archive entries).",
+    "Torrent": "Archive shuttered. Copies made by candle at the Still Pool."
+   },
+   "hours": [
+    8,
+    22
+   ],
+   "visitors": 1.0,
+   "worker_rate": 0.6,
+   "hook": "Windows glow candle-gold at dusk for all houses (uses the existing window lights, no new draw calls)."
+  },
+  {
+   "id": "F16",
+   "name": "Last Bell",
+   "date": {
+    "month": 12,
+    "day": 30
+   },
+   "mode": "gathering",
+   "cast": [
+    "Steward Halvard Oake",
+    "Jory Cartwheel",
+    "every household",
+    "Seer Caldris"
+   ],
+   "keepsake": "Sealed reading wax (journal keepsake)",
+   "timeline": [
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "plaza_dark_bell_lanterns",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "stairs_lit",
+       "on": true
+      },
+      {
+       "op": "market",
+       "foldTemp": "now"
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "crowd"
+       ],
+       "task": "gather",
+       "at": "plaza.floor",
+       "arrive": "19:00"
+      }
+     ]
+    },
+    {
+     "t": "19:00",
+     "do": [
+      {
+       "op": "food",
+       "at": "ringEdge",
+       "items": [
+        "bread and salt",
+        "broth"
+       ]
+      },
+      {
+       "op": "music",
+       "cue": "long_toll_then_silence"
+      }
+     ]
+    },
+    {
+     "t": "21:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F16_seal",
+       "prompt": "Each house seals one reading, to open at the new year.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Seal the reading of your best day",
+         "fx": {
+          "sealed": "best_day",
+          "opens": "F01"
+         }
+        },
+        {
+         "k": "B",
+         "label": "Seal your own Vivid reading",
+         "fx": {
+          "sealed": "player_vivid",
+          "opens": "F01",
+          "dr_on_open": 40
+         }
+        },
+        {
+         "k": "C",
+         "label": "Seal nothing and rest",
+         "fx": {
+          "mood": 2
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "24:00",
+     "do": [
+      {
+       "op": "sfx",
+       "id": "bell_midnight",
+       "at": "gaugePillar"
+      },
+      {
+       "op": "music",
+       "cue": "one_more_toll"
+      }
+     ]
+    },
+    {
+     "t": "24:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Bell rings soft; readings kept quiet.",
+    "Torrent": "Bell rings twice. The Torrent is the last reading of the year (flag year_closed_torrent)."
+   },
+   "hours": [
+    17,
+    24
+   ],
+   "visitors": 1.0,
+   "worker_rate": 0.2,
+   "hook": "Sealed reading is saved on the house and opens at F01. Option B pays 40 dr via the TE054 once-a-day rule, no new coin. Auction day (30th) is moved to the 1st."
+  },
+  {
+   "id": "F17",
+   "name": "Blessing of the Boats",
+   "date": {
+    "month": 3,
+    "day": 15
+   },
+   "mode": "elsewhere",
+   "cast": [
+    "Boatwright",
+    "Quay clerk",
+    "fishers",
+    "boatmen",
+    "Warden Mirren Lowhollow (safety)"
+   ],
+   "keepsake": "Boat token (small carved hull, home shelf)",
+   "timeline": [
+    {
+     "t": "06:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "boat_sails",
+       "on": true
+      },
+      {
+       "op": "decor",
+       "kit": "quay_bunting",
+       "on": true
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "boatmen"
+       ],
+       "task": "dress_boats",
+       "at": "fishersQuay"
+      }
+     ]
+    },
+    {
+     "t": "07:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Boatwright"
+       ],
+       "task": "bless_first_boat",
+       "at": "fishersQuay"
+      },
+      {
+       "op": "music",
+       "cue": "fiddle_and_bell"
+      }
+     ]
+    },
+    {
+     "t": "08:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "fishers",
+        "boatmen"
+       ],
+       "task": "launch",
+       "at": "fishersQuay",
+       "mode": "boats_out_at_dawn_plus_30m"
+      },
+      {
+       "op": "sfx",
+       "id": "boat_bell",
+       "at": null
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F17_boat",
+       "prompt": "A fisher's token is on offer at the Quay.",
+       "options": [
+        {
+         "k": "A",
+         "label": "Ride out in the skiff with the crew",
+         "fx": {
+          "game": "none",
+          "mood": 4,
+          "item": "fisher_token",
+          "ribbon": true
+         }
+        },
+        {
+         "k": "B",
+         "label": "Buy festival fish at the themed pitch",
+         "fx": {
+          "dr": -3,
+          "item": "festival_fish",
+          "rep_court": 0,
+          "mood": 2
+         }
+        },
+        {
+         "k": "C",
+         "label": "Give your token to the Hearth Fund",
+         "fx": {
+          "hearth_fund": 5,
+          "rep_court": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "17:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Calm water, boats go out early. Fish stock +10 percent for the day (fishing doc FD rule).",
+    "Torrent": "Boats kept in. Blessing read from the Quay steps. Fish stalls closed. Choice A unavailable."
+   },
+   "hours": [
+    6,
+    20
+   ],
+   "visitors": 1.1,
+   "worker_rate": 0.5,
+   "hook": "Free fisher's token: one-time tool-tier-free item, no coin. Dressed boats are decor only. Fishing doc item F09 hook is respected. Thawmere 15 is free of F05 and F06."
+  },
+  {
+   "id": "F18",
+   "name": "Herring Supper",
+   "date": {
+    "month": 10,
+    "day": 12
+   },
+   "mode": "elsewhere",
+   "cast": [
+    "Quay clerk",
+    "Fisher",
+    "Steward Halvard Oake",
+    "Dunstan Flour",
+    "Marta Millwheel",
+    "fishers' families"
+   ],
+   "keepsake": "Herring tag (home shelf, cask label)",
+   "timeline": [
+    {
+     "t": "06:00",
+     "do": [
+      {
+       "op": "decor",
+       "kit": "drying_racks_dressed",
+       "on": true
+      },
+      {
+       "op": "npc.task",
+       "who": [
+        "fishers"
+       ],
+       "task": "haul_herring",
+       "at": "fishersQuay"
+      }
+     ]
+    },
+    {
+     "t": "10:00",
+     "do": [
+      {
+       "op": "shops",
+       "salt_demand_mult": 1.5,
+       "note": "herring stall at base; salt demand peak"
+      },
+      {
+       "op": "market",
+       "themedStall": "salted_herring"
+      }
+     ]
+    },
+    {
+     "t": "12:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "Quay clerk"
+       ],
+       "task": "open_barrels",
+       "at": "fishersQuay"
+      },
+      {
+       "op": "food",
+       "at": "fishersQuay",
+       "items": [
+        "salted herring",
+        "bread"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "18:00",
+     "do": [
+      {
+       "op": "npc.task",
+       "who": [
+        "fishers' families",
+        "Steward Halvard Oake"
+       ],
+       "task": "long_supper",
+       "at": "fishersQuay",
+       "tables": 12
+      },
+      {
+       "op": "music",
+       "cue": "pipes_long_supper",
+       "loop": true
+      }
+     ]
+    },
+    {
+     "t": "19:00",
+     "do": [
+      {
+       "op": "choice",
+       "id": "F18_supper",
+       "prompt": "The long supper at the Quay. A seat at the table?",
+       "options": [
+        {
+         "k": "A",
+         "label": "Sit at the long table",
+         "fx": {
+          "mood": 4,
+          "ribbon": true
+         }
+        },
+        {
+         "k": "B",
+         "label": "Carry bread from the Daily Loaf to the Quay",
+         "fx": {
+          "bread_stock": -10,
+          "mood": 3,
+          "rep_wardens": 0
+         }
+        },
+        {
+         "k": "C",
+         "label": "Buy a jar of salt herring for the house",
+         "fx": {
+          "dr": -1,
+          "item": "herring_jar",
+          "home_buff": "keeps_10_days"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "20:00",
+     "do": [
+      {
+       "op": "reward",
+       "who": "all",
+       "wage_days": 1,
+       "from_": "crown_chest",
+       "scaled_by": "chest_cover"
+      },
+      {
+       "op": "reward",
+       "who": "player",
+       "dr": 8
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "Still": "Herring run steady. Supper runs long, catch sells out early.",
+    "Torrent": "Boats in. Supper moves to the Tower steps with bread only. Herring from stores."
+   },
+   "hours": [
+    6,
+    23
+   ],
+   "visitors": 1.2,
+   "worker_rate": 0.6,
+   "hook": "Salt demand peak: the supper draws 10 percent of salt stock for the day, moved to the herring stall, never minted (10A.7 rule). Autumn Cragrun Herring run, see fishing doc ANI-44."
+  }
+ ],
+ "seasonFeel": {
+  "source": "Design: Living World: Vegetation, Weather and Seasons, section 3.1 (season column and month keyframes); seasonT as defined there",
+  "mapping": {
+   "winter": [
+    "Stillwane",
+    "Rimefall",
+    "Ashtide"
+   ],
+   "spring": [
+    "Thawmere",
+    "Brightwater",
+    "Greenledge"
+   ],
+   "summer": [
+    "Sunspill",
+    "Highsun",
+    "Lanternhaze"
+   ],
+   "autumn": [
+    "Reedfall",
+    "Cragharvest",
+    "Dimwater"
+   ]
+  },
+  "rule": "A festival keeps its id, date, timeline and choices in every season. The feel layer swaps decor palette, festival food, music cue set and light timing, and reads seasonT for foliage and tint. Only the Still and Torrent variants can change a timeline.",
+  "seasons": {
+   "winter": {
+    "months": [
+     "Stillwane",
+     "Rimefall",
+     "Ashtide"
+    ],
+    "seasonT": "0.00 to 0.17 and 0.92 to 1.00 (wraps)",
+    "plaza_light": "low sun, long dusk, lanterns lit before 16:00",
+    "decor_palette": "pale blue, frost white, pine green, copper",
+    "foliage": "bare birch and ash, dark cypress, snow on terraces 0.4 to 0.7 (vegetation 3.1)",
+    "festival_food": "honey-oat bread, porridge, broth, smoked fish, dried plums",
+    "music": "low drum, reed pipe, muffled bell, held silence",
+    "feel": "Hushed and close. Festivals gather people in and under lamps. Bells are muffled.",
+    "crowd_note": "Quiet mode suits winter (F02, F03). Fair mode in Rimefall (F04) uses a canopy of cloth."
+   },
+   "spring": {
+    "months": [
+     "Thawmere",
+     "Brightwater",
+     "Greenledge"
+    ],
+    "seasonT": "0.17 to 0.42",
+    "plaza_light": "clear mornings, sun up by 05:30, lanterns out by 20:00",
+    "decor_palette": "birch yellow-green, saffron, blue, new-leaf green",
+    "foliage": "catkins, buds, first grass, then full leaf by Greenledge (cover 0.35 to 0.8)",
+    "festival_food": "fresh loaves, cheese, trout, herbs, berries",
+    "music": "flutes, saw drum, harp, lute, drum and horns",
+    "feel": "Busy and open. Yards are loud, stalls go out on the floor, the ring is noisy.",
+    "crowd_note": "Fair mode is most common here (F04, F10). Gathering mode uses the open floor. Blessing of the Boats (F17) is a spring harbour festival."
+   },
+   "summer": {
+    "months": [
+     "Sunspill",
+     "Highsun",
+     "Lanternhaze"
+    ],
+    "seasonT": "0.42 to 0.67",
+    "plaza_light": "long light, sun up by 04:45, Night Market from 17:00",
+    "decor_palette": "red, saffron, gold, deep green, gorge blue",
+    "foliage": "full leaf, grass high, meadows in flower, peak melt on the rails in Highsun",
+    "festival_food": "pies, cider, glass sweets, saffron rice, biscuit and water (heat)",
+    "music": "street fiddle, pedlar songs, tambourine, fast drum and horns",
+    "feel": "Bright and crowded. Torrent risk is highest here, so rail festivals carry warden lines.",
+    "crowd_note": "Fair mode (F11) and Gathering (F13, F14 Quiet) use the wider floor. Rail safety overrides the feel."
+   },
+   "autumn": {
+    "months": [
+     "Reedfall",
+     "Cragharvest",
+     "Dimwater"
+    ],
+    "seasonT": "0.67 to 0.92",
+    "plaza_light": "amber sun, early dusk, lanterns lit at 18:00",
+    "decor_palette": "russet, ochre, dark blue, reed grey, bread brown",
+    "foliage": "oak russet, leaves falling, cover 0.6 down to 0.2, stubble in the fields",
+    "festival_food": "harvest bread, hard cheese, broth, ale, spiced cider",
+    "music": "reed pipe, one drum, bell and low harp",
+    "feel": "Reflective and stocked. Stores are counted, candles and lamps appear in every window.",
+    "crowd_note": "Elsewhere mode (F09, F12, F15) fits best: normal market plus one themed stall. Herring Supper (F18) is an autumn Quay supper."
+   }
+  },
+  "per_festival_overrides": {
+   "F03": {
+    "winter": "Night of Lamps falls in Rimefall (winter): lamps burn low and steady (default)."
+   },
+   "F10": {
+    "spring": "Dye Day in Greenledge: saffron and blue banners, canopy in spring colours (default)."
+   },
+   "F11": {
+    "summer": "Rope-and-Lantern Fair in Sunspill: lanterns on ropes, Night Market lit (default)."
+   },
+   "F16": {
+    "winter": "Last Bell in Ashtide: winter palette, bread and salt, lanterns on the stairs (default)."
+   },
+   "F17": {
+    "spring": "Blessing of the Boats in Thawmere: dressed boat sails and blue or saffron bunting (default)."
+   },
+   "F18": {
+    "autumn": "Herring Supper in Cragharvest: russet and ochre drying racks, long table (default)."
+   }
+  }
+ }
+}
