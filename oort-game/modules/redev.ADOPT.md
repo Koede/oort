@@ -41,3 +41,43 @@ Prefix `RD`. Globals: `REDEV`, `window.__RD`. Save section `redev` (v1, order 86
 
 - Merge order: runs after `demolish`, `overflow`, `balcony`, `bldtypes` (alphabetical name order already gives this).
 - Perf: the cathedral is about 9k pieces; walls with small height bake as quads like other lots. Worth one look on Saturn.
+
+## Update 2 (3 Dec, after v118)
+
+Core asked for two things: review the apartment and the displacement arc on a town big enough to have one, and make the cathedral lighter.
+
+**Weight.** A finished lot is already baked into one merged mesh (one draw call; glass goes to the shared pool), so the cost was the piece count while it is built (instanced pool, builder trips, bake time) and the vertex count. New in `redev.js`: `runs()` merges neighbouring bricks and roof tiles in a course (same size, colour, angle, end to end) into one piece of up to `RUN[kind]` bricks (cathedral 6, others 4). The bake splits each run back into its original bricks, so the finished building is the same shape, brick for brick (node check: expanded pieces match the unmerged blueprint). While it is still being built, a run shows as one long brick.
+- Pieces: cathedral 9,224 to 4,543; apartment 4,940 to about 2,350 to 3,200 (depending on floors); church 3,060 to about 1,390; temple 3,068 to about 2,220.
+- Baked vertices are unchanged (cathedral about 82k, about 4 houses). To cut them further the roof tiles would have to merge into slabs, and that visibly flattened the roof in the before-and-after frames, so it is not done.
+- About 1,500 pieces is not reachable without bigger bricks (a visible look change). The remaining count is mostly 70 courses of tower wall broken up by openings, plus dome and spire tiles that each sit at their own angle.
+
+**New reps in `redev.py`.**
+- `function* RDX` is added before `function bake(`, and `bake` iterates `RDX(L.ps)`.
+- `bksGen` sets `ps=RDX(ps)`.
+- `__BAL` exports `drop`.
+
+**Fixes from the end-to-end arc and the orbit review.**
+- People were keyed by persona id (`pn.id`), which several people share, so one memory, payment and name served several people. They are now keyed by name. A v118 save is re-keyed on load (`rekey()`).
+- Balconies: nearly every house has a level-1 deck, so no apartment could ever be planned. Now only houses with a deck above level 1 (the Hanging Streets) are protected. A lone deck comes down with its house (`__BAL.drop`, plus the UPW deck removed).
+- Refusal: everyone displaced refused at once (anger sat exactly at the threshold). Now the angriest always refuse, and those under threshold plus 0.25 refuse about half the time (seeded per person). Never when the crew is under 2.
+- Faith on a hilltop shrine: the cathedral could not fit (a 12 m podium against the cliff, or no site at all). The site search now turns and steps back, then tries rings out to 62 m for flatter ground. The steepness test now samples the same square `startLot` uses to set lot height (faith limit 5 m). The log says when the cathedral rises below the hill shrine instead of on it.
+- Look: stone (not lavender) plinths; front steps up any plinth deeper than 0.25 m; no stray corner pillars; the cathedral's dome drum now sits on a brick crossing tower instead of floating over the roof slopes.
+- Text: "One person lives there" and "Nobody lives there", "only 3 days to pack" and "a day", "One person still bitter".
+
+**QA helpers** (`__RD`):
+- `qaPlan(kind)`: from then on, founding and new houses may be cleared too.
+- `qaFill(L)`: finishes any lot.
+- `qaWhyNot(L)`: why a house cannot be cleared.
+- `homeOf(a)`
+
+**QA scripts**:
+- `qa/redev-orbit.js` (`EXTRA=n` raises n extra houses first, `KINDS=`)
+- `qa/redev-arc.js` (the end-to-end displacement arc)
+
+Arc result (seed 20261126, 4 extra houses):
+- 3 houses cleared for Lantern Court and 14 people displaced.
+- Amends from the card (112 dr) calmed them before the clearing, and the clearing brought anger back to 0.5.
+- Rumours, talk lines, the ledger line and the Court petition all appeared.
+- The block gave 36 beds and the displaced moved in first.
+- Everyone forgave by about day 57.
+- 0 page errors.

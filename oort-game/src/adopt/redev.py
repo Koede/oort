@@ -10,11 +10,17 @@ _RD_H="homes:()=>lots.filter(l=>l.done&&l.kind==='hall').map(l=>({x:l.x+Math.sin
 assert s.count(_RD_H)==2, 'redev: routines homes anchor'
 s=s.replace(_RD_H,"homes:()=>window.__RD?__RD.homes():lots.filter(l=>l.done&&l.kind==='hall').map(l=>({x:l.x+Math.sin(l.rot)*(l.rad+1.4),z:l.z+Math.cos(l.rot)*(l.rad+1.4)}))")
 
+# Piece runs (follow-up to v118): the module merges neighbouring bricks into one piece; both bake paths split them back.
+_RD_X="function* RDX(ps){for(const p of ps){if(!p||!p.sub||p.one){yield p;continue}for(const[o,l]of p.sub){const q=Object.assign({},p);q.sub=null;q.x=p.x+p.dx*o;q.y=p.y+p.dy*o;q.z=p.z+p.dz*o;if(p.ax==='x')q.sx=l;else q.sz=l;yield q}}}\n"
+rep("function bake(L,all){const S=sculpt(),sh=L.shape;for(const p of L.ps){",_RD_X+"function bake(L,all){const S=sculpt(),sh=L.shape;for(const p of RDX(L.ps)){")
+rep("function* bksGen(L,ps){const S=sculpt(),sh=L.shape;let k=0;","function* bksGen(L,ps){const S=sculpt(),sh=L.shape;let k=0;ps=RDX(ps);")
+# Balconies: lone level-1 decks no longer protect a house (nearly every house has one); the decks come down with it.
+rep("__BAL={B,BALC,dense,","__BAL={B,BALC,drop,dense,")
 _RD_GLUE=r"""
 // ---------- adopt group: redev (redevelopment and displacement) ----------
 (function(){try{
  const RX=REDEV,C=RX.CFG,PI2=Math.PI*2;
- const keyA=a=>a&&(a.pn&&a.pn.id||a.name||('r'+(a.rtid!=null?a.rtid:agents.indexOf(a))));
+ const keyA=a=>a&&(a.name||(a.pn&&a.pn.id)||('r'+(a.rtid!=null?a.rtid:agents.indexOf(a))));   // names are unique; persona ids (pn.id) are shared
  const keyL=L=>L.rdk||L.eid||L.id||((L.name||L.kind||'lot')+'|'+Math.round(L.x)+','+Math.round(L.z));
  const RTo=()=>typeof RT!=='undefined'?RT:null,R2o=()=>typeof R2!=='undefined'?R2:null;
  // door points of a lot (apartments: two doors and six rooms each; local +z is the front)
@@ -31,9 +37,12 @@ _RD_GLUE=r"""
   if(!out.length){const c=agents.filter(ordinary).map(a=>[a,Math.hypot(a.x-h.door.x,a.z-h.door.z)]).filter(q=>q[1]<30).sort((p,q)=>p[1]-q[1]||(p[0].rtid|0)-(q[0].rtid|0));for(const q of c.slice(0,3))out.push(q[0])}
   return out.slice(0,8)}
  // which houses may make way: small, finished, plain homes, not hung on the Hanging Streets, not a shop or a foundational building
- const hung=L=>{try{if(window.__BAL&&__BAL.BALC&&__BAL.BALC.lotKey){const k=__BAL.BALC.lotKey(L);return(__BAL.list||[]).some(r=>r.house===k)}}catch(e){}return false};
+ // a house is part of the Hanging Streets (never cleared) when it carries a deck above the first level; a lone level-1 deck comes down with it
+ const balOf=L=>{try{if(window.__BAL&&__BAL.BALC&&__BAL.BALC.lotKey){const k=__BAL.BALC.lotKey(L);return(__BAL.list||[]).filter(r=>r.house===k)}}catch(e){}return[]};
+ const hung=L=>balOf(L).some(r=>(r.level||1)>=2);
+ function unBal(L){try{const rs=balOf(L);if(!rs.length)return;const li=__BAL.list;for(const r of rs){if(__BAL.drop)__BAL.drop(r.id);try{if(typeof UPW!=='undefined'&&UPW.decks&&UPW.decks.has('bal:'+r.id))UPW.remove('bal:'+r.id)}catch(e){}const i=li.indexOf(r);if(i>=0)li.splice(i,1)}L.upDoor=null;L.balcony=null}catch(e){console.warn('[RD] balcony',e)}}
  const storeys=L=>L.storeys!=null?L.storeys|0:L.wt?Math.max(1,Math.round((L.wt-.4)/3.5)):1;
- const clearable=L=>L.done&&L.kind==='hall'&&!L.rd&&!L.biz&&!L.job&&!L.trade&&!L.found&&!L.lodge&&!L.own&&!L.tallUp&&!L.pier&&!L.shanty&&!L.noDemolish&&storeys(L)<=2&&!/town hall|inn|lodge|tavern|smithy|forge|bakery/i.test(L.name||'')&&(L.doneDay||0)>1&&!hung(L)&&(day-(L.doneDay||0))>=C.aptMinAge&&Math.hypot(L.x,L.z+60)>20;
+ const clearable=L=>L.done&&L.kind==='hall'&&!L.rd&&!L.biz&&!L.job&&!L.trade&&!L.found&&!L.lodge&&!L.own&&!L.tallUp&&!L.pier&&!L.shanty&&!L.noDemolish&&storeys(L)<=2&&!/town hall|inn|lodge|tavern|smithy|forge|bakery/i.test(L.name||'')&&(RDS.qa||(L.doneDay||0)>1)&&!hung(L)&&(RDS.qa||(day-(L.doneDay||0))>=C.aptMinAge)&&Math.hypot(L.x,L.z+60)>20;
  const fixed=()=>{const a=[];try{for(const p of[MY,BK,SP,ML,QW])if(p&&p.x!=null)a.push({x:p.x,z:p.z,rad:12})}catch(e){}a.push({x:25,z:-24.5,rad:10},{x:0,z:-60,rad:16});try{if(typeof BZC!=='undefined')a.push({x:BZC.x,z:BZC.z,rad:24})}catch(e){}
   try{const cl=window.__BT&&__BT.claims;if(cl)for(const k in cl)a.push({x:cl[k].x,z:cl[k].z,rad:cl[k].r,claim:k,shrine:k==='shrine'})}catch(e){}return a};
  // land value: foot traffic within 12 m plus nearness to the plaza
@@ -58,7 +67,7 @@ _RD_GLUE=r"""
   faithSiteBase:()=>{const s=typeof BTSHRINE!=='undefined'&&BTSHRINE.site();return s?{x:s.x,z:s.z,rot:s.rot||0}:null},
   nameFor:(kind,P)=>{const G=gG(),L={x:P.x,z:P.z,rot:P.rot,y:0,lo:0};try{RX.blueprint(L,kind,G);return L.name}catch(e){return'the new '+kind}},
   lotByKey:k=>lots.find(L=>keyL(L)===k)||null,agentByKey:k=>agents.find(a=>keyA(a)===k)||null,
-  demolish:(L,force)=>{if(typeof DB==='undefined'||!DB.execute)return false;const f=DB.settings.foundational,nd=L.noDemolish;try{if(force){DB.settings.foundational='warn';L.noDemolish=0}DB.execute(L)}finally{DB.settings.foundational=f;if(!L.demolished)L.noDemolish=nd}return!!L.demolished},
+  demolish:(L,force)=>{if(typeof DB==='undefined'||!DB.execute)return false;unBal(L);const f=DB.settings.foundational,nd=L.noDemolish;try{if(force){DB.settings.foundational='warn';L.noDemolish=0}DB.execute(L)}finally{DB.settings.foundational=f;if(!L.demolished)L.noDemolish=nd}return!!L.demolished},
   rubbleNear:(x,z,r)=>typeof DB!=='undefined'&&(DB.rubble||[]).some(R=>Math.hypot(R.x-x,R.z-z)<r+R.rad),
   claimPlots:(x,z,r)=>{if(typeof DB==='undefined'||!DB.plots)return;for(let i=DB.plots.length-1;i>=0;i--){const p=DB.plots[i];if(Math.hypot(p.x-x,p.z-z)<r+p.rad)DB.plots.splice(i,1)}},
   start:(kind,at,P)=>{const L=startLot(true,kind,{x:at.x,z:at.z,rot:at.rot});if(!L)return null;L.rdk='rd'+P.id;L.startDay=day;if(P.tier)L.noDemolish=1;return L},
@@ -113,20 +122,26 @@ _RD_GLUE=r"""
  if(typeof wkPick==='function'){const _w=wkPick;wkPick=function(a){const k=keyA(a),off=[];
    for(const L of lots)if(L.rdp&&L.active&&!L.done&&RDI.refuse(k,L,agents.filter(b=>b.cls==='worker'&&!b.job).length)){off.push([L,L.crew]);L.crew=0}
    let r;try{r=_w(a)}finally{for(const[L,c]of off)L.crew=c}if(!r&&off.length)r=_w(a);return r}}
+ // saves from v118 keyed people by persona id; move every memory to the person's name
+ function rekey(){const S=RDI.S,mv={};for(const k of Object.keys(S.mem)){const m=S.mem[k];if(m&&m.n&&m.n!==k){mv[k]=m.n;if(!S.mem[m.n]){m.k=m.n;S.mem[m.n]=m}delete S.mem[k]}}
+  for(const P of S.plans)P.ppl=[...new Set(P.ppl.map(k=>mv[k]||k))]}
  // ---- hooks ----
  OORT.on('dawn','redev',()=>{try{hookBarks();RDI.dawn()}catch(e){console.warn('[RD] dawn',e)}},{order:62});
  OORT.on('frame','redev',dt=>{try{if(RDS.hide||RDI.S.tier>0){const g=typeof BTSHRINE!=='undefined'&&BTSHRINE.group();if(g&&g.visible)g.visible=false}
    const c=RDS.card;if(c&&Math.hypot(PL.x-c.x,PL.z-c.z)>6)closeCard()}catch(e){}},{order:89});
- OORT.save.register('redev',{version:1,order:86,save:()=>RDI.save(),load:d=>{try{for(const P of RDI.S.plans)notice(P,false);RDI.load(d);
+ OORT.save.register('redev',{version:1,order:86,save:()=>RDI.save(),load:d=>{try{for(const P of RDI.S.plans)notice(P,false);RDI.load(d);rekey();
    for(const P of RDI.live())if(P.st==='notice')notice(P,true);if(RDI.S.tier>0||RDI.live().some(P=>P.tier===1&&P.st!=='notice'))RDS.hide=1;
    if(RDI.S.tier>0){const L=lots.find(l=>l.rdTier===RDI.S.tier&&l.done);if(L)shrineTo(L)}rumours()}catch(e){console.warn('[RD] load',e)}}});
  try{if(window.__BT&&__BT.ledger){const f=__BT.ledger;__BT.ledger=()=>f().concat(RDI.ledger())}}catch(e){}
- window.__RD={RX,RDI,S:RDI.S,ENV,homes,lots:()=>lots,agents:()=>agents,openCard,closeCard,clearable,siteOk,lv,why:()=>RDS.why,
+ window.__RD={RX,RDI,S:RDI.S,ENV,homes,homeOf,lots:()=>lots,agents:()=>agents,openCard,closeCard,clearable,siteOk,lv,why:()=>RDS.why,
   extraHalls:()=>lots.filter(l=>l.done&&l.kind==='apartment').length*C.aptBedsAsHalls,aptBeds:()=>lots.filter(l=>l.done&&l.kind==='apartment').length*(C.aptBedsAsHalls+1)*6,
   // QA only: plan now, skipping the population and stock gates (the game never calls these)
-  qaPlan:kind=>{const pop=ENV.pop,pr=ENV.pressure,cb=ENV.canBuild;ENV.pressure=()=>true;ENV.canBuild=()=>true;const sv=[C.aptPop,C.aptLV,C.faith,C.aptMinHouses];C.aptPop=0;C.aptLV=0;C.aptMinHouses=1;if(kind!=='apartment')C.faith=[[0,0],[0,0],[0,0]];
+  qaPlan:kind=>{RDS.qa=1;return window.__RD.qaPlan0(kind)},   // QA only: from here on founding and new houses may be cleared too
+  qaPlan0:kind=>{const pop=ENV.pop,pr=ENV.pressure,cb=ENV.canBuild;ENV.pressure=()=>true;ENV.canBuild=()=>true;const sv=[C.aptPop,C.aptLV,C.faith,C.aptMinHouses];C.aptPop=0;C.aptLV=0;C.aptMinHouses=1;if(kind!=='apartment')C.faith=[[0,0],[0,0],[0,0]];
    const so=RDI.S.cool,st=RDI.S.tierWait;RDI.S.cool=0;RDI.S.tierWait=0;let P=null;try{if(kind==='apartment'){const t=RDI.S.tier;RDI.S.tier=3;P=RDI.plan();RDI.S.tier=t}else P=RDI.plan()}finally{ENV.pressure=pr;ENV.canBuild=cb;[C.aptPop,C.aptLV,C.faith,C.aptMinHouses]=sv}return P},
   qaLay:f=>{for(const L of lots)if(L.rdp&&!L.done){const n=Math.min(L.ps.length-1,Math.floor(L.ps.length*f));while(L.n<n){place(L,L.ps[L.n],null);L.n++}}},
+  qaFill:L=>{if(!L||L.done)return;while(L.n<L.ps.length){place(L,L.ps[L.n],null);L.n++}},
+  qaWhyNot:L=>{const r=[];if(!L.done)r.push('unfinished');if(L.kind!=='hall')r.push('kind');for(const f of['rd','biz','job','trade','found','lodge','own','tallUp','pier','shanty','noDemolish'])if(L[f])r.push(f);if(storeys(L)>2)r.push('storeys');if(hung(L))r.push('balcony');if(Math.hypot(L.x,L.z+60)<=20)r.push('centre');return r.join(',')},
   qaFinish:()=>{for(const L of lots)if(L.rdp&&!L.done){while(L.n<L.ps.length){place(L,L.ps[L.n],null);L.n++}}}};
 }catch(e){console.warn('redev adopt',e)}})();
 """
