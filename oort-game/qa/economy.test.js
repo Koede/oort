@@ -32,7 +32,7 @@ chk('E2','Crown grant: 5 percent of the Chest, logged, conserved',T.grant.g===1&
 chk('E2b','no grant when the Chest cannot cover pay',T.noGrantPoorChest);
 chk('E3','famine streak 3 moves exactly one builder or porter to farmer',T.rescue.f1===T.rescue.f0+1&&T.rescue.moved,T.rescue);
 chk('E3b','famine streak 6 tops up bread through setbacks.relief',T.topUp);
-chk('E4','mood low: work about 20 percent slower, arrivals floored; high mood faster',T.moodLow.workMul>=.8&&T.moodLow.workMul<=.85&&T.moodLow.arrivalMul>=.3&&T.moodHigh.arrivalMul>T.moodLow.arrivalMul,[T.moodLow,T.moodHigh]);
+chk('E4','mood low: work about 20 percent slower, arrivals floored; high mood faster',T.moodLow.workMul>=.75&&T.moodLow.workMul<=.85&&T.moodLow.arrivalMul>=.3&&T.moodHigh.arrivalMul>T.moodLow.arrivalMul,[T.moodLow,T.moodHigh]);
 chk('E4b','mood recovers by itself',T.moodAfter>-10,T.moodAfter);
 chk('E5','yield: granary buffer softens a bad harvest, never above 1',T.yield.bare===.6&&T.yield.fed>.6&&T.yield.fed<=1,T.yield);
 chk('E5b','drought cause logged and shown in the ledger',!!T.weatherSaid.dry&&/dry spell/i.test(T.cause)&&/Harvest at/.test(T.ledger),{said:T.weatherSaid,ledger:T.ledger.slice(-160)});

@@ -1,0 +1,1284 @@
+{
+ "schema": "oort.events.v1",
+ "note": "Options, consequences, announcements and rumours stay in Content: Town Events and dialogue.json. This file adds staging only.",
+ "scheduler": {
+  "draw": "weights Common3 Uncommon2 Rare1 Unique0; skip last 5 days; one per dawn; none on a festival day unless fires_on_festival_day"
+ },
+ "events": [
+  {
+   "id": "TE001",
+   "category": "Disaster",
+   "trigger": "exists(Bakery)&&oven_lit&&flow!=Torrent",
+   "loc": "bakery.daily_loaf",
+   "window": "05-09",
+   "open_hours": 4,
+   "if_ignored": "bread_stock-15; Loaf shut 1 day",
+   "sfx": [
+    "alarm_bell",
+    "fire_crackle"
+   ],
+   "music": "tense_low",
+   "world_fx": "Daily Loaf closed; ST01 stock x0.5",
+   "beats": [
+    "announce(feed+alarm)",
+    "stage set piece at loc",
+    "card opens (hotspot at lead NPC)",
+    "resolve: apply option, log line",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE002",
+   "category": "Festival",
+   "trigger": "day%9==0&&exists(BrassFish)&&mood>=40",
+   "loc": "brassfish.yard",
+   "window": "17-23",
+   "open_hours": 6,
+   "if_ignored": "mood+3",
+   "sfx": [
+    "fiddle_reel",
+    "cheer"
+   ],
+   "music": null,
+   "world_fx": "Brass Fish ale x0.9; evening visitors x1.2",
+   "beats": [
+    "announce(feed)",
+    "props go up at loc",
+    "card opens",
+    "evening party plays",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE003",
+   "category": "Guild",
+   "trigger": "shared_scaffold_sites>=2&&mood<60",
+   "loc": "site.scaffold",
+   "window": "07-12",
+   "open_hours": 5,
+   "if_ignored": "both sites stop 1 day; Steward rules next dawn",
+   "sfx": [
+    "angry_chatter"
+   ],
+   "music": null,
+   "world_fx": "two sites work 0",
+   "beats": [
+    "announce(feed)",
+    "staged at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE004",
+   "category": "Disaster",
+   "trigger": "exists(Cliffhouse@ThirdStair)&&stone_stock>0",
+   "loc": "stair.third",
+   "window": "07-17",
+   "open_hours": 6,
+   "if_ignored": "stair closed 1 day; path cost+25%",
+   "sfx": [
+    "rock_crash",
+    "dust"
+   ],
+   "music": null,
+   "world_fx": "route cost on stair; one site delayed",
+   "beats": [
+    "announce(feed+alarm)",
+    "stage set piece at loc",
+    "card opens (hotspot at lead NPC)",
+    "resolve: apply option, log line",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE005",
+   "category": "Civic",
+   "trigger": "exists(Market)&&day>=3",
+   "loc": "market.spice_stall",
+   "window": "09-16",
+   "open_hours": 3,
+   "if_ignored": "child found by Warden at 3h",
+   "sfx": [
+    "child_cry"
+   ],
+   "music": "thin_flute",
+   "world_fx": "searchers wander, stalls keep selling",
+   "beats": [
+    "announce(feed)",
+    "staged at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE006",
+   "category": "Omen",
+   "trigger": "night&&flow!=null",
+   "loc": "gaugePillar.roofs",
+   "window": "21-03",
+   "open_hours": 4,
+   "if_ignored": "none; omen logged",
+   "sfx": [
+    "comet_whoosh"
+   ],
+   "music": "shimmer",
+   "world_fx": "scholars on roofs; Archive visits +",
+   "beats": [
+    "announce(feed)",
+    "sky/pool/bell effect, crowd gathers",
+    "card opens (usually a soft choice)",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE007",
+   "category": "Health",
+   "trigger": "visitors>0&&hunger>50",
+   "loc": "cliffGate.bench",
+   "window": "08-17",
+   "open_hours": 6,
+   "if_ignored": "traveller leaves at dawn; mood-3",
+   "sfx": [
+    "cough"
+   ],
+   "music": "soft_strings",
+   "world_fx": "visitor spend -5% while unresolved",
+   "beats": [
+    "announce(feed)",
+    "sick NPC or queue staged at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE008",
+   "category": "Omen",
+   "trigger": "flow_changed_to_swift_or_torrent",
+   "loc": "gaugePillar",
+   "window": "05-12",
+   "open_hours": 6,
+   "if_ignored": "flow reading shown ambiguous 1 day",
+   "sfx": [
+    "flat_bell"
+   ],
+   "music": null,
+   "world_fx": "crowd at pillar; bread queue shorter",
+   "beats": [
+    "announce(feed)",
+    "sky/pool/bell effect, crowd gathers",
+    "card opens (usually a soft choice)",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE009",
+   "category": "Growth",
+   "trigger": "walkers_on_one_route>=30",
+   "loc": "path.worn",
+   "window": "08-17",
+   "open_hours": 8,
+   "if_ignored": "path stays wild; footsteps keep seeding",
+   "sfx": [
+    "footfall_hush"
+   ],
+   "music": null,
+   "world_fx": "path tier 1 appears",
+   "beats": [
+    "announce(feed)",
+    "worn path highlighted",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE010",
+   "category": "Crime",
+   "trigger": "exists(Windmill)&&bread_stock<60",
+   "loc": "fourthLedge.mill",
+   "window": "05-09",
+   "open_hours": 6,
+   "if_ignored": "bread_stock-10",
+   "sfx": [
+    "dog_bark",
+    "sack_tear"
+   ],
+   "music": null,
+   "world_fx": "windmill output x0.8 for a day",
+   "beats": [
+    "announce(feed)",
+    "stage clue at loc (NPC 'investigates')",
+    "card opens",
+    "resolve (caught or lost)",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE011",
+   "category": "Weather",
+   "trigger": "building_above_course3&&wind_up",
+   "loc": "site.crane",
+   "window": "09-17",
+   "open_hours": 5,
+   "if_ignored": "bricks drop: stone_stock-5",
+   "sfx": [
+    "wind_gust",
+    "creak"
+   ],
+   "music": null,
+   "world_fx": "crane sites paused",
+   "beats": [
+    "announce(feed)",
+    "weather state eases in over 30 min",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE012",
+   "category": "Comic",
+   "trigger": "flow==Still&&exists(StillPool)",
+   "loc": "stillPoolHall",
+   "window": "09-16",
+   "open_hours": 4,
+   "if_ignored": "goat leaves at dusk",
+   "sfx": [
+    "goat_bleat"
+   ],
+   "music": "comic_bassoon",
+   "world_fx": "scholar crowd gathers",
+   "beats": [
+    "announce(feed)",
+    "stage gag at loc",
+    "card opens",
+    "resolve (bark lines)",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE013",
+   "category": "Accident",
+   "trigger": "exists(Dyer)&&flow!=Torrent",
+   "loc": "marketSteps.gutter",
+   "window": "10-17",
+   "open_hours": 5,
+   "if_ignored": "gutter blue 5 days",
+   "sfx": [
+    "splash"
+   ],
+   "music": null,
+   "world_fx": "stall footfall -5% on steps",
+   "beats": [
+    "announce(feed)",
+    "stage at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE014",
+   "category": "Social",
+   "trigger": "exists(Scholar)&&exists(Seer)&&day>=5",
+   "loc": "archive.slate",
+   "window": "13-17",
+   "open_hours": 4,
+   "if_ignored": "bets settle next day",
+   "sfx": [
+    "chalk_scratch"
+   ],
+   "music": null,
+   "world_fx": "Archive crowd",
+   "beats": [
+    "announce(feed)",
+    "two NPCs stage argument or wager at loc",
+    "card opens",
+    "resolve next dawn if a bet",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE015",
+   "category": "Hazard",
+   "trigger": "flow_to_swift&&rain_upstream",
+   "loc": "cave.mouth",
+   "window": "06-14",
+   "open_hours": 5,
+   "if_ignored": "caves stay open; hazard+10%",
+   "sfx": [
+    "water_rush",
+    "alarm_bell"
+   ],
+   "music": null,
+   "world_fx": "diviners queue up the stairs",
+   "beats": [
+    "announce(feed)",
+    "stage hazard at loc",
+    "card opens",
+    "resolve",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE016",
+   "category": "Festival",
+   "trigger": "day%14==0&&stone_stock>50&&days_to(F03)<=5",
+   "loc": "marketSteps",
+   "window": "08-18",
+   "open_hours": 10,
+   "if_ignored": "lanterns stay in loft; mood-2",
+   "sfx": [
+    "ladder_creak"
+   ],
+   "music": null,
+   "world_fx": "Lamp Row busy",
+   "beats": [
+    "announce(feed)",
+    "props go up at loc",
+    "card opens",
+    "evening party plays",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE017",
+   "category": "Social",
+   "trigger": "rep_wardens>=0&&exists(MasonsYard)",
+   "loc": "masonsYard.gate",
+   "window": "07-10",
+   "open_hours": 4,
+   "if_ignored": "boy leaves at noon",
+   "sfx": [
+    "boots_scuff"
+   ],
+   "music": null,
+   "world_fx": "none",
+   "beats": [
+    "announce(feed)",
+    "two NPCs stage argument or wager at loc",
+    "card opens",
+    "resolve next dawn if a bet",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE018",
+   "category": "Crime",
+   "trigger": "exists(Candlewick)&&market_day",
+   "loc": "marketSteps.chandler",
+   "window": "10-16",
+   "open_hours": 5,
+   "if_ignored": "coins keep circulating; scholars -1 next day",
+   "sfx": [
+    "coin_clink"
+   ],
+   "music": null,
+   "world_fx": "Candlewick sales -5% while unresolved",
+   "beats": [
+    "announce(feed)",
+    "stage clue at loc (NPC 'investigates')",
+    "card opens",
+    "resolve (caught or lost)",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE019",
+   "category": "Court",
+   "trigger": "day%30==0",
+   "loc": "plaza.floor",
+   "window": "09-16",
+   "open_hours": 7,
+   "if_ignored": "head count only; rep_court-1",
+   "sfx": [
+    "scroll_unroll"
+   ],
+   "music": null,
+   "world_fx": "house doors numbered",
+   "beats": [
+    "announce(herald)",
+    "court figure appears at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE020",
+   "category": "Disaster",
+   "trigger": "bell_rung>=200 or torrent_just_ended",
+   "loc": "gaugePillar.bell",
+   "window": "07-12",
+   "open_hours": 5,
+   "if_ignored": "bell sings flat for 5 days",
+   "sfx": [
+    "crack_ring"
+   ],
+   "music": null,
+   "world_fx": "Dawn Gauge reads flat",
+   "beats": [
+    "announce(feed+alarm)",
+    "stage set piece at loc",
+    "card opens (hotspot at lead NPC)",
+    "resolve: apply option, log line",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE021",
+   "category": "Disaster",
+   "trigger": "count(Cliffhouse)>=3",
+   "loc": "stair.between_cliffhouses",
+   "window": "06-15",
+   "open_hours": 8,
+   "if_ignored": "families stranded 3 days; mood-5",
+   "sfx": [
+    "stone_slide"
+   ],
+   "music": null,
+   "world_fx": "two houses cut off, route recalc",
+   "beats": [
+    "announce(feed+alarm)",
+    "stage set piece at loc",
+    "card opens (hotspot at lead NPC)",
+    "resolve: apply option, log line",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE022",
+   "category": "Accident",
+   "trigger": "exists(Sawpit)&&timber_stock>0",
+   "loc": "sawpit",
+   "window": "07-16",
+   "open_hours": 5,
+   "if_ignored": "sawpit half speed 2 days",
+   "sfx": [
+    "scream_short"
+   ],
+   "music": null,
+   "world_fx": "Sawpit rate x0.5",
+   "beats": [
+    "announce(feed)",
+    "stage at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE023",
+   "category": "Visitors",
+   "trigger": "day%10==0&&rep_court>=0",
+   "loc": "cliffGate",
+   "window": "08-16",
+   "open_hours": 8,
+   "if_ignored": "pilgrims wander to the Brass Fish",
+   "sfx": [
+    "crowd_murmur"
+   ],
+   "music": "pilgrim_chant",
+   "world_fx": "visitors x2 for the day",
+   "beats": [
+    "announce(feed)",
+    "crowd arrives at loc in a line",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE024",
+   "category": "Comic",
+   "trigger": "tower_progress>60",
+   "loc": "tower.crown",
+   "window": "09-17",
+   "open_hours": 10,
+   "if_ignored": "bird stays; no effect",
+   "sfx": [
+    "gull_cry"
+   ],
+   "music": null,
+   "world_fx": "none",
+   "beats": [
+    "announce(feed)",
+    "stage gag at loc",
+    "card opens",
+    "resolve (bark lines)",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE025",
+   "category": "Crime",
+   "trigger": "exists(Market)&&night",
+   "loc": "stallRing.night",
+   "window": "22-04",
+   "open_hours": 6,
+   "if_ignored": "reward lapses; Warden pairs next night",
+   "sfx": [
+    "lantern_clatter"
+   ],
+   "music": null,
+   "world_fx": "night market closed next night",
+   "beats": [
+    "announce(feed)",
+    "stage clue at loc (NPC 'investigates')",
+    "card opens",
+    "resolve (caught or lost)",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE026",
+   "category": "Supply",
+   "trigger": "timber_delivery_due&&exists(Sawpit)",
+   "loc": "sawpit.cart",
+   "window": "08-14",
+   "open_hours": 5,
+   "if_ignored": "timber_stock-10",
+   "sfx": [
+    "cart_creak",
+    "hiss"
+   ],
+   "music": null,
+   "world_fx": "one site delayed",
+   "beats": [
+    "announce(feed)",
+    "cart or stock problem staged at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE027",
+   "category": "Hazard",
+   "trigger": "caves_unlocked&&flow==Steady",
+   "loc": "cave.second_landing",
+   "window": "09-17",
+   "open_hours": 6,
+   "if_ignored": "dog lost for good; rep_wardens-1",
+   "sfx": [
+    "dog_bark_echo"
+   ],
+   "music": null,
+   "world_fx": "cave patrol thin",
+   "beats": [
+    "announce(feed)",
+    "stage hazard at loc",
+    "card opens",
+    "resolve",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE028",
+   "category": "Omen",
+   "trigger": "flow==Still",
+   "loc": "stillPoolHall.basin",
+   "window": "05-10",
+   "open_hours": 8,
+   "if_ignored": "line stays; scholars +1",
+   "sfx": [
+    "ink_drip"
+   ],
+   "music": "soft_choir",
+   "world_fx": "scholars crowd",
+   "beats": [
+    "announce(feed)",
+    "sky/pool/bell effect, crowd gathers",
+    "card opens (usually a soft choice)",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE029",
+   "category": "Social",
+   "trigger": "chandler_dyer_share_alley",
+   "loc": "alley.shared",
+   "window": "09-17",
+   "open_hours": 6,
+   "if_ignored": "alley stays roped; footpath around",
+   "sfx": [
+    "rope_snap"
+   ],
+   "music": null,
+   "world_fx": "path detour",
+   "beats": [
+    "announce(feed)",
+    "two NPCs stage argument or wager at loc",
+    "card opens",
+    "resolve next dawn if a bet",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE030",
+   "category": "Disaster",
+   "trigger": "exists(MasonsYard)&&stone_stock>100",
+   "loc": "masonsYard.kiln",
+   "window": "08-14",
+   "open_hours": 5,
+   "if_ignored": "stone_stock-30",
+   "sfx": [
+    "fire_roar",
+    "alarm_bell"
+   ],
+   "music": null,
+   "world_fx": "Yard output 0 for a day",
+   "beats": [
+    "announce(feed+alarm)",
+    "stage set piece at loc",
+    "card opens (hotspot at lead NPC)",
+    "resolve: apply option, log line",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE031",
+   "category": "Social",
+   "trigger": "exists(BrassFish)&&mood<40",
+   "loc": "brassfish",
+   "window": "20-24",
+   "open_hours": 3,
+   "if_ignored": "damage bill paid by Crown 5 dr; mood-2",
+   "sfx": [
+    "crash_chairs"
+   ],
+   "music": null,
+   "world_fx": "Brass Fish closed 1 night",
+   "beats": [
+    "announce(feed)",
+    "two NPCs stage argument or wager at loc",
+    "card opens",
+    "resolve next dawn if a bet",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE032",
+   "category": "Charity",
+   "trigger": "exists(Archive)&&hunger>40",
+   "loc": "archive.steps",
+   "window": "06-12",
+   "open_hours": 8,
+   "if_ignored": "child taken in by Archive anyway",
+   "sfx": [
+    "baby_cry"
+   ],
+   "music": "lullaby",
+   "world_fx": "none",
+   "beats": [
+    "announce(feed)",
+    "stage at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE033",
+   "category": "Neighbourly",
+   "trigger": "exists(RopePulley)&&mood>50",
+   "loc": "home.basket",
+   "window": "any",
+   "open_hours": 24,
+   "if_ignored": "jar kept; mood-2 if seen",
+   "sfx": [
+    "pulley_creak"
+   ],
+   "music": null,
+   "world_fx": "none",
+   "beats": [
+    "announce(feed)",
+    "gift appears in the basket",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE034",
+   "category": "Supply",
+   "trigger": "exists(Chandler)&&lamp_oil_low",
+   "loc": "chandler.door",
+   "window": "14-20",
+   "open_hours": 6,
+   "if_ignored": "oil 0 for 2 days; dusk lamps dim",
+   "sfx": [
+    "jar_hollow"
+   ],
+   "music": null,
+   "world_fx": "Dusk lamps D03 dim",
+   "beats": [
+    "announce(feed)",
+    "cart or stock problem staged at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE035",
+   "category": "Weather",
+   "trigger": "flow==Still&&cold_season",
+   "loc": "stillPoolHall",
+   "window": "06-14",
+   "open_hours": 8,
+   "if_ignored": "reading postponed 1 day",
+   "sfx": [
+    "ice_creak"
+   ],
+   "music": null,
+   "world_fx": "Still Pool dashboard greyed",
+   "beats": [
+    "announce(feed)",
+    "weather state eases in over 30 min",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE036",
+   "category": "Trade",
+   "trigger": "rep_court>=-1&&exists(Market)",
+   "loc": "cliffGate.switchback",
+   "window": "08-16",
+   "open_hours": 8,
+   "if_ignored": "caravan sells at wholesale; no state change",
+   "sfx": [
+    "mule_bells",
+    "cheer"
+   ],
+   "music": null,
+   "world_fx": "imports +20% the day",
+   "beats": [
+    "announce(feed)",
+    "carts and stalls arrive at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE037",
+   "category": "Court",
+   "trigger": "rep_court>=0&&day>=15",
+   "loc": "plaza.floor",
+   "window": "10-16",
+   "open_hours": 6,
+   "if_ignored": "envoy leaves; rep_court-1",
+   "sfx": [
+    "horn_pale"
+   ],
+   "music": null,
+   "world_fx": "Pale Court visitors x1.5",
+   "beats": [
+    "announce(herald)",
+    "court figure appears at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE038",
+   "category": "Discovery",
+   "trigger": "flow==Steady&&caves_explored",
+   "loc": "cave.second_landing",
+   "window": "09-17",
+   "open_hours": 6,
+   "if_ignored": "passage stays sealed; scholars-1",
+   "sfx": [
+    "rock_scrape"
+   ],
+   "music": null,
+   "world_fx": "cave map reveal",
+   "beats": [
+    "announce(feed)",
+    "new marker appears at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE039",
+   "category": "Hazard",
+   "trigger": "caves_active&&flow==Swift",
+   "loc": "cave.third_landing",
+   "window": "08-20",
+   "open_hours": 12,
+   "if_ignored": "diviner not found; rep_wardens-2",
+   "sfx": [
+    "rope_tug"
+   ],
+   "music": null,
+   "world_fx": "cave closed 1 day",
+   "beats": [
+    "announce(feed)",
+    "stage hazard at loc",
+    "card opens",
+    "resolve",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE040",
+   "category": "Festival",
+   "trigger": "day%21==0&&rep_scholars>=0&&days_to(F09)<=5",
+   "loc": "stillPool",
+   "window": "18-23",
+   "open_hours": 5,
+   "if_ignored": "fish lanterns hung anyway; mood+2",
+   "sfx": [
+    "chime_water"
+   ],
+   "music": null,
+   "world_fx": "evening visitors x1.2",
+   "beats": [
+    "announce(feed)",
+    "props go up at loc",
+    "card opens",
+    "evening party plays",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE041",
+   "category": "Health",
+   "trigger": "hunger>60&&workers>20",
+   "loc": "infirmary",
+   "window": "07-17",
+   "open_hours": 10,
+   "if_ignored": "stone gangs x0.8 2 days",
+   "sfx": [
+    "cough"
+   ],
+   "music": null,
+   "world_fx": "worker rate x0.8",
+   "beats": [
+    "announce(feed)",
+    "sick NPC or queue staged at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE042",
+   "category": "Labour",
+   "trigger": "bread_stock<30&&mood<50",
+   "loc": "fourthLedge.mill",
+   "window": "06-12",
+   "open_hours": 6,
+   "if_ignored": "strike: all S1 trades stop 1 day",
+   "sfx": [
+    "tool_clatter"
+   ],
+   "music": "tense_drum",
+   "world_fx": "work 0 for S1",
+   "beats": [
+    "announce(feed)",
+    "tools down at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE043",
+   "category": "Milestone",
+   "trigger": "house_complete",
+   "loc": "site.house",
+   "window": "any",
+   "open_hours": 6,
+   "if_ignored": "none",
+   "sfx": [
+    "cheer"
+   ],
+   "music": "short_fanfare",
+   "world_fx": "none",
+   "beats": [
+    "announce(feed)",
+    "banners and crew at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE044",
+   "category": "Civic",
+   "trigger": "day%30==15",
+   "loc": "marketSteps",
+   "window": "09-16",
+   "open_hours": 6,
+   "if_ignored": "assessor leaves; no state",
+   "sfx": [
+    "pen_scratch"
+   ],
+   "music": null,
+   "world_fx": "none",
+   "beats": [
+    "announce(feed)",
+    "staged at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE045",
+   "category": "Omen",
+   "trigger": "flow in [Still,Steady]&&clear_after_rain",
+   "loc": "gaugePillar",
+   "window": "08-16",
+   "open_hours": 3,
+   "if_ignored": "none",
+   "sfx": [
+    "light_chime"
+   ],
+   "music": "shimmer",
+   "world_fx": "rail crowd",
+   "beats": [
+    "announce(feed)",
+    "sky/pool/bell effect, crowd gathers",
+    "card opens (usually a soft choice)",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE046",
+   "category": "Hazard",
+   "trigger": "flow==Torrent",
+   "loc": "cliffLedge.lower",
+   "window": "any",
+   "open_hours": 10,
+   "if_ignored": "planks lost; ledge closed 2 days",
+   "sfx": [
+    "foam_roar"
+   ],
+   "music": null,
+   "world_fx": "lower route cost+",
+   "beats": [
+    "announce(feed)",
+    "stage hazard at loc",
+    "card opens",
+    "resolve",
+    "aftermath rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE047",
+   "category": "Crime",
+   "trigger": "exists(Archive)&&rep_scholars<2",
+   "loc": "archive.shelf",
+   "window": "09-17",
+   "open_hours": 8,
+   "if_ignored": "book not found; scholars-1",
+   "sfx": [
+    "page_flutter"
+   ],
+   "music": null,
+   "world_fx": "Archive closed 1 day",
+   "beats": [
+    "announce(feed)",
+    "stage clue at loc (NPC 'investigates')",
+    "card opens",
+    "resolve (caught or lost)",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE048",
+   "category": "Supply",
+   "trigger": "stone_order_in_transit",
+   "loc": "switchback",
+   "window": "07-15",
+   "open_hours": 5,
+   "if_ignored": "stone_stock-20",
+   "sfx": [
+    "cart_crash"
+   ],
+   "music": null,
+   "world_fx": "one site delayed 1 day",
+   "beats": [
+    "announce(feed)",
+    "cart or stock problem staged at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE049",
+   "category": "Social",
+   "trigger": "exists(IlunTarrow)&&day>=10",
+   "loc": "plaza.floor",
+   "window": "10-17",
+   "open_hours": 6,
+   "if_ignored": "reading fades; scholars-0",
+   "sfx": [
+    "chatter_slates"
+   ],
+   "music": null,
+   "world_fx": "plaza crowd",
+   "beats": [
+    "announce(feed)",
+    "two NPCs stage argument or wager at loc",
+    "card opens",
+    "resolve next dawn if a bet",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE050",
+   "category": "Mystery",
+   "trigger": "day>=20&&rep_court>=0",
+   "loc": "cliffGate",
+   "window": "10-16",
+   "open_hours": 8,
+   "if_ignored": "stranger leaves; rep_court-1",
+   "sfx": [
+    "wind_chime"
+   ],
+   "music": "old_theme",
+   "world_fx": "once per game",
+   "beats": [
+    "announce(feed)",
+    "stranger at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": false,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE051",
+   "category": "Crown",
+   "trigger": "chest_days>16",
+   "loc": "households",
+   "window": "dawn",
+   "open_hours": 24,
+   "if_ignored": "none (rule)",
+   "sfx": [
+    "bread_cart_rumble",
+    "cheer"
+   ],
+   "music": null,
+   "world_fx": "every household gets bread + coin",
+   "beats": [
+    "announce(Steward feed)",
+    "bread carts leave the Granary",
+    "acknowledge card",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": true,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE052",
+   "category": "Court",
+   "trigger": "day_after_torrent",
+   "loc": "plaza.floor",
+   "window": "08-09",
+   "open_hours": 72,
+   "if_ignored": "tithe applies 3 days",
+   "sfx": [
+    "horn_pale"
+   ],
+   "music": null,
+   "world_fx": "market tithe 15% for 3 days",
+   "beats": [
+    "announce(herald)",
+    "court figure appears at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": true,
+   "fires_on_festival_day": false
+  },
+  {
+   "id": "TE053",
+   "category": "Trade",
+   "trigger": "coin_per_head>150",
+   "loc": "cliffGate",
+   "window": "06-12",
+   "open_hours": 24,
+   "if_ignored": "none (rule)",
+   "sfx": [
+    "mule_bells"
+   ],
+   "music": null,
+   "world_fx": "imports rise",
+   "beats": [
+    "announce(feed)",
+    "carts and stalls arrive at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": true,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE054",
+   "category": "Trade",
+   "trigger": "vivid_reading_told&&once_per_day",
+   "loc": "court",
+   "window": "any",
+   "open_hours": 1,
+   "if_ignored": "none (rule)",
+   "sfx": [
+    "coin_clink"
+   ],
+   "music": null,
+   "world_fx": "25 dr to purse",
+   "beats": [
+    "announce(feed)",
+    "carts and stalls arrive at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": true,
+   "fires_on_festival_day": true
+  },
+  {
+   "id": "TE055",
+   "category": "Labour",
+   "trigger": "pct_S1S2_mood_lt35>30&&days>=5&&cooldown_20",
+   "loc": "plaza.floor",
+   "window": "06-18",
+   "open_hours": 24,
+   "if_ignored": "none (rule)",
+   "sfx": [
+    "low_drum"
+   ],
+   "music": null,
+   "world_fx": "S1 and S2 trades x0.6 for 1 day",
+   "beats": [
+    "announce(feed)",
+    "tools down at loc",
+    "card opens",
+    "resolve",
+    "rumour"
+   ],
+   "rule_event": true,
+   "fires_on_festival_day": false
+  }
+ ]
+}
