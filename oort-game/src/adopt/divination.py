@@ -9,3 +9,9 @@ rep("poolExtra(){const L=lots.filter(l=>l.active&&!l.done).sort((a,b)=>(b.placed
 # that cave's mouth (DIV.gateOpen). The reading is refused with a line that says so; no fee is taken and no state changes.
 rep("fn(){openPillar(0);return'Brass notches, a paddle wheel, a bronze bell. The river waits.'}",
     "fn(){if(!DIV.gateOpen(0))return'The mouth is shut for the Torrent. Only a warden\\'s word can open it, a day early.';openPillar(0);return'Brass notches, a paddle wheel, a bronze bell. The river waits.'}")
+
+# #19 (coordinator note 3 Dec, Forest's standing choice): a Torrent scaffold accident is mild. On a Torrent day with no workers tell,
+# DIV.scaffoldAccident() is true, and a seeded roll (20% a day) hurts one builder: one beam lost, the builder is flagged hurt for a day.
+# The steward logs it. Not wired: the crew loop does not yet skip a flagged builder, so the rest is flag-only until the core honours a.hurt.
+rep("window.__divine=DIV;DIV.__goodPrice=",
+    "OORT.on('dawn','div-accident',()=>{try{if(!DIV.scaffoldAccident())return;const sd=(typeof WORLD_SEED!=='undefined'?WORLD_SEED:20261126)|0;if(DIV.H(sd,9,day,77)>=.2)return;const w=agents.filter(a=>a.cls==='worker'&&!a.dead);if(!w.length)return;const a=w[Math.floor(DIV.H(sd,9,day,78)*w.length)%w.length];a.hurt=day+1;if(ST.beam>0)ST.beam-=1;log(`A scaffold gave way on the Torrent. ${a.name||'A builder'} is hurt and rests a day, and one beam is lost.`)}catch(e){}},{order:38});\nwindow.__divine=DIV;DIV.__goodPrice=")
