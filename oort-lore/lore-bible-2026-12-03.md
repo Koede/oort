@@ -78,7 +78,7 @@ Never player-facing: the word "magic" (say Ripple Tome, reading or omen). Sung w
 1. **Castle Tower.** (a) It is the Great Diviner Tower, with the Court's quarter in its crown. (b) A separate castle on the summit plateau, with the Tower inside its walls. Open since 27 Nov.
 2. **Queen's name.** Legend 4 names Queen Maudrenne. (a) Every ruler takes the name Ysmeine (History Year 104), so Legend 4 becomes Ysmeine. (b) Maudrenne was an earlier queen.
 3. **Caldris.** History Year 83 has Caldris the Elder as first High Seer. Legend 11 has a seer Caldris at the Year 24 comet. (a) Two people. (b) Amend Legend 11 to another seer.
-4. **Masons and walls.** CDX-010 says masons dress stone and do not build walls. History Year 31 has the Guild laying walls. (a) Amend CDX-010. (b) Hodmen lay walls under the Guild.
+4. **Masons and walls. DECIDED by Forest (3 Dec): hodmen lay walls.** Masons only dress stone (CDX-010 stays as written). History Year 31 is revised so the Guild lays walls only through its hodmen. Previously: (a) amend CDX-010, (b) hodmen lay walls.
 5. **Cave mouths. DECIDED by Forest (3 Dec): iron grates.** CDX-031 is revised so the cave mouths are iron grates (the lore-expansion proposal). Previously: (a) keep the tall cliff arches, (b) iron grates.
 6. **Lowhollow entrance. DECIDED by Forest (3 Dec): enter from the third landing of the lower stair.** CDX-029 and Legend 6 are revised to match. Previously: (a) keep the cliff stairs, (b) third landing.
 7. **Codex id collision. DECIDED by Forest (3 Dec): faiths move to CDX-119 on.** codex-faiths.md CDX-111 to 115 are renumbered from CDX-119 on; creatures keep CDX-112 to 118. Only unwired entries move. Previously: (a) creatures move to CDX-116 on, (b) faiths move to CDX-119 on.
