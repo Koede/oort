@@ -1,29 +1,23 @@
-# adopt group: dock (modules/shantytown.js boardwalks joined to the Quay pad). See modules/dock.ADOPT.md.
-# Wires: a short boardwalk bay across the 2.6 m water gap between the Quay pad and the east boardwalk, so the
-# Tidewrack lane (z 13) runs unbroken from the west stub, over the pad, to the east stub. Built on SHANTY.init
-# (wraps it, so the bay goes up with the boardwalks). Everything lives in one IIFE; top-level names: none.
-# Test: node oort-game/modules/dock.test.js (geometry), then OORT_ADOPT=./adopt python3 build.py and qa/check.js.
-
-rep("OORT.init({THREE,renderer:R,scene,camera:cam,worldSeed:WORLD_SEED});", """
-// ---------- adopt group: dock (Tidewrack boardwalks joined to the Quay pad) ----------
+# adopt group: dock (modules/dock.js). Tidewrack boardwalks form one connected dock network and grow by need. See modules/dock.ADOPT.md.
+# Wires: the module inlined before OORT.init (after shantytown, wire-shanty, wire-overflow, pierworks); wraps SHANTY.init (bay and extension decks),
+# SHANTY.dawn (one boardwalk segment per dawn when the shore is full and people wait), SHANTY.save and SHANTY.load (extension count in the shanty section).
+# Everything is inside one IIFE; top-level names: none. One global for QA: window.__DK.
+import os
+_dj=os.environ.get('DOCK_JS','/mnt/project-files/oort-game/modules/dock.js')
+rep("OORT.init({THREE,renderer:R,scene,camera:cam,worldSeed:WORLD_SEED});","""
+// ---------- adopt group: dock (dock.js) ----------
 (function(){
-const DK={cfg:{x0:9.6,x1:12.8,z:13,w:1.6,deckY:-10.4,pilesX:[9.9,12.5]},done:0};
-const dkBuild=()=>{
-  if(typeof twG==='undefined'||!twG||DK.done)return;
-  const c=DK.cfg,mx=(c.x0+c.x1)/2;
-  twBox(twG,mx,c.deckY-.1,c.z,c.x1-c.x0,.12,c.w,0x6a5640);                 // the bay deck, same plank tone as the boardwalks
-  for(let x=c.x0+.2;x<c.x1;x+=.9)twBox(twG,x,c.deckY-.02,c.z,.08,.02,c.w+.02,0x4a3a28);   // plank seams
-  for(const x of c.pilesX)for(const dz of[-.55,.55])twBox(twG,x,c.deckY-1.5,c.z+dz,.14,2.8,.14,0x3b2f26);   // stilts down to the sea
-  twBox(twG,mx,c.deckY+.55,c.z-c.w/2+.03,c.x1-c.x0,.06,.06,0x3b2f26);     // rail, water side
-  twBox(twG,mx,c.deckY+.55,c.z+c.w/2-.03,c.x1-c.x0,.06,.06,0x3b2f26);     // rail, lane side
-  const l=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:0xffc86a}));
-  l.position.set(mx,c.deckY+1.1,c.z+c.w/2-.1);twG.add(l);
-  twFlush(twG);DK.done=1;
-};
-if(typeof SHANTY!=='undefined'&&SHANTY.init&&!SHANTY.init.__dock){
-  const dkInit=SHANTY.init;
-  SHANTY.init=function(){const r=dkInit.apply(this,arguments);try{dkBuild()}catch(e){if(typeof log==='function')log('dock bay: '+e)}return r};
-  SHANTY.init.__dock=1;
-}
+"""+open(_dj,encoding='utf8').read()+"""
+const DK=DKmake({
+  SHANTY:()=>typeof SHANTY!=='undefined'?SHANTY:null,TW_PLOTS:()=>TW_PLOTS,twG:()=>typeof twG!=='undefined'?twG:null,
+  twBox:(...a)=>twBox(...a),twFlush:g=>twFlush(g),
+  lamp:(g,x,y,z)=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:0xffc86a}));l.position.set(x,y,z);g.add(l)},
+  OV:()=>typeof OV!=='undefined'?OV:null,rng:n=>twR(n),log:m=>{if(typeof twLog==='function')twLog(m)},post:(n,d)=>{if(typeof twPost==='function')twPost(n,d)}});
+const wrap=(name,fn)=>{const o=SHANTY[name];if(typeof o!=='function'||o.__dock)return;const w=fn(o);w.__dock=1;SHANTY[name]=w};
+wrap('init',o=>function(){const r=o.apply(this,arguments);try{DK.buildAll()}catch(e){if(typeof log==='function')log('dock: '+e)}return r});
+wrap('dawn',o=>function(){const out=o.apply(this,arguments);try{DK.dawn(out)}catch(e){if(typeof log==='function')log('dock: '+e)}return out});
+wrap('save',o=>function(){const r=o.apply(this,arguments);r.dock=DK.save();return r});
+wrap('load',o=>function(d){try{DK.load(d&&d.dock)}catch(e){}return o.apply(this,arguments)});
+window.__DK={DK,get SH(){return typeof SHANTY!=='undefined'?SHANTY:null},get G(){return typeof twG!=='undefined'?twG:null},get P(){return typeof TW_PLOTS!=='undefined'?TW_PLOTS:null}};
 })();
 OORT.init({THREE,renderer:R,scene,camera:cam,worldSeed:WORLD_SEED});""")
