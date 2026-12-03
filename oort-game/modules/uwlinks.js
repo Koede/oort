@@ -28,7 +28,7 @@ const CFG={
  beam0:4, beamPerM:1.4,        // beams a span needs
  dr0:30, drPerM:12,            // dr paid when the site opens (econ pay(), like the balconies)
  setT:2.2,                     // seconds of work to set one load of beams once up on the scaffold
- tier2Links:4, tier2Bld:60, tier2R:40, // the second tier only where the first is dense: 4 links and more than 60 finished buildings within 40 m
+ maxLevel:5, tierLinks:4, tierBld:60, tierR:40, // levels 1..maxLevel; level L>=2 only where level L-1 is dense: 4 links on L-1 and more than 60 finished buildings within 40 m
  gateP:[.05,.15,.4],           // chance a household puts a gate on its own balcony, by wealth tier 0..2 (seeded per house)
  idleDays:24, repairFrac:.3,   // reachable but unwalked this long: roped off; repair needs this share of the beams
  weatherDays:40,
@@ -187,9 +187,9 @@ function make(o){o=o||{};const S={links:[],seed:o.seed||'',T:0,trips:new Map(),g
  S.get=id=>byId.get(id)||null;
  S.deg=bid=>{let n=0;for(const k of S.links)if(k.a===bid||k.b===bid)n++;return n};
  S.of=bid=>S.links.filter(k=>k.a===bid||k.b===bid);
- // candidates: every pair of finished balconies on one level that classifies, passes clear(g,A,B), and (level 2) the density gate
+ // candidates: every pair of finished balconies on one level that classifies, passes clear(g,A,B), and (level 2 and up) the density gate on the level below
  S.candidates=function(balcs,ctx){ctx=ctx||{};const out=[];const done=balcs.filter(r=>r&&r.state==='done');
-  for(let i=0;i<done.length;i++)for(let j=i+1;j<done.length;j++){const A=done[i],B=done[j];if(A.level!==B.level)continue;if(Math.hypot(A.x-B.x,A.z-B.z)>CFG.maxGap+4.5)continue;
+  for(let i=0;i<done.length;i++)for(let j=i+1;j<done.length;j++){const A=done[i],B=done[j];if(A.level!==B.level||!(A.level>=1&&A.level<=CFG.maxLevel))continue;if(Math.hypot(A.x-B.x,A.z-B.z)>CFG.maxGap+4.5)continue;
    const pid=pairId(A.id,B.id);if(byId.has('k'+hash(pid).toString(36)))continue;
    // one link per side of a deck: a balcony takes at most one bridge per face and one gallery run per end
    const g=classify(A,B);if(!g)continue;if(ctx.clear&&!ctx.clear(g,A,B))continue;

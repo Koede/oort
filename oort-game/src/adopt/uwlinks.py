@@ -28,9 +28,9 @@ const say_=m=>{try{if(!fast&&typeof log==='function')log(m)}catch(e){}};
 function clear(g,A,B2){const own=new Set([A.house,B2.house]);for(const[x,z,y]of UWL.strip(g,.4)){if(hAt(x,z)>y-C.head)return false;
   for(const Q of lots){if(!Q.b||own.has(BALC.lotKey(Q)))continue;const b=Q.b;if(x>b.x0-.1&&x<b.x1+.1&&z>b.z0-.1&&z<b.z1+.1)return false}
   for(const r of B.list){if(r===A||r===B2||r.level!==A.level||Math.abs(r.y-y)>1.5)continue;if(BALC.onDeck(r,x,z,-.2))return false}}return true}
-// the second tier grows only where the first is dense
-function dense(A){let n=0,m=0;for(const k of S.links)if(k.level===1&&k.state!=='site'&&Math.hypot(k.ea[0]-A.x,k.ea[2]-A.z)<C.tier2R)n++;
- for(const L of lots)if(L.done&&Math.hypot(L.x-A.x,L.z-A.z)<C.tier2R)m++;return n>=C.tier2Links&&m>C.tier2Bld}
+// each level above the first grows only where the level below it is dense (any number of levels, up to C.maxLevel)
+function dense(A){const lv=A.level-1;if(lv<1)return true;let n=0,m=0;for(const k of S.links)if(k.level===lv&&k.state!=='site'&&Math.hypot(k.ea[0]-A.x,k.ea[2]-A.z)<C.tierR)n++;
+ for(const L of lots)if(L.done&&Math.hypot(L.x-A.x,L.z-A.z)<C.tierR)m++;return n>=C.tierLinks&&m>C.tierBld}
 // money through econ pay() only (the balcony group's payFor: the household who works there, else the Hearth when it holds plenty)
 const payLink=(A,B2,cost)=>{const LA=lotBy(A.house),LB=lotBy(B2.house);return!!((LA&&B.payFor(LA,cost))||(LB&&B.payFor(LB,cost)))};
 // ---------- rail openings on the balconies (batch 1 draws them; this wraps its piece list) ----------

@@ -203,6 +203,14 @@ t('prune: removes a link whose balcony is gone', () => {
   assert.strictEqual(W.prune(id => id !== 'bB'), 1);
   assert.strictEqual(W.links.length, 0); assert.strictEqual(W.get(link.id), null);
 });
+t('levels: level 3 pair waits on the dense gate, level 6 never links', () => {
+  const up = (r, l) => Object.assign({}, r, { level: l, y: r.y + 3.4 * (l - 1) });
+  const W = UWL.make({ seed: SEED }), b3 = [up(A, 3), up(B, 3)];
+  assert.strictEqual(W.candidates(b3, Object.assign(ctx(), { dense: () => false })).length, 0);
+  const seen = []; const c = W.candidates(b3, Object.assign(ctx(), { dense: (a) => (seen.push(a.level), true) }));
+  assert.strictEqual(c.length, 1); assert.deepStrictEqual(seen, [3]);
+  assert.strictEqual(W.candidates([up(A, 6), up(B, 6)], Object.assign(ctx(), { dense: () => true })).length, 0);
+});
 
 console.log(pass + ' / ' + (pass + fail) + ' passed, ' + fail + ' failed');
 process.exitCode = fail ? 1 : 0;
