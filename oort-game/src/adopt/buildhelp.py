@@ -7,7 +7,7 @@ _BH_JS=r"""
 // ---------- adopt group: buildhelp (player fetches, carries and lays parts) ----------
 (function(){try{
 const BH={level:0,lot:null,hold:null,mesh:null,n:0,streak:0,bonus:0,last:0,fx:[],lastXZ:null,CFG:{hodBricks:12,hodBeams:2,kg:{brick:1.8,beam:6},yardR:4.5,siteR:9,beat:1.1,win:.25,gap:.35,slowFrom:.75,slowTo:.6}};
-window.BH=BH;
+window.BH=BH;BH.stock=()=>ST;BH.siteIdx=()=>lots.indexOf(bhSite());BH.ladderXZ=()=>{const g=bhLadder();return g?[g.x,g.z]:null}; // test hook: the yard stock object
 const bhNow=()=>performance.now()/1000;
 const bhSay=t=>{try{if(window.OORT&&OORT.toast)OORT.toast(t,{prio:'info',kind:'build'})}catch(e){}try{say('',t)}catch(e){}};
 const bhCap=()=>{const C=window.__CRAFT;try{return C?C.capacity():40}catch(e){return 40}};
@@ -28,7 +28,7 @@ function bhTake(kind){
   bhSay('You lift '+(kind==='brick'?'a hod of '+n+' bricks':n+' beams')+' ('+(n*kg).toFixed(1)+' kg). Carry it to a site and press E.');
 }
 function bhDeliver(L){
-  const h=BH.hold;L[h.k==='ashlar'?'st':'bm']+=h.n;
+  const h=BH.hold;L[h.k==='ashlar'?'st':'bm']+=h.n;BH.stacked=(BH.stacked||0)+h.n;
   bhSay('You stack '+h.n+' '+bhWhat(h)+' into the yard at '+L.name+'. The crew will lay them.');
   bhDrop();
 }
@@ -39,7 +39,11 @@ function bhPuff(x,y,z,n){for(let i=0;i<n;i++){let f=BH.fx.find(q=>q.life<=0);if(
 // Scaffold climbing (Forest, 3 Dec: climb at ladder points). E at the site ladder climbs one deck (decks 1..L.nd, DK(j) above the site base, like the builders);
 // on the top deck E climbs back down. Walking off the scaffold footprint, or the site finishing, drops you to the ground.
 const bhDK=j=>.2+j*1.75;
-function bhLadder(){const L=bhSite();if(!L||!L.lad||!L.nd)return null;const q=BH.level>0?L.lad[1]:L.lad[0];return{L,x:q[0],z:q[1]}}
+// the ladder belongs to whichever site's ladder is nearest (not just the site whose centre is nearest), so two close sites do not hide each other's ladders
+function bhLadder(){let L=BH.level>0?BH.lot:null;if(!L){let bd=1e9;for(const M of lots){if(!M.active||M.done||!M.lad||!M.nd)continue;const d=Math.hypot(M.lad[0][0]-PL.x,M.lad[0][1]-PL.z);if(d<bd){bd=d;L=M}}}
+  if(!L||!L.lad||!L.nd||L.done)return null;const q=BH.level>0?L.lad[1]:L.lad[0];return{L,x:q[0],z:q[1]}}
+// at a yard with empty hands the yard wins over a site that happens to stand near it (found as a flaky test: a site beside the mason yard hid the pickup)
+const bhNearYard=()=>!BH.hold&&[MY,SP].some(y=>Math.hypot(y.x-PL.x,y.z-PL.z)<BH.CFG.yardR);
 const bhNearLadder=()=>{const g=bhLadder();return !!g&&Math.hypot(g.x-PL.x,g.z-PL.z)<2.2};
 function bhClimb(){
   const g=bhLadder();if(!g)return;const L=g.L;
@@ -79,7 +83,7 @@ acts.push({x:MY.x,z:MY.z,get y(){return undefined},r:BH.CFG.yardR,lab:()=>BH.hol
 acts.push({x:SP.x,z:SP.z,get y(){return undefined},r:BH.CFG.yardR,lab:()=>BH.hold?'Yard: put down your load first':'Pick up two beams',fn:()=>bhTake('beam')});
 // Site: the nearest active lot. One act that follows the nearest site, so E stacks a load or lays the next bag
 // the act sits just ahead of the player whenever a site is in reach, so E works whichever way they face (free placement aims by view, not by the site centre)
-acts.push({get x(){return bhSite()&&!bhNearLadder()?PL.x-Math.sin(yaw)*.5:1e9},get z(){return bhSite()&&!bhNearLadder()?PL.z-Math.cos(yaw)*.5:1e9},get y(){return bhSite()&&!bhNearLadder()?PL.y:undefined},get r(){return BH.CFG.siteR},
+acts.push({get x(){return bhSite()&&!bhNearLadder()&&!bhNearYard()?PL.x-Math.sin(yaw)*.5:1e9},get z(){return bhSite()&&!bhNearLadder()&&!bhNearYard()?PL.z-Math.cos(yaw)*.5:1e9},get y(){return bhSite()&&!bhNearLadder()&&!bhNearYard()?PL.y:undefined},get r(){return BH.CFG.siteR},
   lab:()=>{const L=bhSite();if(!L)return'';return BH.hold?'Stack '+bhWhat(BH.hold)+' at '+L.name:'Lay the next pieces at '+L.name},
   fn:()=>{const L=bhSite();if(!L)return;return BH.hold?bhDeliver(L):bhPlace(L)}});
 acts.push({get x(){const g=bhLadder();return g?g.x:1e9},get z(){const g=bhLadder();return g?g.z:1e9},get y(){const g=bhLadder();return g?(BH.level>0?g.L.y+bhDK(BH.level):hAt(g.x,g.z)):undefined},r:2.6,

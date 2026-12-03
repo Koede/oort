@@ -10,8 +10,10 @@
 
 **Reputation and skills.** Each lay calls `__REP.add('house', .2)` (daily cap from the reputation module) and `PSK.act('craftDone')`. Yard pickups are free (Forest approved).
 
-**Files.** `src/adopt/buildhelp.py` only (inline JS, one IIFE, global `window.BH`). Tests: `qa/buildhelp-test.js` (real E presses, 12 checks: lift, stack, lay, ladder up, top deck, down), `qa/shots-buildhelp.js` (day and dusk orbit burst). The test boots a random world seed each run; it passed 4 of 4 reruns with one earlier flake at the yard step.
+**Files.** `src/adopt/buildhelp.py` only (inline JS, one IIFE, global `window.BH`). Tests: `qa/buildhelp-test.js` (real E presses, 12 checks: lift, stack, lay, ladder up, top deck, down), `qa/shots-buildhelp.js` (day and dusk orbit burst). The test boots a random world seed each run; after the fixes below it passed 15 of 15 reruns.
 
 **Rules kept.** Existing `acts` list and E key (the `use` action remap applies), no new keys, no save data (a load in flight is not saved, like `carry.js`), no randomness, no money moved. Anchors: `OORT.frame(dt);` and the last `seed the city` marker.
 
 **Not done.** The ladder-climb pose from PR #67 is not wired (the player is first person; no body is shown). Builder NPCs are not told to wait for player-laid pieces; the crew simply continues from the next piece.
+
+**Flake post-mortem (3 Dec).** Real bugs found and fixed in the module: a site standing beside a yard hid the pickup (yard now wins with empty hands), and a neighbouring site could hide another site's ladder (the ladder is now the nearest ladder, not the nearest site's). The rest was the test: random seeds gave an empty yard, walkers or Selvari in E range, and standing beside the ladder; the test now tops up stock, clears walkers, stands away from the ladder and checks the module's own counters.
