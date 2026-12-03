@@ -42,17 +42,17 @@ function WPedge(a,b,mk){if(a>b){const t=a;a=b;b=t}const k=a*NC+b;let e=WPE.get(k
 function WPw(e){return e.n<3?0:Math.min(1,Math.sqrt(e.n/140))}
 function WPtouch(e){const w=WPw(e);if(w>e.pk)e.pk=w;const q=Math.round(w*24)*32+Math.round(Math.min(WPP[e.a],WPP[e.b])*16)+1024*(Math.round(e.pk*8)+9*Math.round(WPss(5,60,e.ct)*4));if(q!==e.q){e.q=q;WPdirtyNode(e.a);WPdirtyNode(e.b)}}
 function WPdirtyNode(c){WPstr[c]=null;const i=c%GW,j=c/GW|0;for(const di of[-2,2])for(const dj of[-2,2]){const ii=Math.min(GW-1,Math.max(0,i+di)),jj=Math.min(GH-1,Math.max(0,j+dj));WPdirty.add(((jj/WP_CH)|0)*WP_CX+((ii/WP_CH)|0))}}
-function WPinc(a,b,amt,cart){if(solid[a]||solid[b])return;const e=WPedge(a,b,1);e.n+=amt*(1-e.n/400);if(cart)e.ct+=amt*(1-e.ct/200);WPtouch(e)}
+function WPinc(a,b,amt,cart){if(solid[a]&1||solid[b]&1||WPXc(a)||WPXc(b))return;const e=WPedge(a,b,1);e.n+=amt*(1-e.n/400);if(cart)e.ct+=amt*(1-e.ct/200);WPtouch(e)}
 function WPdel(e){WPE.delete(e.a*NC+e.b);for(const c of[e.a,e.b]){const L=WPNE[c];if(L){const k=L.indexOf(e);if(k>=0)L.splice(k,1)}WPdirtyNode(c)}}
 // join a worn cell to its two best worn neighbours (start of game, resume, and paved cells with no walked edge yet)
-function WPlink(c,ok,n0){const i=c%GW,j=c/GW|0,cand=[];
- for(let d=0;d<8;d++){const ii=i+DX[d],jj=j+DZ[d];if(ii<0||jj<0||ii>=GW||jj>=GH)continue;const n=jj*GW+ii;if(solid[n]||!ok(n))continue;cand.push([Math.min(tread[c],tread[n])*(d<4?1:.7)+(paved[n]?50:0),n,d])}
+function WPlink(c,ok,n0){if(WPXc(c))return;const i=c%GW,j=c/GW|0,cand=[];
+ for(let d=0;d<8;d++){const ii=i+DX[d],jj=j+DZ[d];if(ii<0||jj<0||ii>=GW||jj>=GH)continue;const n=jj*GW+ii;if(solid[n]&1||WPXc(n)||!ok(n))continue;cand.push([Math.min(tread[c],tread[n])*(d<4?1:.7)+(paved[n]?50:0),n,d])}
  cand.sort((p,q)=>q[0]-p[0]);let k=0;for(const[s,n,d]of cand){if(k>=2)break;
   if(d>=4){const o1=j*GW+i+DX[d],o2=(j+DZ[d])*GW+i;if(cand.some(q=>q[1]===o1)&&cand.some(q=>q[1]===o2))continue}
   const e=WPedge(c,n,1);if(n0)e.n=Math.max(e.n,Math.min(n0,Math.min(tread[c],tread[n])));WPtouch(e);k++}}
-function WPpaveT(c){return paved[c]?(lvA[c]>=3?1:.62):0}
+function WPpaveT(c){return WPXc(c)?0:paved[c]?(lvA[c]>=3?1:.62):0}
 function WPseed(){WPseeded=1;for(let c=0;c<NC;c++){WPP[c]=WPpaveT(c);WPPq[c]=Math.round(WPP[c]*16)}
- for(let c=0;c<NC;c++)if(!solid[c]&&(lvA[c]>=1||paved[c]))WPlink(c,n=>lvA[n]>=1||paved[n],400);
+ for(let c=0;c<NC;c++)if(!(solid[c]&1)&&(lvA[c]>=1||paved[c]))WPlink(c,n=>lvA[n]>=1||paved[n],400);
  for(let c=0;c<NC;c++)if(WPNE[c])WPdirtyNode(c)}
 // ---- strokes: quadratic curves from edge midpoints through the cell's control point (ported from the swept-path draft) ----
 function WPcx(c){return wx(c%GW)+(WPh(c,11)-.5)*.72}
@@ -303,3 +303,10 @@ rep("gc=GND[lvA[c]]", "gc=GNDw[lvA[c]]")
 rep("(GND[lvA[n]]+gc)", "(GNDw[lvA[n]]+gc)")
 rep("const dh=Math.abs(hg[n]-hc),L=PQ_L[d],tr=tread[n]/140,", "const dh=Math.abs(hg[n]-hc),L=PQ_L[d],tr=tread[n]/140,dg=d>=4&&WPtau>=0&&(lvA[c]>=2)!==(lvA[n]>=2)?WPPREF.diag*L*(1-.5*WPtau):0,")
 rep("ng=g+(dh>2.3?280+L:L*(GNDw[lvA[n]]+gc)", "ng=g+dg+(dh>2.3?280+L:L*(GNDw[lvA[n]]+gc)")
+
+# ---- round 3b (Forest, 3 Dec: "paving may be happening too fast"): pavers queue a stretch later and only after longer use ----
+# Was: tread 40 held 3 dawns for gravel, tread 140 held 5 dawns for cobbles. Knobs live in window.__wppave (g/c = tread needed, hg/hc = dawns held, max 9).
+rep("function route(a,tx,tz,ty){RB=", "var WPPV={g:90,c:260,hg:6,hc:9,sx:0,sz:-66,sr:0};window.__wppave=WPPV;function WPXc(c){const dx=-169+2*(c%GW)-WPPV.sx,dz=-229+2*((c/GW)|0)-WPPV.sz;return dx*dx+dz*dz<WPPV.sr*WPPV.sr}\nfunction route(a,tx,tz,ty){RB=")
+rep("const want=l<=1&&t>=40?2:l===2&&t>=140?3:0;", "const want=WPXc(c)?0:l<=1&&t>=WPPV.g?2:l===2&&t>=WPPV.c?3:0;")
+rep("pvHold[c]>=(want===2?3:5)", "pvHold[c]>=(want===2?WPPV.hg:WPPV.hc)")
+rep("if(want&&!solid[c]){pvHold[c]", "if(want&&!(solid[c]&1)){pvHold[c]")
