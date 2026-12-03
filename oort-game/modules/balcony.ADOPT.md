@@ -33,6 +33,8 @@ Files: `modules/balcony.js` (pure, no THREE, no globals but `BALC`), `src/adopt/
 | `gate`, `pub` | household gate (false) and public once linked (true): the access choice Forest took, for batch 3 links |
 | `bornT`, `shift`, `look` | game time it was finished, age tint shift, shutter colour pick |
 
+Batch 2 hook: when `UPW` (modules/upperwalk.js) is in the build, each finished deck is registered once with `UPW.balcony({id,x,z,nx,nz,y,level,house,w,d})`; a load removes and re-adds them.
+
 Helpers: `BALC.deckPoly(r)` (4 world corners, wall side first), `BALC.onDeck(r,x,z,pad)`, `BALC.door(r)`, `BALC.frame(L,face).P(u,v,y)` (facade frame to world), `BALC.pieces(L,r,{age,scaffold})`. Link growth (batch 3) should read `x,z,nx,nz,y,w,d` and add its bridge between two decks at the same `level`; the path grid (batch 2) should treat each done deck as a node at `y` reachable from the house through `L.upDoor`.
 
 ## QA
