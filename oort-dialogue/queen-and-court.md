@@ -1,3 +1,5 @@
+> Decision (Forest, 3 Dec 2026): the Court stays. The Queen and her court can appear in town and in dialogue; this reverses the earlier "distant crown only" idea. Letters and rumours from the crown are extra colour, not a replacement. Keep every line in this file.
+
 > Living document. Version 1.0, 26 Nov 2026. Dialogue for Queen Ysmeine and three court figures (Steward, Herald, Chancellor). Tone follows the Content Bible: short lines, concrete nouns, cool and commanding on the surface, worried and curious underneath.
 
 <b>How to wire this into code:</b> every line has a stable id (for example QY\_T01). Ids never change once wired. Use the trigger column to pick a line. Use \[PLAYER\_NAME\] as the name token. Branch flags are set on the player's choice and read by later nodes. Pick idle lines at random, never the same one twice in a row.
