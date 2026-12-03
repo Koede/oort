@@ -7,7 +7,7 @@ Test, in a scratch copy of src (see src/adopt/README.md):
 
     OORT_ADOPT=./adopt python3 build.py
     node qa/check.js <built.html>
-    OORT_HTML=<built.html> node qa/wornpath/wornpath-test.js       # 10 checks
+    OORT_HTML=<built.html> node qa/wornpath/wornpath-test.js       # 11 checks
     OORT_HTML=<built.html> node qa/wornpath/wornpath-review.js     # visual review frames into qa/wornpath/shots/
 
 ## What Forest asked for
@@ -87,6 +87,17 @@ deviate. On a paved road they follow it to about where their goal lies off to th
 - Extra anchors: `function route(a,tx,tz,ty){RB=`, `RB=0;PATHW.dual(`, `const pwk=PATHW.cfg.kappa,pwm=PATHW.mu,pwt=PATHW.cfg.turn;`,
   `gc=GND[lvA[c]]`, `(GND[lvA[n]]+gc)`, `const dh=Math.abs(hg[n]-hc),L=PQ_L[d],tr=tread[n]/140,`, `ng=g+(dh>2.3?280+L:L*(GNDw[lvA[n]]+gc)`
   (the last relies on the two before it having run first).
+
+## Round 3b (3 Dec): slower paving, and wear in the town square
+- **Paving pace** (Forest: "paving may be happening too fast"). The pave queue in paths.js asked for gravel at tread 40 held 3
+  dawns and cobbles at tread 140 held 5. Now gravel needs tread 90 held 6 dawns and cobbles tread 260 held 9 (the hold counter
+  caps at 9). Knobs: `window.__wppave = {g, c, hg, hc}`. Start-of-game seeding of old streets (`pvSeed`) is unchanged. In a 20-day
+  probe (qa/wornpath/pace-probe.js) gravel cells were 143 against 214 before and cobbles 0 against 54.
+- **Town square.** The plaza (radius 27 at 0,-66) is marked as reserved ground (`solid` bit 2, "nobody builds here"), and bit 1
+  is blocked. wornpath and the paver queue tested `solid[c]` as a whole, so nothing was ever worn or paved there. They now test
+  `solid[c]&1`, so people wear and pave the square like anywhere else, except under the central basin (blocked).
+- Extra anchors: `const want=l<=1&&t>=40?2:l===2&&t>=140?3:0;`, `pvHold[c]>=(want===2?3:5)`, `if(want&&!solid[c]){pvHold[c]`.
+- Tests: `wornpath-test.js` now 11 checks (WP11: plaza cells are covered by the rut mesh).
 
 ## Anchors (all must match once)
 - footsink text: `const FSD_MAX=.045,`, `function FScell(c){`, `function hAt(x,z){return FShAt0(x,z)-FSdip(x,z)}`,
