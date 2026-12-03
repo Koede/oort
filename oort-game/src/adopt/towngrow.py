@@ -38,10 +38,17 @@ rep("jobN('cutter')&&!jobN('sawyer'))return'sawyer';","jobN('cutter')&&(!jobN('s
 # 8. (#170) the Hearth Fund does not stop building while dressed stone and beams sit idle in the yards (wages are paid by IOU when short, as before)
 rep("ecCanFund=()=>!EC||(EC.hearth.v>2*(4*BAND.builder+2*BAND.porter+600*EC.P.brick)*DR&&","ecCanFund=()=>!EC||((EC.hearth.v>2*(4*BAND.builder+2*BAND.porter+600*EC.P.brick)*DR||!!(window.__TGW&&__TGW.idleStock()))&&")
 
+# 9. (#170, Forest's card "Cap by PC speed") perfguard's population cap may grow past 300 while this PC stays smooth with the city pressing the cap,
+# and shrinks again under load (perfguard already does that). The learned cap is saved per machine (localStorage 'oort.pg').
+rep("capK:1,capMin:.6,","capK:1,capMin:.6,capMax:3.7,capBest:1,")
+rep("for(const k of['on','adapt','popSoft','popHard','lotSoft','lotHard','targetMs','res','minD'])","for(const k of['on','adapt','popSoft','popHard','lotSoft','lotHard','targetMs','res','minD','capK','capBest'])")
+rep("if(PG.cool>30){PG.capK=Math.min(1,PG.capK*1.04);PG.cool=0}","if(PG.cool>30){if(PG.capK<1||(typeof agents!=='undefined'&&agents.length>=PG.popSoft*PG.capK*.85)){PG.capK=Math.min(PG.capMax,PG.capK*1.04);PG.capBest=Math.max(PG.capBest,PG.capK);pgSave()}PG.cool=0}")
+rep("if(PG.hot>20){PG.capK=Math.max(PG.capMin,PG.capK*.92);PG.hot=0}","if(PG.hot>20){PG.capK=Math.max(PG.capMin,PG.capK*.92);PG.hot=0;pgSave()}")
+
 _TGW_JS = r"""
 // ---------- adopt group: towngrow (stalled growth fixes, 3 Dec review #118 #119 #120) ----------
 const TGW=(function(){
- const CFG={stoneRich:2400,beamRich:400,civicKeep:1,idleW:.2,homeW:2,subscribe:true,subReserve:40,subShare:.5,stoneLow:300,woodLow:60,idleStone:2400,glutStone:6000,idleBeam:150,share:true,stipend:.04,homeFee:10};   // tuning guesses
+ const CFG={stoneRich:2400,beamRich:400,civicKeep:1,idleW:.2,homeW:2,subscribe:true,reliefShare:.01,reliefMin:20,stoneLow:300,woodLow:60,idleStone:2400,glutStone:6000,idleBeam:150,share:true,stipend:.04,homeFee:10};   // tuning guesses
  const S={retasked:0,moved:0,subs:0,subDr:0,stone:0,wood:0,shareDr:0,log:[]};
  const isHome=L=>!!L&&L.kind==='hall'&&!L.lodge&&!L.castle&&!L.tallUp;   // a new storey adds no beds, so it waits behind homes
  const cap=()=>{const b=EF.bl();return 8+b*(4+Math.min(3,b/10|0))+(window.__OV?__OV.free():0)};
@@ -76,14 +83,13 @@ const TGW=(function(){
   const i=src.builders.indexOf(a);if(i>=0)src.builders.splice(i,1);H.builders.push(a);a.lot=H;a.st='idle';a.path=[];S.moved++;
   say(`Day ${day}: people are waiting for beds, so ${a.name} leaves ${src.name||'the works'} to help raise <b>${H.name}</b>.`);return true}
  const safeNow=a=>!(a.bag&&a.bag.length)&&!a.n&&!(a.carry&&a.carry.visible)&&!a.air&&!a.on&&!a.climb&&a.st!=='fetch'&&a.st!=='fetched';
- // dawn 3: the Hearth Fund is too low to break ground while people wait for beds, and the households hold savings: they subscribe for the next house
- // (money moves only through pay(); each adult keeps a reserve, gives a share of what is above it; never the player's purse)
+ // dawn 3 (Forest's card: "Crown mints extra relief"): the Hearth Fund is too low to break ground while people wait for beds,
+ // so the Crown mints relief straight into the Hearth Fund (up to 1% of the coin in town a day, times the difficulty valve). Never the player's or townsfolk's purses.
  function subscribe(){if(typeof EC==='undefined'||!EC||ecCanFund()||!CFG.subscribe)return;if(typeof FISCAL!=='undefined'&&FISCAL.paused&&FISCAL.paused())return;
-  const gate=2*(4*BAND.builder+2*BAND.porter+600*EC.P.brick)*DR,want=gate*1.5-EC.hearth.v;if(want<=0)return;
-  const res=CFG.subReserve*DR,ad=agents.filter(a=>!a.kid&&a.cls!=='guide'&&a.cls!=='queen'&&(a.coin||0)>res);let pool=0;for(const a of ad)pool+=(a.coin-res)*CFG.subShare;
-  if(pool<want*.3)return;const k=Math.min(1,want/pool);let got=0,n=0;
-  for(const a of ad){const g=Math.floor((a.coin-res)*CFG.subShare*k);if(g>=DR){got+=pay(a,EC.hearth,g,'House subscription')||0;n++}}
-  if(got>0){S.subs++;S.subDr+=got/DR;say(`Day ${day}: every bed is taken and the Hearth Fund is low, so ${n} households put ${Math.round(got/DR)} dr into it for the next house.`)}}
+  const gate=2*(4*BAND.builder+2*BAND.porter+600*EC.P.brick)*DR,want=gate*1.2-EC.hearth.v;if(want<=0)return;
+  let cap;try{cap=ecSum()*CFG.reliefShare*valve()}catch(e){cap=want}const td=Math.round(Math.min(want,Math.max(cap,CFG.reliefMin*DR)));if(td<DR)return;
+  mint(EC.hearth,td,'Relief minted by the Crown for new homes');S.subs++;S.subDr+=td/DR;
+  say(`Day ${day}: every bed is taken and the Hearth Fund is low, so the Crown mints ${Math.round(td/DR)} dr into it for the next house.`)}
  // dawn 4: no dressed stone in the yard or on any site while a crew waits for stone: a spare porter (or a builder, when there are plenty) goes to the quarry or the mason's yard
  function stoneHands(){let rs=0,av=ST.ashlar,wt=0;for(const L of open()){rs+=L.rs||0;av+=L.st||0;if(L.wait==='st'&&L.builders.length)wt++}if(av>=CFG.stoneLow||!wt||rs<200)return;   // porters empty the yard into site stacks, so count those too
   const q=agents.filter(a=>a.job==='quarrier').length,m=agents.filter(a=>a.job==='mason').length;if(q+m>=2+bldN()/3)return;
@@ -126,17 +132,32 @@ const TGW=(function(){
  function stipend(){const p=agents.filter(a=>!a.kid).length;share(CFG.stipend*p,"Founder's share")}
  function homeDone(L){if(!lots.seeded||!L||L.kind!=='hall'||!L.done)return;const g=share(CFG.homeFee,"Founder's share: "+(L.name||'a new home'));
   if(g>0)say(`Day ${day}: <b>${L.name}</b> is finished. The Crown sends you ${Math.round(g/DR)} dr, your founder's share.`)}
- function dawn(){try{if(!lots.seeded)return;stipend();stoneHands();woodHands();stoneGlut();if(!short())return;rebalance();retask();subscribe()}catch(e){console.warn('towngrow dawn',e)}}
+ // (#170) the "Five hundred" and "A thousand people" goals follow the size this PC can carry smoothly: the top goal is perfguard's soft cap
+ // at the best cap this machine has reached (300 at first, up to about 1,100), and the middle goal sits a third of the way from 250 to it. Goals never move down.
+ const W1=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],
+  W10=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+ function words(n){if(n>=1000)return n===1000?'a thousand':(n%1000?words(1000)+' and '+words(n%1000):'');const h=Math.floor(n/100),r=n%100;
+  let t=r<20?W1[r]:W10[Math.floor(r/10)]+(r%10?'-'+W1[r%10]:'');return(h?(h===1?'a hundred':W1[h]+' hundred')+(t?' and ':''):'')+t}
+ const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const gT={top:0,mid:0};
+ function goals(){try{if(typeof MILE==='undefined'||!MILE.BYID||!window.OORT_PG)return;const PG=OORT_PG.PG,best=Math.max(PG.capBest||1,PG.capK||1);
+  let top=Math.min(1000,Math.round(PG.popSoft*best/50)*50);top=Math.max(top,300);const mid=Math.min(500,Math.round((250+(top-250)/3)/10)*10);
+  if(top<=gT.top&&mid<=gT.mid)return;gT.top=Math.max(gT.top,top);gT.mid=Math.max(gT.mid,mid);
+  const a=MILE.BYID['pop.500'],b=MILE.BYID['pop.1000'];for(const d of[a,b])if(d&&!d.tg0)d.tg0={title:d.title,say:d.say};
+  if(a&&!MILE.S().done[a.id]){const n=gT.mid,w=cap1(words(n));a.when=s=>s.pop>=n;Object.assign(a,a.tg0);if(n!==500){a.title=w;a.say=[`${w} people. Whole streets you have never walked.`,`${w}. The town no longer needs you to know it.`]}}
+  if(b&&!MILE.S().done[b.id]){const n=gT.top,w=cap1(words(n));b.when=s=>s.pop>=n;Object.assign(b,b.tg0);if(n!==1000){b.title=w+' people';b.say=[`${w} people walk Oort. Whoever walks into the Diviners' Gate now arrives at a city.`,`${w}. The river has company.`]}}
+ }catch(e){console.warn('towngrow goals',e)}}
+ function dawn(){try{if(!lots.seeded)return;goals();stipend();stoneHands();woodHands();stoneGlut();if(!short())return;rebalance();retask();subscribe()}catch(e){console.warn('towngrow dawn',e)}}
  function install(){
   // 2a. a house gaining a storey keeps its beds: count it as built until its new storey is done
   if(typeof EF!=='undefined'&&EF.bl&&!EF.bl.tgw){const bl0=EF.bl;EF.bl=function(){let n=bl0();for(const L of lots)if(L.tallUp&&!L.done&&!(L.ps&&L.ps.length&&L.n/L.ps.length>=EF.half))n++;return n};EF.bl.tgw=1}
-  OORT.on('dawn','towngrow',dawn,{order:68});
+  OORT.on('dawn','towngrow',dawn,{order:68});goals();
   // the founder's fee for each finished home (and each finished storey)
   if(typeof complete==='function'&&!complete.tgw){const c0=complete;complete=function(L,a,all){const was=L&&L.done;const r=c0(L,a,all);try{if(!was&&!all)homeDone(L)}catch(e){}return r};complete.tgw=1}
   // outermost bTick wrapper: a builder told to move to a home switches at the first safe moment
   if(typeof bTick==='function'&&!bTick.tgw){const b0=bTick;bTick=function(a,dt){if(a.tgTo&&safeNow(a))moveNow(a);return b0(a,dt)};bTick.tgw=1}
  }
- return{CFG,S,install,short,stoneRich,trade,needSawyer,idleStock,wantBuilder,homeNeed,pw,home:isHome,cap,rebalance,retask}})();
+ return{CFG,S,goals,words,gT,install,short,stoneRich,trade,needSawyer,idleStock,wantBuilder,homeNeed,pw,home:isHome,cap,rebalance,retask}})();
 window.__TGW=TGW;
 if(lots.seeded)TGW.install();else OORT.sub('world.seeded',()=>TGW.install());   // this block sits after the world.seeded emit in the built page
 """
