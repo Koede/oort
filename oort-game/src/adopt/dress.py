@@ -95,6 +95,6 @@ rep("function gqPebbles(){", "const GDO=(()=>{const a=[];for(let dj=-12;dj<=12;d
 rep("for(let j=j0;j<=j1&&n<GNQ.cap;j++)for(let i=i0;i<=i1&&n<GNQ.cap;i++){\n  const c=j*GW+i;",
     "for(const o of GDO){if(n>=GNQ.cap||o[2]>(R/2+1)*(R/2+1))break;const i=CI(cx)+o[0],j=CJ(cz)+o[1];if(i<0||i>=GW||j<0||j>=115)continue;\n  const c=j*GW+i;")
 rep("const wxm=wx(i),wzm=wz(j),cnt=Math.floor(dens)+(gcH(i,j,21)<dens%1?1:0);", "dens*=GNQ.dm;const wxm=wx(i),wzm=wz(j),cnt=Math.floor(dens)+(gcH(i,j,21)<dens%1?1:0);")
-rep("const GNQ={on:1,R:20,cap:900,", "const GNQ={on:1,R:20,cap:1200,dm:1,")
+rep("const GNQ={on:1,R:20,cap:900,", "const GNQ={on:1,R:20,cap:900,dm:.6,")
 # earth and limestone only: the lavender slate swatches (0x8C86A0, 0x7D7A86) go
 rep("GNQ.pal=[0x8C86A0,0x9A8F86,0xB3A58E,0x7D7A86,0xA68F72,0xC2B8A0]", "GNQ.pal=[0xA39A8C,0xA8977F,0xB9A78A,0x938A7D,0xA68F72,0xC4B79A]")
