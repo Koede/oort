@@ -4,7 +4,7 @@ Scripts: `qa/soak.js` (seeded long run with a scripted drought and raids) and `q
 
 ## Baseline (3 Dec 2026, build with shortage and building types)
 - Short soak: 2 seeds, 60 days, all checks pass.
-- Reduced soak: 5 seeds, 365 days, in the cloud (`SOAK_SEEDS=5 SOAK_DAYS=365 SOAK_JOBS=4 node qa/soak.js`). Result: see the baseline file written to `qa/results/`.
+- Reduced soak: 5 seeds (1001 to 1005), 365 days each, run in the cloud (`SOAK_SEEDS=5 SOAK_DAYS=365 SOAK_JOBS=4 node soak.js`). All five seeds pass SK01 to SK07. SK08 is skipped in every run (its check did not run; check its condition before relying on it).
 - Round trip: 64 of 75 save sections pass; 11 fail (`node qa/roundtrip.js`). Owned by the core thread.
 
 ## Full run (on demand, not in the publish path)
