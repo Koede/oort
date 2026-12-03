@@ -78,12 +78,12 @@ deviate. On a paved road they follow it to about where their goal lies off to th
   keep the old ground table, so existing layouts and tests do not move.
 - Each route gets a path tolerance `tau` in [0,1]: 60% fixed per person (`npcSeed` hash) and 40% per trip (destination cell and
   day hash). No new random stream and no wobble while walking; variance comes from who walks and where to.
-- Cost of a path cell of tier t is `GND[0]*(1-S[t]*(1-V[t]*tau))`, with `S=[0,.55,.55,.62]`, `V=[0,.95,.45,.12]`: dirt barely pulls
-  at high tau (some people cut across the grass), gravel pulls most people, cobbles pull everyone. A mild extra cost (`diag`=.2)
+- Cost of a path cell of tier t is `GND[0]*(1-S[t]*(1-V[t]*tau))`, with `S=[0,.7,.72,.75]`, `V=[0,.55,.35,.1]` (retuned after Forest worried about stray cow paths): dirt still pulls hard
+  (about one in ten cuts across the grass), gravel pulls most people, cobbles pull everyone. A mild extra cost (`diag`=.2)
   on diagonal steps between road and non-road makes walkers join and leave a road cleanly instead of sawtoothing.
 - Tuning: `__wppref.cfg` (S, V, trip, diag). Probe `qa/wornpath/pref-probe.js` (share of route on the road per tier) and
   `pref-trace.js` (draws 8 walkers' routes per tier into a png). In a 24 m detour test the share of walkers who stay on the road
-  was dirt 14%, gravel 77%, cobbles 100%; the straight-line route used 8%.
+  was dirt 71% of the route on the road with about one walker in eight cutting across, gravel 95%, cobbles 100%; the straight-line route used 8%.
 - Extra anchors: `function route(a,tx,tz,ty){RB=`, `RB=0;PATHW.dual(`, `const pwk=PATHW.cfg.kappa,pwm=PATHW.mu,pwt=PATHW.cfg.turn;`,
   `gc=GND[lvA[c]]`, `(GND[lvA[n]]+gc)`, `const dh=Math.abs(hg[n]-hc),L=PQ_L[d],tr=tread[n]/140,`, `ng=g+(dh>2.3?280+L:L*(GNDw[lvA[n]]+gc)`
   (the last relies on the two before it having run first).

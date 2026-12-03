@@ -289,7 +289,7 @@ rep("for(let k=0;k<=n;k++){const s=S[b.a+k],t=k/n;T.push({x:s.x,z:s.z,nx:s.nx,nz
 # GND[0]*(1-S[t]*(1-V[t]*tau)): dirt (tier 1) varies widely (some people cut across the grass), gravel less, cobbles hardly
 # at all (everyone keeps to the road). Other astar callers (seeding, builders, quest arrows) keep the old GND table.
 _WP_PREF = r"""
-var WPtau=-1,WPG=new Float32Array(4),WPPREF={S:[0,.55,.55,.62],V:[0,.95,.45,.12],trip:.4,diag:.2};
+var WPtau=-1,WPG=new Float32Array(4),WPPREF={S:[0,.7,.72,.75],V:[0,.55,.35,.1],trip:.4,diag:.2};
 function WPhash(n){n=(n^61)^(n>>>16);n=Math.imul(n,9);n^=n>>>4;n=Math.imul(n,0x27d4eb2d);n^=n>>>15;return (n>>>0)/4294967296}
 function WPtauOf(a,tx,tz){const s=(a&&a.npcSeed||7)>>>0,d=(typeof OORT!=='undefined'&&OORT.clock&&OORT.clock.day)|0,c=(CJ(tz)*GW+CI(tx))|0;
  return (1-WPPREF.trip)*WPhash(s*7919+13)+WPPREF.trip*WPhash((s^Math.imul(c+1,2654435761)^Math.imul(d+1,40503))>>>0)}
