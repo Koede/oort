@@ -35,6 +35,31 @@ const NAMES={apartment:['Court','Row','Buildings','Tenement','Lofts'],church:['C
 // blueprints: brick-by-brick pieces in the game's format (ph 0 foundation, 1 scaffold, 2 walls, 3 bands, 4 roof, 5 glass and trim).
 // G holds the game's palette and helpers: {LIME,SLATE,VERD,BRASS,TIMBER,AMBER,INDIGO,CYAN,blk,mark,seed,floors}. Deterministic from site + kind + world seed.
 // =====================================================================================================================
+// Fewer pieces, same look: neighbouring bricks or tiles in one course (same size, colour and angle, end to end) become one
+// piece of up to RUN[kind] bricks. It is laid as one long brick, and the bake splits it back into the original bricks
+// (piece.sub = [[offset along the run, length], ...], piece.dx/dy/dz = world direction of the run), so a finished building
+// is byte-for-byte the same shape. Halos, glass, scaffold and struck pieces are never merged.
+const RUN={cathedral:6,apartment:4,church:4,fane:4};
+function axisOf(p,ax){ax=ax||(p.sx>=p.sz?'x':'z');const cy=Math.cos(p.ry),sy=Math.sin(p.ry),cx=Math.cos(p.rx||0),sx=Math.sin(p.rx||0),cz=Math.cos(p.rz||0),sz=Math.sin(p.rz||0);
+ // unit local axis rotated by Euler (rx,ry,rz) in 'YXZ' order
+ let v=ax==='x'?[cz,sz*cx,sz*sx]:[0,-sx,cx];return{ax,d:[v[0]*cy+v[2]*sy,v[1],-v[0]*sy+v[2]*cy]}}
+function runs(ps,run){runs1(ps,run,0);runs1(ps,run,1)}
+function runs1(ps,run,other){const R=n=>Math.round(n*1000)/1000,groups=new Map();
+ ps.forEach((p,i)=>{if(p.g||p.sc||p.strike||p.h||p.sub||!(p.ph===2||p.ph===4))return;const a=axisOf(p,other?(p.sx>=p.sz?'z':'x'):null),len=a.ax==='x'?p.sx:p.sz,cross=a.ax==='x'?p.sz:p.sx,s0=p.x*a.d[0]+p.y*a.d[1]+p.z*a.d[2];
+  const px=p.x-a.d[0]*s0,py=p.y-a.d[1]*s0,pz=p.z-a.d[2]*s0;
+  const k=[p.ph,R(p.sy),R(cross),R(p.rx||0),R(p.ry),R(p.rz||0),p.c,p.in?1:0,p.oc?R(p.oc[0])+','+R(p.oc[1]):'',a.ax,Math.round(px*50),Math.round(py*50),Math.round(pz*50)].join('|');
+  if(!groups.has(k))groups.set(k,[]);groups.get(k).push({p,i,s:s0,len,d:a.d,ax:a.ax})});
+ const drop=new Set();
+ for(const g of groups.values()){if(g.length<2)continue;g.sort((a,b)=>a.s-b.s);let j=0;
+  while(j<g.length){let e=j;const f0=g[j];f0.gp=0;while(e+1<g.length&&e-j+1<run){const gap=(g[e+1].s-g[e+1].len/2)-(g[e].s+g[e].len/2);if(gap<(f0.p.ph===4?-.06:-.01)||gap>.08)break;if(gap>.005)f0.gp=1;e++}
+   if(e>j){const f=g[j],a=f.s-f.len/2,b=g[e].s+g[e].len/2,m=(a+b)/2,p=f.p,d=f.d;
+    const sub=[];for(let q=j;q<=e;q++)sub.push([R(g[q].s-m),g[q].len]);
+    p.x+=d[0]*(m-f.s);p.y+=d[1]*(m-f.s);p.z+=d[2]*(m-f.s);if(f.ax==='x')p.sx=b-a;else p.sz=b-a;p.sub=sub;p.dx=d[0];p.dy=d[1];p.dz=d[2];p.ax=f.ax;
+    for(let q=j+1;q<=e;q++)drop.add(g[q].i)}
+   j=e+1}}
+ if(drop.size){let w=0;for(let i=0;i<ps.length;i++)if(!drop.has(i))ps[w++]=ps[i];ps.length=w}}
+// the bake side: walk pieces with merged runs split back into their bricks
+function* expand(ps){for(const p of ps){if(!p||!p.sub||p.one){yield p;continue}for(const[o,l]of p.sub){const q=Object.assign({},p);q.sub=null;q.x=p.x+p.dx*o;q.y=p.y+p.dy*o;q.z=p.z+p.dz*o;if(p.ax==='x')q.sx=l;else q.sz=l;yield q}}}
 function blueprint(L,kind,G){
  const sd=(G.seed||1)+'|'+kind+'|'+Math.round(L.x*10)+','+Math.round(L.z*10),hr=k=>hsh(sd,k),pk=(arr,k)=>arr[(hr(k)*arr.length)|0];
  const cr=Math.cos(L.rot),sr=Math.sin(L.rot),ps=[],fin=[],FH=3.5,lime=pk(G.LIME,'lime'),roof=pk(G.VERD,'roof');let nsc=0;
@@ -138,7 +163,7 @@ function blueprint(L,kind,G){
    for(let k=0;k<6;k++){const t=-hd+.7+k*4.6;A(ps,2,s*(hw+aw+.45),2.6,t,.8,5,1,lime,0,0,s*.08);A(ps,3,s*(hw+aw+.45),5.3,t,.9,.2,1.1,G.BRASS)}}
   const top=gable(0,0,hw,hd,T,.72,lime,CH);
   // crossing drum and the great dome with its armillary
-  const cz0=-3.5;ringWall(0,cz0,4,top-1.6,top+2.6,y=>{const o=[];for(let k=0;k<10;k++){const c=(k+.5)/10*2*PI*4;if(y>top&&y<top+2)o.push([c-.4,c+.4])}return o},lime,CH);
+  const cz0=-3.5;rectWall(0,cz0,4.1,4.1,T-.3,top-1.4,()=>[],lime,BLK,CH);A(ps,2,0,(T+top)/2-.6,cz0,7.6,top-T-.4,7.6,0x17151d);ringWall(0,cz0,4,top-1.6,top+2.6,y=>{const o=[];for(let k=0;k<10;k++){const c=(k+.5)/10*2*PI*4;if(y>top&&y<top+2)o.push([c-.4,c+.4])}return o},lime,CH);
   for(let k=0;k<10;k++){const an=(k+.5)/10*2*PI;A(fin,5,Math.sin(an)*4.1,top+1,cz0+Math.cos(an)*4.1,.7,1.6,.1,G.AMBER,an,0,0,1)}
   A(ps,3,0,top+2.75,cz0,8.8,.3,8.8,G.INDIGO);dome(0,cz0,4.6,top+2.9,12);armil(0,top+2.9+4.6+2,cz0,1.6);
   // twin spires
@@ -148,6 +173,7 @@ function blueprint(L,kind,G){
   door(0,hd-.2,0,0,0,1,1.6);hgt=TT+12;wt=T;shape=[0,hw+.95,hd+.95];crew=10;name=pk(NAMES.cathedral,'nm')}
  else return false;
  for(let k=0;k<Math.ceil(nsc/2);k++){const an=k*2.4;A(fin,6,Math.sin(an)*rad,1,Math.cos(an)*rad,.5,.3,.3,G.TIMBER).strike=1}
+ if(RUN[kind]>1)runs(ps,RUN[kind]);
  const nf=ps.filter(p=>p.ph===0).length;ps.sort((a,b)=>(a.ph===0?0:1)-(b.ph===0?0:1));   // foundation first, the rest in build order (stable sort)
  const e=Math.max(ext[0],ext[1])+(kind==='church'?1.4:kind==='fane'?1.6:0);
  const st=W(-(ext[0]+3.2),ext[1]*.4);
@@ -176,6 +202,9 @@ function faithSite(site,tier,homes,others,keep,ok){const kind=TIER_KIND[tier],ra
   const vic=homes.filter(o=>inFP(kind,P,o));if(vic.length>CFG.maxVictims)continue;
   if(ok&&!ok(kind,x,z,rot))continue;
   return{x,z,rot,rad,victims:vic}}
+ for(const dd of[10,14,18,24,30,38,46,54,62])for(let q=0;q<12;q++){const an=site.rot+q*PI/6,x=site.x+Math.sin(an)*dd,z=site.z+Math.cos(an)*dd,rot=Math.atan2(site.x-x,site.z-z)+PI,P={x,z,rot};
+  if(others.some(o=>o!==keep&&!o.shrine&&inFP(kind,P,o)))continue;const vic=homes.filter(o=>inFP(kind,P,o));if(vic.length>CFG.maxVictims)continue;if(ok&&!ok(kind,x,z,rot))continue;
+  return{x,z,rot,rad,victims:vic,moved:dd}}
  return null}
 function faithGate(tier,pop,dev){const g=CFG.faith[tier];return!!g&&pop>=g[0]&&dev>=g[1]}
 
@@ -183,13 +212,13 @@ function faithGate(tier,pop,dev){const g=CFG.faith[tier];return!!g&&pop>=g[0]&&d
 // grudges and lines
 // =====================================================================================================================
 const LINES={
- notice:['They nailed a notice to {house}. {k} days, it says. {k} days to pack a life.','Have you read the notice on {house}? They want it for {new}.','Somebody in the Hearth office drew a line through {house} with a ruler.'],
+ notice:['They nailed a notice to {house}. {Days}, it says. {Days} to pack a life.','Have you read the notice on {house}? They want it for {new}.','Somebody in the Hearth office drew a line through {house} with a ruler.'],
  mad:['They pulled down {house} for {new}. I was born in the back room.','Every stone of {house} I knew by touch. Now it is rubble for {new}.','I still walk to {house} in the mornings. My feet have not heard the news.','{new}. Lovely name. My kitchen was where its wall is.','Do not ask me about {new}. Ask me about {house}, that was a home.'],
  mild:['I have a bed again. It is not {house}, but it is a bed.','{new} is coming along. I try not to look at it.','I am getting used to it. Slowly. Do not rush me.'],
  calm:['I made my peace with {new}. I still keep the old door key from {house}.','Strange. I miss {house} less than I thought, and more than I say.'],
  movein:['We got the first rooms in {new}. Too many stairs. Good light, though.','Our rooms in {new} look over where {house} stood. I cannot decide if that is kind or cruel.'],
  refuse:['I will not lay one stone of {new}. Find someone whose home it did not eat.','Build {new} without me.'],
- rumour:['They say the {fam} family had only {k} days to pack.','Heard they are clearing {house} for {new}. Progress, they call it.','{new} will be grand, and somebody always pays for grand.','The {fam} family are not speaking to the Hearth clerk.'],
+ rumour:['They say the {fam} family had only {days} to pack.','Heard they are clearing {house} for {new}. Progress, they call it.','{new} will be grand, and somebody always pays for grand.','The {fam} family are not speaking to the Hearth clerk.'],
  amends:['The Hearth paid the {fam} family something for {house}. Fair, I suppose.','You paid amends to the {fam} family. People noticed.'],
  supper:['There was a farewell supper for {house}. Bread, songs, and a few tears.','Good of you to feed the {fam} family before {house} came down.']};
 const fill=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);
@@ -244,7 +273,7 @@ function make(env){
  function finish(P,L){P.st='done';S.cool=CFG.cooldown;
   if(P.kind==='apartment'){S.apts++;const doors=E.door(L);let moved=0;for(const k of P.ppl){const a=E.agentByKey(k),m=S.mem[k];if(!a||!m)continue;if(E.rehomeTo(a,L)){m.mv=1;m.a=clamp(m.a-CFG.moveInCut,0,1);moved++}}
    S.stat.movein+=moved;say(`${P.newName} is finished: rooms for ${(CFG.aptBedsAsHalls+1)*6} people.`+(moved?` The ${P.fam} family and the others who lost their homes get the first rooms, and complain about the stairs.`:''))}
-  else{S.tier=P.tier;S.tierWait=CFG.faithWait;E.shrineTo&&E.shrineTo(L);say(`${P.newName} stands where the little shrine once was. The bell is louder now.`)}
+  else{S.tier=P.tier;S.tierWait=CFG.faithWait;E.shrineTo&&E.shrineTo(L);say(P.moved?`${P.newName} rises below the old hill shrine, where the ground could hold it. The faithful walk down to it now.`:`${P.newName} stands where the little shrine once was. The bell is louder now.`)}
   E.rumours&&E.rumours()}
  // ---- dawn: plans advance, grudges fade ----
  function dawn(){if(S.cool>0)S.cool--;if(S.tierWait>0)S.tierWait--;
@@ -275,11 +304,11 @@ function make(env){
  const memOf=k=>S.mem[k]||null;
  const grudge=k=>{const m=S.mem[k];return m&&!m.f&&m.a>=.3?m:null};
  // refuse: a builder with a fresh grudge will not work on the building that took the home, while others can (never stops the site)
- function refuse(k,L,crewN){const m=grudge(k);if(!m||!L||!L.rdp||L.rdp!==m.pid||m.a<CFG.refuse)return false;if(crewN!=null&&crewN<2)return false;
+ function refuse(k,L,crewN){const m=grudge(k);if(!m||!L||!L.rdp||L.rdp!==m.pid||m.a<CFG.refuse||(m.a<CFG.refuse+.25&&hsh(seed(),k,'rf')>.5))return false;if(crewN!=null&&crewN<2)return false;
   if(!m.rf){m.rf=1;S.stat.refused++;say(`${m.n} will not lay a stone on ${m.by}, the building that took ${m.lost}.`)}return true}
  function talk(k,salt){const m=S.mem[k];if(!m)return null;if(m.f&&hsh(seed(),k,salt|0,'calm')>.25)return null;if(hsh(seed(),k,salt|0,'t')>CFG.talkChance)return null;return lineFor(m,salt,seed())}
  function rumourLines(){const out=[];const now=day();for(const P of S.plans){if(P.st==='void')continue;const age=now-P.d0;if(P.st==='done'&&age>CFG.rumourDays+20)continue;if(age>CFG.rumourDays+(P.st==='done'?20:30))continue;
-   const o={house:P.houses[0]?P.houses[0].name:'the shrine',new:P.newName,fam:P.fam,k:Math.max(1,P.left)};
+   const o={house:P.houses[0]?P.houses[0].name:'the shrine',new:P.newName,fam:P.fam,k:Math.max(1,P.left),Days:(n=>n===1?'One day':n+' days')(P.st==='notice'?Math.max(1,P.left):CFG.notice+(P.delayed||0)*CFG.delayDawns),days:(n=>n===1?'a day':n+' days')(P.st==='notice'?Math.max(1,P.left):CFG.notice+(P.delayed||0)*CFG.delayDawns)};
    const sets=[P.st==='notice'?LINES.notice:LINES.rumour];if(P.did.amends||P.did.hearth)sets.push(LINES.amends);if(P.did.supper)sets.push(LINES.supper);
    for(const set of sets)for(const t of set)out.push({t:fill(t,o),tag:'rd:talk'});
    for(const t of LINES.mad)out.push({t:fill(t,o),tag:'rd:mad'+P.id});for(const t of LINES.refuse)out.push({t:fill(t,o),tag:'rd:near'+P.id})}
@@ -293,6 +322,6 @@ function make(env){
   if(d.mem&&typeof d.mem==='object')for(const k in d.mem){const m=d.mem[k];if(m&&typeof m.a==='number')S.mem[k]=Object.assign({am:[]},m)}
   S.pid=d.pid|0;S.tier=clamp(d.tier|0,0,3);S.tierWait=d.tierWait|0;S.cool=d.cool|0;S.apts=d.apts|0;S.faithBlocked=d.faithBlocked|0;if(d.stat)Object.assign(S.stat,d.stat)}
  return{S,CFG,plan,dawn,clear,start,finish,options,act,refuse,talk,memOf,grudge,rumourLines,tagsFor,ledger,save,load,live}}
-const API={CFG,KR,FP,inFP,KINDS,TIER_KIND,TIER_WORD,NAMES,LINES,hsh,cutI,blueprint,aptCandidates,faithSite,faithGate,lineFor,fill,make};
+const API={RUN,runs,expand,axisOf,CFG,KR,FP,inFP,KINDS,TIER_KIND,TIER_WORD,NAMES,LINES,hsh,cutI,blueprint,aptCandidates,faithSite,faithGate,lineFor,fill,make};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;
 return API})();

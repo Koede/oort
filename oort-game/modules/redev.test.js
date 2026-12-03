@@ -138,7 +138,8 @@ section('faithSite', () => {
     blk === null || (blk.x !== site.x || blk.z !== site.z), JSON.stringify(blk));
   const many = [];
   for (let i = 0; i < 6; i++) many.push({ L: { rot: 0 }, x: 0, z: 0, rad: 4.8, key: 'h' + i });
-  check('faithSite: 6 victims (more than maxVictims) gives null', API.faithSite(site, 1, many, [], undefined) === null);
+  const fm = API.faithSite(site, 1, many, [], undefined);
+  check('faithSite: 6 victims at the shrine moves the site away (or none), never clears more than maxVictims', fm === null || (fm.moved > 0 && fm.victims.length <= CFG.maxVictims), JSON.stringify(fm));
 });
 
 // 8. make(env) instance
@@ -222,7 +223,8 @@ section('make: apartment lifecycle', () => {
   // refusal
   const anger = S.mem['Tamsin Orr'].a;
   check('Tamsin anger >= CFG.refuse before refusing', anger >= CFG.refuse, anger);
-  check('refuse true with crew 5 at anger >= refuse', I.refuse('Tamsin Orr', nl, 5) === true);
+  S.mem['Tamsin Orr'].a = CFG.refuse + .3;   // the angriest always refuse; milder grudges refuse about half the time (seeded)
+  check('refuse true with crew 5 at high anger', I.refuse('Tamsin Orr', nl, 5) === true);
   check('refuse false with crew 1', I.refuse('Tamsin Orr', nl, 1) === false);
 
   // finish
