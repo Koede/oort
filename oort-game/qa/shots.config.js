@@ -35,6 +35,11 @@ module.exports = {
     { id: 'goals-tab', title: "Steward's Ledger, Goals page", tp: 0, keys: ['KeyL', 'Digit6'], wait: 800 },
     { id: 'zones-picker', title: 'Zones picker (key Y)', tp: 1, keys: ['KeyY'], wait: 800 },
     { id: 'mason-yard', title: "The mason's yard", tp: 5 },
+    // uiqol group (#14, #50, #53, #54, #55): HUD stock chips, Goals scroll, Settings pace default, hint card at the mason's yard, dusk HUD
+    { id: 'uq-hud-stock', title: 'HUD brass bar: bread, stone, timber', tp: 1, wait: 1200 },
+    { id: 'uq-goals-scroll', title: "Ledger Goals page: list scrolls, Close stays on the book", tp: 0, keys: ['KeyL', 'Digit6'], wait: 900 },
+    { id: 'uq-settings', title: 'Settings: day length and build pace (slow default)', tp: 0, keys: ['KeyO'], wait: 900 },
+    { id: 'uq-hud-dusk', title: 'HUD brass bar at dusk', tp: 1, hour: 19.5, wait: 1200 },
     { id: 'wheat-fields', title: 'The wheat fields', tp: 6 },
     { id: 'selvari-front', title: 'Selvari, close, front (#32)', at: { x: 9.6, z: -4.2 }, look: [9.6, 1.5, -7.2], wait: 900 },
     { id: 'selvari-side', title: 'Selvari, close, side (#32)', at: { x: 6.2, z: -7.2 }, look: [9.6, 1.5, -7.2], wait: 900 },
