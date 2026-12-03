@@ -212,5 +212,39 @@ check('11 cap: 300 balconies in a row build without overflow',()=>{
  assert.strictEqual(s.nodes,900,`nodes ${s.nodes}, expected 900`);
 });
 
+// 12
+check('12 decks on levels 3, 4, 5 keep their level; level 9 clamps to 5, level 0 to 1',()=>{
+ U.clear();
+ const hs={3:10.2,4:13.6,5:17};
+ for(const lv of [3,4,5])U.balcony({id:'d'+lv,x:(lv-3)*3,z:0,nx:1,nz:0,y:hs[lv],level:lv});
+ U.deck({id:'hi',level:9,pts:[[40,0,21],[42,0,21]]});
+ U.deck({id:'lo',level:0,pts:[[60,0,21],[62,0,21]]});
+ U.build();
+ for(const lv of [3,4,5]){const ks=statesWhere(k=>near(U.st.Y[k],hs[lv])&&near(U.st.X[k],0.6+(lv-3)*3));
+  assert.ok(ks.length>=3,`level ${lv} nodes ${ks.length} < 3`);
+  assert.ok(ks.every(k=>U.st.L[k-NC]===lv),`level ${lv} nodes tagged ${ks.map(k=>U.st.L[k-NC])}`)}
+ assert.strictEqual(U.decks.get('hi').level,5,`level 9 deck stored as ${U.decks.get('hi').level}`);
+ assert.strictEqual(U.decks.get('lo').level,1,`level 0 deck stored as ${U.decks.get('lo').level}`);
+ const hi=statesWhere(k=>U.st.X[k]>39&&U.st.X[k]<43),lo=statesWhere(k=>U.st.X[k]>59&&U.st.X[k]<63);
+ assert.ok(hi.length>=3&&hi.every(k=>U.st.L[k-NC]===5),`level 9 nodes tagged ${hi.map(k=>U.st.L[k-NC])}`);
+ assert.ok(lo.length>=3&&lo.every(k=>U.st.L[k-NC]===1),`level 0 nodes tagged ${lo.map(k=>U.st.L[k-NC])}`);
+});
+
+// 13
+check('13 level-5 chain: class 0 walker reaches a level-5 deck via stair 0>1 and ladders 1>2, 2>3, 3>4, 4>5',()=>{
+ U.clear();
+ const hs=[3.4,6.8,10.2,13.6,17];
+ hs.forEach((y,i)=>U.balcony({id:'d'+(i+1),x:0,z:0,nx:1,nz:0,y,level:i+1}));
+ U.connector({id:'s',kind:'stair',pts:[[-2,0,0],[0.6,0,3.4]],level:1,footLevel:0});
+ for(let lv=1;lv<5;lv++)U.connector({id:'l'+lv,kind:'ladder',pts:[[0.6,0,hs[lv-1]],[0.6,0,hs[lv]]],level:lv+1,footLevel:lv});
+ U.build();
+ const fs=ENV.cell(-2,0);
+ const d5=statesWhere(k=>near(U.st.Y[k],17));
+ assert.ok(d5.length>=3,`level-5 nodes ${d5.length}`);
+ assert.ok(d5.every(k=>U.st.L[k-NC]===5),'level-5 nodes not tagged L 5');
+ const r0=new Set(upperReach(fs,0));
+ assert.ok(d5.some(k=>r0.has(k)),'class 0 walker cannot reach level 5 from the floor');
+});
+
 console.log(`${passed} of ${total} passed`);
 process.exitCode=passed===total?0:1;

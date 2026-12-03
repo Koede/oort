@@ -1,7 +1,8 @@
 // ---------- upperwalk.js: layered path grid for the Hanging Streets (Batch 2, 3 Dec 2026) ----------
 // Design: "The Hanging Streets: Oort's vertical city" (claude.ai artifact 4s6wjqp8idUB1isdcjTZwU), section "Walking on two levels",
 // and organic-city-layout.md 13.8 ("one extra layer per tier, so at most 3; pathfinding picks a layer through stair and lift nodes only").
-// Layers: 0 the Floor (the game's own 2 m footpath grid, unchanged), 1 the Overwalk at about +3.4 m, 2 the second tier at about +6.8 m.
+// Layers: 0 the Floor (the game's own 2 m footpath grid, unchanged), 1 the Overwalk at about +3.4 m, 2 the second tier at about +6.8 m,
+// and (Batch 7) up to level 5 at about +17 m, each +3.4 m.
 // Upper layers are a sparse graph of deck nodes (sampled along each deck's centre line), not a dense grid: balconies are small and
 // two unlinked balconies in the same 2 m cell must never join. Connectors (stair, ladder, ramp, hoist) are the ONLY edges between layers.
 // The game's A* runs over one state space: floor cells 0..NC-1 and upper nodes NC..NC+cap-1 (see upperwalk.py for the wiring).
@@ -17,7 +18,8 @@ const cfg={
  deckK:.8,          // cost per metre on planks (bare floor is 1 to 1.25, a worn path about .6, paved and worn about .55)
  mountK:2,          // fixed cost of getting on a stair or ladder, so walkers do not flap between layers for a one-metre gain
  hwStair:.55,       // half width of a stair or ramp surface (player ground)
- lv:[0,3.4,6.8],    // nominal level heights above the house base (Batch 1 gives each balcony its own real y)
+ lv:[0,3.4,6.8,10.2,13.6,17],  // nominal level heights above the house base (Batch 1 gives each balcony its own real y); Batch 7: five Overwalk levels
+ maxL:5,            // Overwalk levels 1..maxL above the Floor (Forest, 3 Dec: a third, fourth and fifth floor)
  // speed factor per mover class and connector kind; 0 = may not use. Classes: 0 walker, 1 porter (carrying), 2 floor only (cart, mount), 3 builder
  spd:[{1:.7,2:.4,3:.9,4:.5},{1:.6,2:0,3:.8,4:.5},{},{1:1,2:1,3:1,4:.5}]
 };
@@ -31,10 +33,11 @@ function init(env){E=env;const c=cfg.cap,ec=cfg.ecap;
  st.H=new Int32Array(c).fill(-1);st.P=new Int32Array(env.NC).fill(-1);
  st.ET=new Int32Array(ec);st.EC=new Float32Array(ec*4);st.EN=new Int32Array(ec);st.EK=new Uint8Array(ec);st.EX=new Int32Array(ec);st.dirty=1;return st}
 const P3=p=>[+p[0],+p[1],+(p[2]||0)];
+const lvOf=l=>{l=l|0;return l<1?1:l>cfg.maxL?cfg.maxL:l};   // a deck or connector top is on level 1..maxL
 // ---- authoring API (Batch 1 balconies, Batch 3 links and galleries, Batch 4 connectors, aqueduct decks later) ----
-// deck: {id, level 1|2, pts [[x,z,y],...] centre line, hw half width, kind 'balcony'|'gallery'|'plank'|'rope'|'deck', owner}
+// deck: {id, level 1..5, pts [[x,z,y],...] centre line, hw half width, kind 'balcony'|'gallery'|'plank'|'rope'|'deck', owner}
 function deck(d){if(!d||d.id==null||!d.pts||d.pts.length<2)throw new Error('UPW.deck needs id and two points');
- decks.set(String(d.id),{id:String(d.id),level:d.level===2?2:1,pts:d.pts.map(P3),hw:d.hw||.6,kind:d.kind||'deck',owner:d.owner==null?null:d.owner,closed:!!d.closed});st.dirty=1;return String(d.id)}
+ decks.set(String(d.id),{id:String(d.id),level:lvOf(d.level),pts:d.pts.map(P3),hw:d.hw||.6,kind:d.kind||'deck',owner:d.owner==null?null:d.owner,closed:!!d.closed});st.dirty=1;return String(d.id)}
 // balcony socket (Batch 1 contract): {id, x, z (socket on the facade at deck height), nx, nz (facade normal, unit, pointing out), y (deck height),
 // level, house (owner id), w (width along the facade, 2.4), d (depth out from the facade, 1.2)}
 function balcony(b){const w=b.w||2.4,dd=b.d||1.2,nl=Math.hypot(b.nx,b.nz)||1,nx=b.nx/nl,nz=b.nz/nl,tx=-nz,tz=nx,cx=b.x+nx*dd/2,cz=b.z+nz*dd/2;
@@ -43,9 +46,9 @@ function balcony(b){const w=b.w||2.4,dd=b.d||1.2,nl=Math.hypot(b.nx,b.nz)||1,nx=
 function link(a,b,o={}){const A=decks.get(String(a)),B=decks.get(String(b));if(!A||!B)throw new Error('UPW.link: unknown deck');
  const pa=closest(A,B),pb=closest(B,{pts:[pa,pa]});return deck({id:o.id||('L:'+A.id+':'+B.id),level:A.level,kind:o.kind||'plank',hw:o.hw||.45,owner:o.owner,pts:[pa,pb]})}
 function closest(A,B){let best=null,bd=1e9;const sa=samp(A.pts,.3),sb=samp(B.pts,.3);for(const p of sa)for(const q of sb){const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<bd){bd=d;best=p}}return best.slice()}
-// connector: {id, kind 'stair'|'ladder'|'ramp'|'hoist', pts [[x,z,y],...] from foot to top, level (top layer 1|2), footLevel (0 = the Floor)}
+// connector: {id, kind 'stair'|'ladder'|'ramp'|'hoist', pts [[x,z,y],...] from foot to top, level (top layer 1..5), footLevel (0 = the Floor)}
 function connector(c){if(!c||c.id==null||!c.pts||c.pts.length<2||KIND[c.kind]==null||!KIND[c.kind])throw new Error('UPW.connector needs id, kind and two points');
- conns.set(String(c.id),{id:String(c.id),kind:c.kind,k:KIND[c.kind],level:c.level===2?2:1,footLevel:c.footLevel|0,pts:c.pts.map(P3),closed:!!c.closed});st.dirty=1;return String(c.id)}
+ conns.set(String(c.id),{id:String(c.id),kind:c.kind,k:KIND[c.kind],level:lvOf(c.level),footLevel:Math.max(0,Math.min(cfg.maxL-1,c.footLevel|0)),pts:c.pts.map(P3),closed:!!c.closed});st.dirty=1;return String(c.id)}
 function close(id,on=true){const d=decks.get(String(id))||conns.get(String(id));if(d&&d.closed!==!!on){d.closed=!!on;st.dirty=1}return!!d}
 function remove(id){const r=decks.delete(String(id))||conns.delete(String(id));if(r)st.dirty=1;return r}
 function clear(){decks.clear();conns.clear();st.dirty=1}

@@ -45,3 +45,18 @@ Helpers: `BALC.deckPoly(r)` (4 world corners, wall side first), `BALC.onDeck(r,x
 
 ## Tuning
 All in `BALC.CFG`: level heights, depth, widths, cost and stage split, stage work days, max sites, desire weights, crowd scale, min population, tint shift range, weathering days.
+
+## Batch 7 (3 Dec): five levels, houses, shops and towers
+
+Thread "Grow Hanging Streets to five floors". Forest, 3 Dec: houses AND shops get balconies, and the network grows to a third, fourth and fifth floor; floors 3 to 5 hang on taller buildings ("houses grow taller first": the taller houses thread, `modules/tall.js`), not on timber stacks.
+
+- **Levels.** `CFG.level` is `[0, 3.4, 6.8, 10.2, 13.6, 17]`, `CFG.maxLevel` 5. Every record has `level` 1..5 and `host`.
+- **Hosts.** `BALC.host(L, lv)`: a hall with f storeys carries a `door` deck on levels 1..f-1 (off the storey above) and a `loft` deck on level f, on a gable end (faces 2 and 3, local +x and -x) with a 1.8 m loft door, shorter shutters and the lantern on a rail post. So a one-storey house or shop (Scriptorium) gets a loft balcony on level 1. A round tower or the Great Tower carries `door` decks on levels 1..f-1 on five faces round the back (faces 12..16, angle (face-10)*45 deg from the door), never the level where it already has a stone ring gallery. The storey count comes from `L.storeys`, else `L.wt`, so taller houses carry more levels on their own. `BALC.levels(L)` lists them.
+- **Growth.** One deck per lot per level (and never two on one face and level). A level-L deck (L >= 2) needs `CFG.levelPop[L]` people (18, 34, 55, 80, 110), `CFG.denseN` (3) finished level L-1 decks within `CFG.denseR` (24 m), and, when the links group is in the build, a finished level L-1 link within 24 m (`__BAL.dense`). Lower levels are started first. Still seeded per lot and level, still `CFG.maxSites` 2 at once, no day numbers.
+- **Taller houses.** `jettyOf(L, lv)` pushes a deck out by `L.jetty` per storey (the tall thread sets 0 today). On `OORT.sub('tall.grown', L)` the glue calls `S.resocket(L)`: decks move with the new jetty, a loft deck becomes a door deck onto the new storey, and they are redrawn and re-registered in the path grid.
+- **Ids.** Level 1 ids are unchanged (`'b'+hash(key|face)`), so old saves load as they were; higher levels add `|L<n>`. Saves without `level` or `host` load as level 1, `door`. `L.upDoor` (enter.js stair door) is set by the level-1 deck only.
+- **QA.** `__BAL.finishNow(n, lv)` (lv 0 = any level, lowest first).
+
+### Towers and the ring gallery (batch 7)
+
+`BALC.ringAt(L)` gives the floor a tower's ring gallery sits on. While a tower is still being built it reads `L.ps` and caches the answer in `L._ringLv`; once the game frees `L.ps` on a finished lot it uses that cache, and with no cache it assumes a ring at the top floor (f-1), so no deck is ever put where a ring might be. The dawn hook caches `_ringLv` for unfinished towers.

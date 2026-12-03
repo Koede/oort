@@ -28,7 +28,8 @@ const CFG={
  beam0:4, beamPerM:1.4,        // beams a span needs
  dr0:30, drPerM:12,            // dr paid when the site opens (econ pay(), like the balconies)
  setT:2.2,                     // seconds of work to set one load of beams once up on the scaffold
- maxLevel:5, tierLinks:4, tierBld:60, tierR:40, // levels 1..maxLevel; level L>=2 only where level L-1 is dense: 4 links on L-1 and more than 60 finished buildings within 40 m
+ maxLevel:5, tierLinks:3, tierBld:4, tierR:40, // levels 1..maxLevel; level L>=2 only where level L-1 is dense: 3 links on L-1 and more than 4 finished lots within 40 m
+                               // (batch 7: the design's 60 buildings counted every house; a lot here is a whole hall or tower, so 60 never happened)
  gateP:[.05,.15,.4],           // chance a household puts a gate on its own balcony, by wealth tier 0..2 (seeded per house)
  idleDays:24, repairFrac:.3,   // reachable but unwalked this long: roped off; repair needs this share of the beams
  weatherDays:40,

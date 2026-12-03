@@ -49,3 +49,7 @@ All in `UWL.CFG`: gap, slope, gallery height step, frontage tolerance, head room
 - Balconies only grow on two-storey halls today (batch 1 eligibility), and halls stand 15 m and more apart, so in test towns up to day 120 no pair came within 6 m and no link grew on its own. The review uses a test street of hall clones. Forest was asked (decision card, 3 Dec) whether houses and shops should get balconies too.
 - No connectors yet (batch 4): nobody walks a link in a normal game until a stair or ladder reaches it, so decay never starts. The review adds two placeholder stairs.
 - Link sites do not appear in the minimap or ledger goals; the chronicle logs start, finish, gallery, rope and repair.
+
+## Batch 7 (3 Dec): the upper-level gate, retuned
+
+`tierBld` 60 never happened: a lot here is a whole hall or tower, and towns have tens of lots, not hundreds. Now level L >= 2 links where level L-1 has 3 links (`tierLinks`) and more than 4 finished lots (`tierBld`) within 40 m. Batch 1 now grows decks on levels 1..5 (see balcony.ADOPT.md), so this group's levels come alive with no other change.

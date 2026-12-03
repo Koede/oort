@@ -45,16 +45,24 @@ const recordOf = (c, f, ft) => BALC.record(c.L, ft);
 
 // ---- 1. eligible() ----
 ok(BALC.eligible(hall({ floors: 2 })), 'a done two-storey hall is eligible');
-ok(!BALC.eligible(hall({ floors: 1 })), 'a one-storey hall is not eligible');
+{
+  const L = hall({ floors: 1 });
+  ok(BALC.eligible(L, 1) && BALC.host(L, 1) === 'loft', 'a done one-storey hall is eligible for level 1 on a loft: host ' + BALC.host(L, 1));
+}
 ok(!BALC.eligible(hall({ extra: { done: false } })), 'a hall not yet done is not eligible');
 ok(!BALC.eligible(hall({ extra: { own: true } })), 'an own:true (player) house is not eligible');
 ok(!BALC.eligible(hall({ extra: { noBalcony: true } })), 'a noBalcony lot is not eligible');
-ok(!BALC.eligible(hall({ extra: { kind: 'tower', shape: [1, 3, 3] } })), 'a tower (shape [1,..]) is not eligible');
+{
+  // a done tower, five storeys, wall radius 2.8, no ring gallery: levels 1..4 off its doors, not 5
+  const T = hall({ floors: 5, extra: { kind: 'tower', shape: [1, 3.75], ps: [] } });
+  ok(JSON.stringify(BALC.levels(T)) === '[1,2,3,4]', 'a done tower has levels [1,2,3,4]: got ' + JSON.stringify(BALC.levels(T)));
+  ok([1, 2, 3, 4].every(lv => BALC.eligible(T, lv) && BALC.host(T, lv) === 'door') && !BALC.eligible(T, 5), 'a done tower is eligible for levels 1..4 (door), not level 5');
+}
 
 // ---- 2. fit() ----
 ok(sweep.every(c => BALC.fit(c.L, 1, 'k') !== null), 'face 1 (back wall) always fits');
-everyFace('fit returns {face,w,u,d} for the face asked', (c, f, ft) =>
-  ft.face === f && finite(ft.w) && finite(ft.u) && finite(ft.d) && Object.keys(ft).sort().join() === 'd,face,u,w' ? null : JSON.stringify(ft));
+everyFace('fit returns {face,w,u,d,level,host} for the face asked', (c, f, ft) =>
+  ft.face === f && finite(ft.w) && finite(ft.u) && finite(ft.d) && Object.keys(ft).sort().join() === 'd,face,host,level,u,w' && (ft.host === 'door' || ft.host === 'loft') ? null : JSON.stringify(ft));
 everyFace('fit: w within wMin..wMax', (c, f, ft) =>
   ft.w >= CFG.wMin - 1e-9 && ft.w <= CFG.wMax + 1e-9 ? null : 'w=' + ft.w);
 everyFace('fit: door at u=0 lies on the deck with doorClear to each end', (c, f, ft) => {
@@ -308,8 +316,90 @@ const findIn = lots => key => lots.find(L => BALC.lotKey(L) === key) || null;
   ok(r && r.commissioned === true && r.state === 'corbels' && S.byHouse(BALC.lotKey(L)) === r, 'request makes a commissioned balcony');
   ok(S.request(L) === null, 'second request for the same house returns null');
   ok(S.list.length === 1, 'second request adds nothing');
-  ok(S.request(hall({ floors: 1 })) === null, 'request on a one-storey house returns null');
+  {
+  const L1 = hall({ floors: 1 }), r1 = BALC.make({ seed: 'req' }).request(L1);
+  ok(!!r1 && r1.host === 'loft' && (r1.face === 2 || r1.face === 3), 'request on a one-storey house returns a loft record on face 2 or 3: ' + JSON.stringify(r1 && { host: r1.host, face: r1.face }));
+}
   ok(BALC.make({ seed: 'req' }).request(L, { pay: () => false }) === null, 'request with pay refused returns null');
+}
+
+// ---- 11. batch 7: five levels, two-storey halls, tall halls, jetty, density, resocket, load ----
+ok(JSON.stringify(CFG.level) === '[0,3.4,6.8,10.2,13.6,17]' && CFG.maxLevel === 5, 'CFG.level is [0,3.4,6.8,10.2,13.6,17] and CFG.maxLevel is 5');
+{
+  const L = hall({ floors: 2, y: 2.5 });
+  ok(JSON.stringify(BALC.levels(L)) === '[1,2]', 'two-storey hall: levels [1,2]: got ' + JSON.stringify(BALC.levels(L)));
+  ok(BALC.host(L, 1) === 'door' && BALC.host(L, 2) === 'loft', `two-storey hall: level 1 door, level 2 loft: got ${BALC.host(L, 1)} ${BALC.host(L, 2)}`);
+  ok(JSON.stringify(BALC.facesFor(L, 2)) === '[2,3]', 'two-storey hall: level 2 faces [2,3]: got ' + JSON.stringify(BALC.facesFor(L, 2)));
+  const want = L.y + .4 + 6.8 + .1, got = BALC.deckY(L, 2);
+  ok(Math.abs(got - want) < 1e-6, `deckY(L,2) is L.y+.4+6.8+.1: got ${got} want ${want}`);
+}
+{
+  const L = hall({ floors: 2, extra: { storeys: 5 } });
+  ok(JSON.stringify(BALC.levels(L)) === '[1,2,3,4,5]' && BALC.host(L, 5) === 'loft', `five-storey hall: levels [1..5], host 5 loft: got ${JSON.stringify(BALC.levels(L))} ${BALC.host(L, 5)}`);
+}
+{
+  // the level-1 id is unchanged (old formula); level 2 on the same face gets its own id
+  const L = hall({ floors: 2 }), key = BALC.lotKey(L), face = 2;
+  const r1 = BALC.record(L, BALC.fit(L, face, key, 1), { level: 1 });
+  const r2 = BALC.record(L, BALC.fit(L, face, key, 2), { level: 2 });
+  ok(r1.id !== r2.id, `level 1 and level 2 ids differ on face ${face}: ${r1.id} vs ${r2.id}`);
+  ok(r1.id === 'b' + BALC.hash(key + '|' + face).toString(36), `level 1 id is the old formula: got ${r1.id}`);
+}
+{
+  // jetty: a level-2 deck on a three-storey hall sits .24 m further out (two jetties, min(2, floors-1))
+  const L0 = hall({ floors: 3, x: 0, z: 0 }), L1 = hall({ floors: 3, x: 0, z: 0, extra: { jetty: .12 } });
+  const key = BALC.lotKey(L0);
+  const a = BALC.record(L0, BALC.fit(L0, 2, key, 2), { level: 2 }), b = BALC.record(L1, BALC.fit(L1, 2, key, 2), { level: 2 });
+  const dx = b.x - a.x, dz = b.z - a.z, along = dx * a.nx + dz * a.nz, across = -dx * a.nz + dz * a.nx;
+  ok(Math.abs(along - .24) < 2e-3 && Math.abs(across) < 2e-3, `jetty .12 moves a level-2 socket .24 m out: along ${along.toFixed(4)} across ${across.toFixed(4)}`);
+}
+{
+  // density: a level-2 deck needs 3 finished level-1 decks of other lots within denseR, and levelPop[2] people in town
+  const rich = { pop: 200, tread: () => 55, tier: () => 2 };
+  // (a) a town of halls 40 m apart: no level-2 deck ever starts
+  const town = makeTown(), S = BALC.make({ seed: 'dn' }), started = [];
+  for (let i = 0; i < 6; i++) {
+    started.push(...S.dawn(town, Object.assign({}, rich)));
+    for (const r of S.list) if (r.state !== 'done') { r.state = 'done'; r.prog = 1; r.bornT = S.T; }
+  }
+  ok(started.length > 0 && started.every(r => r.level === 1), `halls 40 m apart: only level-1 decks start: started ${started.length}, levels ${[...new Set(started.map(r => r.level))]}`);
+  // (b) the same target with 2 finished neighbours, then 3
+  const neighbours = n => {
+    const S2 = BALC.make({ seed: 'a' });   // seed 'a': this lot's level-2 threshold (u .45) is under its desire (.75)
+    for (let i = 0; i < n; i++) {
+      const O = hall({ floors: 2, x: 8 + i * 4, z: 6 });   // other lots, all within 24 m of the target
+      const r = BALC.record(O, BALC.fit(O, 2, BALC.lotKey(O), 1), { level: 1 });
+      r.state = 'done'; r.prog = 1; r.bornT = 0; S2.list.push(r);
+    }
+    return S2;
+  };
+  const T = () => hall({ floors: 2, x: 0, z: 0 });
+  const S2 = neighbours(2), e2 = S2.dawn([T()], Object.assign({}, rich));
+  ok(!e2.some(r => r.level === 2) && !S2.list.some(r => r.level === 2),`2 finished neighbours: no level-2 deck starts: ${JSON.stringify(S2.list.map(r => r.level))}`);
+  const S3 = neighbours(3);
+  S3.dawn([T()], Object.assign({}, rich));
+  const lv2 = S3.list.filter(r => r.level === 2);
+  ok(lv2.length === 1, `3 finished neighbours: a level-2 deck can start: got ${lv2.length}`);
+  // (c) enough neighbours but too few people: levelPop[2] is 34
+  const S4 = neighbours(3);
+  S4.dawn([T()], { pop: 30, tread: () => 55, tier: () => 2 });
+  ok(!S4.list.some(r => r.level === 2), 'pop 30 (below levelPop[2]): no level-2 deck even with 3 neighbours');
+}
+{
+  // resocket: a house that grows a storey turns its loft deck into a door onto the new storey
+  const L = hall({ floors: 2, x: 0, z: 0 }), S = BALC.make({ seed: 'rs' });
+  const r2 = BALC.record(L, BALC.fit(L, 2, BALC.lotKey(L), 2), { level: 2 });
+  S.list.push(r2);
+  const before = r2.host;
+  L.storeys = 3;
+  S.resocket(L);
+  ok(before === 'loft' && r2.host === 'door' && r2.level === 2, `resocket: level-2 loft becomes a door: before ${before}, after ${r2.host}`);
+}
+{
+  // an old save record without level or host loads as a level-1 door deck
+  const S = BALC.make({ seed: 'ld' });
+  const old = { v: 2, T: 3, list: [{ id: 'bold', house: 'Old|0,0', face: 1, state: 'done', prog: 1, u: 0, w: 2.4, d: 1.35, y: 3.9, x: 0, z: 0, nx: 0, nz: 1, tx: 1, tz: 0 }] };
+  ok(S.load(old) && S.list.length === 1 && S.list[0].level === 1 && S.list[0].host === 'door', `old save record loads as level 1, host door: got ${JSON.stringify(S.list.map(r => [r.level, r.host]))}`);
 }
 
 console.log(`balcony.test: ${n} checks, ${fails} failed`);

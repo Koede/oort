@@ -4,7 +4,7 @@
 # Names added to the game closure: UPW (module), UW_N, UW_P, UW_H, UW_ET, UW_EC, UW_EN, UW_GI, UW_GJ, UW_CLS, UW_TY, UW_TL (var, so ground() may
 # read them before the glue runs), uwCls, uwRoute, uwOut, uwSync, uwPC, uwClimbStart, uwClimb, uwOnP, uwActs, uwStub*. See modules/upperwalk.ADOPT.md.
 # Dormant until a deck exists: with UW_N===0 every inserted branch is one integer test and the game behaves exactly as before.
-_UW_JS=open('/mnt/project-files/oort-game/modules/upperwalk.js',encoding='utf8').read()
+_UW_JS=open(__import__('os').environ.get('UPW_JS','/mnt/project-files/oort-game/modules/upperwalk.js'),encoding='utf8').read()
 _UW_CAP=4096
 _UW_GLUE=r"""
 // ---------- adopt group: upperwalk glue ----------
@@ -21,7 +21,7 @@ function uwBal(){const B=window.__BAL;if(!B||(uwBalK++%30))return;let sig='';con
  for(const id of Array.from(UPW.decks.keys()))if(id.startsWith('bal:')&&!want.has(id))UPW.remove(id)}
 function uwSync(){uwBal();if(UPW.st.dirty)UPW.build();UW_N=UPW.st.N;if(uwVer!==UPW.st.ver){uwVer=UPW.st.ver;
   for(const o of uwActs){const i=acts.indexOf(o);if(i>=0)acts.splice(i,1)}uwActs=[];
-  for(const L of UPW.st.ladders){const lo=L.footLevel?'the gallery below':'the street',hi=L.level===2?'the upper gallery':'the gallery';
+  for(const L of UPW.st.ladders){const FL=['the street','the gallery','the second gallery','the third gallery','the fourth gallery','the top gallery'],lo=L.footLevel?(L.level-L.footLevel>1?FL[L.footLevel]:'the gallery below'):'the street',hi=L.level>1?FL[L.level]||'the upper gallery':'the gallery';
    uwActs.push({x:L.foot[0],z:L.foot[1],y:L.foot[2],dy:1.6,r:1.7,lab:'Climb the ladder to '+hi,fn:()=>{uwClimbStart(L,1)}},
     {x:L.land[0],z:L.land[1],y:L.land[2],dy:1.6,r:1.5,lab:'Climb down the ladder to '+lo,fn:()=>{uwClimbStart(L,0)}})}
   for(const o of uwActs)acts.push(o)}

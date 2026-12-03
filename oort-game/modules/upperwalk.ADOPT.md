@@ -54,3 +54,7 @@ Visual review: `qa/upperwalk-orbit.js` (21 frames, Floor ring at 9, 14 and 20 m,
 - People on decks do not side-step each other (exact mode). Fine while decks are quiet; Batch 3 or 8 should add deck crowd spacing before galleries get busy.
 - The player climbs a ladder with E; there is no hand-over-hand camera animation yet (Batch 4).
 - Saves: `a.lyr` is not saved. An agent loaded on a deck snaps to the deck surface (it is in `ground()`) and the next route starts from the Floor if no node is within 3 m.
+
+## Batch 7 (3 Dec): five levels
+
+`cfg.lv` is `[0, 3.4, 6.8, 10.2, 13.6, 17]` and `cfg.maxL` 5. `deck()` and `connector()` clamp the level to 1..5 (was `level===2?2:1`); a connector's `footLevel` to 0..4. Nothing else changed: upper layers stay a sparse node graph, so five levels cost only their nodes (cap 4096) and edges. The ladder prompt names the floor ("Climb the ladder to the third gallery"). Tidewrack's roof decks (modules/uwpier.js) join as level-1 decks `twp:*`, rope bridges `twb:*`, ladders `twl:*`.

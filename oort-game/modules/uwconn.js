@@ -25,7 +25,9 @@ const CFG={
   hoist: {cap:3,  cost:[100,160],       days:[.8,1],         stages:['frame','basket']},
   spiral:{cap:5,  cost:[300,350,250],   days:[1.4,1.6,1.2],  stages:['foundation','shaft','stair']}},
  // site limits (rise in metres between the foot and the top)
- ladder:{min:2.2,max:5.4},stair:{min:2.2,max:4.8},hoist:{min:3,max:12,cliff:3.5},spiral:{min:2.6,max:4.8,R:1.85,r:1.05,turns:1.25,flat:.7},
+ ladder:{min:2.2,max:5.4},stair:{min:2.2,max:4.8},hoist:{min:3,max:19,cliff:3.5},spiral:{min:2.6,max:4.8,maxTall:19,R:1.85,r:1.05,turns:1.25,perTurn:2.9,flat:.7},
+ // batch 7: a cluster on level 2 to 5 is reached by a ladder from a reachable deck one level below; failing that, where the town is rich,
+ // a hoist on a cliff face or a tall spiral tower straight from the Floor (any rise up to maxTall)
  spiralDemand:5,hoistDemand:2.2,
  weatherDays:30,shift:[.06,.10]   // new timber is 6 to 10 percent fresher than the house beside it; weathers over this many game days
 };
@@ -78,20 +80,20 @@ function siteHoist(snap,c,ctx,seed){const S=snap.S,out=[];if(!ctx.rich||!ctx.ric
    if(rise<CFG.hoist.min||rise>CFG.hoist.max||!ctx.free(px,pz,1.1)||ctx.cliff(px,pz)<CFG.hoist.cliff)continue;
    out.push({kind:'hoist',k,x:px,z:pz,n:[nx,nz],t:[t[0],t[1]],foot:[px,pz,g],top:[px,pz,y],level:c.L,footLevel:0,trd:ctx.trd(px,pz),score:ctx.cliff(px,pz)*.3+ctx.trd(px,pz)+h01(seed+'|h'+k+sg)*.3})}}
  return out}
-function siteSpiral(snap,c,ctx,seed){const S=snap.S,out=[],R=CFG.spiral.R;if(!ctx.rich||!ctx.rich(900))return out;
+function siteSpiral(snap,c,ctx,seed){const S=snap.S,out=[],R=CFG.spiral.R,mx=c.L>1?CFG.spiral.maxTall:CFG.spiral.max;if(!ctx.rich||!ctx.rich(900))return out;
  for(const k of pick(c.nodes,seed,14)){const x=S.X[k],z=S.Z[k],y=S.Y[k],t=nodeTangent(snap,k);
   for(const sg of[-1,1]){const nx=-t[1]*sg,nz=t[0]*sg,cx=x+nx*(R+.7),cz=z+nz*(R+.7),g=ctx.h(cx,cz),rise=y-g;
-   if(rise<CFG.spiral.min||rise>CFG.spiral.max||!ctx.free(cx,cz,R+.9))continue;
+   if(rise<CFG.spiral.min||rise>mx||!ctx.free(cx,cz,R+.9))continue;
    let lo=1e9,hi=-1e9;for(const a of dirs(8)){const q=ctx.h(cx+Math.cos(a)*R,cz+Math.sin(a)*R);lo=Math.min(lo,q);hi=Math.max(hi,q)}if(hi-lo>CFG.spiral.flat)continue;
    out.push({kind:'spiral',k,x:cx,z:cz,n:[nx,nz],t:[t[0],t[1]],foot:null,top:[x,z,y],cx,cz,base:g,level:c.L,footLevel:0,trd:ctx.trd(cx,cz),score:ctx.trd(cx,cz)*1.5+h01(seed+'|p'+k+sg)*.3})}}
  return out}
-// a ladder from a first-level gallery up to a second-tier deck above it (the Overwalk's own second step; stairs and towers serve the Floor)
+// a ladder from a reachable deck one level down up to a deck of level c.L (2..5): the Overwalk's own steps; stairs and towers serve the Floor
 function siteTier(snap,c,ctx,seed){const S=snap.S,out=[];
  for(const k of pick(c.nodes,seed,24)){const x=S.X[k],z=S.Z[k],y=S.Y[k],t=nodeTangent(snap,k);
-  for(const sg of[-1,1])for(const off of[.55,.85]){const nx=-t[1]*sg,nz=t[0]*sg,px=x+nx*off,pz=z+nz*off;
-   // the foot stands on a reachable first-level deck, the top joins this tier-2 node; an open drop beyond is not needed (ladder rises through the air beside the wall)
-   for(const f of snap.comps){if(f.L!==1||!f.reach)continue;for(const j of f.nodes){const fx=S.X[j],fz=S.Z[j],fy=S.Y[j];if(Math.hypot(fx-px,fz-pz)>1.2||y-fy<2.2||y-fy>4.8)continue;
-     if(!ctx.onDeck(px,pz,fy))continue;out.push({kind:'ladder',k,x:px,z:pz,n:[nx,nz],t:[t[0],t[1]],foot:[px,pz,fy],top:[px,pz,y],level:2,footLevel:1,trd:0,score:h01(seed+'|t'+k+sg+off)})}}}}
+  for(const sg of[-1,1])for(const off of[.55,.85,0]){if(off===0&&sg<0)continue;const nx=-t[1]*sg,nz=t[0]*sg,px=x+nx*off,pz=z+nz*off;
+   // the foot stands on a reachable deck one level down, the top joins this node: beside the deck, or (off 0) up through a hatch when the decks stack straight above each other
+   for(const f of snap.comps){if(f.L!==c.L-1||!f.reach)continue;for(const j of f.nodes){const fx=S.X[j],fz=S.Z[j],fy=S.Y[j];if(Math.hypot(fx-px,fz-pz)>1.2||y-fy<2.2||y-fy>4.8)continue;
+     if(!ctx.onDeck(px,pz,fy))continue;out.push({kind:'ladder',k,x:px,z:pz,n:[nx,nz],t:[t[0],t[1]],foot:[px,pz,fy],top:[px,pz,y],level:c.L,footLevel:c.L-1,trd:0,hatch:off===0,score:h01(seed+'|t'+k+sg+off)-(off===0?.5:0)})}}}}
  return out}
 // record from a site (state 0, nothing built, nothing paid)
 function record(site,o){o=o||{};const id='c'+hash((o.seed||'')+'|'+site.kind+'|'+Math.round(site.x*10)+','+Math.round(site.z*10)).toString(36);
@@ -105,7 +107,7 @@ function pathOf(r){const f=r.foot,t=r.top;
  if(r.kind==='ladder'||r.kind==='hoist')return[[f[0],f[1],f[2]],[t[0],t[1],t[2]]];
  if(r.kind==='stair'){const n=Math.max(4,Math.round((t[2]-f[2])/.2)),p=[];for(let i=0;i<=n;i++){const u=i/n;p.push([+(f[0]+(t[0]-f[0])*u).toFixed(3),+(f[1]+(t[1]-f[1])*u).toFixed(3),+(f[2]+(t[2]-f[2])*u).toFixed(3)])}return p}
  // spiral: climb round the newel, turning toward the deck node at the top; the door is where the helix meets the ground
- const rr=CFG.spiral.r,turns=CFG.spiral.turns,rise=t[2]-r.base,n=Math.max(8,Math.round(rise/.2)),aTop=Math.atan2(t[1]-r.z,t[0]-r.x),sg=h01(r.id+'|turn')<.5?1:-1,p=[];
+ const rr=CFG.spiral.r,rise=t[2]-r.base,turns=Math.max(CFG.spiral.turns,rise/CFG.spiral.perTurn),n=Math.max(8,Math.round(rise/.2)),aTop=Math.atan2(t[1]-r.z,t[0]-r.x),sg=h01(r.id+'|turn')<.5?1:-1,p=[];
  for(let i=0;i<=n;i++){const u=i/n,a=aTop-sg*2*PI*turns*(1-u);p.push([+(r.x+Math.cos(a)*rr).toFixed(3),+(r.z+Math.sin(a)*rr).toFixed(3),+(r.base+rise*u).toFixed(3)])}
  p[0][2]=r.base;p[n][0]=t[0];p[n][1]=t[1];p[n][2]=t[2];
  // the last tread meets the deck across a short flat landing (a half-step between them keeps every step under 1.5 m)
@@ -120,7 +122,8 @@ function plan(snap,ctx,list,o){o=o||{};const out=[];const sites=list.filter(r=>r
   const cap=c.cap,onlyLadders=c.kinds.every(k=>k==='ladder');
   // a tier-2 cluster is reached by a ladder from the gallery below; a first-level cluster by the Floor
   let want=null;
-  if(c.L===2){if(c.reach||D<CFG.first)continue;const s=siteTier(snap,c,ctx,seed).filter(s=>far(s,list,ctx)).sort((a,b)=>b.score-a.score)[0];if(s)want={s,why:{D,tier:2}};}
+  if(c.L>=2){if(c.reach||D<CFG.first)continue;const s=siteTier(snap,c,ctx,seed).filter(s=>far(s,list,ctx)).sort((a,b)=>b.score-a.score)[0];if(s)want={s,why:{D,tier:c.L}};
+   else{for(const[kd,fn]of[['hoist',siteHoist],['spiral',siteSpiral]]){if(kd==='spiral'&&D<CFG.spiralDemand)continue;const q=fn(snap,c,ctx,seed).filter(s=>far(s,list,ctx)).sort((a,b)=>b.score-a.score)[0];if(q){want={s:q,why:{D,tier:c.L,kind:kd}};break}}}}
   else{
    const unreached=!c.reach&&c.cap===0;
    if(unreached&&D<CFG.first*(.85+.3*h01(seed+'|thr')))continue;
@@ -133,7 +136,10 @@ function plan(snap,ctx,list,o){o=o||{};const out=[];const sites=list.filter(r=>r
     want={s,why:{D:+D.toFixed(2),cap,trd:+s.trd.toFixed(2),kind:kd,first:unreached}};break}}
   if(want)out.push({comp:c,D,site:want.s,why:want.why})}
  out.sort((a,b)=>b.D-a.D||(a.comp.key<b.comp.key?-1:1));return out.slice(0,Math.max(0,CFG.maxSites-sites))}
-function far(s,list,ctx){const px=s.x,pz=s.z;for(const r of list){if(r.kind==='gone')continue;if(Math.hypot(r.x-px,r.z-pz)<CFG.space)return false;
+function far(s,list,ctx){const px=s.x,pz=s.z;for(const r of list){if(r.kind==='gone')continue;
+  // batch 7: connectors on stacked spans (0>1 under 1>2) may stand close, one above the other, as long as they do not share a span
+  const fl=r.footLevel|0,sl=s.footLevel|0;if(!(r.level>sl&&s.level>fl)){if(Math.hypot(r.x-px,r.z-pz)<.6)return false;continue}
+  if(Math.hypot(r.x-px,r.z-pz)<CFG.space)return false;
   if(r.top&&Math.hypot(r.top[0]-s.top[0],r.top[1]-s.top[1])<CFG.space&&r.level===s.level)return false}return true}
 // ---------- building: stage by stage, work hours only ----------
 // work(list, dtDays, o): o.pay(r, amount) true when the build can pay a stage (money only through the game's pay()). Returns events {r, done, stage}.

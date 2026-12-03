@@ -42,3 +42,11 @@ All in `UWC.CFG`: `minPop`, `maxSites`, `first`, `more`, `upgrade`, `space`, `tr
 - Level-2 connectors are ladders only (from the gallery below); a tower that serves both levels is a later extension (the `pts` already support a longer helix).
 - No crowd spacing on stairs (batch 2 gap, still open); porters on a hoist carry nothing special yet.
 - The game has no builder or porter loads for goods going up in the basket; the idle car cycle is cosmetic.
+
+## Batch 7 (3 Dec): connectors to every level
+
+A cluster on level 2 to 5 without a way down gets a ladder from a reachable deck one level below (`siteTier`, any level now, `footLevel` = level-1). Where no lower deck sits close enough, a hoist on a cliff face (rise up to 19 m) or, with demand of `spiralDemand` and a rich town, a tall spiral tower straight from the Floor (`spiral.maxTall` 19 m; the helix turns once per `spiral.perTurn` 2.9 m of rise so the treads stay walkable). Level 1 is unchanged.
+
+### Batch 7 QA result (3 Dec)
+
+Tier ladders can now rise through a hatch when two decks stack straight above each other (towers), as well as beside the deck. `far()` lets a stacked tier ladder stand close to the ladder below it. In the v3 QA cluster every level is reachable from the Floor: level 1 34 of 46 nodes (the rest are lone decks with no demand yet), level 2 31 of 34, level 3 24 of 24. Connectors: ladder 0>1 x5, 1>2 x5, 2>3 x3, stair 0>1 x2. Whole scene about 1,000 draw calls, no page errors.
