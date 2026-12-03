@@ -1,0 +1,36 @@
+# Adopt group "gatherfeel" (thread "Make mining and logging rewarding", 3 Dec 2026). One file, rep() only.
+# Turns the one-press gather at a seeded node (crafting.js, CRAFT.gather) into a short run of strikes:
+#  - each press is a strike; the node needs N strikes (cracks shown in the label, e.g. "Gather at the Cypress grove (2/5)")
+#  - a "clean" strike lands on the beat (about 1.1 s after the last one, +-0.2 s); clean strikes give a bigger camera nudge and count for the streak
+#  - the last strike calls the untouched CRAFT.gather(), so stock, carry weight, regrow, seasons and coin stay as before
+#  - a streak of 3 or more clean swings adds one unit; a seeded "glint" (5 in 100) adds one more unit of the same raw
+#  - a swing left alone for six seconds starts over; reduced motion skips the camera nudge
+# Names are prefixed gfs/gf to avoid clashes. Sound hooks are not wired (no sfx system yet); see gatherfeel.ADOPT.md.
+
+rep(r'''function ringAct(){''', r'''// ---- gatherfeel (adopt): strikes at a node, the beat, cracks in the label, streaks and glints ----
+const gfsBeat=1.1,gfsWin=.2;
+const gfsNeed={clay:3,pale_clay:3,trunk:5,offcuts:2,ironwood:6,cave_sand:2,brass_ore:5,flax:2,wool:2,hemp:2,wheat:2,tallow:1,wax:2,red_madder:2,blue_dye:2,sawdust:2,fuel:2,wick:2,water:1};
+const gfsS={prog:{},streak:0,best:0};
+function gfsNeedOf(n){return gfsNeed[n.kind]||3}
+function gfsNow(){return(typeof performance!=='undefined'?performance.now():Date.now())/1000}
+function gfsLab(n,c){const base=(c.ok?'Gather at the ':'The ')+n.def.name.toLowerCase(),p=gfsS.prog[n.i];return p&&c.ok?base+' ('+p.k+'/'+gfsNeedOf(n)+')':base}
+function gfsNudge(k){try{if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;pitch-=k;setTimeout(()=>{try{pitch+=k*.6}catch(e){}},90)}catch(e){}}
+function gfsStrike(n){const c=gatherCheck(n);if(!c.ok)return c.why;
+ const t=gfsNow();let p=gfsS.prog[n.i];if(p&&t-p.t>6){p=null;delete gfsS.prog[n.i]}
+ const clean=!!p&&Math.abs(t-p.t-gfsBeat)<=gfsWin;
+ if(!p){p={k:0,clean:0,t:t};gfsS.prog[n.i]=p}
+ p.k++;p.t=t;if(clean)p.clean++;
+ const need=gfsNeedOf(n);gfsNudge(clean?.012:.005);
+ if(p.k<need)return(clean?'Clean strike. ':'Chip. ')+p.k+' of '+need+'.';
+ delete gfsS.prog[n.i];
+ const r=gather(n.i);if(!r.ok)return r.why;
+ let line=r.text;
+ gfsS.streak=p.clean>=Math.ceil(need*.6)?gfsS.streak+1:0;gfsS.best=Math.max(gfsS.best,gfsS.streak);
+ if(gfsS.streak>=3){add(n.def.raw,1);line+=' A streak of '+gfsS.streak+' clean swings brings one more.'}
+ if(hsh(seed(),n.i,S.visits[n.i]|0,71)<.05){add(n.def.raw,1);line+=' A glint in the broken face: one more.'}
+ return line}
+function ringAct(){''')
+
+rep(r'''return(c.ok?'Gather at the ':'The ')+n.def.name.toLowerCase()}''', r'''return gfsLab(n,c)}''')
+
+rep(r'''fn(){const r=gather(n.i);return r.ok?r.text:r.why}''', r'''fn(){return gfsStrike(n)}''')
