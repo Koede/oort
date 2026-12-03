@@ -87,7 +87,7 @@ Never player-facing: the word "magic" (say Ripple Tome, reading or omen). Sung w
 10. **Home pool name. DECIDED by Forest (3 Dec): Still Pool for both.** The Style Guide's "divining pool" is renamed to Still Pool everywhere. Previously: (a) keep both names, (b) Still Pool for both.
 11. **Sefa Deepwell. DECIDED by Forest (3 Dec): the living head is Sefa the Younger.** The historical Sefa in Legend 2 keeps her name; the living head in the dialogue becomes Sefa the Younger. Previously: (a) Sefa the Younger, (b) long-lived Sefa.
 12. **"Magic" in existing dialogue.** Line ch_ivo, night: "Not magic. Just algae. Probably." This breaks the owner's rule. (a) Reword the line without the word; ids stay. (b) Leave it, and ask Forest whether a denial counts.
-13. **Selvari.** (a) "The Selvari" is Selvari Nightbloom's people. (b) It is her name only.
+13. **Selvari. DECIDED by Forest (3 Dec): "Selvari" is her name only.** The people have their own name. Previously: (a) a people named for Selvari Nightbloom, (b) her name only.
 
 ## 7. NEW inventions (for Forest)
 
