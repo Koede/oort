@@ -35,6 +35,13 @@ module.exports = {
     { id: 'goals-tab', title: "Steward's Ledger, Goals page", tp: 0, keys: ['KeyL', 'Digit6'], wait: 800 },
     { id: 'zones-picker', title: 'Zones picker (key Y)', tp: 1, keys: ['KeyY'], wait: 800 },
     { id: 'mason-yard', title: "The mason's yard", tp: 5 },
-    { id: 'wheat-fields', title: 'The wheat fields', tp: 6 }
+    { id: 'wheat-fields', title: 'The wheat fields', tp: 6 },
+    { id: 'selvari-front', title: 'Selvari, close, front (#32)', at: { x: 9.6, z: -4.2 }, look: [9.6, 1.5, -7.2], wait: 900 },
+    { id: 'selvari-side', title: 'Selvari, close, side (#32)', at: { x: 6.2, z: -7.2 }, look: [9.6, 1.5, -7.2], wait: 900 },
+    { id: 'selvari-back', title: 'Selvari, close, back (#32)', at: { x: 9.6, z: -10.6 }, look: [9.6, 1.5, -7.2], wait: 900 },
+    { id: 'selvari-dusk', title: 'Selvari at dusk (#32)', at: { x: 9.6, z: -4.2 }, look: [9.6, 1.5, -7.2], hour: 19, wait: 900 },
+    { id: 'queen-front', title: 'Queen Ysmeine, close, front (#32)', at: { x: 8, z: -54.4 }, look: [8, 1.8, -58], wait: 900 },
+    { id: 'queen-side', title: 'Queen Ysmeine, close, side (#32)', at: { x: 4.4, z: -58 }, look: [8, 1.8, -58], wait: 900 },
+    { id: 'queen-dusk', title: 'Queen Ysmeine at dusk (#32)', at: { x: 8, z: -54.4 }, look: [8, 1.8, -58], hour: 19, wait: 900 }
   ]
 };
