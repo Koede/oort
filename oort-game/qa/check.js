@@ -3,10 +3,14 @@
 // 1. compile every inline script with V8 (catches duplicate names like GQ, GU, DR and any syntax error), naming the nearest module
 // 2. headless smoke: boot, start, 20k sim steps, no page errors
 // 3. saves always migrate: every save in qa/saves/*.json (one per earlier GAME_VERSION) must load and run; the current version's save is added
+// 0. randomness and day-trigger lint (qa/lint.js, issue #59): no NEW Math.random choices or day-number comparisons beyond qa/lint-baseline.json
 const fs=require('fs'),path=require('path'),vm=require('vm');
 process.env.OORT_HTML=path.resolve(process.argv[2]||'/home/claude/pub/kingdom-of-oort.html');
 const {boot,begin}=require('./lib');const HTML=fs.readFileSync(process.env.OORT_HTML,'utf8');const SAVES=path.join(__dirname,'saves');
 const IGN=/ERR_FAILED|Fetch API|URL scheme|fonts\.g|net::/;let fail=0;const say=(ok,m)=>{console.log((ok?'PASS ':'FAIL ')+m);if(!ok)fail++};
+// 0
+{const L=require('./lint');const bad=L.scan().filter(h=>!new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'lint-baseline.json'),'utf8')).keys).has(h.rule+' '+h.file+' | '+h.text));
+ say(!bad.length,'lint: no new Math.random choices or day-number triggers'+(bad.length?': '+bad.slice(0,3).map(h=>`${h.rule} ${h.file}:${h.line}`).join(' | '):''))}
 // 1
 {const re=/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g;let m,n=0,bad=[];while((m=re.exec(HTML))){n++;const code=m[1];if(/type=["']?(application\/json|text\/plain|x-)/.test(m[0]))continue;
   try{new vm.Script(code,{filename:'inline'+n})}catch(e){const ln=+((e.stack||'').match(/inline\d+:(\d+)/)||[])[1]||0,lines=code.split('\n');let mod='?';for(let i=Math.min(ln,lines.length)-1;i>=0;i--){const t=/\/\/\s*(?:-+\s*)?([\w.-]+\.js)\b|^\/\/\s*([\w ]{3,40}) module/.exec(lines[i]);if(t){mod=t[1]||t[2];break}}
