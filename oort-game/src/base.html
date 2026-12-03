@@ -471,7 +471,7 @@ function queen(){const g=new THREE.Group,a={g,cls:'queen',name:'Queen Ysmeine Fr
 function addAgent(a,x,z,o){Object.assign(a,{x,z,y:z<-1?hAt(x,z):0,path:[],sp:2.4,ph:rnd()*9,t:rnd()*6,st:'idle',mv:0,o:(rnd()<.5?-1:1)*(1.6+rnd()*1.3)},o);a.g.position.set(x,a.y,z);scene.add(a.g);agents.push(a);return a}
 function builder(x,z){const a=addAgent(person('worker'),x,z,{sp:2.7});a.k=agents.length&1;return a}
 function moveA(a,dt){a.climb=0;if(a.path.length){const w=a.path[0],tx=w[0],tz=w[1],dx=tx-a.x,dz=tz-a.z,l=Math.hypot(dx,dz);
-  if(w.length>2){a.air=1;const dy=w[2]-a.y;if(Math.abs(dy)>.05&&Math.abs(dy)>l*.6){const s=1.7*dt*(hungry?.7:1);a.climb=dy>0?1:-1;if(Math.abs(dy)<=s){a.y=w[2];a.x=tx;a.z=tz;a.path.shift()}else{const k=s/Math.abs(dy);a.y+=Math.sign(dy)*s;a.x+=dx*k;a.z+=dz*k}a.face=Math.atan2(dx*a.climb,dz*a.climb);a.ph+=dt*6;a.mv=0;return}
+  if(w.length>2){a.air=1;const dy=w[2]-a.y;if(Math.abs(dy)>.05&&Math.abs(dy)>l*.6){const s=1.7*dt*(hungry?.7:1);a.climb=dy>0?1:-1;if(Math.abs(dy)<=s){a.y=w[2];a.x=tx;a.z=tz;a.path.shift()}else{const k=s/Math.abs(dy);a.y+=Math.sign(dy)*s;a.x+=dx*k;a.z+=dz*k}a.face=a.cls==='guide'?Math.atan2(dx,dz):Math.atan2(dx*a.climb,dz*a.climb);a.ph+=dt*6;a.mv=0;return}
    const s=Math.min(a.sp,2)*dt;a.y+=clamp(dy,-s,s);if(l<=s){a.x=tx;a.z=tz;if(Math.abs(w[2]-a.y)<.05){a.y=w[2];a.path.shift()}}else{a.x+=dx/l*s;a.z+=dz/l*s;a.face=Math.atan2(dx,dz)}a.mv=1;a.ph+=dt*a.sp*3.2;return}
   a.air=0;const s=a.sp*dt;if(l<=s){a.x=tx;a.z=tz;a.path.shift()}else{a.x+=dx/l*s;a.z+=dz/l*s;a.face=Math.atan2(dx,dz)}a.mv=1;a.ph+=dt*a.sp*3.2;if(a.y>-2)walk(a.x,a.z,dt*a.sp*.5*(a.w||1))}else a.mv=0;
  if(a.air)return;const g=ground(a.x,a.z,a.y,2.2);if(g!==null)a.y=g}
