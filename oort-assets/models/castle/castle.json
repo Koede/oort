@@ -1,0 +1,479 @@
+{
+  "kit": "castle",
+  "version": "1.0",
+  "generator": "castle/src/castle-kit.js (uses oort-models MB and exportGLB, read only)",
+  "seed": 7,
+  "units": "metres, Y up, +Z front, origin at footprint centre (towers, gatehouse) or run centre at the foot (runs, walks, portcullis, leaves)",
+  "palette": "oort-models PAL (ashlar, rough, plaster, tile, slate, timber, metal, slate-dark)",
+  "budgets": {
+    "tower_near_tris": 3000,
+    "castle_near_tris": 250000,
+    "castle_draw_calls": 40
+  },
+  "modules": [
+    {
+      "id": "crenel_square",
+      "note": "Merlon, square. Instanced every 2 m on the walk and roof edges.",
+      "file": "glb/crenel_square.glb",
+      "staged_file": "glb/crenel_square.staged.glb",
+      "dims_m": [
+        1,
+        0.9,
+        0.6
+      ],
+      "tris": 10,
+      "draw_calls": 1,
+      "parts": [
+        "body",
+        "merlon"
+      ],
+      "stages": [
+        "S01_merlon"
+      ]
+    },
+    {
+      "id": "crenel_swallowtail",
+      "note": "Merlon with a swallowtail notch (Courtly).",
+      "file": "glb/crenel_swallowtail.glb",
+      "staged_file": "glb/crenel_swallowtail.staged.glb",
+      "dims_m": [
+        1,
+        0.9,
+        0.6
+      ],
+      "tris": 30,
+      "draw_calls": 1,
+      "parts": [
+        "body",
+        "merlon"
+      ],
+      "stages": [
+        "S01_merlon"
+      ]
+    },
+    {
+      "id": "crenel_rounded",
+      "note": "Merlon, rounded top (Devout).",
+      "file": "glb/crenel_rounded.glb",
+      "staged_file": "glb/crenel_rounded.staged.glb",
+      "dims_m": [
+        1,
+        0.9,
+        0.6
+      ],
+      "tris": 34,
+      "draw_calls": 1,
+      "parts": [
+        "body",
+        "merlon"
+      ],
+      "stages": [
+        "S01_merlon"
+      ]
+    },
+    {
+      "id": "loop_plain",
+      "note": "Arrow slit, plain. Instanced; sits on the face plane z = 0.",
+      "file": "glb/loop_plain.glb",
+      "staged_file": "glb/loop_plain.staged.glb",
+      "dims_m": [
+        0.5,
+        1.2,
+        0.5
+      ],
+      "tris": 50,
+      "draw_calls": 2,
+      "parts": [
+        "body",
+        "slit",
+        "surround"
+      ],
+      "stages": [
+        "S01_slit",
+        "S02_surround"
+      ]
+    },
+    {
+      "id": "loop_cross",
+      "note": "Arrow slit, cross bar.",
+      "file": "glb/loop_cross.glb",
+      "staged_file": "glb/loop_cross.staged.glb",
+      "dims_m": [
+        0.6,
+        1.2,
+        0.5
+      ],
+      "tris": 60,
+      "draw_calls": 2,
+      "parts": [
+        "body",
+        "slit",
+        "surround"
+      ],
+      "stages": [
+        "S01_slit",
+        "S02_surround"
+      ]
+    },
+    {
+      "id": "loop_keyhole",
+      "note": "Arrow slit with a keyhole head.",
+      "file": "glb/loop_keyhole.glb",
+      "staged_file": "glb/loop_keyhole.staged.glb",
+      "dims_m": [
+        0.5,
+        1.3,
+        0.5
+      ],
+      "tris": 78,
+      "draw_calls": 2,
+      "parts": [
+        "body",
+        "slit",
+        "surround"
+      ],
+      "stages": [
+        "S01_slit",
+        "S02_surround"
+      ]
+    },
+    {
+      "id": "battered_base",
+      "note": "Battered plinth, 2.5 m, 0.44 m out at ground (about 10 degrees). Same frame as curtain_run.",
+      "file": "glb/battered_base.glb",
+      "staged_file": "glb/battered_base.staged.glb",
+      "dims_m": [
+        8,
+        2.5,
+        0.44
+      ],
+      "tris": 84,
+      "draw_calls": 1,
+      "parts": [
+        "body",
+        "batter"
+      ],
+      "stages": [
+        "S01_batter"
+      ]
+    },
+    {
+      "id": "portcullis",
+      "note": "Portcullis grid, 4.0 x 4.6 m, origin at sill. Animated by gate state.",
+      "file": "glb/portcullis.glb",
+      "staged_file": "glb/portcullis.staged.glb",
+      "dims_m": [
+        4,
+        4.6,
+        0.1
+      ],
+      "tris": 252,
+      "draw_calls": 1,
+      "parts": [
+        "body",
+        "bars"
+      ],
+      "stages": [
+        "S01_bars"
+      ]
+    },
+    {
+      "id": "gate_leaves",
+      "note": "Two oak gate leaves with iron straps, 4.4 x 4.4 m passage.",
+      "file": "glb/gate_leaves.glb",
+      "staged_file": "glb/gate_leaves.staged.glb",
+      "dims_m": [
+        4.4,
+        4.4,
+        0.12
+      ],
+      "tris": 80,
+      "draw_calls": 2,
+      "parts": [
+        "body",
+        "leaves"
+      ],
+      "stages": [
+        "S01_leaves"
+      ]
+    },
+    {
+      "id": "curtain_run",
+      "note": "Curtain run, 8 m long, 10 m high, 2.4 m thick. Batter, ashlar face, core, top course, inner skin.",
+      "file": "glb/curtain_run.glb",
+      "staged_file": "glb/curtain_run.staged.glb",
+      "dims_m": [
+        8,
+        10,
+        2.4
+      ],
+      "tris": 354,
+      "draw_calls": 3,
+      "parts": [
+        "body",
+        "batter",
+        "face",
+        "core",
+        "skin"
+      ],
+      "stages": [
+        "S01_base",
+        "S02_lift01",
+        "S03_lift02",
+        "S04_lift03",
+        "S05_lift04",
+        "S06_core",
+        "S07_cap",
+        "S08_inner_skin"
+      ]
+    },
+    {
+      "id": "wall_walk",
+      "note": "Wall walk, 8 m: 1.6 m flags, inner parapet, merlons every 2 m. Sits on top of curtain_run.",
+      "file": "glb/wall_walk.glb",
+      "staged_file": "glb/wall_walk.staged.glb",
+      "dims_m": [
+        8,
+        1.25,
+        2.4
+      ],
+      "tris": 100,
+      "draw_calls": 1,
+      "parts": [
+        "body",
+        "flags",
+        "parapet",
+        "crenels"
+      ],
+      "stages": [
+        "S01_flags",
+        "S02_parapet",
+        "S03_merlons"
+      ]
+    },
+    {
+      "id": "tower_round",
+      "note": "Round tower, radius 4.2 m, 17 m high, cone roof. Loops instanced.",
+      "file": "glb/tower_round.glb",
+      "staged_file": "glb/tower_round.staged.glb",
+      "dims_m": [
+        8.4,
+        17,
+        8.4
+      ],
+      "tris": 1912,
+      "draw_calls": 3,
+      "parts": [
+        "body",
+        "base",
+        "shell",
+        "core",
+        "roof"
+      ],
+      "stages": [
+        "S01_plinth",
+        "S02_lift01",
+        "S03_lift02",
+        "S04_lift03",
+        "S05_lift04",
+        "S06_lift05",
+        "S07_lift06",
+        "S08_lift07",
+        "S09_lift08",
+        "S10_core",
+        "S11_roof"
+      ]
+    },
+    {
+      "id": "tower_square",
+      "note": "Square tower, 8 m side, 17 m high, hip roof.",
+      "file": "glb/tower_square.glb",
+      "staged_file": "glb/tower_square.staged.glb",
+      "dims_m": [
+        8,
+        17,
+        8
+      ],
+      "tris": 2342,
+      "draw_calls": 3,
+      "parts": [
+        "body",
+        "base",
+        "shell",
+        "core",
+        "roof"
+      ],
+      "stages": [
+        "S01_plinth",
+        "S02_lift01",
+        "S03_lift02",
+        "S04_lift03",
+        "S05_lift04",
+        "S06_lift05",
+        "S07_lift06",
+        "S08_lift07",
+        "S09_lift08",
+        "S10_core",
+        "S11_roof"
+      ]
+    },
+    {
+      "id": "tower_tapered",
+      "note": "Tapered round tower, 10 m base narrowing 1.6 m, 17 m high, flat parapet with merlons.",
+      "file": "glb/tower_tapered.glb",
+      "staged_file": "glb/tower_tapered.staged.glb",
+      "dims_m": [
+        10,
+        17,
+        10
+      ],
+      "tris": 2062,
+      "draw_calls": 2,
+      "parts": [
+        "body",
+        "base",
+        "shell",
+        "core",
+        "roof",
+        "crenels"
+      ],
+      "stages": [
+        "S01_plinth",
+        "S02_lift01",
+        "S03_lift02",
+        "S04_lift03",
+        "S05_lift04",
+        "S06_lift05",
+        "S07_lift06",
+        "S08_lift07",
+        "S09_lift08",
+        "S10_core",
+        "S11_roof",
+        "S12_parapet"
+      ]
+    },
+    {
+      "id": "gatehouse",
+      "note": "Main gatehouse, two round flanking towers 14 m, gate block 9 m, round-headed 4.4 m passage, machicolations, portcullis and leaves.",
+      "file": "glb/gatehouse.glb",
+      "staged_file": "glb/gatehouse.staged.glb",
+      "dims_m": [
+        16.8,
+        14,
+        6.4
+      ],
+      "tris": 3910,
+      "draw_calls": 5,
+      "parts": [
+        "body",
+        "base",
+        "shell",
+        "core",
+        "roof",
+        "vault",
+        "crenels",
+        "corbels",
+        "portcullis",
+        "leaves"
+      ],
+      "stages": [
+        "S01_plinth",
+        "S02_lift01",
+        "S03_lift02",
+        "S04_lift03",
+        "S05_lift04",
+        "S06_lift05",
+        "S07_lift06",
+        "S08_core",
+        "S09_roof",
+        "S10_gate_walls",
+        "S11_arch",
+        "S12_gate_core",
+        "S13_vault",
+        "S14_gate_top",
+        "S15_parapet",
+        "S16_machicolations",
+        "S17_portcullis",
+        "S18_leaves"
+      ]
+    },
+    {
+      "id": "gate_seers",
+      "note": "Seers' Gate: 2.8 m round-headed passage in a smaller gate block, no portcullis or leaves, a bell in a timber frame.",
+      "file": "glb/gate_seers.glb",
+      "staged_file": "glb/gate_seers.staged.glb",
+      "dims_m": [
+        11.2,
+        10,
+        4.8
+      ],
+      "tris": 2280,
+      "draw_calls": 5,
+      "parts": [
+        "body",
+        "base",
+        "shell",
+        "core",
+        "roof",
+        "vault",
+        "crenels",
+        "corbels",
+        "bell"
+      ],
+      "stages": [
+        "S01_plinth",
+        "S02_lift01",
+        "S03_lift02",
+        "S04_lift03",
+        "S05_lift04",
+        "S06_core",
+        "S07_roof",
+        "S08_gate_walls",
+        "S09_arch",
+        "S10_gate_core",
+        "S11_vault",
+        "S12_gate_top",
+        "S13_parapet",
+        "S14_machicolations",
+        "S15_belfry"
+      ]
+    },
+    {
+      "id": "tower_d",
+      "note": "D-shaped tower, radius 4.2 m, flat front, 17 m high, merlon crown and machicolations.",
+      "file": "glb/tower_d.glb",
+      "staged_file": "glb/tower_d.staged.glb",
+      "dims_m": [
+        6.7,
+        17,
+        6.7
+      ],
+      "tris": 2925,
+      "draw_calls": 2,
+      "parts": [
+        "body",
+        "base",
+        "shell",
+        "core",
+        "roof",
+        "crenels",
+        "corbels"
+      ],
+      "stages": [
+        "S01_plinth",
+        "S02_lift01",
+        "S03_lift02",
+        "S04_lift03",
+        "S05_lift04",
+        "S06_lift05",
+        "S07_lift06",
+        "S08_lift07",
+        "S09_lift08",
+        "S10_core",
+        "S11_roof",
+        "S12_parapet",
+        "S13_machicolations"
+      ]
+    }
+  ]
+}

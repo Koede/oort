@@ -1,0 +1,49 @@
+COZY NATURE - FREE LOW POLY NATURE SAMPLER 1.0 - LICENSE
+
+Copyright (c) 2026 Midnight Misfit Studio. All rights reserved except as granted below.
+This licence is a plain-language text written by the studio. It is not legal advice and
+has not been reviewed by a lawyer.
+
+1. WHAT YOU MAY DO
+You may use the models in this package, unmodified or modified, in your own personal and
+commercial projects: for example games, apps, films, renders, images, videos, animations,
+prototypes and presentations. You may include the models inside the finished product
+that you distribute (for example in a game build), also when the end product is sold.
+You may modify, recolour, combine and convert the files for your own use. There is no
+attribution requirement; a credit to "Midnight Misfit Studio" is appreciated.
+
+2. WHAT YOU MAY NOT DO
+- Do not give away, share, sell, rent, sublicense or otherwise pass on the raw files
+  (the original or a modified version of the models) to other people.
+- Do not resell or redistribute the models as an asset pack, bundle, model library,
+  template or on a marketplace, even if you changed them, and do not publish the raw
+  files in a public repository or download area.
+- Do not use the files as training data for generative AI models.
+- Do not claim that you made the original models, and do not register them as your own
+  asset product.
+Embedding the models in your product so that they can only be used as part of that
+product is allowed, even though technically-skilled users may be able to extract them
+from a build; you are not required to prevent this completely, but please do not
+distribute them in an easily extractable stand-alone form.
+
+3. LICENSEES
+The licence is granted to the buyer (an individual, or the company that buys it). Where
+the store you bought from offers different licence tiers (for example personal and
+professional), the tier you bought and the store's own terms apply as well. If both texts
+differ, the more restrictive one applies to the points they both cover.
+
+4. NO WARRANTY
+The files are provided as is, without any warranty. The studio is not liable for damage
+arising from the use of the files, to the extent the law allows. The files were checked
+as described in README.txt; they were not tested in all engines or versions.
+
+5. AI-ASSISTED WORK
+The models were made with the help of AI-assisted code (see AI-AND-ORIGIN.txt). How
+copyright applies to AI-assisted works differs between countries; the studio does not
+make any statement beyond the permissions and restrictions in this licence.
+
+6. CONTACT
+midnightmisfitstudio.support@gmail.com
+
+7. THIS FREE PACKAGE
+The 25 models in this free package are also contained, unchanged, in the paid pack "Low Poly Nature Pack - Cozy" (50 models); this licence covers these 25 models only, and "buyer" in section 3 means the person who downloads this free package.
