@@ -22,6 +22,10 @@ module.exports = {
   hour: 13,                // default hour of day (13 = early afternoon)
   viewport: { width: 1280, height: 720 },
   spots: [
+    // Hanging Streets batch 1 (balconies): finish two now if the town has none yet, then look from the Floor and from a deck
+    { id: 'balcony-floor', title: 'A balcony over the lane, from the Floor', hour: 13, wait: 900, js: "__BAL.finishNow(__BAL.list.filter(r=>r.state==='done').length?0:2);__BAL.view('near',0,.35)" },
+    { id: 'balcony-deck', title: 'Standing on a balcony deck, looking out', hour: 13, wait: 900, js: "__BAL.view('deck',0,.4)" },
+    { id: 'balcony-dusk', title: 'A balcony at dusk, lantern lit', hour: 19.3, wait: 900, js: "__BAL.view('near',0,-.4)" },
     { id: 'house-start', title: 'Your house at the start', days: 1, tp: 0, look: [11.5, -20] },
     { id: 'plaza', title: 'The plaza', tp: 1, look: [29, -18] },
     { id: 'cliff-terrace', title: 'A cliff terrace above the town', at: { x: -6, z: -70 }, look: [-6, -40] },
