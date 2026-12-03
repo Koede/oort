@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Design: Crowds and Traffic</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Design: Crowds and Traffic</h1>
+</header>
+<blockquote>
+<p>Version 1.0, 26 Nov 2026. Design only, no game code. Written for the
+game code thread, the engine thread (plan steps E6 and E7) and the
+simulation. Every number marked TG is a tuning guess and belongs in the
+TUNING table of the Simulation Core Spec. Effort: S is under a day, M is
+two to four days, L is a week or more.</p>
+</blockquote>
+<p>Reads with: Design: Footpaths and Wayfinding (sections A, 4, 8),
+Design: Simulation Core Spec (8, 10.4, 10.6), Design: Engine Plan (E6,
+E7, section 7 budgets), Design: Organic City Layout and Terrain, NPC
+Builder notes (LOD table, atlas).</p>
+<h2 id="0-summary-and-build-order">0. Summary and build order</h2>
+<p>Every person you see is a real townsperson with a job, a home and a
+wallet. There are no filler extras. That is only affordable if cost per
+person falls fast with distance and attention. The design has four
+layers, each cheap on its own:</p>
+<ol type="1">
+<li><strong>Routes</strong> come from shared flow fields (one per
+destination), never from per-person search. A step is a table
+lookup.</li>
+<li><strong>Bodies</strong> avoid each other only when near the camera.
+Far away, people follow the field and the jam rules shape the crowd
+statistically.</li>
+<li><strong>Capacity</strong> is a rule on places, not on people:
+stairs, bridges, doors and plaza zones each have a flow limit, a queue
+and an admission counter. Jams come from those limits and nothing
+else.</li>
+<li><strong>Drawing</strong> uses four tiers. A few full skinned heroes,
+hundreds of instanced mid figures, thousands of far instanced figures,
+and nothing for people nobody can see.</li>
+</ol>
+<p>Target: 3,000 real townsfolk on screen-eligible duty, stretch 5,000
+(TG). Everything below is sized for 3,000 and checked at 5,000.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Rank</th>
+<th>Item</th>
+<th>Effort</th>
+<th>Why this place</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2. Spatial hash, density grid, tick tiers</td>
+<td>M</td>
+<td>Everything else reads them. Also fixes the linear
+<code>blocked()</code> scan (engine E6).</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>9. Debug views</td>
+<td>S</td>
+<td>Cannot tune what you cannot see. Build the density and tier views
+first.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3. Hierarchical flow fields</td>
+<td>L</td>
+<td>Lands with engine E7. Must precede 500 walkers (footpaths item
+8).</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4. Local avoidance (near tier)</td>
+<td>M</td>
+<td>Makes plaza crowds look right. Small once the hash exists.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>5. Stairs, bridges, ladders as capacity edges</td>
+<td>M</td>
+<td>Source of the honest jams.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>8. Instanced mid and far tiers</td>
+<td>L</td>
+<td>Largest render win. Needs 12 body archetypes.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>6. Queues at shops and the bazaar</td>
+<td>M</td>
+<td>Needs shop door anchors from the shops thread.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>7. Jam cost into footpaths</td>
+<td>S</td>
+<td>Reads the density grid. One new term and one new job type.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>8b. Automaton and wagon traffic</td>
+<td>M</td>
+<td>Needs cart-class field and bays.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>10. Worker move of the whole crowd sim</td>
+<td>L</td>
+<td>Engine E7, later. Design here is already worker-safe.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-hard-limits-this-design-works-inside">1. Hard limits this
+design works inside</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Limit</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>World</td>
+<td>400 by 320 m, 2 m cells, 200 by 160 = 32,000 cells</td>
+<td>Layout, Engine Plan</td>
+</tr>
+<tr class="even">
+<td>Sim step</td>
+<td>0.1 s real at adoption, 0.25 s after render interpolation</td>
+<td>Engine Plan</td>
+</tr>
+<tr class="odd">
+<td>Agent tick (spec)</td>
+<td>4 Hz base</td>
+<td>Sim Core Spec</td>
+</tr>
+<tr class="even">
+<td>Main-thread sim budget</td>
+<td>2.0 ms at x1, 4.0 ms at x24</td>
+<td>Engine Plan section 7</td>
+</tr>
+<tr class="odd">
+<td>Crowd render CPU</td>
+<td>1.5 ms per frame</td>
+<td>Engine Plan section 7</td>
+</tr>
+<tr class="even">
+<td>Three.js</td>
+<td>r128: <code>InstancedMesh</code> yes, <code>BatchedMesh</code> no,
+custom shader via <code>onBeforeCompile</code></td>
+<td>Engine Plan</td>
+</tr>
+<tr class="odd">
+<td>Plaza</td>
+<td>40 m across in the current build, layout page says radius 27 m
+(TG)</td>
+<td>Brief, Layout</td>
+</tr>
+</tbody>
+</table>
+<p>Open point: the brief says a 40 m plaza and the layout page says
+radius 27 m, so 54 m across. Numbers below use 40 m across (area 1,257
+m2) because it is the tighter case, and give the 54 m figure beside
+it.</p>
+<h2 id="2-agent-tiers-spatial-hash-and-density-grid">2. Agent tiers,
+spatial hash and density grid</h2>
+<h3 id="21-four-simulation-and-render-tiers">2.1 Four simulation and
+render tiers</h3>
+<p>Tier is set by camera distance and view, recomputed twice a second
+per agent (spread over frames so no spike). Hysteresis of 10 percent on
+each boundary stops flicker.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Where</th>
+<th>Cap (TG)</th>
+<th>Sim update</th>
+<th>Avoidance</th>
+<th>Draw</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S0 Hero</td>
+<td>within 12 m, in front of the camera, or talking to the player</td>
+<td>24</td>
+<td>10 Hz</td>
+<td>Full</td>
+<td>Unique skinned person from the NPC builder (LOD0 or LOD1)</td>
+</tr>
+<tr class="even">
+<td>S1 Mid</td>
+<td>12 to 60 m, inside the frustum plus 10 m margin</td>
+<td>600</td>
+<td>10 Hz moving, 2 Hz idle</td>
+<td>Full</td>
+<td>Instanced, baked skeleton animation, 12 body archetypes, about 3,000
+triangles</td>
+</tr>
+<tr class="odd">
+<td>S2 Far</td>
+<td>60 to 220 m, inside the frustum</td>
+<td>2,000</td>
+<td>2 Hz</td>
+<td>Lane offset only</td>
+<td>Instanced, baked vertex animation, about 500 triangles</td>
+</tr>
+<tr class="even">
+<td>S3 Unseen</td>
+<td>outside the frustum margin or beyond 220 m</td>
+<td>no cap</td>
+<td>0.25 Hz</td>
+<td>None</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<p>Rules.</p>
+<ul>
+<li><strong>Hard routes are the same in every tier.</strong> S3 people
+walk the same flow fields; they just advance by elapsed distance. Wear
+deposits use the same distance rule (footpaths A6), so a path forms
+identically whether anyone was watching.</li>
+<li><strong>Promotion is free.</strong> A person promoted to S0 or S1 is
+placed at the exact position the sim says, on the field's next step,
+with the pose chosen from their current state (walk, queue idle, work).
+No teleport and no pose pop, see the cross-fade in 8.4.</li>
+<li><strong>If a cap is hit</strong>, the farthest agent of that tier
+demotes first. The plaza case (section 3.5) is built so the mid cap is
+not the limit in a normal view.</li>
+<li>Update cost is tiered on purpose: 3,000 agents at the table rates is
+about 24 hero and mid updates per frame at 10 Hz plus about 1,000 agent
+updates a second from S2 and S3 together. At 2 microseconds each (field
+lookup, hash move, deposit counter) that is under 0.3 ms per frame (TG,
+measure in test P1).</li>
+</ul>
+<h3 id="22-spatial-hash">2.2 Spatial hash</h3>
+<ul>
+<li>4 m cells (finer than the engine's 8 m blocker hash, coarser than
+the 2 m walk grid), so a 1.5 m neighbour query touches 4 cells at
+most.</li>
+<li>Struct of arrays, no objects per agent: <code>x[]</code>,
+<code>z[]</code>, <code>vx[]</code>, <code>vz[]</code>,
+<code>tier[]</code>, <code>radius[]</code>. Cell lists are one
+<code>Int32Array</code> with counting sort rebuilt for moving tiers each
+sim step (about 1,000 moving S0 and S1 and the near edge of S2 at most).
+S2 and S3 insert only when their cell changes.</li>
+<li>Replaces the linear <code>blocked()</code> scan and the interact
+search (engine E6). Static blockers (buildings, props) live in the same
+hash with a type bit.</li>
+<li>Worker-safe: all arrays are typed arrays, so the later worker move
+(engine E7) passes them as transferable buffers.</li>
+</ul>
+<h3 id="23-density-grid-the-one-number-everything-reads">2.3 Density
+grid (the one number everything reads)</h3>
+<p>A <code>Uint8Array</code> of people per 4 m cell (16 m2) over the
+walkable area, rebuilt from the hash each sim step. A second
+<code>Uint16</code> per cell holds the 10 s moving average of speed
+ratio (speed over free speed). Cost: one pass over agents, no neighbour
+reads. This grid drives jam detection (section 7), admission control
+(3.5, 6.3), the heat view (9) and the footpath jam term.</p>
+<p>Density in people per m2 for a cell is count divided by 16 (a 4 m
+cell is coarse; the plaza zone counters in 3.5 are the real caps and use
+zone area).</p>
+<h2 id="3-movement-flow-fields-and-the-plaza">3. Movement, flow fields
+and the plaza</h2>
+<h3 id="31-flow-fields">3.1 Flow fields</h3>
+<p>The footpaths page already commits to flow fields per shared
+destination, rebuilt at dawn in the worker. This section sets sizes and
+the missing piece, homes.</p>
+<ul>
+<li>One field is a <code>Uint16Array</code> of cost-to-go over 32,000
+cells (64 KB) plus a derived <code>Uint8Array</code> best-neighbour
+index (32 KB). An agent reads the 8 neighbours' cost-to-go and steps to
+the lowest; the cached index makes it one read when the agent is not on
+a decision cell.</li>
+<li>Build with Dijkstra over a bucket queue (costs are small integers
+after scaling by 16). About 1 to 2 ms per field in plain JS at 32,000
+cells (TG, test P2), so 200 fields is a 0.2 to 0.4 s job, sliced at 1 ms
+per frame by the engine job queue (about 7 s of wall time, done during
+the dawn lull).</li>
+<li><strong>Which destinations get fields.</strong> About 150 to 250
+shared places: 60 shops, work sites, yards, plaza spokes and gates, cave
+mouths, temple, tavern, quarry, kiln. LRU cap 256 fields (16 MB at
+most). A field is built on first use and kept while any agent targets
+it.</li>
+<li><strong>Homes do not get fields.</strong> A thousand houses would
+cost 100 MB. A trip to a home uses the field of the nearest district
+portal (about 40 portals: stair feet, bridge ends, gates, spoke mouths)
+and then a short A* of 40 cells or fewer on the existing 256-route LRU
+cache. Trips from home go to a shared field directly, because the agent
+is already in it.</li>
+<li><strong>Cost layers</strong> in a field: ground cost by tier
+(footpaths item 1), slope cost (layout section 9), attraction (footpaths
+A4), wet or night modifiers, and a <strong>class mask</strong>: person,
+cart (no stairs, slope 0.15 or less, width 2.5 m or more), and
+automaton. A field is built per (destination, class). Cart and automaton
+fields are built only for sites that ship goods, so the count stays
+low.</li>
+<li><strong>Rebuild trigger.</strong> Dawn for all fields, plus a single
+field rebuilt on demand when a site is finished or a bridge opens that
+touches its basin (not the whole set). A built or demolished building
+marks the affected fields dirty and the job queue refreshes them in
+order of use.</li>
+</ul>
+<h3 id="32-jam-bias-without-rebuilding-fields">3.2 Jam bias without
+rebuilding fields</h3>
+<p>Rebuilding fields for live jams would cost the whole budget.
+Instead:</p>
+<ul>
+<li>Fields store only the slow cost (hourly mean jam from the density
+grid is folded in at the dawn and noon rebuild).</li>
+<li>Live jams act at <strong>decision cells</strong>: a cell where the
+two best neighbour costs are within 15 percent (TG). There the agent
+adds a live penalty <code>0.25 × min(1, density / 1.0)</code> to the
+candidate that has the higher density and takes the better one. The
+footpaths page says a cell with more than 6 walkers adds up to 25
+percent; this is the same idea, measured in people per m2 instead of a
+count.</li>
+<li>Each agent has a fixed personal bias (up to plus or minus 8 percent,
+footpaths A4), so a stream splits instead of flipping as a block.</li>
+</ul>
+<h3 id="33-reservations-and-speed">3.3 Reservations and speed</h3>
+<ul>
+<li>Free walking speed 1.35 m/s adult, 1.1 elder, 1.0 child with a
+minder (TG). Cost-weighted speed as footpaths item 1: top tier is 27
+percent faster than grass.</li>
+<li>Speed falls with density:
+<code>v = vFree × clamp(1.15 − 0.85 × density, 0.15, 1)</code> (TG,
+Fruin-style fit). At 1.0 per m2 speed is about 30 percent of free, which
+reads as shuffling.</li>
+<li>Heavy loads slow by 20 percent, wagons see 8.2.</li>
+</ul>
+<h3 id="34-slopes-stairs-and-bridges-as-edges">3.4 Slopes, stairs and
+bridges as edges</h3>
+<p>Section 5. Short version: stairs, ramps, ladders and bridges are
+edges with a width and a flow limit, and the flow field cost of an edge
+includes its expected wait.</p>
+<h3 id="35-the-40-m-plaza-density-limits">3.5 The 40 m plaza: density
+limits</h3>
+<p>Plaza area 1,257 m2 at 40 m across (2,290 m2 at radius 27). Minus the
+fountain, water-rite pool, stalls and the ring of benches (taken as 25
+percent), walkable area is about 940 m2 (1,720 m2 for 54 m).</p>
+<p>Levels follow Fruin pedestrian levels of service (real, widely used),
+then game rules on top.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>People per m2</th>
+<th>m2 per person</th>
+<th>People in 940 m2</th>
+<th>Look and rules</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A, free</td>
+<td>under 0.31</td>
+<td>over 3.2</td>
+<td>under 290</td>
+<td>Everyone picks their own line. Quiet day.</td>
+</tr>
+<tr class="even">
+<td>B, normal busy</td>
+<td>0.31 to 0.43</td>
+<td>2.3 to 3.2</td>
+<td>290 to 400</td>
+<td>Normal market. No queues in open ground.</td>
+</tr>
+<tr class="odd">
+<td>C, <strong>soft cap</strong></td>
+<td>0.43 to 0.72</td>
+<td>1.4 to 2.3</td>
+<td>400 to 680</td>
+<td>Default admission limit: 0.6 per m2, about 560 people (1,030 at 54
+m). Stalls start to cluster.</td>
+</tr>
+<tr class="even">
+<td>D, <strong>festival cap</strong></td>
+<td>0.72 to 1.08</td>
+<td>0.9 to 1.4</td>
+<td>680 to 1,000</td>
+<td>Only on festival, flow rite or storm shelter. Speed about 40
+percent. Mid cap becomes the real limit, so far-side people demote to
+S2.</td>
+</tr>
+<tr class="odd">
+<td>E, jam</td>
+<td>1.08 to 2.2</td>
+<td>0.45 to 0.9</td>
+<td>1,000 to 2,000</td>
+<td>Shuffling, no overtaking. <strong>Hard wall at 1.6 per m2</strong>
+(about 1,500): nobody is admitted.</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>over 2.2</td>
+<td>under 0.45</td>
+<td>not reachable</td>
+<td>Geometrically capped by body width (0.5 m shoulders, 0.25 m radius).
+Never allow.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Admission is a counter.</strong> Each plaza zone (split into
+8 sectors of about 118 m2, TG) has a live headcount from the density
+grid. Above the soft cap, an agent whose goal is inside the zone and who
+is not already past the zone edge waits at the nearest spoke mouth for a
+free slot (up to 30 s, TG), or picks another shop that sells the same
+goods (shops may overlap goods, decided) or gives up and tells the sim
+"crowded" for the shop's footfall record. The wait is visible at spoke
+mouths as a thick, slow flow, which is the honest look.</li>
+<li><strong>Through traffic is always admitted.</strong> Anyone crossing
+the plaza to get somewhere else is exempt from the soft cap, so a full
+plaza never blocks a district. They are admitted up to the hard
+wall.</li>
+<li><strong>Render check.</strong> At the soft cap, about 560 people
+stand within 40 m of a camera on the rim. The mid tier cap of 600 holds
+them. Festival crowds above 600 demote the farthest, which is invisible
+from the rim (they are over 30 m away).</li>
+<li>A full plaza is also a route cost: sector headcount over the soft
+cap adds 10 percent to field cost for through trips next rebuild,
+pushing them to the ring road (r 32 to 34 in the layout).</li>
+</ul>
+<h2 id="4-local-avoidance-s0-and-s1-only">4. Local avoidance (S0 and S1
+only)</h2>
+<p>Cheap and good enough for the camera. S2 does not run this and S3
+never does.</p>
+<ol type="1">
+<li><strong>Neighbours.</strong> Query the 4 m hash for the 3 by 3 cells
+around the agent, keep the nearest 6 within 2.5 m (TG).</li>
+<li><strong>Steering</strong> is a small velocity-obstacle style step in
+the ORCA family, simplified: each neighbour with a closing velocity adds
+a half-plane the agent must stay out of. Resolve with one clipped
+projection, no iterative solver. Cost is about 3 to 6 microseconds per
+agent with 6 neighbours (TG, test P3), so 600 agents is about 3 ms per
+second of sim, trivially under the 2.0 ms budget at 10 Hz.</li>
+<li><strong>Body size.</strong> Radius 0.25 m adult, 0.2 m child.
+Personal comfort radius 0.5 m, relaxed to 0.3 m at density 0.8 per m2
+and above so crowds can compress.</li>
+<li><strong>Preferred velocity</strong> comes from the flow field.
+Avoidance only deflects, so the field remains the single source of truth
+for where people go.</li>
+<li><strong>Lanes.</strong> Opposing flows on narrow ways form lanes
+from the right-hand bias: a lateral preferred offset of 0.3 m to the
+agent's right (TG) on any way under 3 m wide. This is cheap and gives
+believable lanes without the solver doing work.</li>
+<li><strong>Anti-deadlock.</strong> If an agent's speed is under 0.1 m/s
+for 6 s and its neighbours are the same, it takes a 1.5 m sidestep or
+waits at random for 1 to 3 s. After 20 s, it swaps to another route for
+this trip. Logged in the debug view as a stuck count.</li>
+<li><strong>S2 lane offset.</strong> Far people do not avoid each other.
+They carry a fixed lateral offset in a band of plus or minus 0.6 m
+across the path from their id, so streams look like streams and do not
+overlap into one line.</li>
+<li><strong>Player.</strong> The player is a regular neighbour. People
+ahead of the player get a 0.7 m clearance bias, so they step aside
+instead of being walked through.</li>
+</ol>
+<h2 id="5-stairs-ramps-ladders-and-bridges">5. Stairs, ramps, ladders
+and bridges</h2>
+<p>The footpaths page defines widths in cells (2 m). A stair is often 1
+to 2 m wide, so this section defines them in metres. Proposed amendment:
+footpaths item 8 uses metres, below.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Edge</th>
+<th>Free speed</th>
+<th>Capacity per metre of width (TG)</th>
+<th>Both ways?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ramp, slope 0.15 to 0.35</td>
+<td>1.1 m/s</td>
+<td>1.2 people/s</td>
+<td>Yes, by lanes</td>
+<td>Matches footpaths item 3.</td>
+</tr>
+<tr class="even">
+<td>Stairs, slope 0.35 to 0.6</td>
+<td>0.7 m/s</td>
+<td>0.8 people/s</td>
+<td>Yes if 2.4 m or wider</td>
+<td>Real stair flow is lower than flat.</td>
+</tr>
+<tr class="odd">
+<td>Switchback</td>
+<td>0.7 m/s</td>
+<td>0.8 people/s</td>
+<td>Per leg</td>
+<td>Landings (every 10 steps) are queueing spaces of 1.5 by 1.5 m.</td>
+</tr>
+<tr class="even">
+<td>Ladder</td>
+<td>0.4 m/s</td>
+<td>0.25 people/s total</td>
+<td>No</td>
+<td>One climber per rung span (3 m), see 5.2.</td>
+</tr>
+<tr class="odd">
+<td>Footbridge</td>
+<td>1.2 m/s</td>
+<td>1.0 people/s</td>
+<td>Yes if 2.0 m or wider</td>
+<td>Cap in people per metre of length: 1.0 per m2, over that entry
+waits.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="51-width-classes">5.1 Width classes</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Width</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Under 1.5 m</td>
+<td>One direction at a time, in 10 s windows (footpaths item 8). The
+side with the longer queue gets the next window. Child with a minder
+counts as 2 people.</td>
+</tr>
+<tr class="even">
+<td>1.5 m to 2.4 m</td>
+<td>Two narrow lanes, passing allowed only at landings. Capacity per
+metre is cut by 25 percent.</td>
+</tr>
+<tr class="odd">
+<td>2.4 m and wider</td>
+<td>Free both ways, lane bias.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-mechanism">5.2 Mechanism</h3>
+<ul>
+<li>Each edge has a <strong>ticket counter</strong>: the number of
+people on it, and <code>capacity × width</code> seats. An agent entering
+the edge takes a seat; leaving frees one. The agent waits at the foot
+(queue slots, section 6) if there are no seats.</li>
+<li>Expected wait is added to the edge's cost when the field is built at
+dawn, using the previous day's mean queue (hourly). Heavy stairs cost
+more than a longer ramp, so people choose the ramp, which spreads the
+load.</li>
+<li><strong>Spill rule from footpaths:</strong> more than 8 waiting and
+an alternative within 20 percent cost, then spill. Same rule, evaluated
+at the decision cell.</li>
+<li>Wagons and automatons never use stairs or ladders (class mask). A
+route with no cart-class path makes the goods trip use a carrier on foot
+(a porter, wage 8 drip) or fail the trip with a visible tag.</li>
+<li>Rule for bridges and the cliff stair, per the decision that bridges
+may cross the stair: a bridge deck is its own edge with its own ticket
+counter, and its piers are blockers in the hash.</li>
+<li>Climbing animation uses the same bake tier clips as walking (8.3).
+Stairs add a vertical offset from the stair profile, not a different
+clip.</li>
+</ul>
+<h3 id="53-overflow-looks">5.3 Overflow looks</h3>
+<p>When an edge is full, people queue at the foot in a loose line that
+follows the edge, 0.7 m apart (idle with small shifts). The queue length
+is the edge's jam signal, used in section 7.</p>
+<h2 id="6-queues-at-shops-and-the-bazaar">6. Queues at shops and the
+bazaar</h2>
+<h3 id="61-shop-door-queues">6.1 Shop door queues</h3>
+<ul>
+<li>Each shop has one <strong>service point</strong> (counter or door)
+and a <strong>queue spine</strong>: a polyline from the service point
+going outward along the nearest free path edge, up to 8 slots (footpaths
+spill rule), 0.7 m apart. The shops thread supplies the anchor; the
+spine is found at build time by a short walk outward over free cells and
+cached per shop.</li>
+<li>A customer at the front takes service time
+<code>T = 6 to 15 s</code> for a quick buy, up to 30 s for a custom
+order (TG). A shop with 2 clerks serves 2 at a time. Throughput of a
+one-clerk shop is therefore 4 to 10 customers a minute, which is
+plausible for a stall.</li>
+<li><strong>Patience</strong> in seconds: 60 s for a quick buy, 120 s
+for a planned errand (TG). Past it, the customer leaves unserved and
+records a lost sale in the shop's footfall (economy loop, footpaths item
+7).</li>
+<li>Queue slots are in the hash as soft blockers of radius 0.25 m, so
+passers-by walk around the queue, not through it. No queue enters a path
+narrower than 1.5 m; if free width after the queue would drop below 1.2
+m, the spine ends earlier and the rest wait in a loose bunch.</li>
+<li>Slots release by shuffling forward when the front leaves. The
+visible shuffle is a 0.5 s move per slot, and uses the walk clip at 40
+percent.</li>
+</ul>
+<h3 id="62-bazaar-browsing">6.2 Bazaar browsing</h3>
+<p>The bazaar is not a queue. It is a field of browse points:</p>
+<ul>
+<li>Each stall owns 4 to 8 <strong>browse points</strong> on the
+customer side, 1.2 m apart. A browser takes a point, idles with a small
+turn animation for 8 to 40 s (TG), then moves on or buys.</li>
+<li>At most 6 browsers at a stall (TG). The rest take another stall in
+the same cluster or walk past.</li>
+<li>Stall clusters are the footfall driver in the heat view, since
+browsing agents add to cell density and the jam term.</li>
+</ul>
+<h3 id="63-admission-control-summarised">6.3 Admission control,
+summarised</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Place</th>
+<th>Counter</th>
+<th>Cap (TG)</th>
+<th>When full</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Plaza sector</td>
+<td>density grid</td>
+<td>0.6 per m2</td>
+<td>Wait at spoke mouth up to 30 s, then pick another place</td>
+</tr>
+<tr class="even">
+<td>Shop queue</td>
+<td>slots</td>
+<td>8</td>
+<td>Spill to alternative shop (same goods allowed)</td>
+</tr>
+<tr class="odd">
+<td>Stair edge</td>
+<td>seats</td>
+<td>by table in 5</td>
+<td>Queue at the foot, then spill rule</td>
+</tr>
+<tr class="even">
+<td>Work site</td>
+<td>site slots</td>
+<td>by spec</td>
+<td>Site admission rule in the sim spec</td>
+</tr>
+<tr class="odd">
+<td>Gate</td>
+<td>seats</td>
+<td>1.2 people/s per metre</td>
+<td>Queue on the approach</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-deadlocks">6.4 Deadlocks</h3>
+<p>A queue chain can form a circle (people waiting for a place that is
+waiting for them). Detect: an agent waiting over 45 s whose waited-for
+place has only waiters. Break by letting the oldest waiter take a 3 s
+priority pass (go through without a seat). Logged in the debug view and
+in test T9.</p>
+<h2 id="7-jam-cost-into-footpath-design">7. Jam cost into footpath
+design</h2>
+<p>This is the link to the footpaths page. Three parts: measure, feed
+back, and avoid runaway.</p>
+<h3 id="71-measure">7.1 Measure</h3>
+<p>Per 4 m cell, per game hour, accumulate <code>jamSeconds</code> for
+each agent step where the agent's speed ratio is under 0.5 or local
+density is at least 0.7 per m2 (TG). Stored as a <code>Uint16</code>
+hourly buffer like the tread deposit, added once an hour. A <strong>jam
+hour</strong> for a segment is an hour where the share of its cells with
+<code>jamSeconds</code> above 300 (TG) is at least 30 percent.</p>
+<p>Proposed amendment to the footpaths page: the heat-view jam rule says
+"more than 6 walkers within 3 m for 10 s". Six people in a 3 m circle
+(28 m2) is about 0.2 per m2, which is free flow on the Fruin scale.
+Replace with: speed ratio under 0.5, or density at least 0.7 per m2,
+sustained 10 s. The routing jam cost (cell with more than 6 walkers adds
+up to 25 percent) stays in spirit, just measured by density as in
+3.2.</p>
+<h3 id="72-feed-back-all-inputs-are-slow-and-capped">7.2 Feed back (all
+inputs are slow and capped)</h3>
+<ol type="1">
+<li><strong>Routing.</strong> The hourly mean jam is folded into the
+next field rebuild as a cost bump of up to 25 percent. Live jams use the
+decision-cell bias in 3.2.</li>
+<li><strong>Crucial score.</strong> Add a term to the footpaths crucial
+score:</li>
+</ol>
+<pre><code>crucial += 10 × min(1, jamHoursYesterday / 3)      // a path that jams is a path people need</code></pre>
+<p>A jammed segment is therefore more likely to be paved first, which
+lifts ground cost and speed. 3. <strong>Widen job.</strong> New job
+type, proposed for footpaths item 5 and B2: a <strong>widen</strong> job
+is queued when a paved or tier 3 segment has at least 3 jam hours a day
+for 3 dawns and a free edge cell on one side. It adds one cell of width
+(2 m) using the same paving materials and rate, and counts under the
+same cap of 1 builder per 15 workers. Hint text in the heat view:
+"Widen: Market Steps, 4 jam hours". 4. <strong>Stair
+duplicates.</strong> A stair edge with seat use above 90 percent for 3
+hours a day twice running proposes a second parallel stair or a ramp
+(footpaths item 3 and 5). Same cap on suggestions, 10 day hide after a
+refusal. 5. <strong>Shortcut hints.</strong> The jam list in the heat
+view (top 5) feeds the shortcut offers in footpaths item 5: pairs whose
+detour is 25 percent or more longer and whose detour passes a jam.</p>
+<h3 id="73-damp-the-loops">7.3 Damp the loops</h3>
+<p>New loops for the spec's stability table:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Loop</th>
+<th>Damper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jam, more paving, faster path, more traffic, more jam</td>
+<td>The 40 percent attraction cap (footpaths A5), the 25 percent jam
+cost cap, and the widen job that raises capacity, so the loop ends.</td>
+</tr>
+<tr class="even">
+<td>Jam, spill to alternative, alternative jams</td>
+<td>Personal bias plus the 20 percent spill window, so streams split
+instead of flip.</td>
+</tr>
+<tr class="odd">
+<td>Jam seeds wear</td>
+<td><strong>Jammed steps deposit at 0.5 weight.</strong> Shuffling in
+place should not pave a plaza.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-rendering-instancing-baked-animation-and-lod">8. Rendering:
+instancing, baked animation and LOD</h2>
+<h3 id="81-what-exists">8.1 What exists</h3>
+<p>The NPC builder produces unique people: a genome per person, a body
+retarget by bone, one shared atlas and material set, and LOD0 to LOD2.
+LOD0 and LOD1 are well over 3,000 triangles because the VRoid bases are
+high mesh, and the old approach cost about 30 draw calls a person. That
+is fine for 24 heroes and impossible for 3,000.</p>
+<h3 id="82-body-archetypes-the-key-trick">8.2 Body archetypes (the key
+trick)</h3>
+<p>Per-person unique skeletons cannot share baked animation. So below
+hero tier, people are drawn from <strong>12 body archetypes</strong>
+(TG): height short, medium, tall; build slim, average, broad; plus elder
+stoop and child. Each real person maps to the nearest archetype by
+genome. Everything that makes people look different stays per
+instance:</p>
+<ul>
+<li>skin, hair colour, garment colours and pattern index (the 19 atlas
+masks), hat and prop slot, as instance attributes (about 24 bytes per
+instance);</li>
+<li>height scale (plus or minus 4 percent) so the same archetype is
+never one clone;</li>
+<li>face detail only in S0 and S1 near; far is silhouette and
+colour.</li>
+</ul>
+<p>Promotion from S1 to S0 swaps the instance for the person's unique
+build, matched in size within 4 percent by the archetype choice, so the
+swap is not visible with the 0.25 s cross-fade (8.4).</p>
+<h3 id="83-animation-baking">8.3 Animation baking</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Method</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1 Mid</td>
+<td><strong>Bone matrix texture</strong>: bake each clip at 24 fps into
+a texture of 3 rows per bone per frame; skin in the vertex shader. Per
+instance: clip index, time offset, speed scale.</td>
+<td>Small (40 bones × 3 rows × all frames). Blends two clips for turns
+and starts. Shared across all archetypes of the same skeleton.</td>
+</tr>
+<tr class="even">
+<td>S2 Far</td>
+<td><strong>Vertex animation texture (VAT)</strong>: bake positions per
+vertex per frame for a 500 triangle mesh, 12 archetypes.</td>
+<td>Cheapest vertex shader, no bone work. Only walk, idle and work
+clips.</td>
+</tr>
+</tbody>
+</table>
+<p>Sizes (TG): 40 bones × 3 rows × 192 frames (8 clips of 24) is about
+23,000 RGBA16F texels, tiny. A VAT for 400 vertices × 96 frames (4 clips
+of 24) is 38,400 texels per archetype, 12 archetypes about 460,000
+texels, under 4 MB at half float. Both are one-time bakes at startup or
+stored in the build (deterministic).</p>
+<p>Clips to bake: idle (3 variants), walk, brisk walk, carry (barrow,
+sack, crate), climb (stairs), ladder, queue idle, browse turn, sit, work
+hammer, work carry, talk. The sit, work and talk clips are S1 only, S2
+loops walk, idle and work only. Three.js r128 does this with
+<code>InstancedMesh</code> and an <code>onBeforeCompile</code> patch; no
+<code>BatchedMesh</code> needed.</p>
+<h3 id="84-draw-calls-triangles-and-crossfades">8.4 Draw calls,
+triangles and crossfades</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Count</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S0 heroes</td>
+<td>24</td>
+<td>about 24 × 5 calls with the shared atlas (TG, with the NPC builder
+at LOD0 or LOD1)</td>
+</tr>
+<tr class="even">
+<td>S1 <code>InstancedMesh</code></td>
+<td>12 archetypes × 1 (+ 1 shadow pass for the nearest 200)</td>
+<td>12 to 24 calls, about 600 × 3,000 = 1.8 M triangles at cap</td>
+</tr>
+<tr class="odd">
+<td>S2 <code>InstancedMesh</code></td>
+<td>12 archetypes × 1</td>
+<td>12 calls, about 2,000 × 500 = 1.0 M triangles at cap</td>
+</tr>
+<tr class="even">
+<td>Wagons, automatons</td>
+<td>see 8b</td>
+<td>4 to 8 calls</td>
+</tr>
+<tr class="odd">
+<td><strong>Crowd total</strong></td>
+<td></td>
+<td>about 90 to 130 calls, about 3 to 3.5 M triangles at full caps
+(TG)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>S1 shadows only for the nearest 200 instances, S2 never. Outlines
+only on S0 and the nearest 60 S1 (the toon outline shell costs a second
+draw).</li>
+<li><strong>Cross-fade</strong> at tier boundaries uses a screen-door
+dither over 0.25 s (alpha-hash), not alpha blending, so instancing and
+sorting stay cheap.</li>
+<li><strong>Budget:</strong> crowd CPU 1.5 ms (engine section 7), split:
+tier update 0.2 ms, S0 pose 0.8 ms, instance buffer writes 0.5 ms.
+Instance buffers use partial <code>updateRange</code> uploads, written
+only for agents whose tier is S1 or S2 and who moved.</li>
+<li>Frustum culling is done by us per tier before writing the instance
+buffer, not by three on the <code>InstancedMesh</code>.</li>
+<li><strong>Unique look budget.</strong> There are 3,000 real people and
+12 archetypes. With colour, pattern and hat variation (about 19 patterns
+× 8 palettes × 6 hats) the combinations far exceed 3,000, so no two
+nearby people read as clones. TG: test by counting identical neighbour
+pairs within 20 m (test V3).</li>
+</ul>
+<h2 id="8b-automaton-and-wagon-traffic">8b. Automaton and wagon
+traffic</h2>
+<p>Numbers are TG. Counts cap at 60 wagons and 150 automatons across the
+city, since both exist to move goods between sites.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Wagon</th>
+<th>Automaton hauler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Footprint</td>
+<td>1.2 by 3.2 m (1 or 2 draft animals if the Bible has them)</td>
+<td>0.7 by 0.9 m</td>
+</tr>
+<tr class="even">
+<td>Speed</td>
+<td>1.4 m/s empty, 1.0 loaded, 0.7 on a ramp</td>
+<td>1.0 m/s, constant</td>
+</tr>
+<tr class="odd">
+<td>Route class</td>
+<td>cart (no stairs, slope 0.15 or less, 2.5 m wide or more)</td>
+<td>automaton (ramps allowed to 0.35, 1.0 m wide, no ladders)</td>
+</tr>
+<tr class="even">
+<td>Wear weight</td>
+<td>3 (footpaths A2)</td>
+<td>1.5</td>
+</tr>
+<tr class="odd">
+<td>Draw</td>
+<td><code>InstancedMesh</code>, rigid parts, wheel spin by uniform</td>
+<td>One <code>InstancedMesh</code>, VAT of a 4 frame clip</td>
+</tr>
+<tr class="even">
+<td>Tier</td>
+<td>S0 to S2 like people, no S1 baked clips</td>
+<td>Same</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Lanes and priority.</strong> Right-hand travel. A loaded
+wagon has priority over pedestrians going the same way; pedestrians
+within 2 m ahead are asked to step aside by the avoidance (a velocity
+obstacle with a larger radius, 0.9 m). In plazas wagons slow to 0.6 m/s
+and use the ring road (r 32 to 34) rather than cross the middle.</li>
+<li><strong>Crossing.</strong> At a junction, wagon vs wagon: the one
+with the longer wait goes first. Wagon vs crowd: the wagon waits when
+the crowd ahead is above 0.8 per m2 (it will not push).</li>
+<li><strong>Bays.</strong> Each yard and site has 1 to 3 loading bays. A
+wagon uses a bay for 20 to 40 s (TG). Others queue in a lane (spine of
+length 3.5 m per wagon) up to 3, then park on the nearest free path
+edge, never on stairs.</li>
+<li><strong>Jam role.</strong> Wagons count in the density grid as 4
+people each, so they push jam cost and the widen job. They also deposit
+at weight 3.</li>
+<li><strong>Failure.</strong> No cart class path, the trip tags "no
+wagon road" and the steward may queue a ramp or bridge job (footpaths
+items 3 and 5).</li>
+<li><strong>Automatons</strong> do not tire, sleep or take wages. They
+are scripted to repeat a leg. They take the same flow fields as people,
+class automaton. Treat them as real agents in the hash and the
+tiers.</li>
+</ul>
+<h2 id="9-debug-views">9. Debug views</h2>
+<p>One overlay panel, off by default, toggled by a key (suggested F3 on
+top of the engine's E0 overlay). Layers are independent so they can
+combine:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Density</td>
+<td>Colour per 4 m cell, Fruin scale A to F</td>
+<td>Density grid</td>
+</tr>
+<tr class="even">
+<td>Speed ratio</td>
+<td>Cell colour by mean speed ratio, red under 0.5</td>
+<td>Density grid</td>
+</tr>
+<tr class="odd">
+<td>Jams</td>
+<td>Pulsing ring per jam, top 5 list with click to jump</td>
+<td>Section 7</td>
+</tr>
+<tr class="even">
+<td>Tiers</td>
+<td>Agent dot colours: S0 white, S1 green, S2 blue, S3 grey</td>
+<td>Tier array</td>
+</tr>
+<tr class="odd">
+<td>Flow arrows</td>
+<td>Arrows of a chosen destination's field, pick by clicking a shop or
+site</td>
+<td>Fields</td>
+</tr>
+<tr class="even">
+<td>Field cost</td>
+<td>Contour lines of cost-to-go for one destination</td>
+<td>Fields</td>
+</tr>
+<tr class="odd">
+<td>Queues</td>
+<td>Queue spines, slot dots, wait times</td>
+<td>Section 6</td>
+</tr>
+<tr class="even">
+<td>Edges</td>
+<td>Stairs, ramps, ladders and bridges: seats used, queue length,
+throughput per minute</td>
+<td>Section 5</td>
+</tr>
+<tr class="odd">
+<td>Wagons</td>
+<td>Cart-class lanes, bays, wagon wait reasons</td>
+<td>Section 8b</td>
+</tr>
+<tr class="even">
+<td>Neighbours</td>
+<td>Selected agent's neighbour set and velocity obstacles</td>
+<td>Section 4</td>
+</tr>
+<tr class="odd">
+<td>Agent inspector</td>
+<td>Click a person: goal, field id, tier, state, wait reason, last tick,
+seed deposited today</td>
+<td>All</td>
+</tr>
+<tr class="even">
+<td>Budgets</td>
+<td>Bars per system against the engine's section 7 budget, with p50 and
+p99 over 5 s</td>
+<td>Engine E0</td>
+</tr>
+<tr class="odd">
+<td>Seed and tread</td>
+<td>Reuse footpaths item 4 (hidden seed too)</td>
+<td>Tread texture</td>
+</tr>
+</tbody>
+</table>
+<p>Rules: every layer is one draw (a data texture or a point sprite
+batch), the panel costs nothing when off, and a <strong>record 60
+s</strong> button dumps the density, jam and budget series to JSON for
+the test harness.</p>
+<h2 id="10-test-plan">10. Test plan</h2>
+<p>All headless tests run in Node with the sim modules (no Three.js),
+deterministic seeds, and a fixed step. They are named so the game thread
+can add them to the existing <code>qa/</code> and <code>test/</code>
+folders.</p>
+<h3 id="101-correctness">10.1 Correctness</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Setup</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1 Field vs A*</td>
+<td>200 random start and goal pairs on the real heightmap</td>
+<td>Path cost within 5 percent of A*. Fields never route through solid
+cells.</td>
+</tr>
+<tr class="even">
+<td>T2 Determinism</td>
+<td>Same seed, 2 hours of game time, 3,000 agents, twice</td>
+<td>Identical positions hash and identical tread buffers.</td>
+</tr>
+<tr class="odd">
+<td>T3 No overlap</td>
+<td>600 S1 agents in the plaza at the soft cap for 5 minutes</td>
+<td>Fewer than 0.5 percent of agent-steps with centres closer than 0.35
+m.</td>
+</tr>
+<tr class="even">
+<td>T4 Conservation</td>
+<td>Count agents at start and end, all tiers</td>
+<td>Equal. No agent lost on tier change.</td>
+</tr>
+<tr class="odd">
+<td>T5 Tier changes</td>
+<td>Fly a camera across the city at 20 m/s</td>
+<td>No agent teleports more than 0.15 m at promotion. Tier counts
+respect caps.</td>
+</tr>
+<tr class="even">
+<td>T6 Stair capacity</td>
+<td>400 agents queue for one 1.2 m stair, one-way</td>
+<td>Throughput within 15 percent of 0.8 per s per metre.</td>
+</tr>
+<tr class="odd">
+<td>T7 Opposing flows</td>
+<td>80 agents each way on a 1.2 m stair</td>
+<td>Windows alternate, no deadlock, all pass within 6 minutes.</td>
+</tr>
+<tr class="even">
+<td>T8 Opposing flows, wide</td>
+<td>200 each way on a 3 m path</td>
+<td>Two lanes form, speed ratio above 0.6.</td>
+</tr>
+<tr class="odd">
+<td>T9 Queue deadlock</td>
+<td>Ring of 6 shops with circular waits</td>
+<td>Broken by the priority pass within 60 s.</td>
+</tr>
+<tr class="even">
+<td>T10 Shop queue</td>
+<td>One clerk, arrivals at 2 per minute for 30 min</td>
+<td>Mean wait and patience loss match a standard queue result within 20
+percent.</td>
+</tr>
+<tr class="odd">
+<td>T11 Plaza admission</td>
+<td>3,000 agents all heading to the plaza</td>
+<td>Headcount never exceeds the hard wall. Through traffic is always
+admitted. Wait at spoke mouths under 30 s median.</td>
+</tr>
+<tr class="even">
+<td>T12 Wagon vs crowd</td>
+<td>Wagon through the plaza at 0.6 per m2</td>
+<td>Wagon never within 0.9 m of a pedestrian, crowd does not block it
+more than 30 s.</td>
+</tr>
+<tr class="odd">
+<td>T13 Jam feeds footpaths</td>
+<td>Narrow stair with heavy demand for 5 dawns</td>
+<td>Jam hours register, widen job or second stair is proposed, tread
+does not rise from jam shuffling (weight 0.5).</td>
+</tr>
+<tr class="even">
+<td>T14 Save and load</td>
+<td>Save at noon with 3,000 agents and 40 queued, load</td>
+<td>Resume with the same queue order and same tier.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-performance-on-the-reference-machine">10.2 Performance, on
+the reference machine</h3>
+<p>The reference machine is a mid laptop: 4 cores, integrated or mid
+discrete GPU, 1080p (TG; Forest to confirm).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Setup</th>
+<th>Pass (TG)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1 Sim soak</td>
+<td>3,000 agents, 8 game hours at x1</td>
+<td>Main-thread sim mean under 2.0 ms, p99 under 4.0 ms (engine section
+7). At x24, under 4.0 ms mean.</td>
+</tr>
+<tr class="even">
+<td>P2 Field build</td>
+<td>Full dawn rebuild, 200 fields</td>
+<td>Under 0.5 s total CPU, no frame over 16.7 ms because of it
+(time-sliced at 1 ms).</td>
+</tr>
+<tr class="odd">
+<td>P3 Avoidance</td>
+<td>600 S1 agents, 6 neighbours</td>
+<td>Under 0.6 ms per frame.</td>
+</tr>
+<tr class="even">
+<td>P4 Plaza stress</td>
+<td>560 in the plaza, camera on the rim</td>
+<td>60 fps, crowd CPU under 1.5 ms, GPU under 12 ms, crowd draw calls
+under 130.</td>
+</tr>
+<tr class="odd">
+<td>P5 Festival</td>
+<td>1,000 in the plaza, camera on the rim</td>
+<td>45 fps or better, mid cap hit, demotion invisible (visual
+check).</td>
+</tr>
+<tr class="even">
+<td>P6 5,000 stretch</td>
+<td>5,000 agents spread across the city</td>
+<td>Sim p99 under 6 ms at x1. If it fails, the mid cap and S2 rates are
+the knobs.</td>
+</tr>
+<tr class="odd">
+<td>P7 Memory</td>
+<td>3,000 agents, 256 fields, all textures</td>
+<td>Under 160 MB crowd-related JS and GPU memory (TG).</td>
+</tr>
+<tr class="even">
+<td>P8 Draw load</td>
+<td>Whole-city flyover</td>
+<td>Triangle count under 4 M for crowd, draw calls under 130.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="103-visual-a-person-looks-a-script-records">10.3 Visual (a
+person looks, a script records)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1 Tier cross-fade</td>
+<td>Record a 60 s pass at S0, S1 boundary, no visible pop, no double
+bodies.</td>
+</tr>
+<tr class="even">
+<td>V2 Archetype swap</td>
+<td>Hero to mid swap on 20 sample people: height within 4 percent,
+outfit colours match.</td>
+</tr>
+<tr class="odd">
+<td>V3 Clones</td>
+<td>In any 20 m radius view, fewer than 3 identical-looking pairs among
+nearby S1 people.</td>
+</tr>
+<tr class="even">
+<td>V4 Stair and queue read</td>
+<td>Stairs and queue animations read as such at 30 m.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="104-tuning-runs">10.4 Tuning runs</h3>
+<p>Run 10 seeds of each of: normal day, payday (17:00 route cluster),
+market day, flow festival (all in the plaza), storm (indoor rush).
+Record peak density per zone, jam hours per segment, stair seat use and
+mean queue wait. Compare with the caps in 3.5 and 5. The TUNING table
+gets every number marked TG.</p>
+<h2 id="11-effort-and-ranked-build-order-restated">11. Effort and ranked
+build order (restated)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Rank</th>
+<th>Work</th>
+<th>Effort</th>
+<th>Depends on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Spatial hash, density grid, tier selection</td>
+<td>M</td>
+<td>Engine E6</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Debug layers: density, tiers, budgets, agent inspector</td>
+<td>S</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Flow fields, hierarchical homes, job-sliced rebuild</td>
+<td>L</td>
+<td>Engine E1, E7</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Local avoidance for S0 and S1</td>
+<td>M</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Edges with seats and queues (stairs, ramps, ladders, bridges)</td>
+<td>M</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Body archetypes, bone texture mid tier, VAT far tier</td>
+<td>L</td>
+<td>NPC builder</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Shop queues and bazaar browse points</td>
+<td>M</td>
+<td>Shops thread anchors</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Jam into footpaths: measure, score term, widen job</td>
+<td>S</td>
+<td>1, footpaths B</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Wagons and automatons</td>
+<td>M</td>
+<td>3, 5</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Worker move</td>
+<td>L</td>
+<td>Engine E7</td>
+</tr>
+</tbody>
+</table>
+<p>First deliverable for the game thread: items 1 and 2 (the hash,
+density grid and debug view). Together they remove the linear
+<code>blocked()</code> scan and give the numbers every later step tunes
+against.</p>
+<h2 id="12-open-questions-for-forest">12. Open questions for Forest</h2>
+<ul>
+<li>Is the target population 3,000 on screen-eligible duty (this page's
+assumption), or more?</li>
+<li>Plaza size: 40 m across (this page) or radius 27 m (layout page)?
+Both are given in 3.5.</li>
+<li>Should a festival really let the plaza reach 1.0 per m2, with the
+mid cap demoting far-side people? Or keep the soft cap on all days?</li>
+<li>Do you want automaton haulers to share the wagon road class, or have
+their own narrow lanes (this page: own, narrower)?</li>
+</ul>
+<h2 id="13-proposed-edits-to-other-pages-not-made-here">13. Proposed
+edits to other pages (not made here)</h2>
+<ul>
+<li><strong>Footpaths and Wayfinding:</strong> item 8 stair widths in
+metres, not cells (section 5.1); jam rule in item 4 as speed ratio or
+density (7.1); jam term in the crucial score (7.2); widen job in B2
+(7.2); jammed steps deposit at 0.5 weight (7.3).</li>
+<li><strong>Simulation Core Spec:</strong> add a section for the density
+grid, tier caps, seats and queue counters; add TUNING keys: TIER_S0_CAP,
+TIER_S1_CAP, TIER_S2_CAP, HASH_CELL, PLAZA_SOFT_CAP, PLAZA_HARD_CAP,
+STAIR_FLOW, STAIR_FLOW_FLAT, QUEUE_SLOTS, PATIENCE_QUICK, JAM_DENSITY,
+JAM_SPEED_RATIO, JAM_BIAS_MAX, WAGON_CAP, AUTOMATON_CAP.</li>
+<li><strong>Engine Plan:</strong> E6 gets the 4 m hash and density grid;
+E7 gets the field sizes and the class mask; a new crowd budget line for
+tier update and instance writes.</li>
+<li><strong>NPC Builder:</strong> a baking script for the 12 archetypes
+and the bone matrix and vertex animation textures, deterministic, with a
+viewer check.</li>
+</ul>
+</body>
+</html>

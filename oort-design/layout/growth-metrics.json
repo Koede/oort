@@ -1,0 +1,104 @@
+{
+ "organic": {
+  "n": 89.4,
+  "turn_deg_per10m": 40.34,
+  "longest_straight_m": 60.8,
+  "sinuosity": 1.74,
+  "heading_entropy": 0.88,
+  "plot_area_cv": 0.43,
+  "yaw_dispersion": 0.81,
+  "max_row": 2.2,
+  "nn_gap_cv": 0.15,
+  "block_iq_mean": 0.38,
+  "block_iq_cv": 0.6,
+  "block_area_cv": 0.57,
+  "n_blocks": 12.6,
+  "density_ratio": 4.1,
+  "on_path": 1.8,
+  "frontage_ok": 1.0
+ },
+ "grid": {
+  "n": 41.0,
+  "turn_deg_per10m": 0.0,
+  "longest_straight_m": 296.0,
+  "sinuosity": 1.0,
+  "heading_entropy": 0.24,
+  "plot_area_cv": 0.32,
+  "yaw_dispersion": 0.0,
+  "max_row": 13.0,
+  "nn_gap_cv": 0.2,
+  "block_iq_mean": 0.39,
+  "block_iq_cv": 0.56,
+  "block_area_cv": 0.8,
+  "n_blocks": 11.0,
+  "density_ratio": 2.4,
+  "on_path": 0.0,
+  "frontage_ok": 1.0
+ },
+ "range_organic": {
+  "n": [
+   68,
+   110
+  ],
+  "turn_deg_per10m": [
+   38.7,
+   44.0
+  ],
+  "longest_straight_m": [
+   48,
+   76
+  ],
+  "sinuosity": [
+   1.48,
+   2.23
+  ],
+  "heading_entropy": [
+   0.87,
+   0.89
+  ],
+  "plot_area_cv": [
+   0.37,
+   0.5
+  ],
+  "yaw_dispersion": [
+   0.8,
+   0.83
+  ],
+  "max_row": [
+   2,
+   3
+  ],
+  "nn_gap_cv": [
+   0.12,
+   0.18
+  ],
+  "block_iq_mean": [
+   0.33,
+   0.43
+  ],
+  "block_iq_cv": [
+   0.53,
+   0.67
+  ],
+  "block_area_cv": [
+   0.45,
+   0.75
+  ],
+  "n_blocks": [
+   9,
+   21
+  ],
+  "density_ratio": [
+   3.8,
+   4.8
+  ],
+  "on_path": [
+   0,
+   3
+  ],
+  "frontage_ok": [
+   1.0,
+   1.0
+  ]
+ }
+}
