@@ -24,7 +24,7 @@ Save: one section, `fishcrew` (order 48), the crew's names per boat. People rest
 - **Gentle failure.** Far from the player (more than 45 m) a slow walker is snapped to the quay when the boat is due; near the player nobody teleports, they simply miss the boat, the stand-in sails, and they walk back. A boat whose trip is cancelled (weather) leaves its crew at home.
 - **Creels.** The day's landing (`FI.today.fe`, split between boats by base catch) gives each crew member 1 or 2 fish creels (`cfg.creelFe` = 40 fe a creel), carried as a shoulder yoke (carry.js kind `creel`).
 - **Seeded.** Recruiting, wait spots and gutting times come from `hash(seed, person, ...)`. No `Math.random`, no day numbers as triggers. Same world, same crew; another seed, other people (tested).
-- **Dawn-order bug worked around (report to core).** The engine's `dawn` event fires at T = n - 0.0001, before `day` and `dayF` roll over, so `fiPlanTrips` plans with yesterday's date and **sails every boat at midnight** (t0 = now + 0.05, back at 04:30) instead of about 05:30. Proven in the headless build. `FCW.fixPlans()` (switch `FCW.cfg.fixDawn`) moves such a trip to 05:30 to 06:00 with the same length before it staffs. The proper fix is in `wire-fishing.js`: plan after the rollover (for example `OORT.on('dawn','fishing',...)` using `OORT.clock.T`, or call `FI.dawn()` from `dawn()` after `day=d`), after which `fixPlans` finds nothing to do.
+- **Dawn-order bug fixed (FWI-283).** The engine's `dawn` event fires at T = n - 0.0001, before `day` rolls over. `wire-fishing.js` now plans on the first frame after the rollover (`FIq`) and then calls `FCW.staff()`; the `FCW.fixPlans` stopgap, `cfg.fixDawn` and the dawn-event staffing hook were removed.
 
 ## Part 2: the hoist really carries the catch (`hoistcarry.js`)
 
@@ -35,7 +35,7 @@ Save: one section, `fishcrew` (order 48), the crew's names per boat. People rest
 
 ## Knobs
 
-`FCW.cfg`: `on`, `classes`, `maxShare` .4, `lead` [.6, 3.5] h, `creelFe` 40, `gutHours` .7, `boardEarly` .2, `boardLate` .3, `fixDawn`, `dest`, `need` {cove 3, skiff 2}. `HCR.cfg`: `cap` 4 riders, `loadWait` 5 s, `loadMax` 20 s, `walkMax` 240 s, `waitMax` 1500 s, `dest`, `foot`, `ride`, `top`, `catwalk`. Turn the crew off with `FCW.cfg.on=false` (stand-ins draw as before; `fiFigsStep` is wrapped but falls back to the original output when off).
+`FCW.cfg`: `on`, `classes`, `maxShare` .4, `lead` [.6, 3.5] h, `creelFe` 40, `gutHours` .7, `boardEarly` .2, `boardLate` .3, `dest`, `need` {cove 3, skiff 2}. `HCR.cfg`: `cap` 4 riders, `loadWait` 5 s, `loadMax` 20 s, `walkMax` 240 s, `waitMax` 1500 s, `dest`, `foot`, `ride`, `top`, `catwalk`. Turn the crew off with `FCW.cfg.on=false` (stand-ins draw as before; `fiFigsStep` is wrapped but falls back to the original output when off).
 
 ## Tests
 

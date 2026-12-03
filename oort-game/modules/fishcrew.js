@@ -12,7 +12,7 @@
 // Everything is seeded: who is recruited is by hash(seed, person id, boat), never by day number. No Math.random.
 // Pure part runs under node (fishcrew.test.js); the game wiring at the bottom is skipped there.
 const FCW=(function(){
-const cfg={on:true,classes:['common','artisan'],maxShare:.4,fixDawn:true,named:'any',lead:[.6,3.5],creelFe:40,gutHours:.7,boardEarly:.2,boardLate:.3,stuckFactor:2,
+const cfg={on:true,classes:['common','artisan'],maxShare:.4,named:'any',lead:[.6,3.5],creelFe:40,gutHours:.7,boardEarly:.2,boardLate:.3,stuckFactor:2,
  // places (fishing.js constants, repeated so the module is testable): sea, quay pad, moorings, the two gutting spots, the Cove Stair walk line
  seaY:-12,padY:-11,moor:{x:-3.5,z:24.5,dx:-2.6},waitZ:21.2,gut:[[-3,16],[3,19.5]],
  stair:[[0,-14],[0,1],[-1.8,2.4],[-11.6,2.4],[-12.6,6.1],[-2.6,6.1],[-.9,8.6],[-.9,17.4]],dest:[0,-66],need:{cove:3,skiff:2}};
@@ -84,12 +84,8 @@ function tick(a,dt){const c=S.ctx,f=a.fc,fi=c.fi,b=fi.boats[f.boat],h=now(),tr=t
   return}
  if(f.st==='up'){f.tw+=dt;if(!a.path.length)release(a);else if(c.far(a)&&f.tw>60){snap(a,cfg.stair[0][0],cfg.stair[0][1],0);release(a)}return}}
 // recruit and assign: called after fishing.js's dawn plan. Keeps S.crew[i] at need(boat) people for every boat that sails today.
-// The 'dawn' event fires at T = n - 0.0001, before the game's own `day` and `dayF` roll over, so fishing.js plans with yesterday's date and sails the boats
-// at midnight (trip t0 = now + 0.05) instead of about 05:30 to 06:00. Until the wiring plans after the rollover, move such a trip to the morning (same length).
-function fixPlans(){const c=S.ctx,fi=c.fi,h=now();let n=0;if(!cfg.fixDawn)return 0;
- fi.boats.forEach((b,i)=>{const tr=b.trip;if(!tr||tr.t0-h>.2)return;const loc=((h%24)+24)%24;if(loc>1&&loc<23)return;
-  const ds=Math.round(h/24)*24,t0=ds+5.5+hsh(c.seed(),i,Math.round(ds),55)*.5,d=t0-tr.t0;tr.t0+=d;tr.t1+=d;tr.t2+=d;tr.t3+=d;n++});return n}
-function staff(){const c=S.ctx,fi=c.fi;if(!cfg.on||!fi.quay||!fi.boats)return 0;let n=0;fixPlans();
+// Boats are planned by wire-fishing.js on the first frame after the day has rolled (FIq), which then calls staff(); no dawn-time hook or plan correction is needed here.
+function staff(){const c=S.ctx,fi=c.fi;if(!cfg.on||!fi.quay||!fi.boats)return 0;let n=0;
  let room;const ag=c.agents(),pool=ag.filter(a=>eligible(a)),civ=ag.filter(a=>!a.rt&&!a.kid&&cfg.classes.includes(a.cls)).length,taken=ag.filter(a=>a.fc).length;
  room=Math.max(0,Math.floor(civ*cfg.maxShare)-taken);
  fi.boats.forEach((b,i)=>{if(!b.trip)return;const crew=S.crew[i]=S.crew[i].filter(a=>a.fc&&ag.includes(a)),nd=need(b);
@@ -110,7 +106,7 @@ function save(){return{v:1,crew:S.crew.map(l=>l.map(a=>a.name))}}
 function load(d){S.pend=d&&d.crew?d.crew:null}
 function resumed(){if(!S.pend)return;const ag=S.ctx.agents();S.pend.forEach((names,i)=>{S.crew[i]=[];for(const nm of names){const a=ag.find(x=>x.name===nm&&!x.fc);if(a){adopt(a,i);S.crew[i].push(a)}}});S.pend=null}
 function ownedBy(a){return!!a.fc}
-const FCW={cfg,S,fixPlans,hsh,eligible,pick,creelsFor,waitSpot,mooring,standIns,install,tick,staff,figs,shareFe,save,load,resumed,adopt,ownedBy,need,leadFor,stat:S.stat};
+const FCW={cfg,S,hsh,eligible,pick,creelsFor,waitSpot,mooring,standIns,install,tick,staff,figs,shareFe,save,load,resumed,adopt,ownedBy,need,leadFor,stat:S.stat};
 return FCW})();
 if(typeof module!=='undefined')module.exports=FCW;
 // ---- game wiring (only when inlined in the game closure, after routines.js, cliffhoist.js, carry.js and hoistcarry.js; skipped under node) ----
@@ -121,8 +117,7 @@ if(typeof module==='undefined'&&typeof wTick==='function'&&typeof FI!=='undefine
    unhide:(a,R)=>{R.hid=0;a.y=hAt(a.x,a.z);if(a.g)a.g.position.y=a.y;if(RT.state&&RT.state.stat)RT.state.stat.asleep--;a.sit=0},
    redecide:a=>{const R=RT.stOf(a);R.key=-99999;R.dest=null;R.go=0;R.div=0}},
   dress:a=>{if(!a.carry&&typeof part==='function'&&typeof GB!=='undefined'){a.carry=part(GB,0xe9e1d0,a.g,0,1.1,.42,.5,.24,.3);a.carry.visible=false;a.carry.keep=1}}});
- // crew come after the boats are planned (fishing.js dawn is order 40)
- OORT.on('dawn','fishcrew',()=>FCW.staff(),{order:41});
+ // crew are staffed by wire-fishing.js right after FI.dawn() plans the day (first frame after the rollover)
  // civilians: crew are driven here (a.mode set, so routines.js leaves them alone); everyone else falls through
  const _wTf=wTick;wTick=function(a,dt){if(a.fc&&FCW.cfg.on)return FCW.tick(a,dt);return _wTf(a,dt)};
  // people standing in a boat are not moved (ground() would pull them to the sea floor)

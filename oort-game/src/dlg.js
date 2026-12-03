@@ -1,3 +1,5 @@
+// FWI-285: seeded stream (mulberry32 on WORLD_SEED ^ salt) in place of the unseeded browser RNG. Same seed, same talk and barks.
+let dlgS=null;const dlgSeed=n=>{dlgS=(n^0x9E3779B9)>>>0},dlgR=()=>{if(dlgS===null)dlgSeed(typeof WORLD_SEED!=='undefined'?WORLD_SEED|0:20261126);dlgS=(dlgS+0x6D2B79F5)>>>0;let t=dlgS;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
 // ---------- written dialogue (data from dlg/conv.py) ----------
 const DLG=JSON.parse(($('dlgdata')||{textContent:'{"npcs":[],"barks":[],"react":[]}'}).textContent);
 const DFILE=a=>a.cls==='guide'?['selvari']:a.cls==='queen'||a.cls==='ruler'?['queen-and-court']:a.job==='farmer'||a.job==='baker'?['farmers-and-bakers']:a.job||a.cls==='worker'?['workers']:a.cls==='seer'?['seers']:a.cls==='scholar'?['scholars']:a.cls==='warden'?['wardens']:a.cls==='merchant'||a.cls==='artisan'?['merchants-and-artisans']:a.kid?['children']:a.old?['elders']:['visitors'];
@@ -9,10 +11,10 @@ function svTour(){if(!SV['TOUR-S2-SPEECH']||tour.sv)return;const T0=tour.slice()
  tour.push(T0[0],T0[1],st(()=>route(el,MY.x+4,MY.z+7),'S3'),st(()=>route(el,SP.x+5,SP.z+6),'S4'),st(()=>route(el,7,-56),'S2',()=>`Just now the pillar reads ${STEP[step(omen.f)]}.`),st(()=>route(el,14,-49),'S6'),
   st(()=>route(el,BK.x-3,BK.z+5),'S5'),st(()=>route(el,4,-72),'S8'),st(()=>route(el,73,-4.5),'S7'),T0[T0.length-1],{to:()=>[],g:()=>svTourG('CLOSE')})}
 function svOpen(){const o=k=>SV['OPEN-'+k];return{id:'open',start:'1',end:()=>guideNext(),nodes:{1:{s:o('S3-01'),n:'2'},2:{s:o('S3-02'),n:'3'},3:{s:o('S3-03'),n:'4'},4:{s:o('S3-04'),n:'5'},5:{s:o('S3-05'),o:[[o('S3-R1'),'a'],[o('S3-R2'),'b']]},a:{s:o('S4-01'),n:'g'},b:{s:o('S4-02'),n:'g'},g:{s:o('S4-04')}}}}
-const pk=x=>x[Math.random()*x.length|0];
+const pk=x=>x[dlgR()*x.length|0];
 function shopG(S){const goods=S.stock,shut=night>.5||dayF>.8||S.id==='SHP-01'&&ST.bread<=0;if(shut)return{id:S.id,start:'m',nodes:{m:{s:S.closed}}};
  const cat=S.id==='SHP-01'?(ST.bread<30?'Shortage':ST.bread>600?'Glut':'Cheap'):step(omen.f)===3?'Dear':step(omen.f)===0?'Cheap':pk(['Cheap','Dear','Glut']),pl=(DLG.prices||{})[cat]||['Prices hold.'],
-  hg=S.haggle,hr=Math.random(),N={m:{s:pk(S.greet)+(dayF>.74?' '+S.warn:''),o:[['Look at the goods','g'],['How are prices today?','p'],['Haggle','h'],['Goodbye','b']]},
+  hg=S.haggle,hr=dlgR(),N={m:{s:pk(S.greet)+(dayF>.74?' '+S.warn:''),o:[['Look at the goods','g'],['How are prices today?','p'],['Haggle','h'],['Goodbye','b']]},
   g:{f:()=>`<span style="font-weight:700">${S.name}</span>. Your purse: ${fmtC(EC?EC.player.v:0)}.`,o:goods.map((x,i)=>[x[0]+(EC?' · '+fmtC(goodPrice(S,i,x[0])*(S.disc?.9:1)):''),'s'+i]).concat([['Back','m']])},
   p:{s:pk(pl).replace(/\{good\}/g,pk(goods)[0]),o:[['Back','m'],['Goodbye','b']]},h:{f:()=>{if(hr<.35||hr>=.85)S.disc=1;return(hr<.35?hg.Success:hr<.7?hg.Fail:hr<.85?hg.Rude:hg.Generous)+(S.disc?' <span style="opacity:.7">(a tenth off your next buy)</span>':'')},o:[['Back','m'],['Goodbye','b']]},b:{s:pk(S.bye)}};
  goods.forEach((x,i)=>{N['s'+i]={f:()=>x[1]+(EC?` <b style="display:inline">${fmtC(goodPrice(S,i,x[0])*(S.disc?.9:1))}</b>.`:''),o:(EC?[['Buy one','y'+i]]:[]).concat([['Back to the goods','g'],['Goodbye','b']])};N['y'+i]={f:()=>buy(S,i),o:[['Buy another','y'+i],['Back to the goods','g'],['Goodbye','b']]}});return{id:S.id,start:'m',nodes:N}}
@@ -42,16 +44,16 @@ function talk(a){if(!dlgUp)dlgInit();if(a.job==='smith')return smTalk(a);const p
  if(a.tk%3===0&&a.own&&gs.length){const g=gs[0];FLAGS[g.id]='seen';return gShow(a,g,g.start)}
  if(a.tk%3===0&&p.ex.length){const e=p.ex[(a.exI=(a.exI||0)+1)%p.ex.length];return gShow(a,exG(e),'0')}
  if(a.tk%4===2&&(!a.own||a.cls==='worker'||a.job||a.cls==='seer'||a.cls==='queen'))return talk0(a);
- const t=dlgTrig(a),hot=p.lines.filter(l=>t.includes(l[0])&&l[1]!==a.lastL),idle=p.lines.filter(l=>l[0]==='idle'&&l[1]!==a.lastL),pool=hot.length&&(Math.random()<.6||!idle.length)?hot:idle;
- if(!pool.length)return talk0(a);dlgSay(a,pool[Math.random()*pool.length|0][1])}
+ const t=dlgTrig(a),hot=p.lines.filter(l=>t.includes(l[0])&&l[1]!==a.lastL),idle=p.lines.filter(l=>l[0]==='idle'&&l[1]!==a.lastL),pool=hot.length&&(dlgR()<.6||!idle.length)?hot:idle;
+ if(!pool.length)return talk0(a);dlgSay(a,pool[dlgR()*pool.length|0][1])}
 function dlgKey(i){if(!exO||!exO.o[i])return 0;const{a,g,o}=exO,c=o[i],pre=c[0]==='Go on'||/^SHP/.test(g.id)?'':`<i style="opacity:.7">${c[0]}</i><br>`;exO=null;if(c[0]!=='Go on')FLAGS[g.id]=c[0];if(g.onPick)g.onPick(i);
  if(c[1]&&g.nodes[c[1]])gShow(a,g,c[1],pre);else dlgSay(a,pre+'<span style="opacity:.6">…</span>');return 1}
 addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.dopt');if(d)dlgKey(+d.dataset.i)});
 function dlgTick(dt){if(!dlgUp){if(agents.length>3&&lots.seeded)dlgInit();return}if(agents.length!==dlgN)dlgInit();if(exO&&$('say').hidden)exO=null;const b=$('bark');
  if(barkA){barkS-=dt;v3.set(barkA.x,barkA.y+2.5,barkA.z).project(cam);if(barkS<=0||v3.z>=1){barkA=null;b.hidden=true}else{b.style.left=(v3.x*.5+.5)*innerWidth+'px';b.style.top=(-v3.y*.5+.5)*innerHeight+'px'}}
- if((barkT-=dt)>0||!started)return;barkT=8+Math.random()*7;const R=x=>x[Math.random()*x.length|0],sh=ks=>{const c=DLG.barks.filter(x=>ks.includes(x[1])&&x[2]!==b.textContent);return c.length?R(c)[2]:0},c=[];
+ if((barkT-=dt)>0||!started)return;barkT=8+dlgR()*7;const R=x=>x[dlgR()*x.length|0],sh=ks=>{const c=DLG.barks.filter(x=>ks.includes(x[1])&&x[2]!==b.textContent);return c.length?R(c)[2]:0},c=[];
  for(const a of agents){if(a===barkA||!a.pn&&a.cls!=='common')continue;const d=Math.hypot(a.x-PL.x,a.z-PL.z);if(d>20||Math.abs(a.y-PL.y)>9)continue;const L=a.lot,T=dlgTrig(a);let t=0;
-  if(a===el){if(el.mode==='follow'&&a.pn&&Math.random()<.5){const l=a.pn.lines.filter(l=>l[0]==='idle'||T.includes(l[0]));t=l.length&&R(l)[1]}}
+  if(a===el){if(el.mode==='follow'&&a.pn&&dlgR()<.5){const l=a.pn.lines.filter(l=>l[0]==='idle'||T.includes(l[0]));t=l.length&&R(l)[1]}}
   else if(a.cls==='worker'||a.job){const k=L&&L.wait&&a.st==='back'?['bark:shortage:'+(L.wait==='st'?'stone':'timber')]:a.climb?['bark:ladder']:a.st==='place'?['bark:brick','bark:work','bark:work']:a.carry&&a.carry.visible?['bark:hod']:hungry?['bark:hungry']:T.includes('house_complete')?['bark:house','bark:house_complete']:a.job&&a.own&&a.pn.barks.length?0:null;t=k?sh(k):k===0?R(a.pn.barks):0}
   else if(a.own&&a.pn.barks&&a.pn.barks.length)t=R(a.pn.barks);
   else if(a.cls==='common')t=sh([a.kid?'amb:child':a.old?'amb:elder':d<6?'amb:player':'amb:'+T[1],'amb:'+T[0],'amb:'+T[1]].concat(T.includes('house_complete')?['amb:house_complete']:[]));

@@ -104,11 +104,8 @@ function runDay(W,hours,collect){const dt=.1,steps=Math.round(hours*20/dt);const
  ok(W.CH.cargo===0&&W.agents.every(a=>!a.hcT),'winch empty, nobody left in the queue')}
 // a sleeping (parked) person is woken for the sail
 {const W=world(20261126,40);planTrips(W,1);FCW.staff();for(const a of W.agents)if(a.fc)a.parked=1;runDay(W,2.4);ok(W.rtLog.unhide>=7,'parked sleepers are unhidden when their boat day starts ('+W.rtLog.unhide+')')}
-// the midnight plan (dawn event runs before the day rolls over) is moved to the morning
-{const W=world(20261126,40);W.T.h=23.99;W.FI.boats.forEach(b=>{b.trip={t0:24.04,t1:25.04,t2:27.54,t3:28.54,tx:0,tz:45}});const n=FCW.fixPlans();
- ok(n===3&&W.FI.boats.every(b=>b.trip.t0>=29.5&&b.trip.t0<=30.01&&Math.abs(b.trip.t3-b.trip.t0-4.5)<1e-9),'trips planned for midnight are moved to 05:30-06:00, same length ('+W.FI.boats.map(b=>b.trip.t0.toFixed(2))+')');
- ok(FCW.fixPlans()===0,'a plan already in the morning is left alone');
- W.T.h=12;W.FI.boats.forEach(b=>{b.trip={t0:12.05,t1:13,t2:15,t3:16}});ok(FCW.fixPlans()===0,'a mid-day plan is never touched')}
+// FWI-283: the stopgap is gone; planning after the day rolls is wire-fishing.js's job
+ok(typeof FCW.fixPlans==='undefined'&&!('fixDawn' in FCW.cfg),'no fixPlans stopgap or fixDawn switch left');
 // a thin town: only the share cap is recruited, stand-ins fill the rest
 {const W=world(20261126,8);planTrips(W,1);const n=FCW.staff();ok(n>=1&&n<=3,'8 civilians: at most a third are recruited ('+n+')');
  W.T.h=5.7;boatPos(W);const fs=FCW.figs().length;ok(fs>=2,'stand-ins still sail the empty slots ('+fs+' figures)')}
