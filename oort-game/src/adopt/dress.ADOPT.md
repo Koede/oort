@@ -5,7 +5,7 @@ Test: `node qa/check.js <built.html>` and `node qa/look-ground.test.js <built.ht
 
 ## Pebbles (#33)
 - `gqPebbles` now walks cells nearest first (`GDO`), so the cap trims the far fade-out edge. Before, rows were walked top to bottom and a dense town stopped at the cap with one side of the ground bare.
-- `GNQ.dm` scales density (default 1), `GNQ.cap` is the cap (default 1200, was 900). Presets for the taste card: sparse dm 0.6 cap 900, medium dm 1 cap 1200, dense dm 1.6 cap 2000.
+- `GNQ.dm` scales density (default 0.6 = Sparse, Forest chose it 3 Dec), `GNQ.cap` is the cap (default 900). Presets for the taste card: sparse dm 0.6 cap 900, medium dm 1 cap 1200, dense dm 1.6 cap 2000.
 - Palette: the lavender slates are gone. Earth and limestone only.
 
 ## Dressing (#37)
