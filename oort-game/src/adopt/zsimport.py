@@ -28,3 +28,17 @@ rep("RB=0;WPtau=-1;PATHW.dual(", "RB=0;WPtau=-1;SIMPfarm=false;PATHW.dual(")
 rep("+((pdx|pdz)&&dh<=2.3?pwt*(1-(pdx*DX[d]+pdz*DZ[d])*pnn*PW_ND[d]):0);", "+((pdx|pdz)&&dh<=2.3?pwt*(1-(pdx*DX[d]+pdz*DZ[d])*pnn*PW_ND[d]):0)+(SIMPFM&&SIMPFM[n]&&!SIMPfarm?SIMPP*L:0);")
 # no wear on fields: the festival wear gate is the outermost wrapper of walk, so it takes the check
 rep("walk=function(x,z,amt){const U=OORT.festival;if(!U||!U.open||z>-1.5)return _walk(x,z,amt);", "walk=function(x,z,amt){if(SIMPFM&&SIMPFM[CJ(z)*GW+CI(x)])return;const U=OORT.festival;if(!U||!U.open||z>-1.5)return _walk(x,z,amt);")
+# 3. Walk limits (Forest's card, 4 Dec: strict sim rules). Townsfolk routines keep their work slots; every free slot goes home, except the
+#    evening social walk (hours 18 to 21, plaza or tavern) and festivals. Browse, market, temple, library, cave-mouth and path walks become
+#    time at home; lunch is taken at the place of the morning's work; prayer is said at home. Hunger, rain and torrent interrupts run first, as before.
+_SIMP_RT = r"""function resolve(P,W){const r=SIMPresolve(P,W);if(W.festival||!r)return r;const h=W.hour,a=r.act,l=r.loc,ev=h>=18&&h<=21;
+ const home=(act,lab)=>({act:act,loc:'H',label:lab,why:r.why,tpl:r.tpl});
+ if(a==='work'||a==='sleep'||a==='wake'||a==='festival')return r;
+ if(r.why==='hunger')return r;
+ if(a==='social')return ev&&(l==='N'||l==='Z')?r:home('rest','At home for the evening');
+ if(a==='meal'){if(l==='H'||l==='B')return r;const pr=rowAt(P,r.tpl,h-1);return pr&&pr.act==='work'?{act:'meal',loc:pr.loc,label:'Lunch at work',why:r.why,tpl:r.tpl}:home('meal','Lunch at home')}
+ if(a==='pray')return home('pray','Prayer at home');
+ if(a==='browse'||a==='market'||a==='idle'||a==='walk'&&l!=='H'||a==='rest'&&l!=='H')return home('rest','At home');
+ return r}
+function SIMPresolve(P,W){"""
+rep("function resolve(P,W){const hour=W.hour,why=[];let tpl=P.tpl,base;", _SIMP_RT + "const hour=W.hour,why=[];let tpl=P.tpl,base;")
