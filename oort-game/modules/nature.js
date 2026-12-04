@@ -46,7 +46,7 @@ const NT_SP=[
   mid(b){b.part(nCyl(.04,.05,3),0xe9e4d6,0,0,0,1,.7,1,0,0,0);for(const[x,y,z,r]of[[0,.78,0,.38],[.2,.62,.08,.27],[-.2,.66,-.05,.27]])b.part(nIco(0),0x7fae58,x,y,z,r,r*1.15,r,x*9,1,0,1)}}
 ];
 // shared material: vertex colours, instance tint, season tint on foliage only, snow dusting on foliage
-function nMat(fade){const m=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});
+function nMat(fade){const m=new THREE.MeshLambertMaterial({vertexColors:true});
   m.onBeforeCompile=sh=>{sh.uniforms.uTint=NT_U.uTint;sh.uniforms.uK=NT_U.uK;sh.uniforms.uSnow=NT_U.uSnow;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aLeaf;uniform vec3 uTint;uniform float uK;uniform float uSnow;'+(fade?'attribute vec2 aFade;varying vec2 vFade;':''))
       .replace('#include <color_vertex>','#include <color_vertex>\n'+(fade?'vFade=aFade;':'')+'{vec3 b=color.xyz;b=mix(b,mix(b,uTint,uK),aLeaf);b=mix(b,vec3(.95,.97,1.),uSnow*aLeaf*.55);\n#ifdef USE_INSTANCING_COLOR\nb*=instanceColor.xyz;\n#endif\nvColor.xyz=b;}');
