@@ -1,3 +1,5 @@
+> Decision (Forest, 3 Dec 2026): the Court stays. The Queen and her court can appear in town and in dialogue; this reverses the earlier "distant crown only" idea. Letters and rumours from the crown are extra colour, not a replacement. Keep every line in this file.
+
 > Living document. Version 1.0, 26 Nov 2026. Dialogue for Queen Ysmeine and three court figures (Steward, Herald, Chancellor). Tone follows the Content Bible: short lines, concrete nouns, cool and commanding on the surface, worried and curious underneath.
 
 <b>How to wire this into code:</b> every line has a stable id (for example QY\_T01). Ids never change once wired. Use the trigger column to pick a line. Use \[PLAYER\_NAME\] as the name token. Branch flags are set on the player's choice and read by later nodes. Pick idle lines at random, never the same one twice in a row.
@@ -213,7 +215,7 @@ Each court figure has a greeting, six talk lines and three branching exchanges.
 | Id | Trigger | Line |
 | --- | --- | --- |
 | CHA\_G01 | Greeting | "A visitor. Excellent. Visitors are the only people who never ask for a loan." |
-| CHA\_T01 | Idle | "The treasury is full of divining coin and very little else. It is an elegant problem, and I hate it." |
+| CHA\_T01 | Idle | "The treasury is full of drips and very little else. It is an elegant problem, and I hate it." |
 | CHA\_T02 | Idle | "Every stone we cut is written in the ledger twice: once for the wall and once for the wage. The wage always comes second." |
 | CHA\_T03 | Idle | "I keep the Archive's books. Eleven thousand readings, and not one of them balances." |
 | CHA\_T04 | Still day, bread short | "Bread costs more when the river is Still. Bread costs even more when nobody buys it, because they are all waiting for a reading." |

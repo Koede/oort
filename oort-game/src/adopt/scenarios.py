@@ -69,7 +69,7 @@ function scShiftTo(n){const d=(n|0)-SCW.shift;if(d)for(const C of CIVIC)C[0]+=d;
 // the hourly check: hooks, soft quests, flags
 const scQuestPos=id=>{const p=SCW.plan,q=(p.quests||[]).find(x=>x.id===id);return q?[SCEN.ANCHORS.plaza.x,SCEN.ANCHORS.plaza.z]:[0,0]};
 function scOffer(id){const q=(SCW.plan.quests||[]).find(x=>x.id===id);if(!q||QS[id])return;
- if(!QD.find(x=>x.id===id)){QD.push({id,title:q.title,giver:'Selvari',pitch:q.hint,reward:q.reward&&q.reward.purse&&q.reward.purse.player?q.reward.purse.player+' divining coins':'a kind word',completion:''});QSTEPS[id]=[['act',q.hint,()=>scQuestPos(id)]]}
+ if(!QD.find(x=>x.id===id)){QD.push({id,title:q.title,giver:'Selvari',pitch:q.hint,reward:q.reward&&q.reward.purse&&q.reward.purse.player?q.reward.purse.player+' drips':'a kind word',completion:''});QSTEPS[id]=[['act',q.hint,()=>scQuestPos(id)]]}
  if(QA.length>=5)return;QS[id]={s:0};QA.push(id);qPlace();log('New errand: '+q.title+'. '+q.hint)}
 function scTick(){if(!started)return;const P=SCW.plan,F=SCW.flags;
  if(typeof FOUND!=='undefined'&&FOUND.done&&FOUND.done.quay)F['quay.done']=1;
@@ -113,7 +113,7 @@ function scApplyTour(plan){const T=plan.tour;if(!T||T.full||!T.stops||!DLG.selva
  const q=(plan.quests||[]).find(x=>x.id===T.firstQuest);
  if(q){OPD.firstQuest=q.id;OPD.questOrder=[q.id];OPD.lines['SC-ASK']=q.hint;OPD.lines['COURSE-ASK']=q.hint;OPD.lines['SC-DONE']='Well done. That is the first errand of this place, and it will not be the last.';
   OPD.quests[q.id]={title:q.title,offerAt:T.stops[Math.min(1,T.stops.length-1)].place,reward:{drips:0,loaves:0},doneLine:'SC-DONE',hints:[]};OPQ[q.id]=q.id;OPQR[q.id]=q.id;
-  if(!QD.find(x=>x.id===q.id)){QD.push({id:q.id,title:q.title,giver:'Selvari',pitch:q.hint,reward:q.reward&&q.reward.purse&&q.reward.purse.player?q.reward.purse.player+' divining coins':'a kind word',completion:''});QSTEPS[q.id]=[['act',q.hint,()=>scQuestPos(q.id)]]}}}
+  if(!QD.find(x=>x.id===q.id)){QD.push({id:q.id,title:q.title,giver:'Selvari',pitch:q.hint,reward:q.reward&&q.reward.purse&&q.reward.purse.player?q.reward.purse.player+' drips':'a kind word',completion:''});QSTEPS[q.id]=[['act',q.hint,()=>scQuestPos(q.id)]]}}}
 scApplyTour(SCW.plan);
 OORT.save.register('scenario',{version:1,order:12,save:()=>({...SCEN.save(SCW.plan,SCW.hk),flags:SCW.flags,ruinN0:SCW.ruinN0,shift:SCW.shift}),
  load:d=>{const r=SCEN.load(d);SCW.plan=r.plan;SCW.hk=SCEN.hooks(r.plan,r.fired);SCW.flags=(d&&d.flags)||{};SCW.ruinN0=(d&&d.ruinN0)|0;window.__OORT_Y0=r.plan.yearDay-1;scShiftTo(r.plan.civicShift);scApplyTour(r.plan)}});

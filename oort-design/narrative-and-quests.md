@@ -1,3 +1,5 @@
+> Decision (Forest, 3 Dec 2026): the Court stays. The Queen and court can appear in town (castle, Great Hall, plaza), reversing "distant crown only". Nothing in this design is cut.
+
 # Design: Narrative Arc and Quest Structure
 
 Version 1.0, 26 Nov 2026. Design only, no game code and no edits to the live game. Every number marked TG is a tuning guess that nobody has playtested. Effort: S is under a day, M is two to four days, L is a week or more.
@@ -336,7 +338,7 @@ I found **28 contradictions**. Severity: **B** blocks wiring, **H** needs a deci
 | 23 | L | "The Council" for the Court: the Council of Seers is correct in the lore (Year 58) but could be mistaken | Lore 24 | Use "Council of Seers" only for that body; check no quest text uses "Council" for the Court |
 | 24 | L | Tamsin Reel (Gauge Keeper), Ostrin Vale, Maro Velk, Pim Hallow, Ada Brine, Ysel Cradle, Bram Quillwright, Edwin Parchment, Tam are named in quests but "new" ones need Name Bank entries; seers.md lists Ostrin? | Quest pages | Add entries before build; list the actual missing ones from the Name Bank |
 | 25 | L | Selvari's "diviners' warden permission" (SQ-04) vs the caves are closed only when a warden blocks in uncalm flow (cave.blocked prompt) | SQ-04, prompts | Add a story reason (Imra's grate) or use the prompt's wording |
-| 26 | L | Selvari is called a night elf guide (q24) and a diviner (SQ-04, SQ-06) | q24, Selvari Arc | Both: she is a night elf guide trained as a diviner by Imra |
+| 26 | L | Selvari is called a Drow guide (q24) and a diviner (SQ-04, SQ-06) | q24, Selvari Arc | Both: she is a Drow guide trained as a diviner by Imra |
 | 27 | L | "Hob Quarryman" is a Masons' guild lead and is given q08 (the bell) and q13 (carts) — the bell belongs to the seers | q08, q13 | Move q08's giver to Tamsin Reel or keep Hob with Tamsin's blessing |
 | 28 | L | Shipped code supports three concurrent quests; the design has more chains in parallel | qst.js | Raise to five once the chains are wired; journal shows by act |
 
