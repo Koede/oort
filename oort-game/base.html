@@ -445,7 +445,7 @@ const lathe=(pts,col,ps=0,pl=2*PI)=>new THREE.Mesh(new THREE.LatheGeometry(pts.m
 function face(Bd,sk,irisL,irisR,brow,lip,lid){Bd(GS,sk,0,.12,.01,.122,.148,.135);Bd(GS,sk,0,.05,.03,.097,.09,.105);Bd(GS,sk,0,-.002,.07,.042,.034,.04);
  for(const s of[-1,1]){Bd(GS,0xf6f2ff,s*.05,.132,.112,.031,.021,.02);Bd(GS,s<0?irisL:irisR,s*.05,.132,.128,.016,.018,.008);Bd(GS,0x120c18,s*.05,.132,.134,.007,.008,.004);Bd(GB,lid,s*.05,.153,.126,.066,.008,.012,0,0,-s*.1);Bd(GB,brow,s*.054,.178,.122,.064,.011,.014,0,0,-s*.24)}
  Bd(GS,sk,0,.095,.138,.015,.03,.022);Bd(GS,lip,0,.052,.12,.034,.01,.014);Bd(GS,lip,0,.043,.118,.027,.01,.012)}
-function elf(){const g=new THREE.Group,a={g,cls:'guide',name:'Selvari Nightbloom',title:'Night elf, your guide'},sk=0x6a4484,sk2=0x7c569c,coat=0xf4efe6,hair=0x16131f,gold=0xd9b25a;let S=sculpt(),Bd=(...q)=>S.add(...q);
+function elf(){const g=new THREE.Group,a={g,cls:'guide',name:'Selvari Nightbloom',title:'Drow, your guide'},sk=0x6a4484,sk2=0x7c569c,coat=0xf4efe6,hair=0x16131f,gold=0xd9b25a;let S=sculpt(),Bd=(...q)=>S.add(...q);
  const leg={h:.46,u:s=>{s.add(GS,sk,0,0,0,.075,.08,.08);s.add(GU,sk,0,-.23,0,.135,.46,.145);s.add(GS,sk,0,-.46,0,.06,.06,.062)},l:s=>{s.add(GU,sk,0,-.2,0,.1,.4,.108);s.add(GS,sk,0,-.1,-.012,.056,.11,.06);s.add(GS,sk,0,-.42,.035,.045,.03,.09);s.add(GU,gold,0,-.455,.035,.095,.022,.23);for(const y of[-.3,-.36,-.41])s.add(GU,gold,0,y,0,.112,.014,.12);s.add(GB,gold,0,-.43,.09,.1,.014,.02)}};
  a.ll=limb(g,-.085,.95,leg);a.rl=limb(g,.085,.95,leg);
  Bd(GS,0x15131c,0,.97,0,.185,.11,.125);Bd(GU,0x15131c,0,1.04,0,.33,.12,.2);Bd(GU,gold,0,1.1,0,.335,.025,.205);Bd(GU,sk,0,1.18,0,.25,.16,.16);

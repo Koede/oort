@@ -1,0 +1,20 @@
+// Audio tail run: Gauge Bell patterns per flow step (counts oscillators), rumble curve, mortar and oven ambience near the works.
+const {boot,begin,Rec}=require('./lib');
+(async()=>{const {b,p,errs}=await boot();const R=new Rec();await begin(p,2000);
+ await p.evaluate(()=>{window.__osc=0;const A=window.AudioContext||window.webkitAudioContext;const o=A.prototype.createOscillator;A.prototype.createOscillator=function(){window.__osc++;return o.apply(this,arguments)}});
+ const cnt=async st=>p.evaluate(st=>{const n0=__osc,t0=__ATAIL.tolls,p0=__ATAIL.peal;__ATAIL.gauge(st);return{osc:__osc-n0,tolls:__ATAIL.tolls-t0,peal:__ATAIL.peal-p0}},st);
+ const s0=await cnt(0),s1=await cnt(1),s2=await cnt(2),s3=await cnt(3);
+ R.check('AT1','P1','Still is silent',s0.osc===0&&s0.tolls===0,JSON.stringify(s0));
+ R.check('AT2','P1','Steady is one toll',s1.tolls===1&&s1.osc>0,JSON.stringify(s1));
+ R.check('AT3','P1','Swift is two tolls',s2.tolls===2&&s2.osc>s1.osc,JSON.stringify(s2));
+ R.check('AT4','P1','Torrent is a rolling peal',s3.peal===1&&s3.osc>=s2.osc*2,JSON.stringify(s3));
+ const rm=await p.evaluate(()=>[0,1,2,3].map(s=>+__ATAIL.rumble(.5,s,true).toFixed(3)).concat([+__ATAIL.rumble(.5,3,false).toFixed(3)]));
+ R.check('AT5','P1','rumble grows with the step and is softer outside the gorge',rm[0]<rm[1]&&rm[1]<rm[2]&&rm[2]<rm[3]&&rm[4]<rm[3],JSON.stringify(rm));
+ const w=await p.evaluate(async()=>{const T=__ATAIL;T.go(-44,-30);const s0=T.scrape;for(let i=0;i<40;i++){T.next.mortar=0;T.works(.1)}const m=T.scrape-s0;
+   T.go(32,-42);const c0=T.crackle;for(let i=0;i<40;i++){T.next.oven=0;T.works(.1)}return{mortar:m,oven:T.crackle-c0}});
+ R.check('AT6','P2','mortar scrapes near the yard (if stone is waiting)',w.mortar>0,JSON.stringify(w));
+ R.check('AT7','P2','oven crackles near the bakery (if flour is in hand)',w.oven>0,JSON.stringify(w));
+ await p.evaluate(()=>{__ATAIL.go(300,300);const a=__ATAIL.scrape,c=__ATAIL.crackle;for(let i=0;i<20;i++){__ATAIL.next.mortar=0;__ATAIL.next.oven=0;__ATAIL.works(.1)}window.__far=[__ATAIL.scrape-a,__ATAIL.crackle-c]});
+ R.check('AT8','P1','silent far from the works',(await p.evaluate(()=>__far)).every(x=>x===0));
+ R.check('AT9','P1','no page errors',errs.filter(e=>!/ERR_FAILED|Fetch API|URL scheme|fonts\.g|net::/.test(e)).length===0,errs.slice(0,3).join(' | '));
+ await b.close();process.exit(R.summary().fail?1:0)})();
