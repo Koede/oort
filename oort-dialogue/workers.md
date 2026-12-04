@@ -26,7 +26,7 @@ Each line has an <b>id</b> (unique, use as the key), a <b>trigger</b> (when it m
 | Gerrit Lowbrick | <code>wk_gerrit</code> | Builder | Building sites | Counts out loud, superstitious about ladders |
 | Orrin Hod | <code>wk_orrin</code> | Hodman | Building sites | Young, out of breath, jokes about his shoulders |
 | Tilda Sawpit | <code>wk_tilda</code> | Sawyer | The Sawpit | Blunt, deadpan, sawdust everywhere |
-| Jory Cartwheel | <code>wk_jory</code> | Carpenter | Scaffolds and frames | Sweet with timber, hates nails |
+| Jory Spokewright | <code>wk_jory</code> | Carpenter | Scaffolds and frames | Sweet with timber, hates nails |
 | Hob Quarryman | <code>wk_hob</code> | Quarrier | Quarry face | Big, gentle, names his stones |
 | Bess Tallow | <code>wk_bess</code> | Scaffolder | Scaffolds | Gossip, sharp, always watching |
 | Wenna Rope | <code>wk_wenna</code> | Porter | Cart road and stairs | Cheerful, late, knows every stair by its creak |
@@ -201,7 +201,7 @@ Each line has an <b>id</b> (unique, use as the key), a <b>trigger</b> (when it m
 
 ---
 
-## Jory Cartwheel (<code>wk_jory</code>)
+## Jory Spokewright (<code>wk_jory</code>)
 
 <b>Greeting</b> <code>wk_jory_greet</code> (<code>greeting</code>): "Careful. The plank I'm carrying has a grudge against your knees."
 

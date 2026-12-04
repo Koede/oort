@@ -18,8 +18,8 @@ const OPPL={
 const OPQ={bread:'q02',pillar:'op_pillar',course:'op_course'};   // opening quest -> qst.js id
 const OPQR={q02:'bread',op_pillar:'pillar',op_course:'course'};
 // the two "lite" errands live in qst.js so the journal, beam and rewards work as for any quest
-QD.push({id:'op_pillar',title:OPD.quests.pillar.title,giver:'Selvari',pitch:'',reward:'6 divining coins',completion:''},
-        {id:'op_course',title:OPD.quests.course.title,giver:'Selvari',pitch:'',reward:'6 divining coins',completion:''});
+QD.push({id:'op_pillar',title:OPD.quests.pillar.title,giver:'Selvari',pitch:'',reward:'6 drips',completion:''},
+        {id:'op_course',title:OPD.quests.course.title,giver:'Selvari',pitch:'',reward:'6 drips',completion:''});
 QSTEPS.op_pillar=[['act',OPD.quests.pillar.steps[0][1],()=>[7,-54]]];
 QSTEPS.op_course=[['act',OPD.quests.course.steps[0][1],()=>[MY.x+2,MY.z+4]]];
 const OPW={key:null,to:null,pend:null,in:{},lx:null,lz:null,paid:0};
