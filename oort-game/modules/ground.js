@@ -29,7 +29,7 @@ function gcMesh(geo,cap,sway){const m=new THREE.MeshLambertMaterial({vertexColor
 function gcInit(){
  GV.seed=(typeof WORLD_SEED==='number'?WORLD_SEED:1)|0;if(typeof QO!=='undefined'&&QO.low){GV.R=24;GV.cap=3000;GV.fcap=250;GV.pcap=100}
  GV.G=gcMesh(gcTuftGeo(),GV.cap,'.13');GV.F=gcMesh(gcFlowerGeo(),GV.fcap,'.3');
- const pg=new THREE.IcosahedronGeometry(1,0);GV.P=new THREE.InstancedMesh(pg,new THREE.MeshLambertMaterial({flatShading:true}),GV.pcap);GV.P.instanceColor=new THREE.BufferAttribute(new Float32Array(GV.pcap*3),3);GV.P.count=0;GV.P.frustumCulled=false;scene.add(GV.P);
+ const pg=new THREE.IcosahedronGeometry(1,0);GV.P=new THREE.InstancedMesh(pg,new THREE.MeshLambertMaterial({}),GV.pcap);GV.P.instanceColor=new THREE.BufferAttribute(new Float32Array(GV.pcap*3),3);GV.P.count=0;GV.P.frustumCulled=false;scene.add(GV.P);
  // the river bed as segments, so reeds and grass stop at the bank
  GV.riv=typeof RIV!=='undefined'?RIV:[];
  GV.m=new THREE.Matrix4;GV.q=new THREE.Quaternion;GV.e=new THREE.Euler;GV.p=new THREE.Vector3;GV.s=new THREE.Vector3;GV.c=new THREE.Color;
@@ -128,7 +128,7 @@ function gqTerrain(){
 function gqInit(){
  if(typeof QO!=='undefined'&&QO.low){GNQ.R=14;GNQ.cap=360}
  GNQ.pg=new THREE.IcosahedronGeometry(1,0);
- GNQ.P=new THREE.InstancedMesh(GNQ.pg,new THREE.MeshLambertMaterial({flatShading:true}),GNQ.cap);GNQ.P.instanceColor=new THREE.BufferAttribute(new Float32Array(GNQ.cap*3),3);GNQ.P.count=0;GNQ.P.frustumCulled=false;GNQ.P.matrixAutoUpdate=false;scene.add(GNQ.P);
+ GNQ.P=new THREE.InstancedMesh(GNQ.pg,new THREE.MeshLambertMaterial({}),GNQ.cap);GNQ.P.instanceColor=new THREE.BufferAttribute(new Float32Array(GNQ.cap*3),3);GNQ.P.count=0;GNQ.P.frustumCulled=false;GNQ.P.matrixAutoUpdate=false;scene.add(GNQ.P);
  GNQ.pal=[0x8C86A0,0x9A8F86,0xB3A58E,0x7D7A86,0xA68F72,0xC2B8A0].map(h=>new THREE.Color(h));
  try{GNQ.t=gqTerrain()}catch(e){console.warn('[ground] terrain detail',e)}}
 // pebbles: trodden (1) a few, gravel (2) many, cobble (3) almost none; a margin of kicked-out stones beside any worn cell

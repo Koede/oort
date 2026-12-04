@@ -16,7 +16,7 @@ function ugGeo(){const P=[],C=[];return{P,C,tri(a,b,c,col){P.push(...a,...b,...c
 function ugMesas(){
  const old=scene.children.filter(m=>m.isMesh&&m.geometry.type==='CylinderGeometry'&&m.geometry.parameters.radialSegments===7&&m.material.color&&m.material.color.getHex()===0x5d5a7c);
  if(!old.length)return 0;
- const mat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});
+ const mat=new THREE.MeshLambertMaterial({vertexColors:true});
  // keep the far cities hazy but let their form read: fog at 70 percent strength on these only
  mat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <fog_fragment>','#ifdef USE_FOG\n float fogFactor=1.0-exp(-fogDensity*fogDensity*fogDepth*fogDepth);\n gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor*.7);\n#endif')};
  const SL=new THREE.Color(0x6c6680),RU=new THREE.Color(0xA4552E),TC=new THREE.Color(0xB5653E),TOP=new THREE.Color(0x56673f),LW=new THREE.Color(0xd9d0bc),VG=new THREE.Color(0x3f8a7c),c=new THREE.Color(),c2=new THREE.Color();
@@ -206,7 +206,7 @@ function ugCliff(){
  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=V[j][i],b=V[j][i+1],cc=V[j+1][i+1],d=V[j+1][i],y=(a[1]+d[1])/2,nn=ugF(a[0]*.08,y*.2);
   // winding faces +z (toward the sea)
   ugCliffCol(y,nn,a[0],c);gb.tri(a,d,cc,c);ugCliffCol(y,nn*.94+.03,a[0],c);gb.tri(a,cc,b,c)}
- const m=new THREE.Mesh(gb.build(),new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}));m.name='ugCliff';scene.add(m);UG.cliff=m;return n}
+ const m=new THREE.Mesh(gb.build(),new THREE.MeshLambertMaterial({vertexColors:true}));m.name='ugCliff';scene.add(m);UG.cliff=m;return n}
 function ugInit(){window.__ug={UG,get QR(){return typeof QR!=='undefined'?QR:null},H,inst:(k,at)=>inst0(0,k,at),get lots(){return lots}};
  for(const[k,f]of[['tone',ugTone],['mesas',ugMesas],['terrain',ugTerrain],['wheat',ugWheat],['heaps',ugHeaps],['cliff',ugCliff],['mist',ugMist]]){try{UG.on[k]=f()}catch(e){console.warn('[polish] '+k,e)}}}
 // 8. the Temple's cella: walls facing away from the sun got only the cool sky fill, so the hall read cold blue-grey.
