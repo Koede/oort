@@ -124,15 +124,15 @@ function orBuilders(){const E=orEC();const nb=Math.max(0,(typeof built==='number
 // ---- visuals: procedural veins and Bloomery for the shareable build; quarry.ore.* models in the private pack ----
 const orCol={iron:0xa4552e,cu:0x4a9a82,host:0x8c857b};
 const orStage=v=>Math.min(4,Math.floor(5*(1-v.left/v.size)));
-function orVeinGroup(v){const g=new THREE.Group(),sc=[1,.78,.58,.4,.24][v.gs|0],host=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,0),new THREE.MeshLambertMaterial({color:orCol.host,flatShading:true}));host.scale.set(1.3*sc+.25,.9*sc+.2,1.1*sc+.25);host.position.y=.55*sc;g.add(host);
- const nug=new THREE.MeshLambertMaterial({color:orCol[v.m],flatShading:true}),n=[9,7,5,3,1][v.gs|0];for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.16+.05*(k%3),0),nug),a=k*2.39+v.id;m.position.set(Math.cos(a)*.9*sc,.5*sc+.3*Math.sin(k*1.7)+.2,Math.sin(a)*.8*sc);g.add(m)}return g}
+function orVeinGroup(v){const g=new THREE.Group(),sc=[1,.78,.58,.4,.24][v.gs|0],host=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,0),new THREE.MeshLambertMaterial({color:orCol.host}));host.scale.set(1.3*sc+.25,.9*sc+.2,1.1*sc+.25);host.position.y=.55*sc;g.add(host);
+ const nug=new THREE.MeshLambertMaterial({color:orCol[v.m]}),n=[9,7,5,3,1][v.gs|0];for(let k=0;k<n;k++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.16+.05*(k%3),0),nug),a=k*2.39+v.id;m.position.set(Math.cos(a)*.9*sc,.5*sc+.3*Math.sin(k*1.7)+.2,Math.sin(a)*.8*sc);g.add(m)}return g}
 function orVeinMesh(v){if(typeof THREE==='undefined'||typeof scene==='undefined')return;const st=orStage(v);if(v.g&&v.gs===st&&!v.dirty)return;const was=v.gs==null?0:v.gs;v.gs=st;v.dirty=0;
  if(v.g){scene.remove(v.g);v.g.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
  const place=g=>{g.position.set(v.x,hAt(v.x,v.z)-.2,v.z);g.rotation.y=v.ry;v.g=g;scene.add(g)};
  if(typeof PK!=='undefined'&&PK.ok&&typeof pkGet==='function'){const my=v.id;pkGet(`quarry.ore.${v.m==='cu'?'copper':'iron'}.s${st}`).then(m=>{if(!m||v.gs!==st)return;if(v.g)scene.remove(v.g);m.scale.setScalar(1.25);place(m)}).catch(()=>{});if(!v.g)place(orVeinGroup(v))}
  else place(orVeinGroup(v));
  if(st!==was&&typeof wsChip==='function'){wsChip(v.x,hAt(v.x,v.z)+1,v.z,orCol[v.m],14,2.4);if(OR.vis&&st>0)orChunk(v)}}
-function orChunk(v){const k=1+(v.id+v.gs)%3,x=v.x+(k-2)*1.4,z=v.z+1.6+k*.3,c=()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.28,.2,.24),new THREE.MeshLambertMaterial({color:orCol[v.m],flatShading:true}));return m};
+function orChunk(v){const k=1+(v.id+v.gs)%3,x=v.x+(k-2)*1.4,z=v.z+1.6+k*.3,c=()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.28,.2,.24),new THREE.MeshLambertMaterial({color:orCol[v.m]}));return m};
  const put1=m=>{m.position.set(x,hAt(x,z)+.1,z);m.rotation.y=k*1.9;scene.add(m)};if(typeof PK!=='undefined'&&PK.ok&&typeof pkGet==='function')pkGet(`quarry.orechunk.${v.m==='cu'?'copper':'iron'}.${k}`).then(m=>m?put1(m):put1(c())).catch(()=>put1(c()));else put1(c())}
 function orBoxes(g,parts){for(const[w,h,d,x,y,z,col,s]of parts){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:col}));m.position.set(x,y,z);m.userData.s=s;g.add(m)}}
 function orBloomGroup(){const g=new THREE.Group();let M=null;if(typeof OortModels!=='undefined'&&OortModels.build&&OortModels.toThree)try{M=OortModels.toThree(THREE,OortModels.build('BLOOMERY',{seed:OORT.rng.seed|0}))}catch(e){M=null}

@@ -32,9 +32,9 @@ const press=async(p,btn,ms=120)=>{await setPad(p,[0,0,0,0],{[btn]:1});await p.wa
   const spd1=await p.evaluate(()=>document.getElementById('spd').textContent);
   say(spd0!==spd1,`gamepad: RT changes time speed ("${spd0}" -> "${spd1}")`);
   // settings: Start (9) opens the settings page
-  const stgOn=()=>p.evaluate(()=>{const e=document.getElementById('stg');return !!(e&&e.offsetWidth>0&&!e.hidden)});
+  const stgOn=()=>p.evaluate(()=>{const e=document.getElementById('pmn');return !!(e&&e.offsetWidth>0&&!e.hidden)}); // Start opens the pause menu (pausemenu.py); Settings is one button inside it
   const s0=await stgOn();await press(p,9,150);const s1=await stgOn();
-  say(!s0&&s1,`gamepad: Start opens settings (before ${s0}, after ${s1})`);
+  say(!s0&&s1,`gamepad: Start opens the pause menu (before ${s0}, after ${s1})`);
   await p.keyboard.press('Escape');await p.waitForTimeout(200);
   // ledger: Y (3) opens the ledger (KeyL)
   const lg=()=>p.evaluate(()=>{const e=document.getElementById('lgt');if(!e)return null;let n=e;while(n&&n.hidden!==true&&n.style.display!=='none'&&n.offsetWidth>0)n=n.parentElement;return !!e.offsetParent});

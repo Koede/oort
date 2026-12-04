@@ -22,7 +22,7 @@ function skMesh(){const g=new THREE.Group,tim=new THREE.MeshLambertMaterial({col
  // three pegs and a cord ring on the ground: the surveyed spot
  for(let k=0;k<3;k++){const a=k*2.094+.4,p=new THREE.Mesh(new THREE.CylinderGeometry(.03,.02,.35,5),tim);p.position.set(Math.cos(a)*.9,.14,Math.sin(a)*.9);p.rotation.z=.25*Math.cos(a);p.rotation.x=-.25*Math.sin(a);g.add(p)}
  scene.add(g);return g}
-function skStone(x,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.55,6),new THREE.MeshLambertMaterial({color:0xE9E1D0,flatShading:true}));m.position.set(x,hAt(x,z)+.25,z);const b=new THREE.Mesh(new THREE.TorusGeometry(.17,.025,5,8),new THREE.MeshLambertMaterial({color:0xC79A4B}));b.rotation.x=Math.PI/2;b.position.y=.2;m.add(b);scene.add(m);return m}
+function skStone(x,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.55,6),new THREE.MeshLambertMaterial({color:0xE9E1D0}));m.position.set(x,hAt(x,z)+.25,z);const b=new THREE.Mesh(new THREE.TorusGeometry(.17,.025,5,8),new THREE.MeshLambertMaterial({color:0xC79A4B}));b.rotation.x=Math.PI/2;b.position.y=.2;m.add(b);scene.add(m);return m}
 function skPlace(x,z,quiet){SK.s={x,z,used:0,seen:lots.length,d:typeof day==='number'?day:0};if(!SK.g)SK.g=skMesh();SK.g.visible=true;SK.g.position.set(x,hAt(x,z),z);SK.g.rotation.y=(x*7.3+z*3.1)%6.28;
  if(!quiet)skSay('Stake planted','The town will lean this way')}
 function skPull(quiet){if(!SK.s)return;SK.s=null;if(SK.g)SK.g.visible=false;if(!quiet)skSay('Stake pulled up','')}

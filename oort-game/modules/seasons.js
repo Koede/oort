@@ -89,7 +89,7 @@ function szProxy(key){let B=SZ.B[key];if(B)return B;const tree=key==='proxy.tree
   if(tree&&typeof tlProxy==='function'){const X=tlProxy();if(X)return X}   // treelod.js: far trees as baked crossed quads
   if(!SZ.PG)SZ.PG={tree:szTreeProxyGeo(),rock:new THREE.IcosahedronGeometry(1,0)};
   B=SZ.B[key]={kind:'proxy',ready:1,dead:0,parts:[],items:[]};
-  const I=new THREE.InstancedMesh(tree?SZ.PG.tree:SZ.PG.rock,new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:tree,flatShading:true}),tree?Math.max(1,SZ.items.length):SZ.ROCK_CAP);
+  const I=new THREE.InstancedMesh(tree?SZ.PG.tree:SZ.PG.rock,new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:tree}),tree?Math.max(1,SZ.items.length):SZ.ROCK_CAP);
   I.count=0;I.frustumCulled=false;scene.add(I);B.parts.push(I);return B}
 
 function szWrite(B){if(!B.ready||B.dead)return;if(B.write)return B.write(B);   // treelod.js: the impostor bucket writes itself

@@ -18,7 +18,7 @@ console.log('save meta',JSON.stringify(meta));
 await p.evaluate(()=>{const o=__oort;const d=OORT.clock.day+1;while(OORT.clock.day<d||OORT.clock.dayF<.5)o.sim(.25)});
 const A2=await p.evaluate(SUM);
 await p.goto(url+'?resume=manual');await (process.env.FREEZE?p.clock.runFor(3500):p.waitForTimeout(3500));
-const ok=await p.evaluate(()=>new Promise(res=>{let n=0;const ch=new MessageChannel();ch.port1.onmessage=()=>f();const f=()=>{if(!OORT.clock.paused&&OORT.clock.day>1)return res(true);if(n++>2e6)return res(false);ch.port2.postMessage(0)};f()}));
+const ok=await p.evaluate(d0=>new Promise(res=>{let n=0;const ch=new MessageChannel();ch.port1.onmessage=()=>f();const f=()=>{if(!OORT.clock.paused&&OORT.clock.day>=d0)return res(true);if(n++>2e6)return res(false);ch.port2.postMessage(0)};f()}),A.day);
 console.log('restored',ok,await p.evaluate(()=>JSON.stringify(OORT.save.resuming&&OORT.save.resuming.meta)));
 const B=await p.evaluate(SUM);
 await p.evaluate(()=>__oort.start());await (process.env.FREEZE?p.clock.runFor(300):p.waitForTimeout(300));
