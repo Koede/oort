@@ -15,5 +15,5 @@ Test: `OORT_ADOPT=./adopt python3 build.py` in a copy of the live `src/` (needs 
 
 ## Not ported, needs Forest's call (decision card)
 
-- Walk limits (sim: only yards, home, work, evening social). The game's `routines.js` gives townsfolk browse, market, temple, library, court slots.
+- Walk limits: ported on Forest's card (strict sim rules), see zsimport.py section 3.
 - "Castle sooner": the game's gates are population and builders based; moving them is a design change.
