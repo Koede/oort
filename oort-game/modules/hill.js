@@ -203,7 +203,7 @@ function hlInit(){if(HL.on)return;HL.on=1;HL.seed=(typeof WORLD_SEED==='number'?
 function hlRebuildTerr(){if(HL.tm)for(const m of HL.tm){HL.root.remove(m);m.geometry.dispose()}HL.tm=[];const r=hlBuildTerraces();if(r.wall){HL.root.add(r.wall);HL.tm.push(r.wall)}
  // instanced plants in terrace order, so the first N terraces' plants are the first instances
  const I=r.inst.filter(p=>!p.fallow).sort((a,b)=>a.id-b.id||a.t-b.t),trees=I.filter(p=>p.t===3);
- const mk=(geo,n)=>{const m=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({flatShading:true}),Math.max(1,n));m.instanceColor=new THREE.BufferAttribute(new Float32Array(Math.max(1,n)*3),3);m.frustumCulled=false;m.count=0;return m};
+ const mk=(geo,n)=>{const m=new THREE.InstancedMesh(geo,new THREE.MeshLambertMaterial({}),Math.max(1,n));m.instanceColor=new THREE.BufferAttribute(new Float32Array(Math.max(1,n)*3),3);m.frustumCulled=false;m.count=0;return m};
  const crop=mk(new THREE.IcosahedronGeometry(.5,0),I.length),trunk=mk(new THREE.CylinderGeometry(.07,.11,1,5),trees.length),M=new THREE.Matrix4,Q=new THREE.Quaternion,E=new THREE.Euler,S=new THREE.Vector3,P=new THREE.Vector3,C=new THREE.Color;
  HL.cropIds=I.map(p=>p.id);HL.treeIds=trees.map(p=>p.id);let ti=0;
  I.forEach((p,i)=>{const c=HLCROP[p.t],sz=c.sz,k=.8+.5*p.r;E.set(0,p.r*6.28,0);Q.setFromEuler(E);
