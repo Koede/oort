@@ -22,6 +22,14 @@ module.exports = {
   hour: 13,                // default hour of day (13 = early afternoon)
   viewport: { width: 1280, height: 720 },
   spots: [
+    { id: 'travel-0', title: 'Travel stop 1', days: 20, tp: 0, wait: 1500 },
+    { id: 'travel-1', title: 'Travel stop 2', days: 20, tp: 1, wait: 1500 },
+    { id: 'travel-2', title: 'Travel stop 3', days: 20, tp: 2, wait: 1500 },
+    { id: 'travel-3', title: 'Travel stop 4', days: 20, tp: 3, wait: 1500 },
+    { id: 'travel-4', title: 'Travel stop 5', days: 20, tp: 4, wait: 1500 },
+    { id: 'travel-5', title: 'Travel stop 6', days: 20, tp: 5, wait: 1500 },
+    { id: 'travel-6', title: 'Travel stop 7', days: 20, tp: 6, wait: 1500 },
+
     { id: 'house-start', title: 'Your house at the start', days: 1, tp: 0, look: [11.5, -20] },
     { id: 'plaza', title: 'The plaza', tp: 1, look: [29, -18] },
     { id: 'cliff-terrace', title: 'A cliff terrace above the town', at: { x: -6, z: -70 }, look: [-6, -40] },
