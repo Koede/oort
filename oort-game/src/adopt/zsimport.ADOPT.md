@@ -17,3 +17,6 @@ Test: `OORT_ADOPT=./adopt python3 build.py` in a copy of the live `src/` (needs 
 
 - Walk limits: ported on Forest's card (strict sim rules), see zsimport.py section 3.
 - "Castle sooner": the game's gates are population and builders based; moving them is a design change.
+
+## Castle gates (Forest's card, 4 Dec: about a fifth lower)
+Lodge pop 300 to 240; C1 pop 360 to 290 and builders 40 to 32; C2 450 to 360; C3 500 to 400; C4 550 to 440; C5 650 to 520; C6 700 to 560. Wardens, stone, surplus and wall gates unchanged. No day numbers.

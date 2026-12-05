@@ -42,3 +42,10 @@ _SIMP_RT = r"""function resolve(P,W){const r=SIMPresolve(P,W);if(W.festival||!r)
  return r}
 function SIMPresolve(P,W){"""
 rep("function resolve(P,W){const hour=W.hour,why=[];let tpl=P.tpl,base;", _SIMP_RT + "const hour=W.hour,why=[];let tpl=P.tpl,base;")
+# 4. Castle gates about a fifth lower (Forest's card, 4 Dec). Same state gates, smaller numbers; no day numbers.
+for _a,_b in [("n(S.pop>=300,'population 300')","n(S.pop>=240,'population 240')"),
+ ("need(S.pop>=360,'population 360');need(S.builders>=40,'40 builders')","need(S.pop>=290,'population 290');need(S.builders>=32,'32 builders')"),
+ ("need(S.pop>=450,'population 450')","need(S.pop>=360,'population 360')"),("need(S.pop>=500,'population 500')","need(S.pop>=400,'population 400')"),
+ ("need(S.pop>=550,'population 550')","need(S.pop>=440,'population 440')"),("need(S.pop>=650,'population 650')","need(S.pop>=520,'population 520')"),
+ ("need(S.pop>=700,'population 700')","need(S.pop>=560,'population 560')")]:
+    rep(_a,_b)
