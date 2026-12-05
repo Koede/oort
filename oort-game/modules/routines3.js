@@ -161,6 +161,7 @@ function stoopFor(a,R){const hs=homes();if(!hs.length)return null;
 function install(ctx){S3.ctx=ctx;const prev=RT.cfg.slotHook;
  RT.cfg.slotHook=(a,R,slot,W)=>{const b=prev?prev(a,R,slot,W):null;const cur=b||slot;let r=null;try{r=adjust(a,R,cur,W)}catch(e){r=null}return r||b};
  const pU=RT.cfg.places.U;RT.cfg.places.U=(a,R)=>stoopFor(a,R)||(pU&&pU(a,R))||null;
+ if(ctx&&ctx.ring){const pK=RT.cfg.places.K,g=ctx.ring;RT.cfg.places.K=(a,R)=>{const an=hsh(seed(),a.rtid||0,7500)*PI*2,r=g.r0+hsh(seed(),a.rtid||0,7501)*(g.r1-g.r0);return{x:g.x+Math.cos(an)*r,z:g.z+Math.sin(an)*r}}}   // market and the tavern fallback stand round the basin, never in it
  if(ctx&&ctx.tavern){const pN=RT.cfg.places.N;RT.cfg.places.N=(a,R)=>{const t=ctx.tavern(a);return t||(pN&&pN(a,R))||null}}
  return R3}
 const R3={cfg:cfg3,S:S3,install,adjust,envOf,mktDay,mktDow,isPayday,seasonOf,dowOf,stoopFor,cands,
@@ -170,6 +171,6 @@ if(typeof module!=='undefined')module.exports=R3f;
 // ---- game wiring (only when inlined in the game closure after routines2; skipped under node) ----
 if(typeof RT!=='undefined'&&typeof R2!=='undefined'&&typeof wTick==='function'&&typeof OORT!=='undefined'){
  var R3=R3f(RT);
- R3.install({env:()=>{const u=OORT.seasons&&OORT.seasons.u||{},w=OORT.weather||{};return{month:u.month==null?4:u.month,snow:(u.snow||0)>.3||!!w.snow}},
+ R3.install({ring:{x:0,z:-66,r0:6.4,r1:10.5},env:()=>{const u=OORT.seasons&&OORT.seasons.u||{},w=OORT.weather||{};return{month:u.month==null?4:u.month,snow:(u.snow||0)>.3||!!w.snow}},
   tavern:a=>{const L=lots.find(l=>l.done&&/tavern|\binn\b|alehouse|brass fish/i.test((l.name||'')+' '+(l.kind||'')));return L?{x:L.x+Math.sin(L.rot||0)*((L.rad||3)+1.4)+(RT.hsh(WORLD_SEED,a.rtid||0,7400)-.5)*2.4,z:L.z+Math.cos(L.rot||0)*((L.rad||3)+1.4)+(RT.hsh(WORLD_SEED,a.rtid||0,7401)-.5)*1.6}:null}});
  window.__RT3=R3}

@@ -16,6 +16,9 @@ Forest: "more dynamic routines", main game's townsfolk (the top-down sim is a se
 ## Knobs
 `__RT3.cfg`: `on, market, payday, evening, lunch, rest, errands, visits, season, weather, cell, paydayP, errandP, lieinP, dusk`. `__RT3.S.stat` counts every kind of change. The hover card needs nothing new: slots carry a label and a why ("payday", "market day", "neighbours", "rain", "winter", "errand", "rest day"), and `RT.say` already shows them.
 
+## Visual review (headless orbit burst, day 31, noon market day and 20:00 evening)
+Found: people stood INSIDE the scrying basin (the K and N fallback point (0,-66) is the basin centre). Fixed here: `places.K` is now a ring 6.4 to 10.5 m round the basin. After: crowd stands round the basin at noon and in the evening, none in the water. Not captured: dusk frame (nobody out at that sample), motion over time, a real tavern. Frames in oort-plan/routines3/.
+
 ## Tests
 `node oort-game/modules/routines3.test.js` (33 checks: calendar from seed, determinism, market and stall counts, payday, evening variety, season, rain, protected hours, lie-ins, steps, rest-day mix, festival days untouched, errands rare, lunch variety, off switch, no Math.random). `node qa/check.js <build>` passes on the built page.
 
