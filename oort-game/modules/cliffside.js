@@ -20,6 +20,7 @@ const CLmake = function (env) {
     streetZ: 3.8, landHW: 2.0, landLen: 9, flight: 5,   // stair-street: landing centre z, landing half depth, landing length, flight length
     streets: { W: { a: -17, dir: -1, w0: 13, w1: 19 }, E: { a: 36, dir: 1, w0: 33, w1: 39 } },   // joint window along the coast (|x|)
     openT: [0, 6, 11],                          // built shacks needed before the tier opens (tier 1, tier 2)
+    spurLen: [6.6, 9.6], spurMax: 20.8, spurP: .8, spurGap: 8, spurPitch: 4.0, spurOff: 2.5,   // finger jetties off the lanes (seaward)
     clump: .8, near: .12                        // score weights
   };
   const S = { seed: null, decks: [], plots: [], byId: {}, shown: {}, nodes: [], adj: [], ready: 0, count: 0 };
@@ -89,6 +90,28 @@ const CLmake = function (env) {
       return { sd, dir: d, decks: ds, L: [L1, L2] };
     }
     const west = trunk(-1), east = trunk(1);
+    // finger jetties: seeded spurs run seaward off the lane legs, plots on both flanks and at the tip (so the coast branches, not a strip)
+    const spurs = [];
+    function fingers(sd, legs) {
+      const R = mk('cl.finger' + sd), wl = legs[legs.length - 1];
+      for (let li = 1; li < legs.length; li++) {
+        const leg = legs[li], len = Math.abs(leg.b[0] - leg.a[0]), L = leg.a[1], xs = [];
+        if (len < 9) continue;
+        const tries = len > 12 ? 2 : 1;
+        for (let t = 0; t < tries; t++) {
+          if (R() > cfg.spurP) continue;
+          const off = 3.6 + R() * Math.max(0, len - 7.2), x = r2(leg.a[0] + sd * off), Ls = r2(cfg.spurLen[0] + R() * (cfg.spurLen[1] - cfg.spurLen[0])), ze = r2(Math.min(L + Ls, cfg.spurMax));
+          if (ze - L < 5.6 || xs.some(q => Math.abs(q - x) < cfg.spurGap)) continue;
+          if (leg === wl && sd < 0 && Math.abs(x - leg.b[0]) < 8) continue;               // keep the lantern's end clear
+          const r = { x0: x - .8, x1: x + .8, z0: L, z1: ze };
+          const bad = S.decks.some(d => d.kind !== 'link' && d.id !== leg.id && hit(r, dRect(d), 1.4)) || EX.some(e => !e.up && hit(r, e, 1.2));
+          if (bad) continue;
+          xs.push(x);
+          spurs.push(add({ a: [x, L, Y], b: [x, ze, Y], kind: 'walk', hw: .8, par: leg.id, tier: 0, side: sd, spur: 1 }));
+        }
+      }
+    }
+    fingers(-1, west.filter(l => l.lane)); fingers(1, east.filter(l => l.lane));
     // plot candidates
     const dRects = S.decks.filter(d => d.kind !== 'link').map(d => ({ id: d.id, r: dRect(d), d }));
     let nSea = { '-1': 0, '1': 0 }, nLand = { '-1': 0, '1': 0 };
@@ -147,11 +170,25 @@ const CLmake = function (env) {
         addPlot({ id: 'Q' + (stt.sd < 0 ? uq : 100 + uq), x, z, side: stt.sd, row: 'N', yaw: 0, deck: L.id, lz: cfg.streetZ + 1.75, nz: 1, tier: L.tier, y: L.a[2], upper: 1, hx: 2.0, hz: 1.6 }, 1), uq += 2;
       }
     }
+    // plots along each finger: doors face the spur (east flank yaw -90, west flank yaw +90), one at the tip facing back to the lane
+    let nj = 0;
+    for (const sp of spurs) {
+      const x = sp.a[0], L = sp.a[1], ze = sp.b[1];
+      for (let z = L + 3.4; z + 1.9 <= ze + 1.2; z = r2(z + cfg.spurPitch + .1)) {
+        for (const s of [1, -1]) {
+          const xx = r2(x + s * cfg.spurOff), zz = r2(z + (s > 0 ? 0 : cfg.spurPitch / 2));
+          if (zz + 1.9 > ze + 1.4) continue;
+          if (fits(xx, zz, 1.7, 2.0, sp.id, 0)) addPlot({ id: 'J' + nj++, x: xx, z: zz, side: sp.side, row: 'J', yaw: s > 0 ? -Math.PI / 2 : Math.PI / 2, deck: sp.id, lz: zz, nz: 0, hx: 1.7, hz: 2.0, fx: x, fz: zz, spur: 1 }, 0);
+        }
+      }
+      const tz = r2(ze + 1.7);
+      if (tz < 22.4 && fits(x, tz, 1.9, 1.7, sp.id, 0)) addPlot({ id: 'J' + nj++, x, z: tz, side: sp.side, row: 'J', yaw: Math.PI, deck: sp.id, lz: ze, nz: -1, hx: 1.9, hz: 1.7, fx: x, fz: ze, spur: 1, tip: 1 }, 0);
+    }
     lanePlots(-1, west.filter(l => l.lane)); lanePlots(1, east.filter(l => l.lane));
     // front points (where a person stands at the door) and the decks each plot needs shown
     const byDeck = {}; for (const d of S.decks) byDeck[d.id] = d;
     for (const p of S.plots) {
-      p.fx = p.x; p.fz = p.upper ? r2(p.z + 1.6 + .5) : r2(p.lz + 0);
+      if (p.fx == null) { p.fx = p.x; p.fz = p.upper ? r2(p.z + 1.6 + .5) : r2(p.lz + 0) }
       p.need = []; for (let d = byDeck[p.deck]; d; d = d.par && byDeck[d.par]) p.need.push(d.id);
     }
     buildGraph();
@@ -166,7 +203,11 @@ const CLmake = function (env) {
     for (const d of S.decks) {
       const a = node(d.a[0], d.a[1], d.a[2]), b = node(d.b[0], d.b[1], d.b[2]);
       const len = Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1], d.b[2] - d.a[2]);
-      d.na = a; d.nb = b; d.len = len; S.adj[a].push({ to: b, w: len, d }); S.adj[b].push({ to: a, w: len, d });
+      d.na = a; d.nb = b; d.len = len;
+      // junctions where fingers leave this deck split it into segments (so a walker turns into the finger, not at the lane end)
+      const js = S.decks.filter(q => q.spur && q.par === d.id).map(q => ({ t: Math.hypot(q.a[0] - d.a[0], q.a[1] - d.a[1]), n: node(q.a[0], q.a[1], q.a[2]) })).sort((p, q) => p.t - q.t);
+      const chain = [{ t: 0, n: a }].concat(js, [{ t: len, n: b }]); d.nodes = chain;
+      for (let i = 1; i < chain.length; i++) { const u = chain[i - 1], v = chain[i], w = Math.abs(v.t - u.t) * (len ? 1 : 1); S.adj[u.n].push({ to: v.n, w, d }); S.adj[v.n].push({ to: u.n, w, d }) }
     }
   }
   function dijkstra(src) {                                  // src: array of {n, w}
@@ -202,9 +243,9 @@ const CLmake = function (env) {
     const A = snap(ax, az), B = snap(bx, bz); if (!A || !B) return null;
     const pts = [[A.x, A.z, A.y]];
     if (A.d === B.d) { pts.push([B.x, B.z, B.y]); return pts }
-    const srcs = [{ n: A.d.na, w: Math.hypot(A.d.a[0] - A.x, A.d.a[1] - A.z) }, { n: A.d.nb, w: Math.hypot(A.d.b[0] - A.x, A.d.b[1] - A.z) }];
+    const srcs = A.d.nodes.map(q => ({ n: q.n, w: Math.hypot(S.nodes[q.n].x - A.x, S.nodes[q.n].z - A.z) }));
     const R = dijkstra(srcs);
-    const cands = [B.d.na, B.d.nb].map(n => ({ n, c: R.dist[n] + Math.hypot(S.nodes[n].x - B.x, S.nodes[n].z - B.z) }));
+    const cands = B.d.nodes.map(q => ({ n: q.n, c: R.dist[q.n] + Math.hypot(S.nodes[q.n].x - B.x, S.nodes[q.n].z - B.z) }));
     cands.sort((p, q) => p.c - q.c); let n = cands[0].n;
     if (R.dist[n] >= 1e8) return null;
     const mid = []; for (let u = n; u >= 0; u = R.prev[u]) mid.push(u);
@@ -287,6 +328,7 @@ const CLmake = function (env) {
         if (up) { B(len, .07, .07, mx, y + .95, az + hw - .04, RAILC); for (let i = 0; i <= nP * 2; i++) B(.07, 1, .07, ax + sg * len * i / (nP * 2), y + .45, az + hw - .04, RAILC) }
         else if (d.lane) for (let u = 2; u < len; u += 6) { B(.08, 1.2, .08, ax + sg * u, y + .5, az + hw - .05, POST); lamps.push([ax + sg * u, y + 1.15, az + hw - .05]) }
       } else {
+        if (d.spur) { B(.08, 1.2, .08, ax + hw - .05, y + .5, bz - sg * .2, POST); lamps.push([ax + hw - .05, y + 1.15, bz - sg * .2]) }
         for (let u = .16; u < len; u += .32) B(hw * 2 + .2, .08, .3, ax, y - .05, az + sg * u, shade(WOOD, .8 + R() * .36), 0, 0, 0);
         for (const s of [-1, 1]) B(.12, .12, len, ax + s * (hw - .06), y - .2, mz, POST);
         const nP = Math.max(1, Math.round(len / 3)); for (let i = 0; i <= nP; i++) for (const s of [-1, 1]) post(ax + s * (hw - .08), az + sg * len * i / nP, y - .1);
