@@ -71,6 +71,8 @@ const slotsOf=(w,fn)=>{const hh=Math.floor(w.T()*24-.6)%24;for(const a of w.ags)
 {const w=world({month:7});w.run(7,()=>{});ok(w.ags.every(a=>Number.isFinite(a.x)&&Number.isFinite(a.z)),'no NaN positions after a week');const st=w.R3.S.stat;ok(Object.keys(st).length>=6,'many kinds of change recorded ('+Object.keys(st).length+')')}
 // 15. off switch restores routines exactly
 {const out=()=>{const w=world({off:1});const o=[];w.run(3,(h)=>{slotsOf(w,(x,R,s)=>o.push(s.loc+s.act))});return o.join('|')};const A=out(),B=out();ok(A===B&&A.length>100,'with cfg.on=false it is a pure no-op (deterministic baseline)')}
+// 15b. the market point is a ring round the basin
+{const w=world();const ctx2=Object.assign({},w.ctx,{ring:{x:0,z:-66,r0:6.4,r1:10.5}});w.R3.install(ctx2);let okr=true;for(const a of w.ags){RT.stOf(a);const p=RT.cfg.places.K(a,RT.stOf(a));const d=Math.hypot(p.x,p.z+66);if(d<6.3||d>10.6)okr=false}ok(okr,'market and tavern-fallback points stand 6.4 to 10.5 m from the basin centre, never inside it')}
 // 16. tavern override and no Math.random
 {const w=world();const ctx2=Object.assign({},w.ctx,{tavern:a=>({x:11,z:22})});w.R3.install(ctx2);const p=RT.cfg.places.N(w.ags[0],RT.stOf(w.ags[0]));ok(p&&p.x===11&&p.z===22,'a real tavern replaces the market fallback when the game has one');
  ok(!/Math\.random/.test(fs.readFileSync(__dirname+'/routines3.js','utf8').replace(/\/\/.*$/gm,'')),'no Math.random in the module')}
