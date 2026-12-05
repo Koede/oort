@@ -17,7 +17,12 @@ for (const seed of [7, 11, 23, 99, 5, 42, 1234, 0, 31337, 8675309]) {
   ok(PL.length === S.plots.length && PL[0] === S.plots[0], 'TW_PLOTS is filled in place' + tag);
   ok(new Set(S.plots.map(p => p.id)).size === S.plots.length, 'plot ids unique' + tag);
   // facing rule used by tidewrack2: even id number = south row (door toward -z), odd = north row (door toward +z)
-  for (const p of S.plots) { const n = +String(p.id).slice(1), south = n % 2 === 0; ok((p.row === 'S') === south, 'row matches id parity ' + p.id + tag); ok((p.yaw === Math.PI) === south, 'yaw matches row ' + p.id + tag) }
+  for (const p of S.plots) { if (p.spur) continue; const n = +String(p.id).slice(1), south = n % 2 === 0; ok((p.row === 'S') === south, 'row matches id parity ' + p.id + tag); ok((p.yaw === Math.PI) === south, 'yaw matches row ' + p.id + tag) }
+  const jp = S.plots.filter(p => p.spur), sp = S.decks.filter(d => d.spur);
+  ok(sp.length >= 3 && sp.length <= 14, 'finger jetties ' + sp.length + tag);
+  ok(jp.length >= 8, 'plots on the fingers ' + jp.length + tag);
+  for (const p of jp) { const d = S.decks.find(q => q.id === p.deck); ok(d && d.spur && Math.abs(p.fx - d.a[0]) < .01 && p.fz >= d.a[1] && p.fz <= d.b[1] + .01, 'finger door point on its spur ' + p.id + tag); ok(p.need.indexOf(d.par) >= 0, 'finger chain reaches its lane ' + p.id + tag) }
+  ok(new Set(sp.map(d => d.b[1])).size >= 2, 'fingers vary in length' + tag);
   // no overlaps with decks (other than the plot's own serving deck), other plots or the keep-clear areas
   const fp = p => ({ x0: p.x - (p.hx || CL.cfg.fpX), x1: p.x + (p.hx || CL.cfg.fpX), z0: p.z - (p.hz || CL.cfg.fpZ), z1: p.z + (p.hz || CL.cfg.fpZ) });
   const dr = d => { const hw = d.hw, [ax, az] = d.a, [bx, bz] = d.b; return Math.abs(bx - ax) >= Math.abs(bz - az) ? { x0: Math.min(ax, bx), x1: Math.max(ax, bx), z0: az - hw, z1: az + hw } : { x0: ax - hw, x1: ax + hw, z0: Math.min(az, bz), z1: Math.max(az, bz) } };
