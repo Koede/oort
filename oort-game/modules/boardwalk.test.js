@@ -43,6 +43,9 @@ ok(B.pavilionPieces({x:0,z:0,hw:3,hd:3,rot:0,y:3.4,yTop:9},'pavilion').length>5,
 // undercroft stages
 ok(B.under(0,20,10).lanterns===1&&!B.under(0,20,10).mats&&B.under(0,20,10).fill===0,'day 0 one lantern');ok(B.under(7,20,10).mats&&B.under(7,20,10).fill===0,'mats from 6');ok(B.under(18,20,10).fill===0,'rooms start at 18');ok(B.under(80,20,10).fill>0&&B.under(80,20,10).fill<=(10-2.4)/2+.01,'rooms fill the gap');ok(B.under(80,20,2).fill===0,'no room in a short gap');ok(B.under(100,20,10).lanterns===4,'lantern cap len/5');
 const U=B.underPieces({a:[0,0],b:[20,0],y:0,hwA:3,hwB:3,gap:14,age:80,deckY:3.4},()=>0);ok(U.some(p=>p.st===3)&&U.length>6,'under pieces');
+{const R=U.filter(p=>p.c===B.UNDER.wall);ok(R.length===2&&R.every(p=>Math.abs(p.y+p.sy/2-(3.4-.22))<.01),'rooms reach the deck underside, no separate roof');
+ const Hi=B.underPieces({a:[0,0],b:[20,0],y:0,hwA:3,hwB:3,gap:14,age:80,deckY:9},()=>0);ok(!Hi.some(p=>p.c===B.UNDER.wall),'no room under a deck more than a storey up');
+ const Up=B.underPieces({a:[0,0],b:[20,0],y:0,hwA:3,hwB:3,gap:14,age:80,deckY:3.4,floor:false},()=>0);ok(!Up.some(p=>p.c===B.UNDER.wall||p.c===0x8e2f2a)&&Up.some(p=>p.st===3),'no floor: lanterns only');}
 {const c=B.coast('11');ok(c.stacks.length>=5,'stacks '+c.stacks.length);ok(c.stacks.every(s=>Math.abs(s.x)>=B.COAST.keepX),'stacks clear of the Quay and pier');
  ok(c.points.length===0,'headland points are off: real coves replace them');
  ok(JSON.stringify(B.coast('11'))===JSON.stringify(c),'coast deterministic');ok(JSON.stringify(B.coast('12'))!==JSON.stringify(c),'coast varies with seed')}
@@ -52,5 +55,19 @@ const U=B.underPieces({a:[0,0],b:[20,0],y:0,hwA:3,hwB:3,gap:14,age:80,deckY:3.4}
  const c0=cv[0];ok(B.recess(c0.xc,-20,cv,'11')>c0.depth*.5,'deep in the middle below the lip');ok(B.recess(c0.xc,-2,cv,'11')===0,'lip untouched above y -2.5');ok(B.recess(c0.xc+c0.hw+1,-20,cv,'11')===0,'outside the bowl nothing moves');ok(B.recess(0,-20,cv,'11')===0,'Quay and Cove Stair untouched');
  let mono=true,prev=-1;for(let y=-2.5;y>=-9;y-=.8){const r=B.recess(c0.xc,y,cv,'11');if(r<prev-c0.depth*.3)mono=false;prev=r}ok(mono,'eased in below the lip');
  ok(B.coast('11').stacks.length>=3&&B.coast('11').stacks.slice(0,3).every((s,i)=>Math.abs(s.x-cv[i].xc)<=cv[i].hw),'a stack in each cove mouth')}
+// upper-tier buildings: perches on stack tops, apartments over core spans
+{const tw=town(4,4,14,3),TT=B.tiers(tw.bs,tw.ls,50),info={pmax:TT.pmax,pcore:TT.pcore};
+ const all=TT.gs.flatMap(g=>B.uppers(g,info,'7').map(u=>Object.assign({lv:g.level},u)));const pr=all.filter(u=>u.kind==='perch'),ap=all.filter(u=>u.kind==='apt');
+ ok(pr.length>0&&pr.every(u=>TT.pmax.get(u.house)===u.lv),'perches only at a house\'s highest boardwalk');
+ ok(new Set(pr.map(u=>u.house)).size===pr.length,'one perch stack per house');
+ ok(ap.length>0,'a big boardwalk gets apartments');{const one=town(3,4,14,1),T1=B.tiers(one.bs,one.ls,50);ok(T1.gs.some(g=>B.uppers(g,{pmax:T1.pmax,pcore:T1.pcore},'7').some(u=>u.kind==='apt')),'a single-tier boardwalk gets flats')}
+ const g1=TT.gs.find(g=>g.level===1),a1=B.uppers(g1,info,'7').filter(u=>u.kind==='apt');ok(a1.length<=Math.min(B.UPPER.aptMax,Math.max(1,Math.floor(g1.houses.size/B.UPPER.aptPer))),'apartment cap');
+ const hs=new Map(g1.bs.map(b=>[b.id,b.house]));ok(a1.length===0,'no apartments under a higher boardwalk (every L1 house here carries L2)');ok(TT.gs.every(g=>{const m=new Map(g.bs.map(b=>[b.id,b.house]));return B.uppers(g,info,'7').filter(u=>u.kind==='apt').every(a=>{const k=g.links.find(k=>k.id===a.link);return TT.pmax.get(m.get(k.a))===g.level&&TT.pmax.get(m.get(k.b))===g.level})}),'apartments only where both houses top out');
+ ok(JSON.stringify(B.uppers(g1,info,'7'))===JSON.stringify(B.uppers(g1,info,'7'))&&JSON.stringify(B.uppers(g1,info,'7'))!==JSON.stringify(B.uppers(g1,info,'8')),'seeded');
+ const sm=Object.assign({},g1,{houses:new Set([...g1.houses].slice(0,B.UPPER.aptMin-1))});ok(!B.uppers(sm,info,'7').some(u=>u.kind==='apt'),'no apartments on a small boardwalk');
+ const P=B.perchPieces({x:0,z:0,hw:3,hd:3,rot:0,yTop:10},{n:2,ox:1,oz:0,yaw:.2,sz:.6,col:0,roof:0,h2:0});const body=P.filter(p=>p.c===B.UPPER.walls[0]);
+ ok(body.length===1&&body[0].x+body[0].sx/2>3.3,'a perch overhangs its host');ok(P.some(p=>p.y>13.5),'two stacked cabins');ok(P.some(p=>p.st===3),'perch windows glow');
+ const A=B.aptPieces({ax:0,az:0,bx:10,bz:0,y:3.4,w:5,st:3,col:1,roof:1,lean:.3});const posts=A.filter(p=>p.y<3.4+2.7&&p.sy===2.7);
+ ok(posts.length===8,'arcade posts at deck level');ok(!A.some(p=>p.c===B.UPPER.walls[1]&&p.y-p.sy/2<3.4+2.7),'walkway passes under the flats');ok(Math.max(...A.map(p=>p.y))>3.4+2.7+3*3.1,'flats rise st storeys');}
 const src=fs.readFileSync(__dirname+'/boardwalk.js','utf8');ok(!/Math\.random|Date\.now|new Date/.test(src),'no random or clock');
 console.log(n+' checks, '+bad+' failed');process.exit(bad?1:0);

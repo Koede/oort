@@ -124,16 +124,62 @@ function pavilionPieces(h,kind){const out=[],Y=h.rot||0,P=(lx,lz)=>{const r=rot(
  return out}
 // one span's undercroft pieces. s: {a:[x,z],b:[x,z],y (ground or deck below),hwA,hwB (house half extents along the span),gap,age,deckY,id}
 function underPieces(s,groundY){const out=[],dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],L=Math.hypot(dx,dz)||1,nx=dx/L,nz=dz/L,yaw=Math.atan2(nx,nz);
- const u=under(s.age,L,s.gap),gy=(x,z)=>s.y!=null?s.y:(groundY?groundY(x,z):0);
+ const u=under(s.age,L,s.gap),gy=(x,z)=>s.y!=null?s.y:(groundY?groundY(x,z):0),fl=s.floor!==false;
  for(let i=1;i<=u.lanterns;i++){const t=i/(u.lanterns+1),x=s.a[0]+dx*t+nz*1.4*(i%2?1:-1),z=s.a[1]+dz*t-nx*1.4*(i%2?1:-1);
   box(out,0,0x3a2a1a,x,s.deckY-.35,z,.04,.7,.04,0);box(out,3,0xffc86a,x,s.deckY-.8,z,.22,.28,.22,0)}
+ if(!fl)return out;
  for(let [px,pz,sg,hw] of[[s.a[0],s.a[1],1,s.hwA],[s.b[0],s.b[1],-1,s.hwB]]){
   const fill=u.fill;hw=hw||0;const ex=px+nx*sg*(hw+fill),ez=pz+nz*sg*(hw+fill);
-  if(fill>.3){const w=s.w||3.2,mx=(px+nx*sg*hw+ex)/2,mz=(pz+nz*sg*hw+ez)/2,g=gy(mx,mz),h=Math.min(2.7,s.deckY-g-.15);if(h>1.2){
-    box(out,4,0xb48a5a,mx,g+h/2,mz,w,h,fill,yaw);box(out,4,0x5a3d1e,mx,g+h+.04,mz,w+.3,.12,fill+.3,yaw);
-    box(out,4,0x2a1f14,ex+nx*sg*.02,g+.95,ez+nz*sg*.02,.9,1.9,.06,yaw+Math.PI/2*0)}}
+  // a room walled in under the deck: the deck is its ceiling, so it fills the storey from floor to deck underside and reads as part of the street, not a shed
+  if(fill>.3){const w=s.w||3.2,mx=(px+nx*sg*hw+ex)/2,mz=(pz+nz*sg*hw+ez)/2,g=Math.max(gy(px+nx*sg*hw,pz+nz*sg*hw),gy(ex,ez)),h=s.deckY-g-.22;
+   if(h>1.9&&h<=UNDER.maxH){const cy=g+h/2,ox=ex-nx*sg*.06,oz=ez-nz*sg*.06,px2=nz,pz2=-nx;
+    box(out,4,UNDER.wall,mx,cy,mz,w,h,fill,yaw);
+    box(out,0,UNDER.beam,mx,g+h-.08,mz,w+.08,.16,fill+.04,yaw);
+    for(const sd of[-1,1])box(out,0,UNDER.beam,ox+px2*sd*(w/2),cy,oz+pz2*sd*(w/2),.16,h,.16,yaw);
+    box(out,4,UNDER.door,ex+nx*sg*.03-px2*w*.18,g+.95,ez+nz*sg*.03-pz2*w*.18,.9,1.9,.06,yaw);
+    if(h>2.4)box(out,3,0xffd58a,ex+nx*sg*.03+px2*w*.2,g+Math.min(h-.7,1.7),ez+nz*sg*.03+pz2*w*.2,.6,.5,.05,yaw)}}
   if(u.mats){const gx=ex+nx*sg*.8,gz=ez+nz*sg*.8;box(out,4,0x8e2f2a,gx,gy(gx,gz)+.03,gz,1.0,.05,1.8,yaw+Math.PI/2)}}
  return out}
+// ---------- 6. upper-tier buildings (Forest 6 Dec: "not just towers bridged by walkways but tall apartments, lopsided placement on building below") ----------
+// perches: a house whose highest boardwalk is this one may carry one or two cabins on its roof, set off-centre so they overhang on corbels and turned off its axis.
+// apartments: on a boardwalk of aptMin+ houses, the longest spans between two houses that top out at this boardwalk (nothing above to hit) carry a tall block that bridges the span: an open arcade at deck level
+// (the walkway runs through), then 2 to 4 storeys of flats with window rows and little balconies. Both are seeded per house or span; visual only, like the sim's undercroft.
+const UPPER={perchP:.6,perch2P:.38,aptMin:4,aptPer:6,aptMax:3,aptLen:[5,13],aptW:[4.6,6],aptSt:[2,4],storey:3.1,
+ walls:[0xd9c7a6,0xbfa27a,0xc98a5e,0xa9b8ae,0xe3d3b4,0xb7745a],roofs:[0x8a3b2a,0x4f5d6b,0x6b4a2e,0x3f6e5d]};
+function uppers(g,info,seed){const U=UPPER,out=[],R=k=>h01(seed+'|up|'+k);
+ for(const h of g.houses){if(info.pmax.get(h)!==g.level)continue;if(R('p'+h)>U.perchP)continue;
+  const a=R('pa'+h)*Math.PI*2;out.push({kind:'perch',house:h,n:R('p2'+h)<U.perch2P?2:1,ox:Math.cos(a),oz:Math.sin(a),yaw:(R('py'+h)-.5)*.56,sz:.55+R('ps'+h)*.22,col:Math.floor(R('pc'+h)*U.walls.length),roof:Math.floor(R('pr'+h)*U.roofs.length),h2:(R('ph'+h)-.5)})}
+ if(g.houses.size>=U.aptMin){const core=g.core||new Set(),hs=g.bs?new Map(g.bs.map(b=>[b.id,b.house])):new Map();
+  const ks=(g.links||[]).filter(k=>k.len>=U.aptLen[0]&&k.len<=U.aptLen[1]&&info.pmax.get(hs.get(k.a))===g.level&&info.pmax.get(hs.get(k.b))===g.level).sort((a,b)=>(b.len-a.len)||(R('ak'+a.id)-R('ak'+b.id)));
+  const n=Math.min(U.aptMax,Math.max(1,Math.floor(g.houses.size/U.aptPer))),used=new Set();
+  for(const k of ks){if(out.filter(o=>o.kind==='apt').length>=n)break;const ha=hs.get(k.a),hb=hs.get(k.b);if(used.has(ha)||used.has(hb))continue;used.add(ha);used.add(hb);
+   out.push({kind:'apt',link:k.id,st:U.aptSt[0]+Math.floor(R('as'+k.id)*(U.aptSt[1]-U.aptSt[0]+1)),w:U.aptW[0]+R('aw'+k.id)*(U.aptW[1]-U.aptW[0]),col:Math.floor(R('ac'+k.id)*U.walls.length),roof:Math.floor(R('ar'+k.id)*U.roofs.length),lean:(R('al'+k.id)-.5)*.9})}}
+ return out}
+// h: host {x,z,hw,hd,rot,yTop}. p: a perch from uppers()
+function perchPieces(h,p){const out=[],U=UPPER;let cx=h.x,cz=h.z,y=h.yTop,hw=h.hw,hd=h.hd,yaw=(h.rot||0)+p.yaw,dir=[p.ox,p.oz];
+ for(let n=0;n<p.n;n++){const w=Math.max(2.2,hw*2*p.sz),d=Math.max(2.2,hd*2*p.sz),hang=1+.5*n,
+   lx=dir[0]*(hw-w/2+hang),lz=dir[1]*(hd-d/2+hang),q=rot(yaw,lx,lz),x=cx+q[0],z=cz+q[1],H=2.7+p.h2*.4,wc=U.walls[(p.col+n)%U.walls.length],rc=U.roofs[(p.roof+n)%U.roofs.length];
+  box(out,0,0x4a3320,x,y+.09,z,w+.2,.18,d+.2,yaw);box(out,4,wc,x,y+.18+H/2,z,w,H,d,yaw);
+  for(let i=0;i<4;i++){const sc=1-i*.27;box(out,4,rc,x,y+.18+H+.12+i*.3,z,(w+.7)*sc,.3,d+.7,yaw)}{const r=rot(yaw,w*.25,d*.2);box(out,4,0x6b5a4a,x+r[0],y+.18+H+1.2,z+r[1],.4,1.1,.4,yaw)}
+  // corbels under the overhanging side: stepped blocks out from the host wall
+  for(const t of[-.3,.3]){for(let c=0;c<3;c++){const fx=dir[0],fz=dir[1],ex=fx*(hw+c*.32*Math.abs(fx)),ez=fz*(hd+c*.32*Math.abs(fz)),sx=fz*t*w,sz=-fx*t*d,r=rot(yaw,ex*.98+sx,ez*.98+sz);box(out,0,0x4a3320,cx+r[0],y-.35+c*.14,cz+r[1],.22,.5-c*.12,.22,yaw)}}
+  for(const t of[-.25,.25]){const r=rot(yaw,lx+dir[0]*(w/2+.02)+dir[1]*t*w,lz+dir[1]*(d/2+.02)-dir[0]*t*d);box(out,3,0xffd58a,x-q[0]+r[0]+0,y+.18+H*.55,z-q[1]+r[1],.5,.6,.5,yaw)}
+  cx=x;cz=z;y=y+.18+H;hw=w/2;hd=d/2;yaw+=-p.yaw*.8;dir=[-dir[1],dir[0]]}
+ return out}
+// a: {ax,az,bx,bz,y (deck),w,st,col,roof,lean}. The block spans between the two decks; ground storey is an arcade the walkway passes through.
+function aptPieces(a){const out=[],U=UPPER,dx=a.bx-a.ax,dz=a.bz-a.az,L=Math.hypot(dx,dz)||1,yaw=Math.atan2(dx,dz),cx=(a.ax+a.bx)/2,cz=(a.az+a.bz)/2,len=L+1.2,wc=U.walls[a.col],rc=U.roofs[a.roof],S=U.storey,y0=a.y+2.7;
+ const P=(lx,lz)=>{const r=rot(yaw,lx,lz);return[cx+r[0],cz+r[1]]};
+ for(const sx of[-1,1])for(const sz of[-1,-.33,.33,1]){const q=P(sx*(a.w/2-.2),sz*(len/2-.2));box(out,0,0x4a3320,q[0],a.y+1.35,q[1],.3,2.7,.3,yaw)}
+ box(out,0,0x4a3320,cx,y0+.1,cz,a.w+.3,.2,len+.3,yaw);
+ for(let s=0;s<a.st;s++){const sh=s===a.st-1?0:(s%2?a.lean*.25:-a.lean*.25),q=P(sh,0),yb=y0+.2+s*S;
+  box(out,4,wc,q[0],yb+S/2,q[1],a.w-s*.08,S-.1,len,yaw);box(out,0,0x4a3320,q[0],yb+S-.04,q[1],a.w+.12,.14,len+.12,yaw);
+  const nw=Math.max(2,Math.floor(len/1.7));for(let i=0;i<nw;i++){const t=(i+.5)/nw-.5;for(const sd of[-1,1]){const r=P(sh+sd*(a.w/2-s*.04+.02),t*len);box(out,(i+s)%3?4:3,(i+s)%3?0x3a2a1a:0xffd58a,r[0],yb+S*.55,r[1],.06,.9,.6,yaw)}}
+  if(s<a.st-1){const r=P(sh+(s%2?1:-1)*(a.w/2+.45),(s%3-1)*len*.25);box(out,1,0x8a6a44,r[0],yb+S+.05,r[1],.9,.1,1.8,yaw);box(out,2,0x5a3d1e,r[0],yb+S+.55,r[1],.9,.9,.06,yaw)}}
+ const top=y0+.2+a.st*S;for(let i=0;i<4;i++){const sc=1-i*.26;box(out,4,rc,cx,top+.15+i*.32,cz,(a.w+.8)*sc,.32,len+.8,yaw)}
+ box(out,0,0x6b5a4a,cx+Math.cos(yaw)*a.w*.25,top+1.2,cz-Math.sin(yaw)*a.w*.25,.5,1.4,.5,yaw);
+ return out}
+// rooms only where the gap under the deck is about one storey; taller gaps keep lanterns and mats only
+const UNDER={maxH:4.4,wall:0xcbb593,beam:0x4a3320,door:0x2a1f14};
 // ---------- coves and sea stacks (sim: coast noise; game: seeded rock meshes off the straight baked cliff, the terrain stays as it is) ----------
 // Returns {stacks:[{x,z,r,h,tiers:[{dx,dz,r,h}]}], points:[{side,pts:[{x,z,r,h}]}]}. Sea level y=-12 is the caller's. Never within keepX of the Quay and pier, never in z < minZ.
 const COAST={stacks:7,keepX:34,xMax:120,zMin:26,zMax:62,gap:10,points:0,footZ:6.5,pointReach:[26,40],pointX:[74,104],rMin:1.5,rMax:3.4,hMin:8,hMax:15};
@@ -159,7 +205,7 @@ function coves(seed,o){const C=Object.assign({},COVE,o||{}),out=[];C.zones.forEa
 // how far (m) the face at (x,y) moves back (toward -z): a cosine bowl across x, eased in below the lip between y0 and y1, ragged a little by seeded noise
 function recess(x,y,cv,seed,o){const C=Object.assign({},COVE,o||{});let d=0;for(const c of cv){const u=(x-c.xc)/c.hw;if(Math.abs(u)>=1)continue;d=Math.max(d,c.depth*Math.pow(.5+.5*Math.cos(Math.PI*u),1.3))}
  if(!d)return 0;const t=Math.min(1,Math.max(0,(C.y0-y)/(C.y0-C.y1))),sm=t*t*(3-2*t);return d*sm*(1+(h01(seed+'|cw|'+Math.round(x/1.8)+'|'+Math.round(y/2.4))-.5)*C.wob)}
-const API={coves,recess,COVE,coast,COAST,CFG,hash,h01,noTris,groups,tiers,taper,features,ringed,pavKind,under,featurePieces,pavilionPieces,underPieces};
+const API={coves,recess,COVE,coast,COAST,CFG,hash,h01,noTris,groups,tiers,taper,features,ringed,pavKind,under,featurePieces,pavilionPieces,underPieces,UNDER,UPPER,uppers,perchPieces,aptPieces};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.BWK_API=API;
 return API})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BWK;

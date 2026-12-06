@@ -45,13 +45,18 @@ function drawDress(pf,lm){const g=pf.g,SC=sculpt(),GL=sculpt(),y=g.y,seed=seedS(
  // pavilions and pagodas
  for(const [hk,kind] of pf.pav){const L=lm.get(hk);if(!L)continue;const D=window.__BAL.BALC.dims(L)||{};const hw=D.hw||D.r||3,hd=D.hd||D.r||3,fl=window.__BAL.BALC.floors(L);
   addPieces(SC,GL,BWK.pavilionPieces({x:L.x,z:L.z,hw,hd,rot:L.rot||0,y,yTop:(L.y||0)+.4+fl*3.5+(L.kind==='tower'?1.0:1.2)},kind));kind==='pagoda'?BW.stats.pagodas++:BW.stats.pavilions++;nP++}
+ // upper-tier buildings: lopsided cabins perched on the houses that top this boardwalk, and tall flats bridging the long core spans
+ let nU2=0;for(const u of BWK.uppers(g,{pmax:BW.pmax||new Map(),pcore:BW.pcore||new Map()},seed)){
+  if(u.kind==='perch'){const L=lm.get(u.house);if(!L||L.kind==='tower'||pf.pav.has(u.house))continue;const D=window.__BAL.BALC.dims(L)||{};if(D.round)continue;const fl=window.__BAL.BALC.floors(L);
+   addPieces(SC,GL,BWK.perchPieces({x:L.x,z:L.z,hw:D.hw||3,hd:D.hd||3,rot:L.rot||0,yTop:(L.y||0)+.4+fl*3.5},u));BW.stats.perches=(BW.stats.perches||0)+1;nU2++}
+  else{const k=g.links.find(q=>q.id===u.link);if(!k)continue;addPieces(SC,GL,BWK.aptPieces(Object.assign({ax:k.ea[0],az:k.ea[2],bx:k.eb[0],bz:k.eb[2],y},u)));BW.stats.apts=(BW.stats.apts||0)+1;nU2++}}
  // undercroft: the space under the boardwalk, one level down (the ground for level 1)
  const base=g.level>1?y-3.4:null;
  for(const k of g.links){const age=k.bornT!=null?T-k.bornT:0;
-  addPieces(SC,GL,BWK.underPieces({a:[k.ea[0],k.ea[2]],b:[k.eb[0],k.eb[2]],y:base,hwA:0,hwB:0,w:3.2,gap:k.len,age,deckY:y,id:k.id},(x,z)=>hAt(x,z)));nU++}
+  addPieces(SC,GL,BWK.underPieces({a:[k.ea[0],k.ea[2]],b:[k.eb[0],k.eb[2]],y:base,hwA:0,hwB:0,w:Math.max(2.4,2*(k.hw||1.6)),gap:k.len,age,deckY:y,id:k.id,floor:g.level===1},(x,z)=>hAt(x,z)));nU++}
  BW.stats.under=Math.max(BW.stats.under,nU);dropView(pf.id+':d');VIEW.set(pf.id+':d',mkMeshes(SC,GL))}
 // the dressing changes with age and members: a signature of everything that shows
-function dressSig(g,feat,pav){let s=g.ids.join(',')+'|'+feat.map(f=>f.id+f.k).join(',')+'|'+Array.from(pav).map(e=>e.join(':')).join(',')+'|';
+function dressSig(g,feat,pav){let s=JSON.stringify(BWK.uppers(g,{pmax:BW.pmax||new Map(),pcore:BW.pcore||new Map()},seedS()))+g.ids.join(',')+'|'+feat.map(f=>f.id+f.k).join(',')+'|'+Array.from(pav).map(e=>e.join(':')).join(',')+'|';
  for(const k of g.links){const u=BWK.under(k.bornT!=null?T-k.bornT:0,k.len+0,k.len);s+=u.lanterns+(u.mats?'m':'')+u.fill+';'}return s}
 function mergeDawn(){const B=window.__BAL,U=window.__UWL;if(!B||!U||typeof UPW==='undefined')return;
  const balcs=B.list.filter(r=>r.state==='done'),links=U.links.filter(k=>k.state==='done');
@@ -105,6 +110,6 @@ function frameOnce(){try{drawCoast()}catch(e){console.warn('boardwalk coast',e)}
 OORT.on('dawn','boardwalk-tune',()=>{try{if(MH&&MH.HSG)MH.HSG.CFG.minDecks=1e9;MH.HSG.CFG.maxCells=24000;wrapTall()}catch(e){console.warn('boardwalk tune',e)}},{order:72});
 OORT.on('dawn','boardwalk',()=>{try{if(MH&&MH.HSG)MH.HSG.CFG.minDecks=1e9;MH.HSG.CFG.maxCells=24000;wrapTall();mergeDawn();frameOnce()}catch(e){console.warn('boardwalk dawn',e)}},{order:74});
 OORT.sub('save.resumed',()=>{try{if(MH&&MH.HSG)MH.HSG.CFG.minDecks=1e9;MH.HSG.CFG.maxCells=24000;wrapTall();mergeDawn();frameOnce()}catch(e){}});
-window.__BWK={carveCoves,get carved(){return BW.carved},redress:pf=>drawDress(pf,lotsBy()),dbg:()=>{const B=window.__BAL,U=window.__UWL,bl=B.list.filter(r=>r.state==='done'),ln=U.links.filter(k=>k.state==='done'),t=BWK.tiers(bl,ln,T,[]);const lv={};for(const k of ln)lv[k.level]=(lv[k.level]||0)+1;return{T,day,bal:bl.length,links:ln.length,lv,groups:t.gs.map(g=>[g.id,g.houses.size,g.links.length]),bornT:ln.slice(0,3).map(k=>k.bornT),len:ln.slice(0,6).map(k=>k.len)}},BWK,BW,mergeDawn,drawCoast,wrapTall,get platforms(){return Array.from(BW.pf.values())},get stats(){return BW.stats},get views(){return VIEW.size}};
+window.__BWK={seedS,carveCoves,get carved(){return BW.carved},redress:pf=>drawDress(pf,lotsBy()),dbg:()=>{const B=window.__BAL,U=window.__UWL,bl=B.list.filter(r=>r.state==='done'),ln=U.links.filter(k=>k.state==='done'),t=BWK.tiers(bl,ln,T,[]);const lv={};for(const k of ln)lv[k.level]=(lv[k.level]||0)+1;return{T,day,bal:bl.length,links:ln.length,lv,groups:t.gs.map(g=>[g.id,g.houses.size,g.links.length]),bornT:ln.slice(0,3).map(k=>k.bornT),len:ln.slice(0,6).map(k=>k.len)}},BWK,BW,mergeDawn,drawCoast,wrapTall,get platforms(){return Array.from(BW.pf.values())},get stats(){return BW.stats},get views(){return VIEW.size}};
 })();
 """+_bw_anchor)
