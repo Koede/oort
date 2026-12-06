@@ -14,7 +14,7 @@ async function boot(opt={}){
   const src=fs.readFileSync(THREE,'utf8')+HOOK;
   await p.route('**/three.min.js',r=>r.fulfill({body:src,contentType:'text/javascript'}));
   await p.route('**/fonts.googleapis.com/**',r=>r.abort());
-  const t0=Date.now();await p.goto('file://'+HTML);
+  const t0=Date.now();await p.goto('file://'+HTML+(process.env.SEED?'?seed='+process.env.SEED:''));
   await p.waitForFunction(()=>!!window.__oort,null,{timeout:60000});
   const bootMs=Date.now()-t0;
   return {b,p,errs,warns,bootMs};

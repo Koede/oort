@@ -45,14 +45,14 @@ const clockN=d=>d-1+C.YEAR0,  // absolute day index from the game day
 const workMult=r=>tier(r,C.WORK),moveMult=r=>tier(r,C.MOVE);
 function forecast(n,h,days){const o=[];for(let i=0;i<days;i++){const p=plan(n+i);o.push({day:n+i,wet:p.wet,name:p.name,snow:p.snow,start:p.start,len:p.len,peak:+p.peak.toFixed(2)})}return o}
 // ---- state read by every other system (OORT.weather points at this) ----
-const U={rain:0,kind:'dry',name:'dry',snow:false,wet:0,dim:0,fog:1,workMult:1,moveMult:1,farmWater:0,gust:0,month:4,hourRainMin:0,spellDays:0};
+const U={foggy:false,rain:0,kind:'dry',name:'dry',snow:false,wet:0,dim:0,fog:1,workMult:1,moveMult:1,farmWater:0,gust:0,month:4,hourRainMin:0,spellDays:0};
 let _lastH=-1;
 function update(n,h,dm){const a=at(n,h);dm=dm==null?1:dm;U.rain+=(a.rain-U.rain)*Math.min(1,dm*.12);if(Math.abs(U.rain-a.rain)<.003)U.rain=a.rain;
  U.kind=U.rain>.02?a.kind:'dry';U.name=U.rain>.02?a.name:'dry';U.snow=U.kind==='snow';U.month=Math.floor(((n%YEAR)+YEAR)%YEAR/30);
  // ground wetness: rain wets it per game minute, the sun and wind dry it; snow does not make mud, it melts later
  const gm=dm;                                                      // dm = game minutes since the last call
  U.wet=Math.max(0,Math.min(1,U.wet+(U.snow?0:U.rain)*C.WETUP*gm-C.DRY*gm*(U.rain>.05?0.3:1)));
- U.dim=U.rain*(U.snow?.3:.45);U.fog=1+U.rain*(U.snow?.8:1.4);
+ U.dim=U.rain*(U.snow?.3:.45);U.fog=1+U.rain*(U.snow?.8:1.4);U.foggy=U.rain>=.5; // 3 Dec: a real fog flag for dialogue and sky (was inferred from rain in dialogue.py)
  U.workMult=workMult(U.rain);U.moveMult=moveMult(Math.max(U.rain,U.wet*.5));
  if(a.rain>.5&&a.kind==='rain')U.farmWater=Math.min(1,U.farmWater+.02*gm);else U.farmWater=Math.max(0,U.farmWater-.0008*gm);
  U.gust=U.rain>.7?.6+.4*hsh(S.seed,n,6,Math.floor(h)):U.rain*.3;

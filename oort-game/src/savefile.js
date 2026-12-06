@@ -7,7 +7,7 @@
   if (typeof OORT === 'undefined' || !OORT.save) return;
   var SV = OORT.save;
   // Single source of truth for the game version. The game's own `const GAME_VERSION` should read this (see ADOPT).
-  window.OORT_GAME_VERSION = window.OORT_GAME_VERSION || 'v26';
+  window.OORT_GAME_VERSION = window.OORT_GAME_VERSION || 'v27';
   var GV = function () { try { if (typeof GAME_VERSION !== 'undefined') return String(GAME_VERSION); } catch (e) {} return String(window.OORT_GAME_VERSION); };
   var major = function (v) { var m = /^v?(\d+)/i.exec(String(v == null ? '' : v)); return m ? +m[1] : null; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };

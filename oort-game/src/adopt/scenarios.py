@@ -95,7 +95,7 @@ rep("const inst0=(q,kind,at)=>{",_SC_A+"\nconst inst0=(q,kind,at)=>{")
 rep("hire('quarrier',1,QW.x+2,QW.z);hire('mason',1,MY.x,MY.z);hire('farmer',1,105,-37);hire('baker',1,BK.x+1,BK.z+3);hire('porter',1,MY.x,MY.z+4);","scSeedJobs(hire);")
 rep("for(let i=0;i<3;i++){upT=-1;inst0(3+i,'hall')}upT=-1;upB=.12;built=lots.filter(l=>l.done).length;\nseedLot(.12,'hall');lots.seeded=1;pvSeed();",
     "if(SCW.plan.id==='greenledge'){for(let i=0;i<3;i++){upT=-1;inst0(3+i,'hall')}upT=-1;upB=.12;built=lots.filter(l=>l.done).length;\nseedLot(.12,'hall')}else{upT=-1;scBuild();upT=-1;upB=.12;built=lots.filter(l=>l.done).length}lots.seeded=1;pvSeed();")
-rep("for(const C of CIVIC)C[0]+=Math.floor(rnd()*5)-2;","for(const C of CIVIC)C[0]+=Math.floor(rnd()*5)-2;\nSCW.shift=0;")
+rep("CIVIC.forEach((C,i)=>{C[0]+=Math.floor(unit32(WORLD_SEED,'civic',i)*5)-2}); // #58: hash, not the shared stream","CIVIC.forEach((C,i)=>{C[0]+=Math.floor(unit32(WORLD_SEED,'civic',i)*5)-2}); // #58: hash, not the shared stream\nSCW.shift=0;")
 rep("OORT.emit('world.seeded');if(OORT.save.resuming)","OORT.emit('world.seeded');if(!OORT.save.resuming)scAfter();if(OORT.save.resuming)")
 
 # 4. the opening: start place, variant tours, save section

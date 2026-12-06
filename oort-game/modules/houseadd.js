@@ -65,6 +65,10 @@
     tower_storey: { name: 'Tower storey', group: 'tower', max: 2, rank: 4, place: 'house', needs: ['watch_tower'],
                     mats: { bricks: 400, planks: 20, logs: 4 }, goods: 0, crew: { b: 3, m: 1, p: 1, days: 3 },
                     effect: { towerFloors: 1 }, does: 'One more floor on the tower' },
+    // Hanging Streets batch 1 (3 Dec 2026): a timber balcony off the real second floor, built corbels, then deck, then rail (modules/balcony.js).
+    balcony:      { name: 'Balcony', group: 'floor', max: 1, rank: 2, place: 'facade', needs: ['upper_floor'],
+                    mats: { planks: 18, logs: 6 }, goods: 22, crew: { b: 2, m: 0, p: 1, days: 3 },
+                    effect: { balcony: true }, does: 'A lattice-deck balcony off the upper floor, with a door from the upstairs room; it can later link into the Overwalk' },
     // ---- trim ----
     parapet:      { name: 'Parapet', group: 'trim', max: 8, rank: 1, place: 'side', needsAny: ['terrace', 'watch_tower'],
                     mats: { bricks: 120, stone: 10 }, goods: 0, crew: { b: 2, m: 0, p: 0, days: 1 },
@@ -86,6 +90,7 @@
     { id: 'N2', x: -5.5, z: -5.5, w: 3, d: 3 }, { id: 'S2', x: 12.5, z: -5.5, w: 3, d: 3 }
   ];
   const CORNERS = ['NE', 'NW', 'SE', 'SW'];
+  const FACADES = ['facade-back', 'facade-east', 'facade-west'];   // never the front-door face
   const SIDES = ['N', 'E', 'S', 'W'];
   const GATE_SPOTS = ['gate-front-left', 'gate-front-right', 'gate-back-left', 'gate-back-right', 'gate-east', 'gate-west'];
   const HITCH_SPOTS = ['hitch-1', 'hitch-2'];
@@ -145,6 +150,7 @@
       return sites.filter(s => s && s.id != null && ((s.w >= c.fp.w && s.d >= c.fp.d) || (s.w >= c.fp.d && s.d >= c.fp.w)));
     }
     if (c.place === 'corner') return CORNERS;
+    if (c.place === 'facade') return FACADES;
     if (c.place === 'post') return kind === 'hitching_post' ? HITCH_SPOTS : GATE_SPOTS;
     if (c.place === 'side') {
       const roofs = [];
@@ -262,13 +268,13 @@
   function effects() {
     const E = { floors: 2, loftFloor: 2, realFloor: false, garret: false, kg: 0, beds: 0, sleepers: 0, mounts: 0, cartBay: 0,
       letters: false, herbBeds: 0, rest: 0, cool: false, brewVat: false, cistern: false, safe: false, caveReading: false,
-      tower: false, towerFloors: 0, parapets: 0, posts: 0, lamps: 0, hitch: 0, outbuildings: 0, additions: S.built.length };
+      tower: false, towerFloors: 0, balcony: false, parapets: 0, posts: 0, lamps: 0, hitch: 0, outbuildings: 0, additions: S.built.length };
     for (const b of S.built) {
       const c = CATALOG[b.kind]; const e = c.effect;
       if (c.group === 'outbuilding') E.outbuildings++;
       for (const k of ['kg', 'beds', 'sleepers', 'mounts', 'cartBay', 'rest', 'towerFloors', 'parapets', 'posts', 'lamps', 'hitch']) if (e[k]) E[k] += e[k];
       if (e.beds4herbs) E.herbBeds += e.beds4herbs;
-      for (const k of ['realFloor', 'garret', 'letters', 'cool', 'brewVat', 'cistern', 'safe', 'caveReading', 'tower']) if (e[k]) E[k] = true;
+      for (const k of ['realFloor', 'garret', 'letters', 'cool', 'brewVat', 'cistern', 'safe', 'caveReading', 'tower', 'balcony']) if (e[k]) E[k] = true;
     }
     E.loftFloor = E.realFloor ? 3 : 2;
     E.floors = 2 + (E.realFloor ? 1 : 0) + (E.garret ? 1 : 0);

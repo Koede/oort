@@ -5,14 +5,14 @@
 const HM={civic:0};
 const CIVIC=[[10,'seer'],[11,'seer'],[14,'merchant'],[17,'warden'],[20,'artisan'],[23,'scholar'],[26,'merchant'],[29,'common'],[32,'scholar'],[35,'ruler'],[38,'warden'],[41,'seer'],[44,'artisan'],[48,'queen'],[52,'ruler'],[56,'scholar'],[60,'merchant'],[64,'warden'],[68,'seer']];
 // thresholds are expected values only; each world shifts them a little so no two towns grow on the same schedule
-for(const C of CIVIC)C[0]+=Math.floor(rnd()*5)-2;
+CIVIC.forEach((C,i)=>{C[0]+=Math.floor(unit32(WORLD_SEED,'civic',i)*5)-2}); // #58: hash, not the shared stream
 const jobN=j=>agents.filter(a=>a.job===j).length,bldN=()=>agents.filter(a=>a.cls==='worker'&&!a.job).length;
 function hmKind(homes,r0){const seers=agents.filter(a=>a.cls==='seer').length,pop=agents.length;if(homes||pop<12)return'hall';if(seers>=2&&r0<.35)return'tower';if(pop>=24&&r0<.55)return'dome';return'hall'}
 function hmWorker(){const pop=agents.length,b=bldN();
  if(!jobN('cutter')&&ST.beam<200)return'cutter';if(jobN('cutter')&&!jobN('sawyer'))return'sawyer';
  if(ST.bread<pop*2.5&&jobN('farmer')<=jobN('baker'))return'farmer';if(ST.bread<pop*3&&jobN('baker')<Math.ceil(pop/18))return'baker';
  if(ST.ashlar<900&&jobN('mason')*3<=jobN('quarrier')*2+1)return'mason';if(ST.rough<12&&jobN('quarrier')<=jobN('mason')*2)return'quarrier';
- if(jobN('porter')*2<b)return'porter';if(ST.beam<120&&jobN('cutter')<=jobN('sawyer')*2)return'cutter';return b<4+pop/4?null:pick(['quarrier','mason','farmer','cutter'])}
+ if(jobN('porter')*2<b)return'porter';if(ST.beam<120&&jobN('cutter')<=jobN('sawyer')*2)return'cutter';return b<4+pop/4?null:pickR(()=>OORT.rng('arrivals')(),['quarrier','mason','farmer','cutter'])}
 function hmCivic(cls){if(cls==='queen'){const a=addAgent(queen(),73,-6,{sp:1.5});const L=startLot(1,'great',{x:0,z:-196,rot:0});if(L)need(L,0);return a}
  if(cls==='seer'){const ci=agents.filter(a=>a.cls==='seer').length,c=CAVES[ci%CAVES.length],hx=66+ci*3,hz=-9,a=addAgent(person('seer'),73,-6,{cave:c,dep:[.2,.52][ci>>1&1],st:'home',hx,hz,sp:3.1,o:0});
   if(ci===0){const L=startLot(1,'tower',{x:70,z:-17,rot:0});if(L){L.name="Seers' Lodge";need(L,0)}}return a}

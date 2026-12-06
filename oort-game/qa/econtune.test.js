@@ -1,0 +1,30 @@
+// Economy balance tests (adopt/econtune.py, issues #25 and #68). Run: OORT_HTML=../kingdom-of-oort.html node econtune.test.js
+const {boot,begin,Rec}=require('./lib');
+(async()=>{const R=new Rec(),{b,p,errs,warns}=await boot();await begin(p,1500);
+const T=await p.evaluate(()=>{const o=__oort,out={},W=OORT.weather,F=OORT.festival,P=window.__ECP,B=window.__EBAL;
+ if(!B)return{missing:true};
+ const keepW={rain:W.rain,snow:W.snow,kind:W.kind,month:W.month},keepF={open:F.open,visitors:F.visitors,crowd:F.crowd,season:F.season,cur:F.cur},keepD=B.diff();
+ const setW=o2=>Object.assign(W,{rain:0,snow:false,kind:'dry',month:4},o2),setF=o2=>Object.assign(F,{open:false,visitors:1,crowd:1,season:'spring',cur:null},o2);
+ setW({});setF({});B.setDiff('Gentle');
+ out.dry=P.count(200);
+ setF({open:true,visitors:1.3,crowd:1,cur:{name:'Dye Day'}});out.fair=P.count(200);out.fairWhy=P.why;
+ out.festExpect=B.fest(200,P.env());
+ out.small=P.count(12);setF({});out.smallDry=P.count(12);
+ setF({open:true,visitors:1.5,crowd:1,cur:{name:'Rope-and-Lantern Fair'}});out.capOk=B.fest(1000,P.env())<=500;
+ setW({snow:true,rain:.8,kind:'snow'});out.snowFest=B.fest(200,P.env());setW({});out.clearFest=B.fest(200,P.env());setF({});
+ const cnt={};for(const d of ['Gentle','Standard','Hard']){B.setDiff(d);cnt[d]={pil:P.count(200),valve:B.valve(),relief:B.relief()}}out.cnt=cnt;
+ B.setDiff(keepD);
+ const E=o.EC;for(let i=0;i<2000;i++)o.sim(.25);out.cons=Math.abs(o.ecSum()-(E.total+E.minted-E.sunk))<=2;
+ Object.assign(W,keepW);Object.assign(F,keepF);return out});
+const chk=(id,name,ok,d)=>R.check(id,'P0',name,ok,d===undefined?'':JSON.stringify(d).slice(0,300));
+if(T.missing){chk('B0','window.__EBAL exists (adopt/econtune.py built in)',false);await b.close();process.exit(1)}
+chk('B1','a 1.3 fair in a town of 200 adds about 39 pilgrims (festK 0.15)',T.fair-T.dry>=30&&T.fair-T.dry<=48&&/Dye Day/.test(T.fairWhy),{dry:T.dry,fair:T.fair,expect:T.festExpect});
+chk('B2','no festival crowd while the town is under quietPop (first hour stays quiet)',T.small===T.smallDry,{small:T.small,dry:T.smallDry});
+chk('B3','festival crowd never above half the town',T.capOk);
+chk('B4','snow thins the festival crowd',T.snowFest<T.clearFest,{snow:T.snowFest,clear:T.clearFest});
+const c=T.cnt;chk('B5','presets order the pilgrims: Gentle > Standard > Hard',c.Gentle.pil>c.Standard.pil&&c.Standard.pil>c.Hard.pil,c);
+chk('B6','presets order the relief line and valves, and every preset still mints relief',c.Gentle.relief>c.Standard.relief&&c.Standard.relief>c.Hard.relief&&c.Hard.relief>0&&c.Hard.valve>0,c);
+chk('B7','coin conserved after a game day',T.cons);
+const bad=warns.filter(w=>/conserved/.test(w));chk('B8','no coin-conservation warnings',!bad.length,bad.slice(0,2));
+const real=errs.filter(e=>!/ERR_FAILED|Fetch API|URL scheme|fonts\.g|net::/.test(e));chk('B9','no page errors',!real.length,real.slice(0,3));
+await b.close();const s=R.summary();console.log(JSON.stringify(s));process.exit(s.fail?1:0)})().catch(e=>{console.error(e);process.exit(1)});
