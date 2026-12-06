@@ -95,10 +95,16 @@ function drawCoast(){if(BW.rocks||typeof THREE==='undefined')return;const plan=B
  // a headland point: overlapping columns from the cliff foot out and round, tallest at the root and stepping down to the tip, so the shore bends into a cove
  plan.points.forEach((p,i)=>p.pts.forEach((q,j)=>{col(q.x,q.z,q.r*1.5,q.r*1.0,q.h+2,SEA-1.8,'p'+i+'.'+j,i+j);if(j<8)col(q.x+.3,q.z-.2,q.r*.9,q.r*.55,q.h*.45+1,SEA-1.8+q.h*.8,'p'+i+'t'+j,i+j+1)}));
  scene.add(grp);BW.rocks={grp,plan}}
+// real coves: cut the sculpted sea cliff (polish.js ugCliff) back below the lip; the 6000 m sea plane at y -12 already floods the recess
+function carveCoves(){if(BW.carved)return true;const m=scene.children.find(o=>o.name==='ugCliff');if(!m||!m.geometry||!m.geometry.attributes.position)return false;
+ const cv=BWK.coves(seedS()),pos=m.geometry.attributes.position,sd=seedS();let n=0;
+ for(let i=0;i<pos.count;i++){const d=BWK.recess(pos.getX(i),pos.getY(i),cv,sd);if(d>0){pos.setZ(i,pos.getZ(i)-d);n++}}
+ pos.needsUpdate=true;m.geometry.computeVertexNormals();m.geometry.computeBoundingSphere();BW.carved={n,cv};return true}
+OORT.on('frame','boardwalk-carve',()=>{try{if(!BW.carved)carveCoves();if(!BW.rocks)drawCoast()}catch(e){BW.carved={err:1};console.warn('boardwalk carve',e)}},{order:90});
 function frameOnce(){try{drawCoast()}catch(e){console.warn('boardwalk coast',e)}}
 OORT.on('dawn','boardwalk-tune',()=>{try{if(MH&&MH.HSG)MH.HSG.CFG.minDecks=1e9;MH.HSG.CFG.maxCells=24000;wrapTall()}catch(e){console.warn('boardwalk tune',e)}},{order:72});
 OORT.on('dawn','boardwalk',()=>{try{if(MH&&MH.HSG)MH.HSG.CFG.minDecks=1e9;MH.HSG.CFG.maxCells=24000;wrapTall();mergeDawn();frameOnce()}catch(e){console.warn('boardwalk dawn',e)}},{order:74});
 OORT.sub('save.resumed',()=>{try{if(MH&&MH.HSG)MH.HSG.CFG.minDecks=1e9;MH.HSG.CFG.maxCells=24000;wrapTall();mergeDawn();frameOnce()}catch(e){}});
-window.__BWK={redress:pf=>drawDress(pf,lotsBy()),dbg:()=>{const B=window.__BAL,U=window.__UWL,bl=B.list.filter(r=>r.state==='done'),ln=U.links.filter(k=>k.state==='done'),t=BWK.tiers(bl,ln,T,[]);const lv={};for(const k of ln)lv[k.level]=(lv[k.level]||0)+1;return{T,day,bal:bl.length,links:ln.length,lv,groups:t.gs.map(g=>[g.id,g.houses.size,g.links.length]),bornT:ln.slice(0,3).map(k=>k.bornT),len:ln.slice(0,6).map(k=>k.len)}},BWK,BW,mergeDawn,drawCoast,wrapTall,get platforms(){return Array.from(BW.pf.values())},get stats(){return BW.stats},get views(){return VIEW.size}};
+window.__BWK={carveCoves,get carved(){return BW.carved},redress:pf=>drawDress(pf,lotsBy()),dbg:()=>{const B=window.__BAL,U=window.__UWL,bl=B.list.filter(r=>r.state==='done'),ln=U.links.filter(k=>k.state==='done'),t=BWK.tiers(bl,ln,T,[]);const lv={};for(const k of ln)lv[k.level]=(lv[k.level]||0)+1;return{T,day,bal:bl.length,links:ln.length,lv,groups:t.gs.map(g=>[g.id,g.houses.size,g.links.length]),bornT:ln.slice(0,3).map(k=>k.bornT),len:ln.slice(0,6).map(k=>k.len)}},BWK,BW,mergeDawn,drawCoast,wrapTall,get platforms(){return Array.from(BW.pf.values())},get stats(){return BW.stats},get views(){return VIEW.size}};
 })();
 """+_bw_anchor)

@@ -136,18 +136,30 @@ function underPieces(s,groundY){const out=[],dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],L
  return out}
 // ---------- coves and sea stacks (sim: coast noise; game: seeded rock meshes off the straight baked cliff, the terrain stays as it is) ----------
 // Returns {stacks:[{x,z,r,h,tiers:[{dx,dz,r,h}]}], points:[{side,pts:[{x,z,r,h}]}]}. Sea level y=-12 is the caller's. Never within keepX of the Quay and pier, never in z < minZ.
-const COAST={stacks:7,keepX:34,xMax:120,zMin:26,zMax:62,gap:10,points:2,footZ:6.5,pointReach:[26,40],pointX:[74,104],rMin:1.5,rMax:3.4,hMin:8,hMax:15};
+const COAST={stacks:7,keepX:34,xMax:120,zMin:26,zMax:62,gap:10,points:0,footZ:6.5,pointReach:[26,40],pointX:[74,104],rMin:1.5,rMax:3.4,hMin:8,hMax:15};
 function coast(seed,o){const C=Object.assign({},COAST,o||{}),R=(k)=>h01(seed+'|coast|'+k),stacks=[];
+ // one stack in front of each cove mouth
+ coves(seed).forEach((cv,i)=>{const x=cv.xc+(R('mx'+i)-.5)*cv.hw*.9,z=14+R('mz'+i)*9,r=C.rMin+R('mr'+i)*(C.rMax-C.rMin),h=C.hMin+R('mh'+i)*(C.hMax-C.hMin),tiers=[];
+  for(let t=0;t<3;t++)tiers.push({dx:(R('mtx'+i+t)-.5)*r*.5,dz:(R('mtz'+i+t)-.5)*r*.5,r:r*(1-t*.28)*(.85+R('mtr'+i+t)*.3),h:h*(t===0?.5:t===1?.32:.18)});stacks.push({x:+x.toFixed(2),z:+z.toFixed(2),r:+r.toFixed(2),h:+h.toFixed(2),tiers})});
  for(let i=0;i<400&&stacks.length<C.stacks;i++){const sd=R('sd'+i)<.5?-1:1,x=sd*(C.keepX+R('x'+i)*(C.xMax-C.keepX)),z=C.zMin+R('z'+i)*(C.zMax-C.zMin),r=C.rMin+R('r'+i)*(C.rMax-C.rMin);
-  if(stacks.some(s=>Math.hypot(s.x-x,s.z-z)<C.gap+s.r+r))continue;
+  if(stacks.some(s=>Math.hypot(s.x-x,s.z-z)<C.gap+s.r+r)||z<C.zMin)continue;
   const h=C.hMin+R('h'+i)*(C.hMax-C.hMin),tiers=[];for(let t=0;t<3;t++)tiers.push({dx:(R('tx'+i+t)-.5)*r*.5,dz:(R('tz'+i+t)-.5)*r*.5,r:r*(1-t*.28)*(.85+R('tr'+i+t)*.3),h:h*(t===0?.5:t===1?.32:.18)});
   stacks.push({x:+x.toFixed(2),z:+z.toFixed(2),r:+r.toFixed(2),h:+h.toFixed(2),tiers})}
  // headland points: a curved chain of rock from the cliff foot out to sea and back, so the shore bends into a cove between two arms
- const points=[];for(const sd of[-1,1]){const x0=sd*(C.pointX[0]+R('px'+sd)*(C.pointX[1]-C.pointX[0])),reach=C.pointReach[0]+R('pr'+sd)*(C.pointReach[1]-C.pointReach[0]),bend=(R('pb'+sd)<.5?-1:1)*(.35+R('pc'+sd)*.3),pts=[],n=12;
+ const points=[];if(C.points)for(const sd of[-1,1]){const x0=sd*(C.pointX[0]+R('px'+sd)*(C.pointX[1]-C.pointX[0])),reach=C.pointReach[0]+R('pr'+sd)*(C.pointReach[1]-C.pointReach[0]),bend=(R('pb'+sd)<.5?-1:1)*(.35+R('pc'+sd)*.3),pts=[],n=12;
   for(let i=0;i<n;i++){const t=i/(n-1),z=C.footZ+reach*Math.sin(t*Math.PI*.62)+R('pz'+sd+i)*1.4,x=x0+sd*bend*reach*(1-Math.cos(t*Math.PI*.62))*.9+(R('pj'+sd+i)-.5)*2,r=(4.2-2.4*t)*(.8+R('pq'+sd+i)*.4),h=(11-6*t)*(.8+R('ph'+sd+i)*.4);pts.push({x:+x.toFixed(2),z:+z.toFixed(2),r:+r.toFixed(2),h:+h.toFixed(2)})}
   points.push({side:sd,pts})}
  return{stacks,points}}
-const API={coast,COAST,CFG,hash,h01,noTris,groups,tiers,taper,features,ringed,pavKind,under,featurePieces,pavilionPieces,underPieces};
+// ---------- real coves: the sculpted sea cliff (polish.js `ugCliff`, a face at z about -0.55) is cut back below the lip ----------
+// Forest chose real carving (6 Dec). Zones keep clear of Quay and Cove Stair, the Tidewrack lanes (x -66..60), the Diviners' Gate (x 66..76), the cave mouths
+// (the Murmur, x -30..10) and the three cantilever balconies (x 120, 30, -55). Each zone gets one seeded cove: a curved bowl, deepest in the middle, cut under the lip.
+const COVE={zones:[[128,168],[-168,-130],[-118,-78]],hw:[14,20],depth:[9,14],y0:-2.5,y1:-8.5,wob:.25};
+function coves(seed,o){const C=Object.assign({},COVE,o||{}),out=[];C.zones.forEach((z,i)=>{const hw=Math.min(C.hw[0]+h01(seed+'|cvw|'+i)*(C.hw[1]-C.hw[0]),(z[1]-z[0])/2),lo=z[0]+hw,hi=z[1]-hw,xc=lo<hi?lo+h01(seed+'|cvx|'+i)*(hi-lo):(z[0]+z[1])/2;
+  out.push({xc:+xc.toFixed(2),hw:+hw.toFixed(2),depth:+(C.depth[0]+h01(seed+'|cvd|'+i)*(C.depth[1]-C.depth[0])).toFixed(2)})});return out}
+// how far (m) the face at (x,y) moves back (toward -z): a cosine bowl across x, eased in below the lip between y0 and y1, ragged a little by seeded noise
+function recess(x,y,cv,seed,o){const C=Object.assign({},COVE,o||{});let d=0;for(const c of cv){const u=(x-c.xc)/c.hw;if(Math.abs(u)>=1)continue;d=Math.max(d,c.depth*Math.pow(.5+.5*Math.cos(Math.PI*u),1.3))}
+ if(!d)return 0;const t=Math.min(1,Math.max(0,(C.y0-y)/(C.y0-C.y1))),sm=t*t*(3-2*t);return d*sm*(1+(h01(seed+'|cw|'+Math.round(x/1.8)+'|'+Math.round(y/2.4))-.5)*C.wob)}
+const API={coves,recess,COVE,coast,COAST,CFG,hash,h01,noTris,groups,tiers,taper,features,ringed,pavKind,under,featurePieces,pavilionPieces,underPieces};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.BWK_API=API;
 return API})();
 if(typeof module!=='undefined'&&module.exports)module.exports=BWK;
