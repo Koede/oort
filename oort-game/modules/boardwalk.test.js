@@ -43,8 +43,14 @@ ok(B.pavilionPieces({x:0,z:0,hw:3,hd:3,rot:0,y:3.4,yTop:9},'pavilion').length>5,
 // undercroft stages
 ok(B.under(0,20,10).lanterns===1&&!B.under(0,20,10).mats&&B.under(0,20,10).fill===0,'day 0 one lantern');ok(B.under(7,20,10).mats&&B.under(7,20,10).fill===0,'mats from 6');ok(B.under(18,20,10).fill===0,'rooms start at 18');ok(B.under(80,20,10).fill>0&&B.under(80,20,10).fill<=(10-2.4)/2+.01,'rooms fill the gap');ok(B.under(80,20,2).fill===0,'no room in a short gap');ok(B.under(100,20,10).lanterns===4,'lantern cap len/5');
 const U=B.underPieces({a:[0,0],b:[20,0],y:0,hwA:3,hwB:3,gap:14,age:80,deckY:3.4},()=>0);ok(U.some(p=>p.st===3)&&U.length>6,'under pieces');
-{const c=B.coast('11');ok(c.stacks.length>=5,'stacks '+c.stacks.length);ok(c.stacks.every(s=>Math.abs(s.x)>=B.COAST.keepX&&s.z>=B.COAST.zMin),'stacks clear of the Quay and pier');
- ok(c.stacks.every((s,i)=>c.stacks.every((o,j)=>i===j||Math.hypot(s.x-o.x,s.z-o.z)>=B.COAST.gap)),'stacks spaced');ok(c.points.length===2&&c.points.every(p=>p.pts.length===12&&p.pts[0].z<12&&p.pts.every(q=>isFinite(q.x+q.z+q.r+q.h))),'points');
+{const c=B.coast('11');ok(c.stacks.length>=5,'stacks '+c.stacks.length);ok(c.stacks.every(s=>Math.abs(s.x)>=B.COAST.keepX),'stacks clear of the Quay and pier');
+ ok(c.points.length===0,'headland points are off: real coves replace them');
  ok(JSON.stringify(B.coast('11'))===JSON.stringify(c),'coast deterministic');ok(JSON.stringify(B.coast('12'))!==JSON.stringify(c),'coast varies with seed')}
+{const cv=B.coves('11');ok(cv.length===3,'three coves');ok(cv.every((c,i)=>c.xc-c.hw>=B.COVE.zones[i][0]-.01&&c.xc+c.hw<=B.COVE.zones[i][1]+.01),'coves stay in their zones');
+ const keep=[[-70,70],[112,128]];ok(cv.every(c=>keep.every(k=>c.xc+c.hw<k[0]||c.xc-c.hw>k[1])),'coves clear of lanes, gate, caves and balconies');
+ ok(JSON.stringify(B.coves('11'))===JSON.stringify(cv)&&JSON.stringify(B.coves('12'))!==JSON.stringify(cv),'coves seeded');
+ const c0=cv[0];ok(B.recess(c0.xc,-20,cv,'11')>c0.depth*.5,'deep in the middle below the lip');ok(B.recess(c0.xc,-2,cv,'11')===0,'lip untouched above y -2.5');ok(B.recess(c0.xc+c0.hw+1,-20,cv,'11')===0,'outside the bowl nothing moves');ok(B.recess(0,-20,cv,'11')===0,'Quay and Cove Stair untouched');
+ let mono=true,prev=-1;for(let y=-2.5;y>=-9;y-=.8){const r=B.recess(c0.xc,y,cv,'11');if(r<prev-c0.depth*.3)mono=false;prev=r}ok(mono,'eased in below the lip');
+ ok(B.coast('11').stacks.length>=3&&B.coast('11').stacks.slice(0,3).every((s,i)=>Math.abs(s.x-cv[i].xc)<=cv[i].hw),'a stack in each cove mouth')}
 const src=fs.readFileSync(__dirname+'/boardwalk.js','utf8');ok(!/Math\.random|Date\.now|new Date/.test(src),'no random or clock');
 console.log(n+' checks, '+bad+' failed');process.exit(bad?1:0);

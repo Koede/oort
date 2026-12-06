@@ -60,7 +60,7 @@ if(ug){const gy=await p.evaluate(([x,z])=>__oort.hAt(x,z),[ug.x,ug.z]);await loo
 // coast
 const co=await p.evaluate(()=>{const c=__BWK.BW.rocks;return c?{s:c.plan.stacks.slice(0,3).map(q=>({x:q.x,z:q.z})),p:c.plan.points.map(q=>q.pts[4])}:null});console.log('coast',JSON.stringify(co));
 if(co){await p.evaluate(()=>{const o=__oort;let q=0;while(Math.abs(OORT.clock.dayF*24-11)>.3&&q++<80000)o.sim(.25)});
- const s=co.s[0];await look(s.x*.6,s.z+40,6,s.x,s.z,-6);await shot('coast-stack');const pt=co.p[0];await look(pt.x*.5,pt.z+50,8,pt.x,pt.z,-8);await shot('coast-point');await look(-40,70,10,-60,10,-8);await shot('coast-wide-west');await look(40,70,10,60,10,-8);await shot('coast-wide-east')}
+ const s=co.s[0];await look(s.x*.6,s.z+40,6,s.x,s.z,-6);await shot('coast-stack');await look(-40,70,10,-60,10,-8);await shot('coast-wide-west');await look(40,70,10,60,10,-8);await shot('coast-wide-east')}
 const perf=await p.evaluate(()=>({calls:window.__R&&__R.info.render.calls,tris:window.__R&&__R.info.render.triangles,stats:__BWK.stats,views:__BWK.views}));console.log('perf',JSON.stringify(perf));
 console.log('warnings',JSON.stringify(warns.filter(w=>/boardwalk|hsgrow/.test(w)).slice(0,8)));
 console.log('page errors',JSON.stringify(errs.filter(e=>!/ERR_FAILED|fonts\.g|pack\/index\.json|net::|Fetch API/.test(e)).slice(0,6)));
