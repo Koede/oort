@@ -1,3 +1,4 @@
+const RZ=()=>OORT.rng('bazaar')(); // #58
 // ---------- the Great Bazaar, Stage 1: the Market Ring (Buildings and Bazaar v1.1 section 3, Layout section 16.2) ----------
 // A new game has only a plain Green with the scrying basin and the armillary. The Market Ring is not on a timer: it opens the
 // dawn the town is ready (four shops or workshops, 100 people, a working mill, and a worn road from the Green to the oven).
@@ -29,19 +30,19 @@ function bzSite(T){let best=null,bs=-1e9;for(let a=0;a<48;a++)for(const r of[18,
   if(c<0||c>=NC||solid[c]&1||Math.abs(hAt(x,z)-hAt(BZC.x,BZC.z))>2.5)continue;let near=0,same=0;for(const s of BZ.stalls){const d=Math.hypot(s.x-x,s.z-z);if(d<(s.T===T?3.4:4.6))near=1;if(d<10&&s.T===T)same++}if(near)continue;
   if(BZ_MOUTH.some(([mx,mz])=>Math.hypot(mx-x,mz-z)<7.5))continue;
   let ft=0,fy=0;for(let k=0;k<8;k++){const u=k*PI/4,fx=x+Math.sin(u)*2.5,fz=z+Math.cos(u)*2.5,fc=CJ(fz)*GW+CI(fx);if(fc>=0&&fc<NC&&tread[fc]>ft){ft=tread[fc];fy=u}}
-  const mouth=BZ_MOUTH.some(([mx,mz])=>Math.hypot(mx-x,mz-z)<10)?1:0,s=.3*Math.min(ft,160)+6*same+4*mouth-10*(tread[c]>=40?1:0)+rnd()*3;
+  const mouth=BZ_MOUTH.some(([mx,mz])=>Math.hypot(mx-x,mz-z)<10)?1:0,s=.3*Math.min(ft,160)+6*same+4*mouth-10*(tread[c]>=40?1:0)+RZ()*3;
   if(s>bs){bs=s;best={x,z,ry:ft>0?fy:Math.atan2(BZC.x-x,BZC.z-z),T,score:s}}}return best}
 function bzBuild(s){const col=s.col||(BZT.find(t=>t.t===s.T)||{col:0x6a4c8c}).col,y=hAt(s.x,s.z),cs=Math.cos(s.ry),sn=Math.sin(s.ry),P=(u,v)=>[s.x+u*cs+v*sn,s.z-u*sn+v*cs];
  for(const u of[-1.4,1.4])for(const v of[-.9,.9]){const[x,z]=P(u,v);put(H,x,y+1.1,z,.12,2.2,.12,TIMBER)}
  {const[x,z]=P(0,0);put(H,x,y+2.35,z,3.4,.1,2.4,col,s.ry,.18)}{const[x,z]=P(0,.5);put(H,x,y+.5,z,2.8,1,1.2,0x8a6a44,s.ry)}
- for(let k=0;k<4;k++){const[x,z]=P(-1+k*.66,.5);put(H,x,y+1.12,z,.34,.24,.34,pick([BRASS,0x4f9c8e,0xe9e1d0,col]),rnd())}
+ for(let k=0;k<4;k++){const[x,z]=P(-1+k*.66,.5);put(H,x,y+1.12,z,.34,.24,.34,pickR(RZ,[BRASS,0x4f9c8e,0xe9e1d0,col]),RZ())}
  const[ax,az]=P(0,1.9);s.act={x:ax,z:az,r:2.4,lab:'Browse the '+s.T.toLowerCase()+' stall',fn(){return bzBuy(s)}};acts.push(s.act)}
 function bzBuy(s){if(s.T==='Bread and loaves'){const S=bzShops().find(S=>S.id==='SHP-01');if(S)s.shop=S}if(s.shop&&s.shop.k)return gShow(s.shop.k,shopG(s.shop),'m');const T=BZT.find(t=>t.t===s.T);if(!T)return;s.i=((s.i|0)+1)%T.g.length;const[g,p0]=T.g[s.i],p=p0*DR;
  if(!EC)return`The stallholder holds up a ${g.toLowerCase()}.`;if(EC.player.v<p)return`"${g}, ${fmtC(p)}." You have ${fmtC(EC.player.v)}. The stallholder smiles and waits for the next customer.`;
  const till=T.till&&EC.till[T.till];if(till)pay(EC.player,till,p,g);else if(SM.a)pay(EC.player,SM.a,p,g);else sink(EC.player,p);INV[g]=(INV[g]||0)+1;tone(1318,.25,.06);return`You buy a ${g.toLowerCase()} for ${fmtC(p)}. Press again for the next thing on the counter.`}
 // which trade opens next: the one with fewest stalls for what the town makes; shops with a keeper get a stall too
 function bzNext(){const kinds=BZT.filter(t=>t.ok()).map(t=>({t:t.t}));for(const S of bzShops())if(S.id!=='SHP-01')kinds.push({t:S.trade||S.name,shop:S});if(!kinds.length)return null;
- const cnt=k=>BZ.stalls.filter(s=>s.T===k.t).length;kinds.sort((a,b)=>cnt(a)-cnt(b)||rnd()-.5);return kinds[0]}
+ const cnt=k=>BZ.stalls.filter(s=>s.T===k.t).length;kinds.sort((a,b)=>cnt(a)-cnt(b)||RZ()-.5);return kinds[0]}
 function bzDawn(){if(!lots.seeded)return;if(!BZ.open){if(bzReady())bzOpen();return}
  if(!BZ.floor&&!PAVE.some(p=>p.bz)){BZ.floor=day;bzPaint();bzGates();if(!fast)log(`Day ${day}: the festival floor is laid and the three gates stand. The first stallholders arrive with their awnings.`)}
  if(!BZ.floor)return;for(let n=0;n<2&&BZ.stalls.length<BZ_MAX;n++){const k=bzNext();if(!k)break;const s=bzSite(k.t);if(!s)break;s.shop=k.shop;if(k.shop)s.col=0x6a4c8c+(hsh(k.t)%5)*0x101010;bzBuild(s);BZ.stalls.push(s);

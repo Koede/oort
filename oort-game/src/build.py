@@ -121,7 +121,7 @@ rep("OORT.init({THREE,renderer:R,scene,camera:cam});",open('qol.js').read()+"\nO
 # ---- QA: cap A* so an unreachable target can't stall a sim step (QA smoke: 128 ms steps) ----
 rep("let found=false;\n while(hp.length){const c=pop();if(c===t){found=true;break}","let found=false,ex=0,bn=s,bh=1e9;\n while(hp.length){const c=pop();if(c===t){found=true;break}if(++ex>7000)break;{const h=Math.hypot(c%GW-ti,(c/GW|0)-tj);if(h<bh){bh=h;bn=c}}")
 rep("if(!found)return[[tx,tz]];const out=[[tx,tz]];let c=cameF[t];","if(!found){const out=[];let c=bn;while(c>=0&&c!==s){out.push([wx(c%GW),wz(c/GW|0)]);c=cameF[c]}out.reverse();out.push([tx,tz]);return out}const out=[[tx,tz]];let c=cameF[t];")
-rep("let seed=WORLD_SEED;","let seed=WORLD_SEED;const GAME_VERSION=window.OORT_GAME_VERSION||'v26';")
+rep("let seed=WORLD_SEED;","let seed=WORLD_SEED;const GAME_VERSION=window.OORT_GAME_VERSION||'v27';")
 # ---- private asset pack (pack.js): loaded only when pack/index.json sits beside the page ----
 rep("{const y=hAt(QW.x-8,QW.z);for(let t=0;t<4;t++)","{var QF0=H.count;const y=hAt(QW.x-8,QW.z);for(let t=0;t<4;t++)")
 rep("\n put(H,QW.x-4,y+3,QW.z+9,.25,6,.25,TIMBER);","\nvar QF1=H.count; put(H,QW.x-4,y+3,QW.z+9,.25,6,.25,TIMBER);")
@@ -233,7 +233,7 @@ rep("if(HF)HF(x,z,t);hlGround(","if(HF)HF(x,z,t);if(typeof wgFloor==='function')
 exec(open('/mnt/project-files/oort-game/modules/millstead.py',encoding='utf8').read())
 exec(open('/mnt/project-files/oort-game/modules/tidewrack2.py',encoding='utf8').read())
 # house siting (Forest 27 Nov): walking traffic sets the area, nearby producers break ties
-rep("const s=2*(AFF[FK]||AFF.hall)(px,pz,h,cv)+nb/5+1.5*fl+rnd()*.6+bias(px,pz)*.01;","const tr=Math.min(1,sw/1200),pr=FK==='hall'?hsProd(px,pz):0;const s=2*(AFF[FK]||AFF.hall)(px,pz,h,cv)+nb/5+1.5*fl+2*tr+.35*pr+rnd()*.3+bias(px,pz)*.01;")
+rep("const s=2*(AFF[FK]||AFF.hall)(px,pz,h,cv)+nb/5+1.5*fl+RG()*.6+bias(px,pz)*.01;","const tr=Math.min(1,sw/1200),pr=FK==='hall'?hsProd(px,pz):0;const s=2*(AFF[FK]||AFF.hall)(px,pz,h,cv)+nb/5+1.5*fl+2*tr+.35*pr+RG()*.3+bias(px,pz)*.01;")
 rep("function findSite(rad,bias){","function hsProd(x,z){let n=0;const P=[];if(typeof MY!=='undefined')P.push(MY);if(typeof BK!=='undefined')P.push(BK);if(typeof GN!=='undefined'&&GN.all)for(const b of GN.all)if(b.st>=1||b.on)P.push(b);for(const L of lots)if(L.done&&(L.biz||L.job))P.push(L);for(const p of P){const d=Math.hypot(p.x-x,p.z-z);if(d<40)n+=1-d/40}return Math.min(1,n/1.5)}\nfunction findSite(rad,bias){")
 # overflow housing in Tidewrack (Forest 27 Nov)
 rep("\n// foundational roll\n","\n"+open('wire-overflow.js',encoding='utf8').read()+"\n// foundational roll\n")

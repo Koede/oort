@@ -58,11 +58,12 @@ function roomFor(L,o){o=o||{};const org=o.origin||{x:0,y:-120,z:0},I=o.INTERIORS
  W=clamp(Math.round(W*big*2)/2,5,10);Dp=clamp(Math.round(Dp*big*2)/2,5,9);
  const x0=org.x-W/2,x1=org.x+W/2,z0=org.z-Dp/2,z1=org.z+Dp/2,y=org.y+.1,c=org.x;
  const seed=I&&I.seedOf?I.seedOf(lotKey(L),L.x,L.z):hash(lotKey(L));
- return{kind,x0,x1,z0,z1,y,door:{side:'S',c,w:DW},seed,key:lotKey(L),W,D:Dp}}
+ return{kind,x0,x1,z0,z1,y,door:{side:'S',c,w:DW},seed,key:lotKey(L),W,D:Dp,up:!!(L.upDoor&&L.upDoor.nx!=null)}}
 // ---------- walls, floor, ceiling, door gap, lights (data only) ----------
 function shell(room){const{x0,x1,z0,z1,y,door}=room,c=door.c,dz0=c-DW/2,dz1=c+DW/2,p=[],col=[],box=(a,b,y0,y1,c0,c1,color,role)=>p.push({x0:a,x1:b,y0:y+y0,y1:y+y1,z0:c0,z1:c1,col:color,role:role||'wall'});
  const wc=room.wallCol||LIME[2];
- box(x0,x0+T,-.1,WH,z0,z1,wc);box(x1-T,x1,-.1,WH,z0,z1,wc);box(x0+T,x1-T,-.1,WH,z0,z0+T,wc);
+ const UP=room.up?{z0:z0+T+.35,z1:z0+T+1.45}:null;
+ if(UP){box(x0,x0+T,-.1,WH,z0,UP.z0,wc);box(x0,x0+T,-.1,WH,UP.z1,z1,wc);box(x0,x0+T,2.25,WH,UP.z0,UP.z1,wc);upStair(box,room,UP)}else box(x0,x0+T,-.1,WH,z0,z1,wc);box(x1-T,x1,-.1,WH,z0,z1,wc);box(x0+T,x1-T,-.1,WH,z0,z0+T,wc);
  box(x0+T,dz0,-.1,WH,z1-T,z1,wc);box(dz1,x1-T,-.1,WH,z1-T,z1,wc);box(dz0,dz1,2.25,WH,z1-T,z1,wc);
  box(dz0-.14,dz0,-.1,2.3,z1-T,z1+.04,TRIM,'trim');box(dz1,dz1+.14,-.1,2.3,z1-T,z1+.04,TRIM,'trim');box(dz0-.14,dz1+.14,2.25,2.42,z1-T,z1+.04,TRIM,'trim');
  box(x0+T,x1-T,-.1,0,z0+T,z1-T,room.floorCol||FLOOR,'floor');box(x0+T,x1-T,WH-.12,WH,z0+T,z1-T,FLOOR,'ceil');
@@ -74,12 +75,17 @@ function shell(room){const{x0,x1,z0,z1,y,door}=room,c=door.c,dz0=c-DW/2,dz1=c+DW
  const wz=(z0+z1)/2;for(const wx of[x0+W(room)*.28,x1-W(room)*.28])box(wx-.4,wx+.4,1.1,1.9,z0+T-.01,z0+T+.02,0xfff0c8,'window');
  for(const sx of[x0+T,x1-T])box(sx-.03,sx+.03,1.1,1.9,wz-.4,wz+.4,0xfff0c8,'window');
  // colliders: wall rects with the door gap (floor never blocks)
- col.push({x0,x1:x0+T,z0,z1},{x0:x1-T,x1,z0,z1},{x0,x1,z0,z1:z0+T},{x0,x1:dz0,z0:z1-T,z1},{x0:dz1,x1,z0:z1-T,z1});
+ if(UP)col.push({x0,x1:x0+T,z0,z1:UP.z0},{x0,x1:x0+T,z0:UP.z1,z1});else col.push({x0,x1:x0+T,z0,z1});col.push({x0:x1-T,x1,z0,z1},{x0,x1,z0,z1:z0+T},{x0,x1:dz0,z0:z1-T,z1},{x0:dz1,x1,z0:z1-T,z1});
  const lights=[{x:c,y:y+2.2,z:(z0+z1)/2,color:0xffd9a0,i:.8,d:10}];
  if(/bakery|smithy|tavern/.test(room.kind))lights.push({x:x0+T+.8,y:y+.9,z:wz,color:0xff9a40,i:.9,d:7});
  return{parts:p,colliders:col.map(b=>({x0:b.x0,x1:b.x1,z0:b.z0,z1:b.z1,off:false,enter:1})),lights,
   bounds:{x0:x0+T+.3,x1:x1-T-.3,z0:z0+T+.3,z1:z1-T-.3},gap:{x0:dz0+.2,x1:dz1-.2},floor:y,
-  spawn:{x:c,y,z:z1-T-1.0,h:PI},exit:{x0:dz0+.05,x1:dz1-.05,z0:z1-T-.5,z1:z1+1}}}
+  spawn:{x:c,y,z:z1-T-1.0,h:PI},exit:{x0:dz0+.05,x1:dz1-.05,z0:z1-T-.5,z1:z1+1},
+  up:UP?{z0:UP.z0,z1:UP.z1,x0,spawn:{x:x0+T+.95,y,z:(UP.z0+UP.z1)/2,h:PI/2},exit:{x0:x0-1.2,x1:x0+T+.12,z0:UP.z0+.1,z1:UP.z1-.1},apron:{x0:x0+T,x1:x0+T+1.5,z0:UP.z0-.25,z1:UP.z1+.25}}:null}}
+// the stair up to the balcony door (lots with L.upDoor): six timber treads rising west beyond a doorway in the west wall, a stair well and a lamp at the top
+function upStair(box,room,U){const x0=room.x0;for(let i=0;i<6;i++)box(x0-.32*(i+1),x0-.32*i,-.1,.36*(i+1),U.z0,U.z1,i%2?0x6b4a30:0x7a5636,'stair');
+ for(const z of[U.z0-.08,U.z1+.08])box(x0-2.1,x0,-.1,WH+.6,z-.06,z+.06,LIME[1],'wall');box(x0-2.1,x0,WH+.6,WH+.7,U.z0-.14,U.z1+.14,BEAM,'beam');
+ box(x0-2.2,x0-2.1,1.9,WH+.6,U.z0,U.z1,0xfff3d0,'daylight');box(x0-.14,x0+.02,-.1,2.3,U.z0-.14,U.z0,TRIM,'trim');box(x0-.14,x0+.02,-.1,2.3,U.z1,U.z1+.14,TRIM,'trim');box(x0-.14,x0+.02,2.25,2.42,U.z0-.14,U.z1+.14,TRIM,'trim')}
 const W=r=>r.x1-r.x0;
 // where the shopkeeper or householder stands: the walkable spot nearest the back wall's middle (a .3 m body clear of furniture), facing the door.
 // Business kinds only get a keeper when asked (opts.keeper); a house keeper is the resident. Returns {x,y,z,h} or null.
@@ -116,6 +122,9 @@ function layout(room,o){o=o||{};const I=o.INTERIORS||(typeof INTERIORS!=='undefi
    dropped++;reach=reachOf(room,sh,blocks)}
   r={items,blocks,reach,dropped,furnishReach:f.reach};memo.set(k,r);if(memo.size>16)memo.delete(memo.keys().next().value)}
  return r}
+function clearUp(lay,sh){if(!sh.up)return lay;const a=sh.up.apron,hit=(x0,x1,z0,z1)=>x1>a.x0&&x0<a.x1&&z1>a.z0&&z0<a.z1;
+ const items=lay.items.filter(it=>{const f=it.fb||it,w=(f.w||.5)/2,d=(f.d||.5)/2,r=Math.max(w,d);return!hit(it.x-r,it.x+r,it.z-r,it.z+r)});
+ return Object.assign({},lay,{items,blocks:lay.blocks.filter(b=>!hit(b.x0,b.x1,b.z0,b.z1))})}
 // ---------- THREE meshes (built on entry, disposed on exit) ----------
 const SH={geo:null,mats:{}};
 function build(THREE,sh,items,o){o=o||{};const g=new THREE.Group;g.name='enter.room';
@@ -136,22 +145,26 @@ function make(o){o=o||{};const org=o.origin||{x:0,y:-120,z:0},fade=o.fade||.35,h
  const can=L=>L&&L.done&&!L.noEnter&&!L.own&&(!o.skip||!o.skip(L));
  const setPrompt=t=>{if(t!==S.prompt){S.prompt=t;call('prompt',t)}};
  const begin=(L)=>{S.state='fadeout';S.t=0;S.target=L;setPrompt(null);call('sfx','door')};
- function doEnter(L){const room=roomFor(L,{origin:org,INTERIORS:o.INTERIORS}),sh=shell(room),lay=layout(room,{private:o.private,INTERIORS:o.INTERIORS});
+ function doEnter(L){const room=roomFor(L,{origin:org,INTERIORS:o.INTERIORS}),sh=shell(room),lay=clearUp(layout(room,{private:o.private,INTERIORS:o.INTERIORS}),sh);
   sh.keeper=keeperSpot(room,sh,lay);S.lot=L;S.key=room.key;S.room=room;S.sh=sh;S.lay=lay;S.out=outSpot(L,{blk:L.b&&L.b.enter?null:L.b});
   const cols=sh.colliders.concat(lay.blocks.map(b=>({x0:b.x0,x1:b.x1,z0:b.z0,z1:b.z1,off:false,enter:1})));S.cols=cols;
   S.view=call('build',{lot:L,room,shell:sh,layout:lay,key:room.key})||null;call('colliders',cols,true);
-  call('teleport',sh.spawn.x,sh.spawn.y,sh.spawn.z,sh.spawn.h);call('onEnter',{lot:L,room,shell:sh,layout:lay,key:room.key})}
+  const sp=S.via==='up'&&sh.up?sh.up.spawn:sh.spawn;S.via=null;call('teleport',sp.x,sp.y,sp.z,sp.h);call('onEnter',{lot:L,room,shell:sh,layout:lay,key:room.key})}
  function doExit(){const L=S.lot;call('colliders',S.cols,false);if(S.view&&S.view.dispose)S.view.dispose();S.view=null;
-  const sp=S.out;call('teleport',sp.x,null,sp.z,sp.h);call('onExit',{lot:L,key:S.key});S.armKey=S.key;S.armed=false;S.lot=S.room=S.sh=S.lay=S.cols=null;S.key=null;S.cool=.8}
+  const U=S.exitUp&&L&&L.upDoor;S.exitUp=false;const sp=U?{x:U.x+U.nx*1.15,y:U.y,z:U.z+U.nz*1.15,h:Math.atan2(U.nx,U.nz)}:S.out;call('teleport',sp.x,U?sp.y:null,sp.z,sp.h);call('onExit',{lot:L,key:S.key});S.armKey=S.key;S.armed=false;S.lot=S.room=S.sh=S.lay=S.cols=null;S.key=null;S.cool=.8}
  S.update=function(dt,pl,vel,lots,keyE){
   if(S.cool>0)S.cool-=dt;
   if(S.state==='fadeout'||S.state==='fadein'){S.t+=dt;const a=clamp(S.t/fade,0,1);
    if(S.state==='fadeout'){call('fade',a);if(a>=1){if(S.lot)doExit();else doEnter(S.target);S.state='fadein';S.t=0}}
    else{call('fade',1-a);if(a>=1){S.state=S.lot?'in':'out';call('fade',0)}}
    return S}
-  if(S.state==='in'){const e=S.sh.exit,at=pl.x>e.x0&&pl.x<e.x1&&pl.z>e.z0&&pl.z<e.z1;
+  if(S.state==='in'){const u=S.sh.up&&S.sh.up.exit;if(u&&S.cool<=0&&pl.x>u.x0&&pl.x<u.x1&&pl.z>u.z0&&pl.z<u.z1){if(mode==='walk'||keyE){setPrompt(null);S.target=null;S.exitUp=true;begin(S.lot)}else setPrompt('Press E to go up to the balcony');return S}
+   const e=S.sh.exit,at=pl.x>e.x0&&pl.x<e.x1&&pl.z>e.z0&&pl.z<e.z1;
    if(at&&S.cool<=0){if(mode==='walk'||keyE){setPrompt(null);S.target=null;begin(S.lot)}else setPrompt('Press E to go out')}else setPrompt(null);
    return S}
+  // outside, on a balcony: walk into its door (L.upDoor, world {x,y,z,nx,nz}) and you are inside, at the top of the stair
+  if(S.armed&&S.cool<=0)for(const L of lots){const U=L.upDoor;if(!U||!can(L)||Math.abs((pl.y||0)-U.y)>.6)continue;const px=U.x+U.nx*.45,pz=U.z+U.nz*.45;if(Math.hypot(pl.x-px,pl.z-pz)>.62)continue;
+   const toward=vel?(vel.x*-U.nx+vel.z*-U.nz):0,speed=vel?Math.hypot(vel.x,vel.z):0;if(mode==='walk'?(speed>.2&&speed<15&&toward/speed>.45):keyE){S.target=L;S.lot=null;S.via='up';begin(L);return S}if(mode!=='walk')setPrompt('Press E to go in')}
   // outside: find the nearest finished lot whose doorstep the player is at
   let best=null,bd=1e9,bz=null;
   for(const L of lots){if(!can(L))continue;const dx=pl.x-L.x,dz=pl.z-L.z,R=(L.rad||6)+4;if(dx*dx+dz*dz>R*R)continue;if(Math.abs((pl.y||0)-(L.y||0))>4)continue;
@@ -164,11 +177,13 @@ function make(o){o=o||{};const org=o.origin||{x:0,y:-120,z:0},fade=o.fade||.35,h
   return S};
  S.inside=()=>!!S.room;
  // keep the player in the room (belt and braces beside the wall colliders); returns the clamped position
- S.clamp=function(pl){if(!S.sh)return pl;const b=S.sh.bounds,g=S.sh.gap,e=S.room.z1;let x=pl.x,z=pl.z;
+ S.clamp=function(pl){if(!S.sh)return pl;const b=S.sh.bounds,g=S.sh.gap,e=S.room.z1,U=S.sh.up;let x=pl.x,z=pl.z;
+  if(U&&x<b.x0&&z>U.z0+.2&&z<U.z1-.2)return{x:Math.max(x,U.x0-.7),z};
   if(z>b.z1&&x>g.x0&&x<g.x1){x=clamp(x,g.x0,g.x1);z=Math.min(z,e+.9)}else{x=clamp(x,b.x0,b.x1);z=clamp(z,b.z0,b.z1)}return{x,z}};
  // The game ignores blk below y=-2 (player(): `PL.y>-2&&blocked`), and the pocket lies far below the terrain, so the room's walls and furniture are enforced
  // by the ground hook: the floor exists only where a .3 m body fits. ground(x,z,y) in base.html must call S.ground(x,z,t) like qhGround.
- S.walkable=function(x,z){if(!S.room)return false;const b=S.sh.bounds,g=S.sh.gap,e=S.room.z1;
+ S.walkable=function(x,z){if(!S.room)return false;const b=S.sh.bounds,g=S.sh.gap,e=S.room.z1,U=S.sh.up;
+  if(U&&x<b.x0&&x>U.x0-.7&&z>U.z0+.2&&z<U.z1-.2)return true;
   if(z>b.z1){if(!(x>g.x0&&x<g.x1&&z<e+.9&&z>b.z1-.05))return false}else if(x<b.x0||x>b.x1||z<b.z0)return false;
   for(const q of S.lay.blocks)if(x>q.x0-.3&&x<q.x1+.3&&z>q.z0-.3&&z<q.z1+.3)return false;return true};
  S.ground=function(x,z,t){if(S.room&&S.walkable(x,z))t(S.sh.floor)};
@@ -177,5 +192,5 @@ function make(o){o=o||{};const org=o.origin||{x:0,y:-120,z:0},fade=o.fade||.35,h
  S.savePos=pl=>S.state==='in'&&S.out?{x:S.out.x,z:S.out.z,h:S.out.h,y:null}:pl;
  S.leave=()=>{if(S.state==='in'){S.target=null;S.t=0;S.state='fadeout';call('sfx','door')}};
  return S}
-return{keeperSpot,tint,doorOf,collidersFor,zone,outSpot,kindOf,roomFor,shell,layout,build,make,lotKey,dims,T,WH,DW}})();
+return{clearUp,keeperSpot,tint,doorOf,collidersFor,zone,outSpot,kindOf,roomFor,shell,layout,build,make,lotKey,dims,T,WH,DW}})();
 if(typeof module!=='undefined')module.exports=ENTER;

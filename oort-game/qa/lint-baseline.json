@@ -1,0 +1,27 @@
+{
+ "note": "accepted R1/R2 hits; shrink over time, never grow without a decision",
+ "keys": [
+  "R1 chars.js | const PT={fill:(g,c)=>{g.fillStyle=HEX(c);g.fillRect(0,0,g.canvas.width,g.canvas.height);for(let i=0;i<2600;i++){g.fillStyle=i&1?'rgba(255,255,255,.035)':'rgba(0,0,20,.045)';g.fillRect(Math.random()*g.canvas.width,Math.random()*g.canvas.height,1+Math.random()*2,3+Math.random()*9)}},",
+  "R1 chars.js | const inf=C.mesh.morphTargetInfluences,mi=C.M.mi;C.blink-=dt;if(C.blink<-.14)C.blink=1.5+Math.random()*4.5;inf[mi.Blink]=C.blink<0?1:0;const tk=a.talk>nowT;inf[mi.A]=tk?Math.max(0,Math.sin(nowT/70)*.55+Math.sin(nowT/31)*.3):0;inf[mi.Fun]=tk||d<5?.5:0;",
+  "R1 chars.js | gown(C,{hem:.14,flare:.13,tex:gtex('mc'+teal+terra,g=>{PT.fill(g,teal);PT.band(g,0,.33,terra);PT.band(g,.33,.36,IV);PT.band(g,.95,1,IV);for(let i=0;i<7;i++){g.fillStyle=HEX(pick([terra,IV,0xd9a441,0x4f9c8e]));g.fillRect(Math.random()*460,200+Math.random()*250,36,36)}})});",
+  "R1 dlg.js | const pk=x=>x[Math.random()*x.length|0];",
+  "R1 dlg.js | const t=dlgTrig(a),hot=p.lines.filter(l=>t.includes(l[0])&&l[1]!==a.lastL),idle=p.lines.filter(l=>l[0]==='idle'&&l[1]!==a.lastL),pool=hot.length&&(Math.random()<.6||!idle.length)?hot:idle;",
+  "R1 dlg.js | hg=S.haggle,hr=Math.random(),N={m:{s:pk(S.greet)+(dayF>.74?' '+S.warn:''),o:[['Look at the goods','g'],['How are prices today?','p'],['Haggle','h'],['Goodbye','b']]},",
+  "R1 dlg.js | if(!pool.length)return talk0(a);dlgSay(a,pool[Math.random()*pool.length|0][1])}",
+  "R1 dlg.js | if((barkT-=dt)>0||!started)return;barkT=8+Math.random()*7;const R=x=>x[Math.random()*x.length|0],sh=ks=>{const c=DLG.barks.filter(x=>ks.includes(x[1])&&x[2]!==b.textContent);return c.length?R(c)[2]:0},c=[];",
+  "R1 dlg.js | if(a===el){if(el.mode==='follow'&&a.pn&&Math.random()<.5){const l=a.pn.lines.filter(l=>l[0]==='idle'||T.includes(l[0]));t=l.length&&R(l)[1]}}",
+  "R1 econ.js | const pil=Math.round(.15*pop*(step(omen.f)===0?.8:step(omen.f)===3?.7:1)*(1+Math.min(30,.08*built)/40));mint(EC.chest,pil*2*DR,'Gate tolls');for(let i=0;i<pil;i++)mint(pick(shops),15*DR*(.7+Math.random()*.6),'');EC.pil=pil;",
+  "R1 modules/seasons.js | for(let i=0;i<N;i++){p[i*3]=c.x+(Math.random()-.5)*60;p[i*3+1]=c.y+Math.random()*24-8;p[i*3+2]=c.z+(Math.random()-.5)*60}",
+  "R1 modules/seasons.js | if(P[i+1]<c.y-8||P[i+1]>c.y+18||Math.abs(P[i]-c.x)>32||Math.abs(P[i+2]-c.z)>32){P[i]=c.x+(Math.random()-.5)*60;P[i+1]=c.y+Math.random()*24-6;P[i+2]=c.z+(Math.random()-.5)*60}}",
+  "R1 modules/water.js | WT.bub=[];for(let i=0;i<14;i++){const e=document.createElement('div');e.style.cssText='position:absolute;border:1.5px solid rgba(220,255,255,.55);border-radius:50%;';b.appendChild(e);WT.bub.push({e,x:Math.random(),y:Math.random(),s:3+Math.random()*7,v:.05+Math.random()*.08})}",
+  "R1 modules/water.js | for(const b of WT.bub){b.y-=b.v*dt;if(b.y<-.05){b.y=1.05;b.x=Math.random()}b.e.style.left=(b.x*100+Math.sin(t*2+b.s)*1.5)+'%';b.e.style.top=(b.y*100)+'%';b.e.style.width=b.e.style.height=b.s+'px'}}",
+  "R1 pack.js | else if(o.t<0){if(dk>.7&&!rat){o.st='sleep';o.t=8}else{const r=Math.random();if(r<.45){for(let q=0;q<6;q++){const a=Math.random()*6.28,rr=Math.random()*o.H.r,x=o.H.x+Math.sin(a)*rr,z=o.H.z+Math.cos(a)*rr;if(pkFree(x,z)){o.tx=x;o.tz=z;break}}o.st='walk';o.t=12}else{o.st=r<.8&&!rat?'eat':'idle';o.t=3+Math.random()*6}}}",
+  "R1 pack.js | if(o.st==='walk'||o.st==='run'){const dx=o.tx-o.x,dz=o.tz-o.z,e=Math.hypot(dx,dz);if(e<.4&&o.kind!=='owner'){o.st='idle';o.t=1+Math.random()*3}else if(e>.2){sp=o.spd*(o.st==='run'?2.8:1);const st=Math.min(e,sp*dt),nx=o.x+dx/e*st,nz=o.z+dz/e*st;",
+  "R1 paths.js | function grassDab(c){const i=c%GW,j=c/GW|0;pg.fillStyle='rgba(93,115,67,.45)';pg.beginPath();pg.arc(i*6+3+(Math.random()-.5)*2,j*6+3+(Math.random()-.5)*2,5,0,7);pg.fill();texDirty=1}",
+  "R1 smith.js | if(w&&SM.a){const s=Math.sin(nowT/110+SM.a.ph),p=SM.hit||0;SM.hit=s;if(s>.93&&p<=.93){wsChip(SM.x+.4,hAt(SM.x,SM.z)+.95,SM.z-.4,0xffb347,8,2.2);if(AC){const d=Math.hypot(SM.x-PL.x,SM.z-PL.z);if(d<30){tone(2100+Math.random()*200,.12,.06*(1-d/30));tone(3300,.06,.03*(1-d/30))}}}}",
+  "R1 worksite.js | const v=WS.pv;v[i*4]=(Math.random()-.5)*2.2;v[i*4+1]=(up||1.6)+Math.random()*1.8;v[i*4+2]=(Math.random()-.5)*2.2;v[i*4+3]=.6+Math.random()*.7;const s=.8+Math.random()*.35;WS.pc[i*3]=c.r*s;WS.pc[i*3+1]=c.g*s;WS.pc[i*3+2]=c.b*s}}",
+  "R1 worksite.js | if(kind==='pick')tone((1700+Math.random()*300)*q,.07,v);else if(kind==='mallet'){tone(520+Math.random()*60,.09,v);tone(1350,.05,v*.5)}else if(kind==='axe')tone((190+Math.random()*30)*q,.13,v*1.3);else if(kind==='saw')tone(120+Math.random()*25,.18,v*.6);else if(kind==='sickle')tone(2600,.04,v*.4)}",
+  "R2 modules/ore.js | function orForced(){const g=OR.sg;return g.a>=OC.STALL||g.b>=OC.STALL||g.c>=OC.STALL||(day>=8&&OR.impLog.filter(e=>day-e.d<8&&e.n>0).length>=6)}",
+  "R2 smith.js | function smDawn(){if(!SM.arrived&&day>=4&&agents.length>=20&&lots.seeded)smArrive();if(!SM.arrived||!EC)return;"
+ ]
+}

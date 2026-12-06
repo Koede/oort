@@ -72,7 +72,7 @@ _all("for(const[x,z]of[[-21,-49],[21,-49],[-21,-83],[21,-83]]){const y=hAt(x,z);
 # 4. Seers' Lodge (placed when the first seer is hired)
 rep("startLot(1,'tower',{x:70,z:-17,rot:0})","startLot(1,'tower',{x:ORG.lodge.x,z:ORG.lodge.z,rot:ORG.lodge.rot})")
 # 5. teleport look target for the mason's yard
-rep("5:[-46,-30]","5:[ORG.my.x,ORG.my.z]")
+if "5:[-46,-30]" in s: rep("5:[-46,-30]","5:[ORG.my.x,ORG.my.z]")  # walkpolish.py (sorts earlier) already points stop 5 at MY (3 Dec merge)
 # 6. everything that pulled toward the old exact middle now pulls toward the nudged basin (growth affinity, pioneer paths, travel targets)
 _all("Math.hypot(x,z+66)","Math.hypot(x-ORG.px,z-ORG.pz)",1)
 _all("[0,-66]","[ORG.px,ORG.pz]",1)

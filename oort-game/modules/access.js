@@ -51,7 +51,7 @@ function axTone(f,d,v,t0){ // called from the wrapped tone(); groups calls made 
  AX.pend.push({f:Math.round(f),d:d==null?1.6:d,v:v,t0:t0||0})}
 function axDrawCaps(){if(typeof document==='undefined')return;let e=document.getElementById('axcap');
  if(!e){e=document.createElement('div');e.id='axcap';e.setAttribute('role','log');e.setAttribute('aria-live','polite');e.setAttribute('aria-label','Sound captions');document.body.appendChild(e)}
- e.hidden=!AX.o.subs||!AX.caps.length;e.innerHTML=AX.caps.map(c=>`<div>${c.text}</div>`).join('')}
+ e.hidden=!AX.o.subs||!AX.caps.length;e.innerHTML=AX.caps.map(c=>`<div>${String(c.text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`).join('')}
 function axExpire(now){const n=AX.caps.length;AX.caps=AX.caps.filter(c=>c.until>(now==null?Date.now():now));if(AX.caps.length!==n)axDrawCaps()}
 // ---------- read-aloud ----------
 function axPlain(s){return String(s==null?'':s).replace(/<\/b>/gi,' ').replace(/<(i|em|strong|span|b)(\s[^>]*)?>|<\/(i|em|strong|span)>/gi,'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').replace(/ ([.,;:!?])/g,'$1').trim()}
