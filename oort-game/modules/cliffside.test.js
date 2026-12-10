@@ -57,6 +57,7 @@ for (const seed of [7, 11, 23, 99, 5, 42, 1234, 0, 31337, 8675309]) {
       samples++; if (got === null || Math.abs(got - y) > .35) bad++; if (prev !== null && Math.abs(y - prev) > .2) bad++; prev = y } }
   ok(bad === 0 && samples > 200, 'ground along every shown deck (' + samples + ' samples, ' + bad + ' bad)' + tag);
   let off = 0; CL.ground(-30, 20, () => off++); CL.ground(0, 5, () => off++); ok(off === 0, 'no surface in open water or on the rock' + tag);
+  let root = null; CL.ground(0, 28, h => root = h); ok(root === -11, 'the Quay pier root (z 22..34) is walkable at -11, so the pier pieces from z 34 are joined to the pad' + tag);
   let pad = null; CL.ground(0, 17, h => pad = h); ok(pad === -11, 'the Quay pad is walkable at -11' + tag);
   // growth: tier gates open on counts, never days; nearest plots first
   SH.shacks = [];
