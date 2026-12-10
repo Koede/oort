@@ -8,4 +8,4 @@ Forest: "lift to docks doesn't work", "still 2 disconnected entrances with disco
 
 **Lift.** No connectivity fault (jetty and landing are reached on foot). The stalled final up-ride in `qa/dockhoist-ride.js` looks like headless frame rate (dt capped at .25 s per frame, 9 s ride took about 50 s of wall time); the core thread owns the rest.
 
-**Open.** The Watergate Stair dock is reached by its own stair only; a link to the Tidewrack east lane is waiting on Forest's decision card.
+**Watergate Walk (Forest chose yes, 10 Dec).** `cliffside.js` carries the east lane straight on along the cliff foot (y -10.4, z of the lane end) to the Watergate Stair jetty (x 108.2) in 12 m decks, `wgw` flag, lamps like the lane. The spine from the bay to the jetty is a base chain: drawn and walkable from the day the Quay stands; shacks still come by need (plot openness never depended on shown decks). Ground x limit raised to 112. `qa/dockconn.js` DC3 walks from the Quay pad over decks only and needs every dock piece reached.
