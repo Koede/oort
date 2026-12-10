@@ -14,11 +14,11 @@ Module: `src/adopt/zbldcol.py` (one `rep` group; sorts after pathing and walkgua
 3. `bcExpel1` (after every walker step) and `bcExpel` (a sweep each sim step) move a walker found inside a building box to the nearest free side. Exempt: builders in their own lot, walkers whose goal is inside that box and who are still walking, indoor, air and layered walkers.
 
 ## Tests (run from oort-game, `OORT_HTML=built.html THREE=test/three.min.js`)
-- `node qa/bldcol/footprint.js` (env SEEDS, DAYS): lists every standing building (all lots, mill, bakery oven) through `__bldcol.foot()`. The player test needs `blocked()` true at the centre and four core corners; the walker test sends a villager through each core on both axes and fails if any 0.1 s sample sits inside it.
+- `node qa/bldcol/footprint.js` (env SEEDS, DAYS): lists every standing building (all lots, mill, bakery oven, props) through `__bldcol.foot()`. The player test needs `blocked()` true at the centre and four core corners; the walker test sends a villager through each core on both axes and fails if any 0.1 s sample sits inside it.
 - `node qa/bldcol/reroute.js`: stamps a worn, paved lane (tread 200, tier 3) through every lot's box on both axes, with `CLEAR=1` also clearing the solid bit under it, asks the game's own `route`, then walks the sim. Fails if a waypoint or a sample is inside the box. Before this change: 1 of 10 runs bad with solid cells intact, 10 of 10 bad with them cleared; after: 0 and 0.
 - `qa/walkguard/check.js` now reports 0 inside on seeds 1, 3, 5 (it was 1 each on seeds 1 and 3: walkers arriving at a field plot or tree under a lot).
 - `qa/bldcol-orbit.js`: orbit burst plus a walk-into-it test for mill, bakery and halls (frames in `qa/shots-bldcol/`).
 
 ## Known limits
-- Props (crafting stations, market stall rows, ore veins) are not buildings and stay walk-through. Say if stalls should block too.
+- Props block too (Forest, 10 Dec: "yes all block movement"): `bcProps` (every 8 sim steps and each frame) keeps boxes for Market Ring stall counters and posts (BZ.stalls), crafting stations and shops once bought (shops.js SITES via `__SHOPS`, rotated counter rectangles as strips), and ore veins (shrink with the vein stage, gone when mined out). Empty station marker posts are thin and stay walk-through; the customer side of a stall counter stays open.
 - Rare walkers whose goal is inside a footprint still arrive there, then get moved to the edge on the next step.

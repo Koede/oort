@@ -9,7 +9,7 @@ _BC=r"""
 const BCOL={made:{},boxes:[],fixed:0};
 function bcBox(id,x0,x1,z0,z1){const o={x0,x1,z0,z1,off:false,bc:id};blk.push(o);BCOL.boxes.push(o);return o}
 function bcHas(o){return blk.indexOf(o)>=0}
-function bcFrame(){
+function bcFrame(){bcProps();
  // 1. the Millstead tower: an octagon of three boxes inside the 3.5 m footing (the door at +z stays reachable)
  if(!BCOL.made.mill&&window.__MS&&__MS.inited&&typeof ML!=='undefined'){BCOL.made.mill=[bcBox('mill',ML.x-2.45,ML.x+2.45,ML.z-2.45,ML.z+2.45),bcBox('mill',ML.x-3.3,ML.x+3.3,ML.z-1.4,ML.z+1.4),bcBox('mill',ML.x-1.4,ML.x+1.4,ML.z-3.3,ML.z+3.0)]}
  // 2. the Bakery oven block and its flue
@@ -30,7 +30,32 @@ function bcExpel1(a){if(!a||a.rt||a.air||a.lyr||a.y<=-2||a.inside)return;
   const c=[[b.x0-.4,a.z],[b.x1+.4,a.z],[a.x,b.z0-.4],[a.x,b.z1+.4]].map(p=>[p,Math.hypot(p[0]-a.x,p[1]-a.z)]).sort((u,v)=>u[1]-v[1]);
   for(const [pt] of c){if(!blocked(pt[0],pt[1])){a.x=pt[0];a.z=pt[1];a.wkgW=null;BCOL.expelled=(BCOL.expelled|0)+1;break}}
   break}}
-function bcExpel(){const A=agents,n=A.length;for(let q=0;q<48&&q<n;q++){bcI=(bcI+1)%n;bcExpel1(A[bcI])}}
+function bcExpel(){if(++bcPT>=8){bcPT=0;bcProps()}const A=agents,n=A.length;for(let q=0;q<48&&q<n;q++){bcI=(bcI+1)%n;bcExpel1(A[bcI])}}
+// 6. props are solid too (Forest, 10 Dec 2026: "yes all block movement"): Market Ring stall counters and posts, owned crafting stations and shops, ore veins.
+// Boxes are made once per prop (and again when it changes: a vein shrinks, a shop is bought) and dropped when the prop goes. The pass runs every 8 sim steps and each frame.
+const BCP=new Map();let bcPT=0;
+function bcDel(o){const i=blk.indexOf(o);if(i>=0)blk.splice(i,1);const j=BCOL.boxes.indexOf(o);if(j>=0)BCOL.boxes.splice(j,1);bkxDirty=true}
+// a rotated rectangle (centre cx,cz, half sizes hu along local x and hv along local z, yaw ry, same convention as THREE rotation.y) as axis strips lying inside it
+function bcRect(id,cx,cz,hu,hv,ry){const c=Math.cos(ry),s=Math.sin(ry),P=(u,v)=>[cx+u*c+v*s,cz-u*s+v*c],V=[P(-hu,-hv),P(hu,-hv),P(hu,hv),P(-hu,hv)],xs=V.map(p=>p[0]),xa=Math.min(...xs),xb=Math.max(...xs),out=[];
+ const rng=x=>{let l=1e9,u=-1e9;for(let i=0;i<4;i++){const p=V[i],q=V[(i+1)%4];if(Math.abs(q[0]-p[0])<1e-9)continue;const t=(x-p[0])/(q[0]-p[0]);if(t>=-1e-9&&t<=1+1e-9){const z=p[1]+t*(q[1]-p[1]);l=Math.min(l,z);u=Math.max(u,z)}}return[l,u]};
+ for(let x=xa;x<xb-.05;x+=.45){const x1=Math.min(x+.45,xb),a=rng(Math.max(x,xa+1e-6)),b=rng(Math.min(x1,xb-1e-6)),l=Math.max(a[0],b[0]),u=Math.min(a[1],b[1]);if(u-l>.12)out.push(bcBox(id,x,x1,l,u))}
+ return out}
+function bcProp(key,sig,mk){const e=BCP.get(key);if(e){e.seen=1;if(e.sig===sig)return}
+ if(e)for(const o of e.boxes)bcDel(o);BCP.set(key,{sig,boxes:mk(),seen:1});bkxDirty=true}
+function bcProps(){for(const e of BCP.values())e.seen=0;
+ // Market Ring stalls (bazaar.js bzBuild): counter 2.8 x 1.2 at local (0,.5), four posts at (+-1.4,+-.9); the customer side (local +z) is open
+ if(typeof BZ!=='undefined'&&BZ.stalls)for(let i=0;i<BZ.stalls.length;i++){const st=BZ.stalls[i];if(!st||st.x==null)continue;const k='bz'+i;
+  bcProp(k,st.x.toFixed(2)+','+st.z.toFixed(2)+','+st.ry.toFixed(2),()=>{const c=Math.cos(st.ry),sn=Math.sin(st.ry),P=(u,v)=>[st.x+u*c+v*sn,st.z-u*sn+v*c],m=P(0,.5),o=bcRect('stall',m[0],m[1],1.45,.65,st.ry);
+   for(const u of[-1.4,1.4])for(const v of[-.9,.9]){const q=P(u,v);o.push(bcBox('stall',q[0]-.18,q[0]+.18,q[1]-.18,q[1]+.18))}return o})}
+ // crafting stations and shops round the Ring (shops.js SITES ST-01..08 stalls, SH-01..04 shops); solid once bought, the empty marker post is thin and stays walk-through
+ if(window.__SHOPS&&typeof BZC!=='undefined'){let own=null;try{own=new Set(__SHOPS.save().shops.map(r=>r.site))}catch(e){}
+  if(own)for(const site of __SHOPS.SITES){if(!own.has(site.id))continue;const stl=site.kind==='stall',q=__SHOPS.siteXZ(site),x=q.x,z=q.z,ry=Math.atan2(BZC.x-x,BZC.z-z);
+   bcProp('st'+site.id,'1',()=>{if(!stl)return bcRect('shop',x,z,2.4,1.9,ry);const c=Math.cos(ry),sn=Math.sin(ry),o=bcRect('station',x,z,1.25,.5,ry);
+    for(const u of[-1.15,1.15]){const px=x+u*c+.4*sn,pz=z-u*sn+.4*c;o.push(bcBox('station',px-.18,px+.18,pz-.18,pz+.18))}return o})}}
+ // ore veins (ore.js): the host rock shrinks with each stage, so the box does too; gone with the last ore
+ if(typeof OR!=='undefined'&&OR.veins)for(const v of OR.veins){if(!v||v.left<=0)continue;const stg=Math.min(4,Math.floor(5*(1-v.left/v.size))),h=Math.max(.4,1.15*[1,.78,.58,.4,.24][stg]+.2);
+  bcProp('or'+v.id,String(stg),()=>[bcBox('vein',v.x-h,v.x+h,v.z-h,v.z+h)])}
+ for(const [k,e] of BCP)if(!e.seen){for(const o of e.boxes)bcDel(o);BCP.delete(k)}}
 function bcFoot(){const out=[];
  for(const L of lots){if(!L||!L.b||L.b.off||!(L.active||L.done)||L.demo||L.gone)continue;
   // the solid core of a lot: its own box shrunk 35 percent (walls and roof stand over it); the mesh must exist too
@@ -38,6 +63,8 @@ function bcFoot(){const out=[];
   out.push({id:'lot:'+(L.kind||'?')+'@'+L.x.toFixed(0)+','+L.z.toFixed(0),kind:L.kind,x:cx,z:cz,hx,hz,y:L.y})}
  if(window.__MS&&__MS.inited&&typeof ML!=='undefined')out.push({id:'mill',kind:'mill',x:ML.x,z:ML.z,hx:1.5,hz:1.5,y:__MS.y0});
  if(typeof bkO!=='undefined'&&bkO.g&&typeof BK!=='undefined')out.push({id:'bakery-oven',kind:'oven',x:BK.x,z:BK.z,hx:.6,hz:.5,y:bkO.g.position.y});
+ for(const [k,e] of BCP){if(!e.boxes.length)continue;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const o of e.boxes){x0=Math.min(x0,o.x0);x1=Math.max(x1,o.x1);z0=Math.min(z0,o.z0);z1=Math.max(z1,o.z1)}
+  out.push({id:'prop:'+k+':'+e.boxes[0].bc,kind:'prop',x:(x0+x1)/2,z:(z0+z1)/2,hx:Math.min(.2,(x1-x0)*.3),hz:Math.min(.2,(z1-z0)*.3),y:0})}
  return out}
 // 4. rerouting: a route that crosses a standing building is planned again with that building's cells blocked, even where a worn or paved path runs through it.
 // astar skips a cell when solid[c]&1 (set per lot footprint, cleared again by bridge landings, stairs and redevelopment) or when BCX[c] (this temporary mask) is set.
