@@ -275,8 +275,10 @@ const CLmake = function (env) {
   }
   // ---------- walking surface ----------
   function ground(x, z, t) {
-    if (!S.ready || z > 22 || z < 1 || x > 70 || x < -72) return;
-    if (z > 12.2 && z < 21.8 && x > -7.2 && x < 7.2 && env.quay && env.quay()) t(-11);       // the Quay pad (the Cove Stair landing alone was walkable before)
+    if (!S.ready || z > 34.2 || z < 1 || x > 70 || x < -72) return;
+    if (z > 12.2 && z < 21.8 && x > -7.2 && x < 7.2 && env.quay && env.quay()) t(-11);
+    // the Quay pier root (covestair2 deck -1.5..1.5 x 22..34 at -11): the walk surface used to end at the pad, so the pier pieces (pierworks, from z 34) floated
+    if (z >= 21.8 && z <= 34.2 && x >= -1.5 && x <= 1.5 && env.quay && env.quay()) t(-11);       // the Quay pad (the Cove Stair landing alone was walkable before)
     for (const d of S.decks) {
       if (d.kind === 'link' || !S.shown[d.id]) continue;
       const hw = d.hw, ax = d.a[0], az = d.a[1], bx = d.b[0], bz = d.b[1];
