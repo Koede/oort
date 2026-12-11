@@ -19,3 +19,7 @@ Run the shot tool on a build before you report a visual change done, then look a
 - A spot marked `missing` means its feature is not in that build yet (for example the Goals tab). A spot marked `error` means something threw, read the note.
 - Add a spot by adding one line to `qa/shots.config.js` (fields are documented at the top of that file). Use fixed coordinates, because lot names change between runs.
 - Speed: about 10 s to boot with software WebGL, about 1 minute for the full run. Shots are 1280x720; set `SHOT_SCALE=2` for detail.
+
+## Building collisions (qa/bldcol/)
+
+`node qa/bldcol/footprint.js` (every building blocks player and walkers), `node qa/bldcol/reroute.js` (worn lane through a building is routed round), `node qa/bldcol-orbit.js` (orbit and walk-in frames). See `src/adopt/zbldcol.ADOPT.md`.
