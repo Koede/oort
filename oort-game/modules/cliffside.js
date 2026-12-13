@@ -13,7 +13,7 @@
 const CLmake = function (env) {
   const cfg = {
     on: true, Y: -10.4, sea: -12.7, rise: 3, face: 1.0,
-    maxE: 60, maxW: -66,                       // how far the lanes run along the cliff (the east Watergate stair starts at x 68)
+    maxE: 60, maxW: -66, watergateX: 108.2,                       // how far the lanes run along the cliff (the east Watergate stair starts at x 68)
     pitch: 4.3, skip: .05, zMin: 6.7, zMax: 13.6, laneHW: .8,
     seaRow: 2.35, landRow: 2.35,               // plot centre offset from the lane centre (the shantytown row offsets were 2.2 and 2.4)
     fpX: 2.0, fpZ: 1.9,                         // plot footprint half sizes used for the fit checks (largest shack is 3.8 x 3.2)
@@ -90,6 +90,22 @@ const CLmake = function (env) {
       return { sd, dir: d, decks: ds, L: [L1, L2] };
     }
     const west = trunk(-1), east = trunk(1);
+    // Watergate Walk (Forest 10 Dec: every dock joins one network): the east lane carries straight on along the cliff foot to the Watergate Stair jetty
+    // (covestair2 WGS.jet, x 108..111, y -11). The spine from the bay to the jetty is shown at once, so the Quay and the Watergate dock are joined from the
+    // day the Quay stands; shacks still arrive by need (plot openness does not depend on which decks are shown).
+    const el = east[east.length - 1];
+    if (el && el.b[0] > 40) {
+      const wz = el.b[1], X1 = cfg.watergateX;
+      let prevW = el.id, xw = el.b[0];
+      while (xw < X1 - .01) {
+        const nx = Math.min(X1, xw + 12);
+        const w = add({ a: [r2(xw), wz, Y], b: [r2(nx), wz, Y], kind: 'walk', par: prevW, tier: 0, side: 1, wgw: 1, hw: .8 });
+        prevW = w.id; xw = nx;
+      }
+      S.wgw = prevW;
+      let q = prevW; const byId0 = {}; for (const d of S.decks) byId0[d.id] = d;
+      for (; q; q = byId0[q] && byId0[q].par) { if (byId0[q]) byId0[q].base = 1; if (q === 'bay') break }   // the whole spine from the bay out
+    }
     // finger jetties: seeded spurs run seaward off the lane legs, plots on both flanks and at the tip (so the coast branches, not a strip)
     const spurs = [];
     function fingers(sd, legs) {
@@ -275,8 +291,10 @@ const CLmake = function (env) {
   }
   // ---------- walking surface ----------
   function ground(x, z, t) {
-    if (!S.ready || z > 22 || z < 1 || x > 70 || x < -72) return;
-    if (z > 12.2 && z < 21.8 && x > -7.2 && x < 7.2 && env.quay && env.quay()) t(-11);       // the Quay pad (the Cove Stair landing alone was walkable before)
+    if (!S.ready || z > 34.2 || z < 1 || x > 112 || x < -72) return;
+    if (z > 12.2 && z < 21.8 && x > -7.2 && x < 7.2 && env.quay && env.quay()) t(-11);
+    // the Quay pier root (covestair2 deck -1.5..1.5 x 22..34 at -11): the walk surface used to end at the pad, so the pier pieces (pierworks, from z 34) floated
+    if (z >= 21.8 && z <= 34.2 && x >= -1.5 && x <= 1.5 && env.quay && env.quay()) t(-11);       // the Quay pad (the Cove Stair landing alone was walkable before)
     for (const d of S.decks) {
       if (d.kind === 'link' || !S.shown[d.id]) continue;
       const hw = d.hw, ax = d.a[0], az = d.a[1], bx = d.b[0], bz = d.b[1];
@@ -326,7 +344,7 @@ const CLmake = function (env) {
         for (let i = 0; i <= nP; i++) { const xx = ax + sg * len * i / nP; for (const s of [-1, 1]) post(xx, az + s * (hw - .08), y - .1);
           if (i < nP) { const xx2 = ax + sg * len * (i + .5) / nP; B(len / nP * 1.1, .07, .07, xx2, y - 1.3, az + hw, shade(POST, 1.2), 0, 0, 0) } }
         if (up) { B(len, .07, .07, mx, y + .95, az + hw - .04, RAILC); for (let i = 0; i <= nP * 2; i++) B(.07, 1, .07, ax + sg * len * i / (nP * 2), y + .45, az + hw - .04, RAILC) }
-        else if (d.lane) for (let u = 2; u < len; u += 6) { B(.08, 1.2, .08, ax + sg * u, y + .5, az + hw - .05, POST); lamps.push([ax + sg * u, y + 1.15, az + hw - .05]) }
+        else if (d.lane || d.wgw) for (let u = 2; u < len; u += 6) { B(.08, 1.2, .08, ax + sg * u, y + .5, az + hw - .05, POST); lamps.push([ax + sg * u, y + 1.15, az + hw - .05]) }
       } else {
         if (d.spur) { B(.08, 1.2, .08, ax + hw - .05, y + .5, bz - sg * .2, POST); lamps.push([ax + hw - .05, y + 1.15, bz - sg * .2]) }
         for (let u = .16; u < len; u += .32) B(hw * 2 + .2, .08, .3, ax, y - .05, az + sg * u, shade(WOOD, .8 + R() * .36), 0, 0, 0);
