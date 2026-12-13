@@ -19,10 +19,14 @@ function ORG_make(seed){
  const ANCH=[ // id, nominal x,z, footprint radius, max drift, setback from a spine (null = free), weight of the nominal pull
   {id:'lodge',x:70,z:-17,fp:9,drift:40,sb:[7,16],w:.03},
   {id:'wh',x:-24,z:-47,fp:8.5,drift:40,sb:[6,14],w:.03},
-  {id:'my',x:-46,z:-30,fp:8,drift:40,sb:[8,20],w:.03},
+  {id:'my',x:-80,z:-46,fp:8,drift:30,sb:[10,30],w:.03,riv:[12]},
+  {id:'sm',x:52,z:-80,fp:7,drift:22,sb:[8,26],w:.03,riv:[12,24,1],far:[['my',60]]},
   {id:'sp',x:-112,z:-58,fp:8,drift:36,sb:null,w:.03},
   {id:'bk',x:30,z:-42,fp:7,drift:36,sb:[6,16],w:.03},
   {id:'ml',x:112,z:-82,fp:8,drift:40,sb:null,w:.03}];
+ // the river (bed centreline from water.js): the smith wants to stand 10 to 22 m off it (quench water, never in it), the yards keep 10 m clear
+ const RIV=[[84,-222],[88,-185],[90,-150],[86,-118],[78,-92],[66,-66],[50,-46],[34,-32],[22,-24]];
+ const riverD=(x,z)=>{let m=1e9;for(let i=0;i<RIV.length-1;i++)m=Math.min(m,segD(x,z,[RIV[i],RIV[i+1]]).d);return m};
  const out={},placed=[];
  for(const A of ANCH){let best=null,bs=-1e9;const cand=[];
   for(let k=0;k<400;k++){const an=R()*6.2832,rr=Math.sqrt(R())*A.drift,x=A.x+Math.sin(an)*rr,z=A.z+Math.cos(an)*rr;
@@ -30,7 +34,10 @@ function ORG_make(seed){
    let ok=1;for(const c of CLEAR)if(Math.hypot(x-c[0],z-c[1])<c[2]+A.fp*.7){ok=0;break}if(!ok)continue;
    if(A.id!=='ml'&&x+A.fp>FIELD[0]&&x-A.fp<FIELD[1]&&z+A.fp>FIELD[2]&&z-A.fp<FIELD[3])continue;
    for(const p of placed)if(Math.hypot(x-p.x,z-p.z)<A.fp+p.fp+7){ok=0;break}if(!ok)continue;
+   if(A.riv){const rd=riverD(x,z);if(rd<A.riv[0])continue}
+   if(A.far)for(const f of A.far){const q=out[f[0]];if(q&&Math.hypot(x-q.x,z-q.z)<f[1]){ok=0;break}}if(!ok)continue;
    let s=-rr*A.w*10+R()*7;
+   if(A.riv&&A.riv[2]){const rd=riverD(x,z);s-=Math.max(0,rd-A.riv[1])*.5}
    if(A.sb){const n=nearSpine(x,z);s-=Math.max(0,A.sb[0]-n.d)*.8+Math.max(0,n.d-A.sb[1])*.35}
    cand.push({x,z,s})}
   if(!cand.length){out[A.id]={x:A.x,z:A.z};placed.push({x:A.x,z:A.z,fp:A.fp});continue}
@@ -51,6 +58,8 @@ rep("function hT(x,z){",_ORG_JS+"function hT(x,z){")
 # 1. anchors for the yards
 rep("const QW={x:-128,z:-150},MY={x:-46,z:-30},SP={x:-112,z:-58},ML={x:112,z:-82},BK={x:30,z:-42},",
     "const QW={x:-128,z:-150},MY={x:ORG.my.x,z:ORG.my.z},SP={x:ORG.sp.x,z:ORG.sp.z},ML={x:ORG.ml.x,z:ORG.ml.z},BK={x:ORG.bk.x,z:ORG.bk.z},")
+# 1b. the blacksmith no longer sits in a row 13 m from the mason: he gets his own seeded anchor (ORG.sm), well away from the yard
+rep("let SM={x:MY.x-13,z:MY.z-1,","let SM={x:ORG.sm.x,z:ORG.sm.z,")
 # 2. plaza basin, armillary, paving, spokes (base plaza block + bazaar painting)
 def _all(a,b,minn=1):
     global s
