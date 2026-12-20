@@ -401,6 +401,18 @@ ok(JSON.stringify(CFG.level) === '[0,3.4,6.8,10.2,13.6,17]' && CFG.maxLevel === 
   const old = { v: 2, T: 3, list: [{ id: 'bold', house: 'Old|0,0', face: 1, state: 'done', prog: 1, u: 0, w: 2.4, d: 1.35, y: 3.9, x: 0, z: 0, nx: 0, nz: 1, tx: 1, tz: 0 }] };
   ok(S.load(old) && S.list.length === 1 && S.list[0].level === 1 && S.list[0].host === 'door', `old save record loads as level 1, host door: got ${JSON.stringify(S.list.map(r => [r.level, r.host]))}`);
 }
+{
+  // catch-up quota: whatever the seeds say, a town of finished halls ends up with at least one deck per quotaPer eligible houses
+  const town = makeTown(), quiet = { pop: 200, tread: () => 0, tier: () => 0 };
+  let low = 0, total = 0;
+  for (let sd = 0; sd < 12; sd++) {
+    const S = BALC.make({ seed: 'qq' + sd });
+    for (let i = 0; i < 12; i++) { S.dawn(town, Object.assign({}, quiet)); for (const r of S.list) if (r.state !== 'done') { r.state = 'done'; r.prog = 1; r.bornT = 0; } }
+    const need = Math.floor(town.filter(L => BALC.eligible(L, 1)).length / BALC.CFG.quotaPer), got = S.list.filter(r => r.level === 1).length;
+    total++; if (got < need) low++;
+  }
+  ok(low === 0, `quota: every one of ${total} seeds reaches the floor of level-1 decks (${low} short)`);
+}
 
 console.log(`balcony.test: ${n} checks, ${fails} failed`);
 if (fails) process.exit(1);

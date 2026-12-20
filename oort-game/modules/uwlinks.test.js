@@ -211,6 +211,17 @@ t('levels: level 3 pair waits on the dense gate, level 6 never links', () => {
   assert.strictEqual(c.length, 1); assert.deepStrictEqual(seen, [3]);
   assert.strictEqual(W.candidates([up(A, 6), up(B, 6)], Object.assign(ctx(), { dense: () => true })).length, 0);
 });
+t('quota: a seed whose threshold is above the score still gets a link when no link exists yet (no foot traffic at all)', () => {
+  let hi = null; for (let i = 0; i < 1000 && hi === null; i++) if (UWL.threshold('q' + i, pid) > UWL.score(A, B, gP, {}).v + .05) hi = 'q' + i;
+  assert.ok(hi);
+  const quiet = { pay: () => true };
+  const off = CFG.quotaPerDeck; CFG.quotaPerDeck = 0;
+  const none = UWL.make({ seed: hi }).dawn(balcs, quiet); CFG.quotaPerDeck = off;
+  assert.strictEqual(none.length, 0, 'without the quota nothing opens');
+  const W = UWL.make({ seed: hi }); assert.strictEqual(W.dawn(balcs, quiet).length, 1, 'with the quota one link opens');
+  W.set(W.links[0], W.links[0].beams);
+  assert.strictEqual(W.dawn(balcs, quiet).length, 0, 'two decks, one link: the quota is met');
+});
 
 console.log(pass + ' / ' + (pass + fail) + ' passed, ' + fail + ' failed');
 process.exitCode = fail ? 1 : 0;
