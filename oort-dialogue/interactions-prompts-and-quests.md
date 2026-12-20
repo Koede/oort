@@ -123,7 +123,7 @@ Each quest has a <b>giver</b>, a <b>pitch</b> (what they say on first talk), <b>
 
 ### q10. Load the Cart Before Torrent
 
-- <b>Giver:</b> Jory Cartwheel (Porter)
+- <b>Giver:</b> Jory Spokewright (Carpenter)
 - <b>Pitch:</b> "The river's been Swift all morning. If it turns Torrent, I need full carts or we lose the lot. Help me load."
 - <b>Steps:</b> (1) Talk to Jory. (2) Use <code>item.pickup</code> on three sacks. (3) Use <code>cart.load</code> on the mason's cart.
 - <b>Reward:</b> A porter's strap, 10 drips.
