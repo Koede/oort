@@ -25,6 +25,7 @@ const CFG={
  maxSites:2,                            // balconies being built at once in the whole town
  minPop:18,                             // the first quiet hour stays quiet: no balconies until the town has this many people (state, not a day)
  levelPop:[0,18,34,55,80,110],          // people in town before a deck of each level may start (state, not a day)
+ quotaPer:4,                          // catch-up floor: a level keeps at least one deck per this many finished eligible houses, whatever each house's seeded threshold says (state, not a day)
  denseR:24, denseN:3,                   // level L >= 2 needs denseN finished decks of level L-1 within denseR m (and the game's own dense() test)
  base:.05, tierK:.2, crowdK:.5, neighK:.15, crowdScale:55,  // desire = base + tierK*tier/2 + crowdK*crowd + neighK*neighbour
  shiftMin:.06, shiftMax:.10, weatherDays:40                // age tint: a new add-on is 6-10 % fresher than its house and weathers in
@@ -158,16 +159,17 @@ function make(o){o=o||{};const S={list:[],seed:o.seed||'',T:0};
  // dawn: pick new sites (state-based), max CFG.maxSites building at once. ctx as desire() plus pay(L,amount)->bool, pop, dense(lv,x,z)
  S.dawn=function(lots,ctx){ctx=Object.assign({seed:S.seed},ctx||{});const started=[];const have=new Set(S.list.map(r=>keyOf(r.house,r.level))),faces=new Set(S.list.map(r=>r.house+'|'+r.face+'|'+r.level));
   if(ctx.pop!=null&&ctx.pop<CFG.minPop)return started;let busy=S.list.filter(r=>r.state!=='done').length;if(busy>=CFG.maxSites)return started;const cand=[];
-  const popOk=lv=>ctx.pop==null||ctx.pop>=(CFG.levelPop[lv]||1e9);
+  const popOk=lv=>ctx.pop==null||ctx.pop>=(CFG.levelPop[lv]||1e9);const elig={},had={};for(const r of S.list)had[r.level]=(had[r.level]||0)+1;
   const dctx=Object.assign({},ctx,{taken:(L,face,lv)=>faces.has(lotKey(L)+'|'+face+'|'+lv)});
   for(const L of lots){if(!L||!L.done)continue;const k=lotKey(L);
-   for(const lv of levels(L)){if(!popOk(lv)||have.has(keyOf(k,lv))||!eligible(L,lv))continue;const d=desire(L,dctx,lv);if(!d||!d.want)continue;
+   for(const lv of levels(L)){if(!popOk(lv)||!eligible(L,lv))continue;elig[lv]=(elig[lv]||0)+1;if(have.has(keyOf(k,lv)))continue;const d=desire(L,dctx,lv);if(!d)continue;
     const c=d.fit&&frame(L,d.face,lv).P(d.fit.u,0,0);if(lv>1&&!denseNear(S.list,lv,c[0],c[2],ctx))continue;cand.push({L,d,lv})}}
-  cand.sort((a,b)=>a.lv-b.lv||(b.d.d-b.d.u)-(a.d.d-a.d.u)||(a.L.x-b.L.x));
+  cand.sort((a,b)=>a.lv-b.lv||(b.d.want?1:0)-(a.d.want?1:0)||(b.d.d-b.d.u)-(a.d.d-a.d.u)||(a.L.x-b.L.x));
   for(const c of cand){if(busy>=CFG.maxSites)break;const k=keyOf(lotKey(c.L),c.lv);if(have.has(k))continue;
+   if(!c.d.want&&!(CFG.quotaPer>0&&Math.floor((elig[c.lv]||0)/CFG.quotaPer)>(had[c.lv]||0)))continue;
    const r=record(c.L,c.d.fit,{level:c.lv}),cost=costOf(r);if(ctx.pay&&!ctx.pay(c.L,cost[0],0,r))continue;r.paid=cost[0];
    r.why={tier:c.d.tier,crowd:+(c.d.crowd||0).toFixed(2),neigh:c.d.neigh,d:+c.d.d.toFixed(2),u:+c.d.u.toFixed(2),level:c.lv,host:r.host};S.list.push(r);started.push(r);busy++;
-   have.add(k);faces.add(r.house+'|'+r.face+'|'+r.level)}
+   have.add(k);had[c.lv]=(had[c.lv]||0)+1;faces.add(r.house+'|'+r.face+'|'+r.level)}
   return started};
  // work: advance building balconies. days = game days of work time passed. pay(L,amount,stage,r) for the next stage; L by house key via find(key).
  S.work=function(days,find,pay){const ev=[];for(const r of S.list){if(r.state==='done')continue;const st=STATES.indexOf(r.state);r.prog+=days/CFG.stageDays[st];

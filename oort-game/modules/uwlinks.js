@@ -20,6 +20,7 @@ const CFG={
  hwPlank:.5, hwGal:.6,         // half width of the walking surface
  // score = crowdK*crowd + tripK*trips + netK*(joins a network) + tierK*wealth - spanK*len/maxGap - dyK*|dy|, against base + spread*h01(seed, pair)
  crowdK:.5, tripK:.45, netK:.12, tierK:.1, spanK:.22, dyK:.2, galK:.06,
+ quotaPerDeck:.5,             // catch-up floor: a level keeps at least this many links per finished deck (rounded down) even where nobody has worn a path under the decks yet (state, not a day)
  crowdScale:55, tripScale:6,
  base:.28, spread:.42,
  tripR:2.8, tripWin:.02,       // a walker seen within 2.8 m under one balcony and then the other within .02 game days (24 s) counts one trip
@@ -216,8 +217,10 @@ function make(o){o=o||{};const S={links:[],seed:o.seed||'',T:0,trips:new Map(),g
    k.state='repair';k.prog=0;k.got=0;k.beams=Math.max(2,Math.round(beamsFor(g)*CFG.repairFrac));started.push(k);busy++}
   if(busy>=CFG.maxSites)return started;
   const c=S.candidates(balcs,Object.assign({},ctx,{trips:pid=>S.trips.get(pid)||0,deg:S.deg}));
-  for(const p of c){if(busy>=CFG.maxSites)break;if(!p.want)continue;const k=S.record(p.A,p.B,p.g,p.pid);if(ctx.pay&&!ctx.pay(p.A,p.B,k.cost))continue;
-   k.paid=k.cost;k.why={v:p.sc.v,th:+p.th.toFixed(3),crowd:p.sc.crowd,trips:p.sc.trips,net:p.sc.net};S.links.push(k);byId.set(k.id,k);started.push(k);busy++}
+  const decks={},linked={};for(const r of balcs)if(r&&r.state==='done')decks[r.level]=(decks[r.level]||0)+1;for(const k of S.links)if(k.state!=='closed')linked[k.level]=(linked[k.level]||0)+1;
+  for(const p of c){if(busy>=CFG.maxSites)break;const lv=p.A.level;
+   if(!p.want&&!(CFG.quotaPerDeck>0&&Math.floor((decks[lv]||0)*CFG.quotaPerDeck)>(linked[lv]||0)))continue;const k=S.record(p.A,p.B,p.g,p.pid);if(ctx.pay&&!ctx.pay(p.A,p.B,k.cost))continue;
+   k.paid=k.cost;k.why={v:p.sc.v,th:+p.th.toFixed(3),crowd:p.sc.crowd,trips:p.sc.trips,net:p.sc.net};S.links.push(k);byId.set(k.id,k);linked[lv]=(linked[lv]||0)+1;started.push(k);busy++}
   return started};
  // a load of n beams set on the span; returns true when the link is finished
  S.set=function(k,n){if(!k||(k.state!=='site'&&k.state!=='repair'))return false;k.got=Math.min(k.beams,k.got+n);k.prog=k.got/k.beams;
