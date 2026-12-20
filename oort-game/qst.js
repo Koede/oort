@@ -14,7 +14,7 @@ const QSTEPS={
  q05:[['act',"Take a hod from the mason's yard",()=>YARD,'hod'],['act','Lend a hand at the nearest building site',()=>{const L=qLot();return[L.sx,L.sz]}],['talk','Report to Brannoc Stonehand','Brannoc Stonehand']],
  q06:[['talk','Get silver thread from Nym Glassblower','Nym Glassblower','silver thread'],['act','Leave the thread at the Great Diviner Tower',()=>{const L=lots.find(l=>l.kind==='great');return[L.sx,L.sz]}]],
  q07:[['act','Read the water at the scrying basin in the plaza',()=>BASIN],['act','Bathe at the divining pool in your house',qPool],['talk','Return to Caldris','Caldris']],
- q08:[['talk','Take rope from Wenna Rope','Wenna Rope','rope'],['act','Ring the sleeping bell in the Murmur cave',()=>CAVE]],
+ q08:[['talk','Take rope from Wenna Stairfoot','Wenna Stairfoot','rope'],['act','Ring the sleeping bell in the Murmur cave',()=>CAVE]],
  q09:[['talk','Take three candles from Moira Candlewick','Moira Candlewick','three candles'],['act','Light a candle at the first finished house',()=>{const L=qDone(0);return[L.x,L.z]}],['act','Light a candle at the second house',()=>{const L=qDone(1);return[L.x,L.z]}],['act','Light a candle at the third house',()=>{const L=qDone(2);return[L.x,L.z]}]],
  q10:[['act','Pick up a sack in the wheat fields',()=>FIELD],['act','Pick up a second sack',()=>[FIELD[0]+4,FIELD[1]-3]],['act','Pick up a third sack',()=>[FIELD[0]-3,FIELD[1]-5]],['act',"Load the mason's cart",()=>YARD]],
  q11:[['talkN','Talk with three townsfolk about the Brass Fish',3],['act','Read the scrying basin and bring back the word',()=>BASIN],['talk','Return to Odalys Spice-and-Salt','Odalys Spice-and-Salt']],
