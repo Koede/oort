@@ -18,7 +18,7 @@ function hmCivic(cls){if(cls==='queen'){const a=addAgent(queen(),73,-6,{sp:1.5})
   if(ci===0){const L=startLot(1,'tower',{x:70,z:-17,rot:0});if(L){L.name="Seers' Lodge";need(L,0)}}return a}
  const sp={scholar:1.9,merchant:2.1,artisan:2.3,common:2.2,ruler:1.6,warden:2}[cls]||2;return addAgent(person(cls),73,-6,{sp})}
 function hmArrive(){const pop=agents.length;let a,what;const C=CIVIC[HM.civic];
- if(C&&pop>=C[0]){HM.civic++;a=hmCivic(C[1]);what=C[1]==='queen'?'The Queen herself arrives, and the Court with her. Ground is broken for the Great Diviner Tower on the Crown.':C[1]==='seer'&&agents.filter(x=>x.cls==='seer').length===1?'A seer arrives to read the rivers. The first stones of the Seers\' Lodge are marked out.':null}
+ if(C&&pop>=C[0]){HM.civic++;a=hmCivic(C[1]);what=C[1]==='queen'?'The Queen herself arrives with a small escort, unpaid and without a court as yet. Ground is broken for the Great Diviner Tower on the Crown.':C[1]==='seer'&&agents.filter(x=>x.cls==='seer').length===1?'A seer arrives to read the rivers. The first stones of the Seers\' Lodge are marked out.':null}
  else{const j=hmWorker();a=builder(73,-6);if(j){a.job=j;a.title=j[0].toUpperCase()+j.slice(1)}}
  if(!fast)log(`Day ${day}: ${a.name} comes through the Diviners' Gate to settle`+(a.job?` and works as a ${a.job}.`:a.cls==='worker'?' and joins the builders.':'.')+(what?' '+what:''))}
 // how many sites the town can work at once grows with its builders (one site per three builders, at least one)
