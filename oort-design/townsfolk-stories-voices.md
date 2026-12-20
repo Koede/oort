@@ -64,7 +64,7 @@ Module: oort-game/modules/stories.js (+ stories.data.js, stories.voices.js, stor
 - **Quiet minimalist** (clip): opens "Mm." / "Yes."; closes "That is all." / "Enough said."
 - **Over-explainer** (ramble): opens "To explain properly," / "What I mean is,"; closes "Does that make sense? Let me try again." / "In other words, yes."
 - **Rhetorical questioner** (ramble): opens "Is it not strange that" / "Who would believe it,"; closes "Who can say?" / "Is that not so?"
-- **Name dropper** (bold): opens "As the Gauge-keeper once told me," / "Hesper Lowe would agree:"; closes "Ask anyone at the Quiet House." / "So the elders say."
+- **Name dropper** (bold): opens "As the Gauge-keeper once told me," / "Hesper Lowe would agree:"; closes "Ask anyone at the Diviners' Gate." / "So the elders say."
 - **Born optimist** (bold): opens "Bright side:" / "Good news,"; closes "It will all be fine!" / "Things are looking up!"
 - **Cheerful grumbler** (clip): opens "Hmph." / "Typical,"; closes "Could be worse. Probably." / "Mutter, mutter."
 - **Drip philosopher** (soft): opens "Drip by drip," / "A drip is a day,"; closes "Count your drips." / "All rivers start small."
