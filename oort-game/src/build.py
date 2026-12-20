@@ -1,4 +1,14 @@
 # Publish with src/publish.sh: it runs qa/check.js (compile every inline script, headless smoke, load every save in qa/saves). Never publish if it fails.
+import os,subprocess
+def _version():
+    # Build counter: the number of commits on this checkout (monotonic, so old-save checks keep working).
+    # OORT_BUILD overrides it (e.g. for a shallow clone); falls back to the last hand-set label.
+    v=os.environ.get('OORT_BUILD')
+    if not v:
+        try:v=subprocess.check_output(['git','rev-list','--count','HEAD'],cwd=os.path.dirname(os.path.abspath(__file__)),stderr=subprocess.DEVNULL).decode().strip()
+        except Exception:v=''
+    return 'v'+v.lstrip('v') if v.strip('v').isdigit() and int(v.lstrip('v'))>27 else 'v27'
+GAME_VER=_version();print('game version',GAME_VER)
 s=open('base.html').read()
 def rep(a,b):
     global s
@@ -121,7 +131,7 @@ rep("OORT.init({THREE,renderer:R,scene,camera:cam});",open('qol.js').read()+"\nO
 # ---- QA: cap A* so an unreachable target can't stall a sim step (QA smoke: 128 ms steps) ----
 rep("let found=false;\n while(hp.length){const c=pop();if(c===t){found=true;break}","let found=false,ex=0,bn=s,bh=1e9;\n while(hp.length){const c=pop();if(c===t){found=true;break}if(++ex>7000)break;{const h=Math.hypot(c%GW-ti,(c/GW|0)-tj);if(h<bh){bh=h;bn=c}}")
 rep("if(!found)return[[tx,tz]];const out=[[tx,tz]];let c=cameF[t];","if(!found){const out=[];let c=bn;while(c>=0&&c!==s){out.push([wx(c%GW),wz(c/GW|0)]);c=cameF[c]}out.reverse();out.push([tx,tz]);return out}const out=[[tx,tz]];let c=cameF[t];")
-rep("let seed=WORLD_SEED;","let seed=WORLD_SEED;const GAME_VERSION=window.OORT_GAME_VERSION||'v27';")
+rep("let seed=WORLD_SEED;","let seed=WORLD_SEED;const GAME_VERSION=window.OORT_GAME_VERSION||'"+GAME_VER+"';")
 # ---- private asset pack (pack.js): loaded only when pack/index.json sits beside the page ----
 rep("{const y=hAt(QW.x-8,QW.z);for(let t=0;t<4;t++)","{var QF0=H.count;const y=hAt(QW.x-8,QW.z);for(let t=0;t<4;t++)")
 rep("\n put(H,QW.x-4,y+3,QW.z+9,.25,6,.25,TIMBER);","\nvar QF1=H.count; put(H,QW.x-4,y+3,QW.z+9,.25,6,.25,TIMBER);")
@@ -133,7 +143,7 @@ rep("OORT.init({THREE,renderer:R,scene,camera:cam});qlInit();",open('pack.js').r
 # ---- engine E4: save and resume. Paste before the final open('kingdom-of-oort.html','w') ----
 # 1) the world seed comes from the save being resumed, so terrain, trees and caves match it
 rep("const WORLD_SEED=(()=>{try{","const WORLD_SEED=(()=>{const r=OORT.save.bootResume();if(r&&r.worldSeed!=null)return r.worldSeed>>>0;try{")
-rep("const WORLD_SEED=(()=>{const r=OORT.save.bootResume();",open('savefile.js',encoding='utf8').read()+"\nconst WORLD_SEED=(()=>{const r=OORT.save.bootResume();")  # A2 save file
+rep("const WORLD_SEED=(()=>{const r=OORT.save.bootResume();",("window.OORT_GAME_VERSION='"+GAME_VER+"';\n")+open('savefile.js',encoding='utf8').read()+"\nconst WORLD_SEED=(()=>{const r=OORT.save.bootResume();")  # A2 save file
 # 2) on resume, skip seeding the town (trails, first halls, first site, first hires); the save rebuilds it
 _a=s.index('// the old trails');_b=s.index('const el=addAgent(elf()')
 s=s[:_a]+'if(!OORT.save.resuming){\n'+s[_a:_b]+'}else lots.seeded=1;\n'+s[_b:]
