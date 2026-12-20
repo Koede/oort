@@ -10,7 +10,11 @@ no rnd() and no Math.random, so seeded streams stay as they were.
   the figure is in the scene. `plPush(ok)` pushes the player out to that radius; if the full push is blocked it slides along one axis.
 - Measured (headless, straight walk at Selvari, 1.2 s steps): stops at 1.20 m (was 0.62 m). Orbit frames at 0.7, 1.4, 3 and 6 m: camera
   stops in front, no clipping seen in the frames (daytime only, one frame each).
-- Not done: agents do not yield to the player (only the player is pushed), and no dusk frame was taken.
+- Yield: `plYield(ox,oz,dt)` (called just before `plPush`) sidesteps any person within radius+1.2 m who is ahead of the player's heading
+  (or any nearby person when the player stands still), at 2.6 m/s (max .2 m a frame), perpendicular to the heading toward the side they are
+  already on, else the other side, else straight away; walkable ground only (`wnOK`). Skips seated people, ladders/decks (`a.air`, `a.climb`),
+  routine actors (`a.rt`) and other levels. One pass over agents per frame, no allocation, no rnd(). Their own path resumes afterwards.
+- Not done: no dusk frame was taken.
 
 ## #46 builders (base.html `bTick`, `home2`, `assign`)
 - Rest spot: already spread by pathing.py (`PATHW.post` on the rest line), so not touched here.
