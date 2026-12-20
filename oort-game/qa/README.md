@@ -10,6 +10,10 @@ Test scripts for the Kingdom of Oort game. Read TEST-PLAN.md first.
 
 Setup: Node 18+ and Playwright (`require('playwright')` works from any directory in cloud sessions). Do not run `playwright install`.
 
+## Headless run without the asset pack
+
+`sh qa/headless.sh` builds the game and runs `qa/check.js` (lint, compile, smoke, frame loop, every save in `qa/saves`) with no licensed pack: `qa/stub/mkstub.js` writes plain-box stand-ins for the character models and NPC atlas, and the build runs in a private mount where `/mnt/project-files` is this clone. People look like blocks, so use the private build for anything visual. Set `OORT_SCRATCH` to change the work folder (default `/tmp/oort-headless`).
+
 ## Visual review shots (qa/shots.js)
 
 Run the shot tool on a build before you report a visual change done, then look at the picture for the spot your change touches.
