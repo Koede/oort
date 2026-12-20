@@ -263,7 +263,7 @@ Cast: Seer Ysolt the Veiled, Seer Caldris, Maelis Inkwater, Thessaly Quill, crow
 
 ### F08 Topping Out (Brightwater 18, elsewhere mode)
 
-Cast: Brannoc Stonehand, Hob Quarryman, Orrin Hod, masons, hodmen. Open 06:00 to 22:00. Visitors x1.0, site work rate 0.9. Keepsake: Garland flag (home roof trim).
+Cast: Brannoc Stonehand, Hob Quarryman, Orrin Bricklode, masons, hodmen. Open 06:00 to 22:00. Visitors x1.0, site work rate 0.9. Keepsake: Garland flag (home roof trim).
 
 | Time | What happens |
 | --- | --- |
@@ -326,7 +326,7 @@ Cast: Fenwick Dye, Sabela Quickthread, dyers, merchants. Open 06:00 to 22:00. Vi
 
 ### F11 Rope-and-Lantern Fair (Sunspill 14, fair mode)
 
-Cast: Odalys Spice-and-Salt, Bess Tallow, pedlars, Sabela Quickthread. Open 07:00 to 23:00. Visitors x1.5, site work rate 0.4. Keepsake: Lantern on a rope (home string lamp).
+Cast: Odalys Spice-and-Salt, Bess Plankwalk, pedlars, Sabela Quickthread. Open 07:00 to 23:00. Visitors x1.5, site work rate 0.4. Keepsake: Lantern on a rope (home string lamp).
 
 | Time | What happens |
 | --- | --- |

@@ -109,7 +109,7 @@ Each quest has a <b>giver</b>, a <b>pitch</b> (what they say on first talk), <b>
 
 - <b>Giver:</b> Gauge Keeper Tamsin Reel
 - <b>Pitch:</b> "The cord on the pillar bell has frayed and nobody dares touch it. Get new rope from Wenna and ring it once, gently. The seers have given leave."
-- <b>Steps:</b> (1) Talk to Tamsin. (2) Take rope from Wenna Rope. (3) Use <code>bell.ring</code>.
+- <b>Steps:</b> (1) Talk to Tamsin. (2) Take rope from Wenna Stairfoot. (3) Use <code>bell.ring</code>.
 - <b>Reward:</b> Bell-ringer's cord, unlocks <code>bell.ring</code> for later quests.
 - <b>Completion:</b> "It rang. The whole ledge turned around to look. Good manners, stone."
 

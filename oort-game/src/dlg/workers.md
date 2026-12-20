@@ -32,12 +32,12 @@ Each line has an <b>id</b> (unique, use as the key), a <b>trigger</b> (when it m
 | --- | --- | --- | --- | --- |
 | Brannoc Stonehand | <code>wk_brannoc</code> | Mason | Mason's Yard | Exact, grumpy, quietly proud |
 | Gerrit Lowbrick | <code>wk_gerrit</code> | Builder | Building sites | Counts out loud, superstitious about ladders |
-| Orrin Hod | <code>wk_orrin</code> | Hodman | Building sites | Young, out of breath, jokes about his shoulders |
+| Orrin Bricklode | <code>wk_orrin</code> | Hodman | Building sites | Young, out of breath, jokes about his shoulders |
 | Tilda Sawpit | <code>wk_tilda</code> | Sawyer | The Sawpit | Blunt, deadpan, sawdust everywhere |
 | Jory Spokewright | <code>wk_jory</code> | Carpenter | Scaffolds and frames | Sweet with timber, hates nails |
 | Hob Quarryman | <code>wk_hob</code> | Quarrier | Quarry face | Big, gentle, names his stones |
-| Bess Tallow | <code>wk_bess</code> | Scaffolder | Scaffolds | Gossip, sharp, always watching |
-| Wenna Rope | <code>wk_wenna</code> | Porter | Cart road and stairs | Cheerful, late, knows every stair by its creak |
+| Bess Plankwalk | <code>wk_bess</code> | Scaffolder | Scaffolds | Gossip, sharp, always watching |
+| Wenna Stairfoot | <code>wk_wenna</code> | Porter | Cart road and stairs | Cheerful, late, knows every stair by its creak |
 
 ---
 
@@ -125,7 +125,7 @@ Each line has an <b>id</b> (unique, use as the key), a <b>trigger</b> (when it m
 
 ---
 
-## Orrin Hod (<code>wk_orrin</code>)
+## Orrin Bricklode (<code>wk_orrin</code>)
 
 <b>Greeting</b> <code>wk_orrin_greet</code> (<code>greeting</code>): "Don't touch the hod! It's full! Oh. Hello."
 
@@ -293,7 +293,7 @@ Each line has an <b>id</b> (unique, use as the key), a <b>trigger</b> (when it m
 
 ---
 
-## Bess Tallow (<code>wk_bess</code>)
+## Bess Plankwalk (<code>wk_bess</code>)
 
 <b>Greeting</b> <code>wk_bess_greet</code> (<code>greeting</code>): "Oh, it's you. Everyone has been talking about you. Mostly good."
 
@@ -335,7 +335,7 @@ Each line has an <b>id</b> (unique, use as the key), a <b>trigger</b> (when it m
 
 ---
 
-## Wenna Rope (<code>wk_wenna</code>)
+## Wenna Stairfoot (<code>wk_wenna</code>)
 
 <b>Greeting</b> <code>wk_wenna_greet</code> (<code>greeting</code>): "Coming through! Mind the cart. Mind me. Mind the stairs most of all."
 
