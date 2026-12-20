@@ -29,3 +29,6 @@ uploads/
 *.log
 .DS_Store
 Thumbs.db
+
+# Built by oort-assets/models/build.mjs
+oort-assets/models/dist/
