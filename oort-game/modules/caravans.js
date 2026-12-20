@@ -42,7 +42,7 @@ const ITEMS={
  lamp_oil:{name:'Lamp oil (cask)',cost:3,w:1.5,r:1,shelf:0,at:[1,1,1,2],by:'sea',tag:'fuel',use:'Lanterns, winter nights'},
  bronze_bell:{name:'Small bronze bell',cost:70,w:5,r:3,shelf:0,at:[1,1,1,1],by:'sea',tag:'luxury',use:'The Temple, festival bells'}};
 // what outsiders buy from the town (dr a unit at base; the crafting market's own table wins through ENV.basePrice). food items spoil in the pack.
-const BASE={loaf:1,ashlar:.3,cut_stone:2,cypress_plank:4,smoked_fish:2,wool:3,cloth:6,lamp_oil:3,ironwork:12,pottery:5,honey:4,cheese:5,ale:2,herbs:2,reading:25};
+const BASE={loaf:1,ashlar:.3,cut_stone:1.15,cypress_plank:2.25,smoked_fish:2,wool:3,cloth:6,lamp_oil:3,ironwork:12,pottery:5,honey:4,cheese:5,ale:2,herbs:2,reading:25};
 const FOOD=['loaf','smoked_fish','honey','cheese','ale','herbs','grain_sack'];
 const FOODSHELF={loaf:3,smoked_fish:14,honey:0,cheese:20,ale:20,herbs:10,grain_sack:90};
 const PW={caravan:['The Saltmarch Company','Harrow and Daughters','The Lantern Road','Brannock Fleece Traders','The Slow Ox','Tamsin Verre\'s Wagons','The Cedar Line','Marrowgate Carriers'],

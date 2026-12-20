@@ -13,3 +13,8 @@ Group file: `oort-game/src/adopt/econc.py` (one file, runs in build.py through t
 ## Rules kept
 - Coin moves only through pay() and mint(); ecSum() stays conserved (test C6).
 - No day-number triggers added. Pilgrim seeds use the day number only as a key into the hash, never as a trigger.
+
+## Update, 20 Dec 2026 (pacing and balance pass): #24 resolved toward the playtest midpoints
+- Forest's 27 Nov decision stands: playtest midpoints. tolls.py already runs beam 2.25 and brick 1.15, so the trader price list in modules/caravans.js BASE now matches: cypress_plank 4 -> 2.25 and cut_stone 2 -> 1.15 (caravans.test.js: all 9800 checks pass). This keeps a trader's plank and stone prices in line with what the town pays its own sawpit and yard, so there is no arbitrage between the two.
+- Left alone on purpose, as the code already sits on sensible values and a blind change cannot be checked without the licensed pack: day length (Relaxed 40 min default, zclock.py), the arrival gate (pop < 8 + buildings x 4, so growth follows building), famine thresholds (setbacks famineDays 0.5 with a 3-day streak, lean under 3 food-days, families need 3 food-days, city mood strain under 4 days). They agree with each other.
+- Open for a playtest rather than a guess: econ/REPORT.md items 3 to 5 (idle crew pay 25 percent, Crown Chest start, SITES_MAX 12) are sim recommendations not yet in the game; Court size (300 in design vs about 48 in code) is Forest's decision.
