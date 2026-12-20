@@ -9,7 +9,7 @@ Reads with: Organic City Layout (section 16.2b foundational buildings, 16.4 affi
 ## 0. Summary
 
 - A **different castle every game**. A seed, drawn when the Court first needs room, shapes the wall, the towers, the palace style, the garden and the order the inner buildings appear. Forest's rule: organic, never the same twice.
-- It is built **only when the city is big enough to need a governing class**: the Court arrives at 300 people (Simulation Core 10A), and the castle grows as the Crown Chest, tithes, wardens and the Steward can carry it. It replaces the single "Court" row of layout section 16.2b.
+- It is built **only when the city is big enough to need a governing class**: the Court arrives at 300 people (Simulation Core 10A; the Queen herself walks in earlier, at about 48, unpaid, see layer A), and the castle grows as the Crown Chest, tithes, wardens and the Steward can carry it. It replaces the single "Court" row of layout section 16.2b.
 - It stands on the **Crown shelf** (flat ground at 40 m) and its shoulders, beside the Great Diviner Tower, which stays outside and independent.
 - **Stables are outside the curtain wall**, near a gate, downwind of the palace, with a short horse path to the knights' quarters (Forest, 26 Nov 2026).
 - A full castle holds about 66 residents, costs about 33,600 dr in pieces and about 890 dr a day in wages. Both ramp with the Crown's real income. Nothing is ever fired and the city never stalls for it.
@@ -51,7 +51,7 @@ There is no day number. Two layers:
 | Crown Chest holds 12 days of Court payroll (about 2,160 dr) | The Chest can carry the stipend and the officers |
 | Crown road at tier 3 to the Crown shelf | The Court can climb |
 
-C0 arrives the way every foundational building does: the normal 16.2b chance per new building (6 percent plus 5 percent times n, pity cap 16), and the state eligibility above. The Queen's arrival event fires at 300 people as now: Queen Ysmeine, escorted, walks up through the Cliff Gate and camps in a pavilion on the shelf until the Lodge has a roof.
+C0 arrives the way every foundational building does: the normal 16.2b chance per new building (6 percent plus 5 percent times n, pity cap 16), and the state eligibility above. **Two arrivals (settled 20 Dec 2026).** The live game stages the Queen in two steps. Queen Ysmeine herself walks in early, at about 48 people (the hamlet's civic roll in `hamlet.js`, which shifts it by up to 2 per world), with a small escort and no payroll, and ground is broken for the Great Diviner Tower. The Court proper arrives at 300 people: the stipend (120 dr a day) and officer wages start (`ecCourt` in `econ.js`), the Pale Lodge is rolled, and the Queen's household and escort walk up through the Cliff Gate and camp in a pavilion on the shelf until the Lodge has a roof. So "the Court arrives at 300" means the Court and its payroll, not the Queen's first appearance.
 
 **Layer B, the Crown Works.** When the Lodge stands, a standing project **Crown Works** is entered in the Steward's ledger. It is not rolled by chance. Each stage (section 5) has a **gate** read from city state. A stage opens at the next dawn after its gate holds plus a short seeded pause (1 to 4 days). The gates read:
 
