@@ -10,6 +10,14 @@ const PLR_DEF=.62;
 function plRad(a){if(a.cr!==undefined)return a.cr;if(!a.g||!a.g.parent)return PLR_DEF;
  const b=new THREE.Box3().setFromObject(a.g);if(!isFinite(b.min.x)||!isFinite(b.max.x))return PLR_DEF;
  const hw=Math.max(b.max.x-b.min.x,b.max.z-b.min.z)/2;a.cr=Math.min(1.2,Math.max(PLR_DEF,hw+.25));return a.cr}
+// yield: a person within R+1.2 m of the player, on the same level, not seated, not on a ladder or deck, steps sideways out of the player's
+// way (perpendicular to the player's heading, toward the side they are already on; else the other side, else straight away), at 2.6 m/s,
+// only onto walkable ground (wnOK). One pass over agents per frame, no allocation, no rnd(). The agent's own path then resumes.
+function plYield(ox,oz,dt){const hx=PL.x-ox,hz=PL.z-oz,hl=Math.hypot(hx,hz),st=Math.min(2.6*dt,.2);
+ for(const a of agents){if(a.sit||a.air||a.climb||a.rt||Math.abs(a.y-PL.y)>=1.5)continue;const dx=a.x-PL.x,dz=a.z-PL.z,d=Math.hypot(dx,dz),Y=plRad(a)+1.2;if(d>=Y)continue;
+  let ux,uz;if(hl>1e-4){const fx=hx/hl,fz=hz/hl;if(dx*fx+dz*fz<-.3)continue;const c=fx*dz-fz*dx,sg=c>=0?1:-1;ux=-fz*sg;uz=fx*sg}else{if(d<.001)continue;ux=dx/d;uz=dz/d}
+  const nx=a.x+ux*st,nz=a.z+uz*st;
+  if(wnOK(nx,nz)){a.x=nx;a.z=nz}else{const mx=a.x-ux*st,mz=a.z-uz*st;if(hl>1e-4&&wnOK(mx,mz)){a.x=mx;a.z=mz}else if(d>.001){const ax=a.x+dx/d*st,az=a.z+dz/d*st;if(wnOK(ax,az)){a.x=ax;a.z=az}}}}}
 function plPush(ok,ox,oz){const ex=PL.x,ez=PL.z;for(const a of agents){const R=plRad(a);const dx=PL.x-a.x,dz=PL.z-a.z,d=Math.hypot(dx,dz);
   if(d>=R||Math.abs(a.y-PL.y)>=1.5)continue;
   if(d<.001){if(ok(PL.x+R,PL.z)){PL.x+=R}continue}
@@ -35,7 +43,7 @@ function wkPick(a){let best=null,bs=1e9;for(const L of lots)if(L.active&&!L.done
 rep("function player(dt){", _PEOPLE_PLAYER_JS + "function player(dt){")
 rep("const nx=PL.x+(-sn*mz+cs*mx)*s*dt,nz=PL.z+(-cs*mz-sn*mx)*s*dt;","const plOx=PL.x,plOz=PL.z,nx=PL.x+(-sn*mz+cs*mx)*s*dt,nz=PL.z+(-cs*mz-sn*mx)*s*dt;")
 rep("for(const a of agents){const dx=PL.x-a.x,dz=PL.z-a.z,d=Math.hypot(dx,dz);if(d<.62&&d>.001&&Math.abs(a.y-PL.y)<1.5){const k=(.62-d)/d,px=PL.x+dx*k,pz=PL.z+dz*k;if(ok(px,pz)){PL.x=px;PL.z=pz}}}",
-    "plPush(ok,plOx,plOz);")
+    "plYield(plOx,plOz,dt);plPush(ok,plOx,plOz);")
 
 rep("function assign(a){let L=lots.find(l=>l.active&&!l.done&&l.builders.length<l.crew);",
     _PEOPLE_BUILDER_JS + "function assign(a){let L=wkPick(a);")
