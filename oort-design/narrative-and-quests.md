@@ -1,4 +1,4 @@
-> Decision (Forest, 3 Dec 2026): the Court stays. The Queen and court can appear in town (castle, Great Hall, plaza), reversing "distant crown only". Nothing in this design is cut.
+> Decision (Forest, 3 Dec 2026; confirmed 20 Dec 2026, issue #137 closed): the full Queen and court stay. They are not in the town from the start. They appear as the castle emerges while the city grows (castle, Great Hall, plaza), and this reverses the earlier "distant crown only" idea. Nothing in this design is cut.
 
 # Design: Narrative Arc and Quest Structure
 

@@ -1,4 +1,4 @@
-> Decision (Forest, 3 Dec 2026): the Court stays. The Queen and her court can appear in town and in dialogue; this reverses the earlier "distant crown only" idea. Letters and rumours from the crown are extra colour, not a replacement. Keep every line in this file.
+> Decision (Forest, 3 Dec 2026; confirmed 20 Dec 2026, issue #137 closed): the full Queen and court stay. They appear in town and in dialogue as the castle emerges while the city grows, not from the start. This reverses the earlier "distant crown only" idea. Letters and rumours from the crown are extra colour, not a replacement. Keep every line in this file.
 
 > Living document. Version 1.0, 26 Nov 2026. Dialogue for Queen Ysmeine and three court figures (Steward, Herald, Chancellor). Tone follows the Content Bible: short lines, concrete nouns, cool and commanding on the surface, worried and curious underneath.
 
