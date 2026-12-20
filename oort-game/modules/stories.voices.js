@@ -45,7 +45,7 @@ const ARCH=[
 ['Quiet minimalist','clip',['Mm.','Yes.'],['That is all.','Enough said.'],[['really','truly']]],
 ['Over-explainer','ramble',['To explain properly,','What I mean is,'],['Does that make sense? Let me try again.','In other words, yes.'],[['because','on account of the fact that']]],
 ['Rhetorical questioner','ramble',['Is it not strange that','Who would believe it,'],['Who can say?','Is that not so?'],[['I think','do you not think']]],
-['Name dropper','bold',['As the Gauge-keeper once told me,','Hesper Lowe would agree:'],['Ask anyone at the Quiet House.','So the elders say.'],[['said','insisted']]],
+['Name dropper','bold',['As the Gauge-keeper once told me,','Hesper Lowe would agree:'],['Ask anyone at the Diviners\' Gate.','So the elders say.'],[['said','insisted']]],
 ['Born optimist','bold',['Bright side:','Good news,'],['It will all be fine!','Things are looking up!'],[['bad','not so bad']]],
 ['Cheerful grumbler','clip',['Hmph.','Typical,'],['Could be worse. Probably.','Mutter, mutter.'],[['good','not terrible']]],
 ['Drip philosopher','soft',['Drip by drip,','A drip is a day,'],['Count your drips.','All rivers start small.'],[['money','drip']]],
