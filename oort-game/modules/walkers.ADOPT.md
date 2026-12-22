@@ -21,3 +21,10 @@
 - Houses are 2x2 with a door cell; the game's real building footprints and doors come from the layout code and need mapping to these cells.
 
 **Demo:** the simulation page is published at https://claude.ai/artifact/PmmvofddP5qfkf3aPauBP7 (version 4). It inlines walkers.js and shows footpaths, growth, routines, the Lagrange multiplier and the closest pair.
+
+## Steep ground: slide-down and switchbacks (22 Dec 2026, Forest)
+Nobody climbs straight up the mountain any more. Ground steeper than a threshold throws you back down the fall line, so routes have to zig-zag across the slope.
+- **walkers.js (grid sim).** `new Town(seed,{height})` takes a height field (metres per cell; none = flat, nothing changes). The grade of a step is rise over length (a diagonal is sqrt2 long). An uphill step above `slipG0` (0.25) slips with a chance that reaches `slipMax` at `slipG1` (0.40); the walker is thrown back down the steepest free neighbour at `slideSpeed` and re-plans. Route cost includes the expected slip (`cost/(1-p) + p*slipCost`), so the Lagrangian routes choose diagonal zig-zags, and worn switchbacks form. Buildings need ground gentler than `buildGrade`. `opts.slide:false` is the 'before' run.
+- **The game (base.html).** `SLD` (g0 0.7, g1 1.15): `traction()` fades uphill speed to zero between g0 and g1, `slideV()` pushes anyone standing on ground steeper than g1 down the fall line. Used in `player()`, in the agent step (build.py/pathing.py patches) and as an uphill cost in `pathq.js` astar (`SLDup`), so NPC routes prefer gentle diagonals. `SLD.on=false` switches it off. The grand stair (grade up to 0.96) stays climbable at reduced speed; narrow stair cuts and the 7 m risers are not.
+- **Not tuned by eye.** `qa/slope/game-slide.js` walks the real player up grades 0.4, 0.9 and 1.4 (see the PR); it has not been playtested for feel. Quest or hoist routes that rely on a steep stair cut may need `SLD.g1` raised.
+- **Look at it.** `node qa/slope/run.js out.json 1|0` + `python3 qa/slope/plot.py before.json after.json out.png` for the plots, `node qa/slope/build-viewer.js` for the side-by-side live page (the sim in a browser).
