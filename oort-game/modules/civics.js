@@ -1,7 +1,7 @@
-// ---------- civics.js: eight more kinds of building for a growing town (Forest, Dec 2026: "more building variety", "more") ----------
-// Schoolhouse, infirmary, fire watch, tea house, warehouse, washhouse, dye works and lime kiln, from the catalogue in
-// oort-design/buildings-and-bazaar.md (CV02, CV01, CV08, HS02, LG01, CV06, GD07, CR09). Each building is one file in modules/civics/ (exterior and walk-in interior; API in
-// modules/civics/README.md). No jobs or bonuses yet.
+// ---------- civics.js: sixteen more kinds of building for a growing town (Forest, Dec 2026: "more building variety", "more") ----------
+// Lime kiln, washhouse, cookshop, tea house, schoolhouse, cider tap, warehouse, loom house, cooperage, fire watch, almshouse, dye works, post house,
+// infirmary, map house and song loft, several from the catalogue in oort-design/buildings-and-bazaar.md. Each building is one file in
+// modules/civics/ (exterior and walk-in interior; API in modules/civics/README.md). No jobs or bonuses yet.
 // A kind is wanted once the town has `pop` people and the Crown Chest can pay for it beside the payroll. At most one plot is staked at a
 // time; the building stands the dawn after its plot is staked. Money moves only through ENV.pay (chest to yard), no Math.random,
 // no day numbers. Inline after bldtypes (uses BTINN.kit), followed by modules/civics/*.js. Only top-level name: CIVICS. Glue: src/adopt/civics.py.
