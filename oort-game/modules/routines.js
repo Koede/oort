@@ -201,7 +201,7 @@ function tickRoutine(a,dt,R,W){
   return}
  // arrived: dwell
  const act=s.act;
- if(act==='sleep'){if(!R.hid&&cfg.hide&&a.g)hideA(a,R);a.sit=1;return}
+ if(act==='sleep'||act==='inside'){if(!R.hid&&cfg.hide&&a.g)hideA(a,R);a.sit=1;return}
  a.sit=act==='meal'||act==='rest'||act==='pray'?1:0;
  if(act==='pray')a.face=PI;
  R.t-=dt;if(R.t<=0&&(act==='social'||act==='browse'||act==='festival'||act==='idle'||act==='market'||act==='rest'&&R.L==='V')){
@@ -223,7 +223,7 @@ function covers(a){if(!cfg.civilians||!S.ctx)return false;if(a.rt||a.captain||a.
 function tick(a,dt){const R=stOf(a),W=refreshW();tickRoutine(a,dt,R,W)}
 // readable description for the hover card, roleOf and the debug view
 const isHidden=a=>{const R=R_.get(a);return !!(R&&R.hid)};
-function say(a){const R=R_.get(a);if(!R||!R.slot)return'';const s=R.slot,w=R.hid?'asleep at home':(R.go?'on the way: ':'')+(s.label||s.act).toLowerCase();return w+(R.why&&R.why!=='schedule'?' ('+R.why+')':'')}
+function say(a){const R=R_.get(a);if(!R||!R.slot)return'';const s=R.slot,w=R.hid?(s.act==='sleep'&&!s.why.startsWith('alms')?'asleep at home':s.label||'indoors'):(R.go?'on the way: ':'')+(s.label||s.act).toLowerCase();return w+(R.why&&R.why!=='schedule'?' ('+R.why+')':'')}
 // ============================ install ============================
 // ctx: {T(), seed(), route(a,x,z), homes()->[{x,z}], hungry(), rain(), torrent(), festival(), work(), where:{K,Z,T,...: [x,z] or fn(a)}, far(a), hAt, fallbackHome()}
 function install(ctx,hooks){S.ctx=ctx;if(hooks&&hooks.wrap)hooks.wrap(RT);return RT}
