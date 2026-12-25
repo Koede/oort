@@ -145,6 +145,15 @@ const smo=t=>t*t*(3-2*t);
 const stairK=(x,f)=>Math.abs(x)<4.5?1:smo(clamp((Math.sin(x*.085+f*1.9)-.9)/.06,0,1));
 function hT(x,z){if(z>-88)return 0;const u=clamp((-z-88)/108,0,1),k=.6+.4*Math.cos(clamp(x/150,-1,1)*2.7),n=Math.sin(x*.045+1.3)*Math.cos(z*.05)*.5+Math.sin(x*.11+z*.07)*.25,h=Math.max(0,(.55*u+.45*smo(u))*(37*k+3*n))/7,f=Math.floor(h),r=h-f,w=.07+.27*stairK(x,f);return 7*(f+smo(clamp((r-.5+w)/(2*w),0,1)))}
 const hV=new Float32Array(171*116);for(let j=0;j<116;j++)for(let i=0;i<171;i++)hV[j*171+i]=hT(-170+2*i,-230+2*j);
+// ---------- steep ground (22 Dec 2026, Forest: nobody climbs straight up the mountain): slip back down, so routes must be switchbacks ----------
+// grade = rise per metre along the direction of travel. Up to SLD.g0 you walk normally; between g0 and g1 uphill speed fades to nothing; steeper than g1 the ground
+// itself throws you down the fall line. Going across the slope (a switchback) has a low grade, so only that gets you up. walkers.js uses the same idea on its grid.
+const SLD={on:true,g0:.7,g1:1.15,slide:3.2};
+function slopeV(x,z){return[(hAt(x+1,z)-hAt(x-1,z))/2,(hAt(x,z+1)-hAt(x,z-1))/2]}
+// speed factor 0..1 for moving along unit direction (ux,uz) at (x,z); only on the hill
+function traction(x,z,ux,uz){if(!SLD.on||z>-88)return 1;const v=slopeV(x,z),g=v[0]*ux+v[1]*uz;return g<=SLD.g0?1:Math.max(0,1-(g-SLD.g0)/(SLD.g1-SLD.g0))}
+// push (dx,dz) metres down the fall line when the ground here is steeper than g1; 0,0 elsewhere
+function slideV(x,z,dt){if(!SLD.on||z>-88)return[0,0];const v=slopeV(x,z),m=Math.hypot(v[0],v[1]);if(m<=SLD.g1)return[0,0];const k=Math.min(2.5,SLD.slide*(m-SLD.g1)+.6)*dt/m;return[-v[0]*k,-v[1]*k]}
 function hAt(x,z){const fx=clamp((x+170)/2,0,169.999),fz=clamp((z+230)/2,0,114.999),i=fx|0,j=fz|0,u=fx-i,v=fz-j,a=j*171+i;return(hV[a]*(1-u)+hV[a+1]*u)*(1-v)+(hV[a+171]*(1-u)+hV[a+172]*u)*v}
 for(let c=0;c<NC;c++)hg[c]=hAt(wx(c%GW),wz(c/GW|0));
 const pc=document.createElement('canvas');pc.width=2040;pc.height=1380;const pg=pc.getContext('2d'),PX=x=>(x+170)*3,PZ=z=>(z+230)*3;pg.scale(2,2);
@@ -643,7 +652,10 @@ $('go').onclick=()=>{started=true;$('start').hidden=true;
  say(el.name,'There you are! I am Selvari. Welcome to Oort, the city that never stops building. Walk up and press E to speak with me, and I will show you around.',9)};
 function player(dt){const s=keys.ShiftLeft||keys.ShiftRight?13:6.5;let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x,mz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y;
  const l=Math.hypot(mx,mz);if(l>1){mx/=l;mz/=l}const sn=Math.sin(yaw),cs=Math.cos(yaw),ok=(x,z)=>{const g=ground(x,z,PL.y);return g!==null&&g>PL.y-2.2&&!(PL.y>-2&&blocked(x,z))};
+ const tcx=PL.x,tcz=PL.z;
  const nx=PL.x+(-sn*mz+cs*mx)*s*dt,nz=PL.z+(-cs*mz-sn*mx)*s*dt;if(ok(nx,PL.z))PL.x=nx;if(ok(PL.x,nz))PL.z=nz;
+ if(PL.y>-2){const ddx=PL.x-tcx,ddz=PL.z-tcz,dl=Math.hypot(ddx,ddz);if(dl>1e-6){const f=traction(tcx,tcz,ddx/dl,ddz/dl);if(f<1){PL.x=tcx+ddx*f;PL.z=tcz+ddz*f}}}   // uphill traction: part of the step is lost
+ if(PL.y>-2&&PL.vy===0){const sv=slideV(PL.x,PL.z,dt);if(sv[0]||sv[1]){if(ok(PL.x+sv[0],PL.z))PL.x+=sv[0];if(ok(PL.x,PL.z+sv[1]))PL.z+=sv[1];PL.sliding=.25}}
  for(const a of agents){const dx=PL.x-a.x,dz=PL.z-a.z,d=Math.hypot(dx,dz);if(d<.62&&d>.001&&Math.abs(a.y-PL.y)<1.5){const k=(.62-d)/d,px=PL.x+dx*k,pz=PL.z+dz*k;if(ok(px,pz)){PL.x=px;PL.z=pz}}}
  const g=ground(PL.x,PL.z,PL.y);PL.vy-=24*dt;PL.y+=PL.vy*dt;const on=g!==null&&PL.y<=g;if(on){PL.y=g;PL.vy=0;if(keys.Space)PL.vy=7}
  if(l>.1&&on){bobT+=dt*s*1.5;if(PL.y>-2)walk(PL.x,PL.z,dt*s*1.5)}cam.position.set(PL.x,PL.y+1.68+Math.sin(bobT)*.045,PL.z);cam.rotation.set(pitch,yaw,0)}

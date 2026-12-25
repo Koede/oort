@@ -48,6 +48,16 @@ const cfg={
  depotMax:200,        // the yard holds no more than this
  haulDwell:5,         // s a hauler spends loading or unloading at each end of a leg
  supply:0.12,         // units per s that reach the depot from the quarry and woodlot (off the map)
+ // ---- steep ground (22 Dec 2026, Forest: nobody climbs straight up the mountain; they slide back and must take switchbacks) ----
+ // Only used when the Town is given a height field (opts.height: metres per cell). Without one the ground is flat and nothing changes.
+ // The grade of a step is its rise over its length (a diagonal step is sqrt2 long, so a diagonal climbs at 0.71 of the straight grade).
+ slideOn:true,        // false turns the mechanic off (the 'before' runs)
+ slipG0:0.25,         // an uphill step steeper than this can slip
+ slipG1:0.40,         // at this grade and above an uphill step always slips (slipMax)
+ slipMax:1.0,         // slip chance at slipG1 and above
+ slipCost:7,          // route cost of a slip (the walker is thrown back and has to try again), weighted by its chance
+ slideSpeed:3.5,      // times normal speed while sliding back down
+ buildGrade:0.25,     // buildings and their doors need ground at least this gentle (largest step to a neighbour)
 };
 // eight headings: index = the step's (dx,dy); TURN[a*8+b] is 1 - cos(angle between headings a and b), 0 for the same heading
 const DIRS8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
@@ -65,8 +75,14 @@ class Town{
   opts=opts||{};this.seed=seed|0;this.W=opts.W||cfg.W;this.H=opts.H||cfg.H;const n=this.W*this.H;
   this.solid=new Uint8Array(n);this.wear=new Float32Array(n);this.traffic=new Float32Array(n);
   this.owner=new Int32Array(n).fill(-1);this.doorZone=new Uint8Array(n);this.mu=cfg.mu0;this.buildings=[];this.walkers=[];this.doors=new Set();this.sites=[];this.depots=[];this.shops=[];this.houses=[];this.t=0;this.dayLen=opts.dayLen||240;this.built=0;this.ctr=0;
-  this.muTrace=[];
+  this.muTrace=[];this.hgt=opts.height||null;this.slide=opts.slide!==undefined?!!opts.slide:cfg.slideOn;this.slips=0;this.slipAt=new Uint16Array(n);
  }
+ // rise from cell a to cell b over the step length (positive = uphill); 0 on flat ground
+ grade(a,b,len){return this.hgt?(this.hgt[b]-this.hgt[a])/len:0}
+ // chance that an uphill step of this grade slips the walker back down
+ slipP(g){if(!this.slide||g<=cfg.slipG0)return 0;return cfg.slipMax*Math.min(1,(g-cfg.slipG0)/(cfg.slipG1-cfg.slipG0))}
+ // largest height step from cell c to any of its 8 neighbours (the steepness of the ground under it)
+ steep(c){if(!this.hgt)return 0;const[i,j]=this.xy(c);let m=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy||!this.inside(i+dx,j+dy))continue;m=Math.max(m,Math.abs(this.hgt[this.idx(i+dx,j+dy)]-this.hgt[c])/(dx&&dy?Math.SQRT2:1))}return m}
  idx(i,j){return j*this.W+i}
  xy(c){return[c%this.W,(c/this.W)|0]}
  inside(i,j){return i>=0&&j>=0&&i<this.W&&j<this.H}
@@ -79,10 +95,12 @@ class Town{
    const o1=this.owner[k1],o2=this.owner[k2];if((o1>=0&&o1!==who)||(o2>=0&&o2!==who))continue}
   out.push([n,dx&&dy?Math.SQRT2:1,dx,dy])}return out}
  // edge cost for entering cell `to` from a step of length len, for walker `who`
- edge(to,len,who){
+ edge(to,len,who,from){
   // traffic is the short-term crowd (decays fast); wear is the long-term footpath (the discount grows with it, up to footWear)
   const tr=this.traffic[to];let c=len*(1+cfg.kappa*tr)*(1-cfg.footDisc*Math.min(1,this.wear[to]/cfg.footWear))+this.mu*tr;
   const ow=this.owner[to];if(ow>=0&&ow!==who)c+=cfg.queueCost;
+  // steep ground: an uphill step may slip, so its expected cost includes being thrown back (a slip costs the walker the whole step again, plus the slide)
+  if(this.hgt&&from>=0){const g=this.grade(from,to,len),p=this.slipP(g);if(p>0)c=c/(1-Math.min(p,0.95))+p*cfg.slipCost;else if(g>0&&this.slide)c*=1+g}
   return c;
  }
  // Lagrangian route from cell `from` to cell `to` for walker `who`. forbid: Set of cells that may not be used. Returns cell indices after `from`, or [] if none.
@@ -98,7 +116,7 @@ class Town{
    for(const[v,len,dx,dy]of this.nbrs(u,who)){
     if(forbid&&forbid.has(v)&&v!==to)continue;
     const nd=DIR_INDEX[(dx+1)*3+(dy+1)];
-    const c=dist+this.edge(v,len,who)+(d===8?0:TURN[d*8+nd]*cfg.turnCost);
+    const c=dist+this.edge(v,len,who,u)+(d===8?0:TURN[d*8+nd]*cfg.turnCost);
     const ns=v*8+nd;if(c<D[ns]){D[ns]=c;P[ns]=st;h.push(c,ns)}
    }
   }
@@ -114,6 +132,7 @@ class Town{
  addBuilding(kind,i,j,w,h){
   const cells=[];for(let y=j;y<j+h;y++)for(let x=i;x<i+w;x++){if(!this.inside(x,y))return-1;const c=this.idx(x,y);if(this.solid[c]||this.owner[c]>=0||this.doors.has(c))return-1;cells.push(c)}
   const door=this.inside(i,j+h)?this.idx(i,j+h):-1;if(door<0||this.solid[door]||this.owner[door]>=0)return-1;   // a building needs its door cell free
+  if(this.hgt&&this.slide){for(const c of cells)if(this.steep(c)>cfg.buildGrade)return-1;if(this.steep(door)>cfg.buildGrade)return-1}   // and gentle ground
   // keep buildGap cells of free ground around every building (spreads the town out)
   const g=cfg.buildGap;for(let y=j-g;y<j+h+g;y++)for(let x=i-g;x<i+w+g;x++){if(!this.inside(x,y))continue;if(this.solid[this.idx(x,y)])return-1}
   for(const c of cells)this.solid[c]=1;
@@ -315,12 +334,12 @@ class Town{
   if(w.next>=0){
    // moving: progress along the edge
    const[ax,ay]=this.xy(w.cell),[bx,by]=this.xy(w.next);const len=Math.hypot(bx-ax,by-ay);
-   w.prog+=cfg.speed*dt/len;w.moving=true;
+   w.prog+=cfg.speed*dt/len*(w.sliding?cfg.slideSpeed:1/(1+1.5*Math.max(0,w.stepG||0)));w.moving=true;
    if(w.prog>=1){
     // arrive: release the cell left and the corners of a diagonal, keep the new cell
     this.owner[w.cell]=-1;if(bx!==ax&&by!==ay){this.owner[this.idx(ax,by)]=-1;this.owner[this.idx(bx,ay)]=-1}
     w.cell=w.next;w.next=-1;w.prog=0;w.route.shift();
-    this.wear[w.cell]+=1;this.traffic[w.cell]+=1;w.moving=false;
+    if(!w.sliding){this.wear[w.cell]+=1;this.traffic[w.cell]+=1}w.sliding=false;w.stepG=0;w.moving=false;
    }
    return;
   }
@@ -340,6 +359,15 @@ class Town{
   const[ax,ay]=this.xy(w.cell),[bx,by]=this.xy(n);const need=[n];
   if(bx!==ax&&by!==ay)need.push(this.idx(ax,by),this.idx(bx,ay));
   if(need.every(c=>this.owner[c]<0||this.owner[c]===w.id)){
+   // steep ground: an uphill step can slip. The walker is thrown back down the steepest free neighbour, then re-plans from there.
+   if(this.hgt&&this.slide){const g=this.grade(w.cell,n,Math.hypot(bx-ax,by-ay)),p=this.slipP(g);
+    if(p>0&&hsh(this.seed,w.id,w.slipN=(w.slipN|0)+1,77)<p){
+     let best=-1,bd=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const ni=ax+dx,nj=ay+dy;if(!this.inside(ni,nj))continue;const k=this.idx(ni,nj);
+      if(this.solid[k]||(this.owner[k]>=0&&this.owner[k]!==w.id))continue;const d=this.hgt[w.cell]-this.hgt[k];if(d>bd+1e-9){bd=d;best=k}}
+     this.slips++;this.slipAt[w.cell]++;w.slips=(w.slips|0)+1;w.route=[];w.wait=0;
+     if(best>=0){this.owner[best]=w.id;w.next=best;w.prog=0;w.sliding=true;w.corners=null}
+     return}
+    w.stepG=g}
    for(const c of need)this.owner[c]=w.id;w.next=n;w.prog=0;w.wait=0;
    if(need.length>1)w.corners=need.slice(1);else w.corners=null;
   }else{
