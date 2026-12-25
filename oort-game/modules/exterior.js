@@ -7,7 +7,11 @@
 // door, footprint, collider and room contract (enter.js doorOf) do not move. It never calls the game's rnd(): its own
 // seeded hash RNG per lot (WORLD_SEED, x, z, kind) gives each building its own look, the same on every reload.
 //
-// Pure parts (node-testable): district, palette, restyle, plasterRects, nightColor.
+// House shapes (Forest, Dec 2026, "more building variety"): each house also rolls a roof form (street-side gable, front-facing
+// gable, hip roof or flat roof terrace) and a few details (porch, balcony, bay window, side lean-to, climbing vine; shops get an
+// awning, counter and hanging sign). Same footprint, door and collider as before; only about a quarter of houses keep the corner turret.
+//
+// Pure parts (node-testable): district, palette, shapeOf, restyle, plasterRects, nightColor.
 // Glue (wire-exterior.js) wraps blueprint, place and bake, and calls EXTERIOR.night each frame.
 (function(root){
 'use strict';
@@ -46,6 +50,27 @@ function district(x,z,y,o){o=o||{};const seed=o.seed||0;if(o.force)return{d:o.fo
  const sCliff=z-(-24+jit),sTemple=(30+jit*.6)-dt,s=Math.max(sCliff,sTemple);
  if(s>0)return{d:'stone',edge:s<4?1:0};
  return{d:'whitewash',edge:s>-5?1:0}}
+
+// ---------- house shapes ----------
+// Which roof form and details a house gets. Its own hash streams, so it never changes with the number of storeys (a raised house
+// keeps its shape). ctx.shape = {roof, extras:[...]} forces it (QA and tests).
+const TURRET_PCT=25;
+function keepTurret(x,z,seed){return hash(seed||0,'turret',x,z)%100<TURRET_PCT}
+const ROOF_ODDS={stone:{gable:35,front:25,hip:40},whitewash:{gable:20,front:20,hip:20,terrace:40},timber:{gable:40,front:40,hip:20}};
+const EXTRA_ODDS={porch:.35,balcony:.55,bay:.3,leanto:.3,vine:.25};
+function shapeOf(L,dist,seed,turret,f,force){
+ if(force)return{roof:turret?'gable':force.roof||'gable',extras:(force.extras||[]).slice()};
+ const r=rng(hash(seed||0,'shape',L.x,L.z)),odds=ROOF_ODDS[dist];
+ let roof='gable',n=r()*100;for(const k in odds){n-=odds[k];if(n<0){roof=k;break}}
+ if(turret)roof='gable';
+ const roll={};for(const k in EXTRA_ODDS)roll[k]=r()<EXTRA_ODDS[k];
+ if(/(Workshop|Scriptorium)$/.test(L.name||'')){roll.shop=true;roll.bay=false}
+ if(f<2)roll.balcony=false;
+ if(roll.balcony)roll.porch=false;          // the balcony already shelters the door
+ if(turret)roll.bay=roll.leanto=false;      // the turret takes the front right corner
+ return{roof,extras:Object.keys(roll).filter(k=>roll[k])}}
+// the same local frame turned a quarter: u runs front to back, v left to right
+function turned(F){return{w:(u,v)=>F.w(v,-u),A:(arr,ph,u,y,v,sx,sy,sz,c,ry,rx,rz,g,h)=>F.A(arr,ph,v,y,-u,sx,sy,sz,c,(ry||0)+PI/2,rx,rz,g,h)}}
 
 // ---------- local frame ----------
 function frame(L){const cr=Math.cos(L.rot||0),sr=Math.sin(L.rot||0);
@@ -90,6 +115,9 @@ function restyle(L,kind,ctx){ctx=ctx||{};const C=ctx.C||{};
   for(let fl=0;fl<(kind==='dome'?1:f);fl++)for(const[s,t]of wins)slots.push({s,t,fl,y0:.4+fl*FH})}
  const nearWinBelow=(side,u,ly)=>{for(const w of slots){if(w.s!==side)continue;const sill=w.y0+.95;if(Math.abs(u-w.t)<.42&&ly<sill&&ly>sill-1.3)return true}return false};
  const grime=ly=>1-.2*clamp(1-(ly-.4)/1.6,0,1);
+ const shape=kind==='hall'?shapeOf(L,dist,ctx.seed,turret,f,ctx.shape):null,form=shape?shape.roof:null,has=k=>!!shape&&shape.extras.includes(k);
+ if(shape){L.ex.shape=shape;if(form==='terrace')L.roofMat=L.ex.roofMat='terrace'}
+ const bayS=has('bay')?(hash(ctx.seed||0,'bay',L.x,L.z)&1?1:-1):0,shopS=has('shop')?(hash(ctx.seed||0,'shop',L.x,L.z)&1?1:-1):0;
  const out=[],removed=[];
  for(const p of ps){
   if(p.sc||p.strike){out.push(p);continue}
@@ -99,6 +127,7 @@ function restyle(L,kind,ctx){ctx=ctx||{};const C=ctx.C||{};
   if(p.ph===2&&p.c===lime&&!p.sc){
    const side=p.oc?-1:sideOf(lx,lz),u=side<2?lx:lz;
    const gableB=!round&&ly>T&&kind==='hall';
+   if(gableB&&form!=='gable'){removed.push(p);continue}
    let col;
    const stoneHere=dist==='stone'||(mixed&&ly<.4+FH);
    if(stoneHere)col=pickR(r,(P.wall||PAL.stone.wall));
@@ -119,6 +148,7 @@ function restyle(L,kind,ctx){ctx=ctx||{};const C=ctx.C||{};
    else if(C.BRASS!==undefined&&p.c===C.BRASS)p.c=dist==='stone'?P.cap:p.c;
    out.push(p);continue}
   if(p.ph===4&&kind==='hall'){
+   if(form!=='gable'){removed.push(p);continue}
    const onTurret=turret&&Math.hypot(lx-tx,lz-tz)<1.9&&ly>T-1;
    if(C.BRASS!==undefined&&p.c===C.BRASS){
     if(ly>ridgeY-.2&&ly<ridgeY+.6&&!onTurret){p.c=RF.ridge;if(roofMat==='thatch'){p.sy=.42;p.sz=.62}out.push(p);continue}
@@ -146,16 +176,22 @@ function restyle(L,kind,ctx){ctx=ctx||{};const C=ctx.C||{};
  if(!round){
   const fin=[],wallP=[],roofP=[];
   // windows
-  if(kind==='hall'){for(const w of slots)addWindow(fin,F,w,hw,hd,{dist,trim,P,r,frameC,anchors,L,shut:dist!=='stone'||r()<.5});
-   addDoor(fin,F,hw,hd,{dist,trim,P,RF,r,anchors,L,frameC,kind})}
+  if(kind==='hall'){for(const w of slots){if(bayS&&w.s===0&&w.fl===0&&Math.sign(w.t)===bayS)continue;addWindow(fin,F,w,hw,hd,{dist,trim,P,r,frameC,anchors,L,shut:dist!=='stone'||r()<.5})}
+   addDoor(fin,F,hw,hd,{dist,trim,P,RF,r,anchors,L,frameC,kind,noHood:has('porch')||has('balcony'),lantern:bayS?-bayS:shopS?-shopS:0})}
   else{for(const p of out)if(p.xw)anchors.windows.push(winAnchor(L,F,p));const d=F.w(0,hd-.2);anchors.door={x:d[0],y:L.y+.4,z:d[1],nx:Math.sin(L.rot||0),nz:Math.cos(L.rot||0),w:1.3,h:2.4}}
   // rain streaks under sills on plaster walls
   L.ex.streaks=plasterOn?streaks(F,L,slots,hw,hd,r,mixed,plaster):[];
   // district wall dress
   if(dist==='stone'||mixed)quoins(wallP,F,hw,hd,mixed?.4+FH:T,{P:PAL.stone,turret});
   if(dist==='timber')timberFrame(wallP,F,hw,hd,f,slots,{frameC});
+  const wallC=dist==='stone'?PAL.stone.gable:plaster;
   if(kind==='hall'){
-   roofDress(roofP,F,hw,hd,T,{RF,roofMat,dist,P,r,turret,anchors,L,frameC,plaster,trim,fin});
+   const o={RF,roofMat,dist,P,r,turret,anchors,L,frameC,plaster,trim,fin,wallC,seed:ctx.seed||0};
+   if(form==='gable')roofDress(roofP,F,hw,hd,T,o);
+   else if(form==='front')frontGable(roofP,F,hw,hd,T,o);
+   else if(form==='hip')hipRoof(roofP,F,hw,hd,T,o);
+   else terrace(roofP,F,hw,hd,T,o);
+   extras(fin,F,hw,hd,T,shape,Object.assign({bayS,shopS,dep:L.y-(L.lo!=null?L.lo:L.y)},o));
   }else{
    // dome: diviner sanctuary keeps its drum and armillary
    anchors.roof={kind:'dome',cx:L.x,cy:L.y+T+3,cz:L.z,hw,hd,ry:L.rot||0,eaveY:L.y+T,ridgeY:L.y+(L.hgt||T+6)};
@@ -164,9 +200,10 @@ function restyle(L,kind,ctx){ctx=ctx||{};const C=ctx.C||{};
   let firstRoof=out.findIndex(p=>p.ph===4);if(firstRoof<0)firstRoof=out.length;
   out.splice(firstRoof,0,...wallP);
   let lastRoof=-1;for(let i=0;i<out.length;i++)if(out[i].ph===4)lastRoof=i;
+  if(lastRoof<0)lastRoof=out.length-1;
   out.splice(lastRoof+1,0,...roofP);
   out.push(...fin);
-  L.ex.box={hw,hd};L.ex.gable=kind==='hall'?{hw,hd,T,col:dist==='stone'?PAL.stone.gable:plaster,board:dist==='stone'}:null;
+  L.ex.box={hw,hd};L.ex.gable=form==='gable'?{hw,hd,T,col:wallC,board:dist==='stone'}:form==='front'?{hw:hd,hd:hw,T,col:wallC,board:dist==='stone',turn:true}:null;
  }else{
   // diviner towers: district walls, original windows (tracked) and armillary stay
   const rr=kind==='great'?4.6:2.8;
@@ -210,14 +247,104 @@ function addDoor(fin,F,hw,hd,o){const{dist,trim,P,RF,r}=o,doorC=dist==='stone'?0
  for(const k of[-1,1])wallPut(fin,F,5,0,hw,hd,k*.8,.04,1.66,.24,2.6,.2,sur);   // jambs
  wallPut(fin,F,5,0,hw,hd,0,.06,3.03,1.92,.28,.26,sur);                        // lintel
  wallPut(fin,F,5,0,hw,hd,0,.3,.36,1.9,.14,.62,dist==='timber'?0x7d776c:0xa39b8c); // step
- if(o.kind==='hall'&&dist!=='stone'){                                         // a small lean-to hood on brackets
+ if(o.kind==='hall'&&dist!=='stone'&&!o.noHood){                                         // a small lean-to hood on brackets
   wallPut(fin,F,5,0,hw,hd,0,.42,3.5,2.1,.08,.86,RF.tile[0],{rx:.32});
   for(const k of[-1,1])wallPut(fin,F,5,0,hw,hd,k*.9,.25,3.25,.1,.5,.42,o.frameC||0x5a4430)}
- const side=r()<.5?-1:1;                                                       // one lantern, on a seeded side
+ const rs=r()<.5?-1:1,side=o.lantern||rs;                                       // one lantern, on a seeded side (away from a bay or shop front)
  wallPut(fin,F,5,0,hw,hd,side*1.2,.25,2.55,.06,.06,.5,IRON);
  wallPut(fin,F,5,0,hw,hd,side*1.2,.48,2.28,.26,.36,.26,0xffb85c,{g:1,h:1});
  wallPut(fin,F,5,0,hw,hd,side*1.2,.48,2.49,.32,.06,.32,IRON);
  const L=o.L,d=F.w(0,hd-.2);o.anchors.door={x:d[0],y:L.y+.4,z:d[1],nx:Math.sin(L.rot||0),nz:Math.cos(L.rot||0),w:1.3,h:2.46}}
+// ---------- roof forms that replace the plain side gable ----------
+function tileColour(o,u,y,T){const patch=(hash(o.seed,'pt',Math.floor(u/1.3),Math.floor(y/1.1),o.L.x)%1000)/1000;
+ let c=pickR(o.r,o.RF.tile);if(patch>.86)c=mix(c,o.RF.lichen,.45);else if(patch<.12)c=mul(c,.9);return mul(c,1-.08*clamp(1-(y-(T-.3))/1.2,0,1))}
+// one roof slope facing +v (s=1) or -v (s=-1): the eave runs along u at v=s*(cross+.4). half(d) is the half length of the row d metres in from the eave.
+function slope(arr,F,s,cross,run,half,T,o){const a=.72,sl=run/Math.cos(a),m=Math.ceil(sl/.55),yE=T-.4*TA,sy=o.RF.sy;
+ for(let j=0;j<m;j++){const s0=(j+.5)*sl/m,d=s0*Math.cos(a),y=yE+s0*Math.sin(a)+.1,h=half(d);
+  for(let u=-h-(j%2)*.25;u<h-.04;u+=.5){const u0=Math.max(u,-h),u1=Math.min(u+.5,h);if(u1-u0<.08)continue;
+   F.A(arr,4,(u0+u1)/2,y,s*(cross+.4-d),u1-u0+.02,sy,sl/m*1.18*(o.roofMat==='thatch'?1.04:1),tileColour(o,u0,y,T),0,s*a)}}}
+// ridge along the depth, so the gable (with a small attic window) faces the street
+function frontGable(arr,F,hw,hd,T,o){const G=turned(F),along=hd,cross=hw,yE=T-.4*TA;
+ for(const e of[-1,1])for(let c=0;c<20;c++){const half=cross-(CH*c+CH)/TA-.15;if(half<.25)break;
+  for(let v=-half-(c%2)*.25;v<half-.04;v+=.5){const a=Math.max(v,-half),b=Math.min(v+.5,half);if(b-a<.06)continue;
+   const p=G.A(arr,2,e*(along-.2),T+CH/2+CH*c,(a+b)/2,.19,CH-.03,b-a-.03,o.wallC);p.hid=1;p.in=1}}
+ for(const s of[1,-1])slope(arr,G,s,cross,cross+.4,()=>along+.5,T,o);
+ for(let i=0;i<Math.ceil(2*along+1);i++){const u=-along-.5+i+.5;G.A(arr,4,u,T+cross*TA+.3,0,1.02,.22,.26,o.RF.ridge)}
+ roofDress(arr,G,along,cross,T,o);
+ o.anchors.roof.ry+=PI/2;o.L.hgt=Math.max(o.L.hgt||0,T+cross*TA+2);
+ if(cross*TA>1.9){const y=T+.95,sur=o.dist==='timber'?o.frameC:o.P.lintel;
+  wallPut(o.fin,F,5,0,hw,hd,0,.1,y,.6,.7,.05,0xffb85c,{g:1,xw:1});
+  wallPut(o.fin,F,5,0,hw,hd,0,.13,y,.05,.7,.05,sur);
+  for(const dy of[-.42,.42])wallPut(o.fin,F,5,0,hw,hd,0,.12,y+dy,.84,.1,.14,sur)}}
+// four slopes; a square house gets a pyramid
+function hipRoof(arr,F,hw,hd,T,o){const G=turned(F),a=.72,yE=T-.4*TA,run=hd+.4,ridge=T+hd*TA+.3,rh=Math.max(0,hw-hd);
+ for(const s of[1,-1])slope(arr,F,s,hd,run,d=>hw+.4-d,T,o);
+ for(const s of[1,-1])slope(arr,G,s,hw,run,d=>Math.max(0,hd+.4-d),T,o);
+ for(let d=.15;d<run;d+=.36)for(const sx of[-1,1])for(const sz of[-1,1])F.A(arr,4,sx*(hw+.4-d),yE+d*TA+.2,sz*(hd+.4-d),.24,.14,.44,o.RF.ridge,sx*sz*PI/4);
+ F.A(arr,4,0,ridge,0,2*rh+.5,.22,.3,o.RF.ridge);
+ const fasc=o.dist==='whitewash'?o.trim:o.RF.fascia;
+ for(const s of[1,-1]){F.A(arr,4,0,yE-.04,s*(hd+.42),2*hw+.9,.22,.06,fasc);F.A(arr,4,s*(hw+.42),yE-.04,0,.06,.22,2*hd+.9,fasc)}
+ const side=o.r()<.5?-1:1,cx=side*Math.max(.5,hw-1.8),cz=-hd*.45,top=ridge+.6+o.r()*.4;
+ chimney(arr,F,cx,cz,T-.2,top,o);
+ vane(o.fin,F,rh>.3?-side*rh:0,ridge+.05,0,o.r,'ridge');
+ o.anchors.roof={kind:'hip',cx:o.L.x,cy:o.L.y+(T+ridge)/2,cz:o.L.z,hw:hw+.5,hd:hd+.4,rh,ry:o.L.rot||0,eaveY:o.L.y+yE,ridgeY:o.L.y+ridge};
+ o.L.hgt=ridge+1.6}
+function chimney(arr,F,x,z,base,top,o){const c=o.dist==='stone'?PAL.stone.chim:o.dist==='timber'?PAL.timber.chim:o.P.chim;
+ F.A(arr,2,x,(base+top)/2,z,.72,top-base,.58,c);F.A(arr,4,x,top+.04,z,.9,.08,.76,o.dist==='stone'?PAL.stone.cap:0x8a8378);F.A(arr,4,x,top+.26,z,.17,.36,.17,POT);
+ const w=F.w(x,z);o.anchors.chimney={x:w[0],y:o.L.y+top+.45,z:w[1]}}
+// flat roof: parapet, a rooftop room at the back, a vine pergola and potted shrubs
+function terrace(arr,F,hw,hd,T,o){const{r,trim}=o,wall=o.wallC,cap=o.dist==='stone'?PAL.stone.cap:PAL.whitewash.cap,wood=0x6a4e34;
+ for(let x=-hw;x<hw-.01;x+=1)F.A(arr,4,x+.5,T+.18,0,1.01,.2,2*hd,pickR(r,[0xb08a68,0xa88262,0xb89270]));
+ for(const s of[1,-1]){for(let x=-hw;x<hw-.01;x+=1){F.A(arr,4,x+.5,T+.55,s*(hd-.14),1.01,.72,.28,wall);F.A(arr,4,x+.5,T+.96,s*(hd-.14),1.02,.12,.4,cap)}
+  for(let z=-hd+.28;z<hd-.29;z+=(2*hd-.56)/5){const l=(2*hd-.56)/5;F.A(arr,4,s*(hw-.14),T+.55,z+l/2,.28,.72,l+.01,wall);F.A(arr,4,s*(hw-.14),T+.96,z+l/2,.4,.12,l+.02,cap)}}
+ const side=r()<.5?-1:1,px=side*(hw-1.45),pz=-hd+1.35;                        // rooftop room
+ for(let k=0;k<5;k++)F.A(arr,4,px,T+.41+k*.42,pz,2.3,.42,2.1,wall);
+ F.A(arr,4,px,T+2.37,pz,2.55,.14,2.35,cap);
+ F.A(arr,4,px-side*.3,T+1.05,pz+1.07,.8,1.7,.06,trim);
+ F.A(arr,4,px+side*.6,T+1.45,pz+1.07,.46,.56,.05,0xffb85c,0,0,0,1).xw=1;
+ chimney(arr,F,px+side*.65,pz-.6,T+2.3,T+3,o);
+ const gx=-side*(hw-1.55),gz=hd-1.45;                                          // pergola
+ for(const x of[-1.15,1.15])for(const z of[-1,1])F.A(arr,4,gx+x,T+1.3,gz+z,.12,2.2,.12,wood);
+ for(const z of[-1,1])F.A(arr,4,gx,T+2.45,gz+z,2.7,.14,.12,wood);
+ for(let k=0;k<6;k++)F.A(arr,4,gx-1.15+k*.46,T+2.56,gz,.08,.08,2.4,wood);
+ for(let k=0;k<22;k++)F.A(arr,4,gx-1.2+r()*2.4,T+2.6+r()*.12,gz-1+r()*2,.3+r()*.2,.12,.3+r()*.2,pickR(r,LEAF),r()*3);
+ F.A(arr,4,gx,T+.55,gz-.5,1.3,.1,.45,wood);for(const x of[-.55,.55])F.A(arr,4,gx+x,T+.36,gz-.5,.1,.32,.4,wood);
+ for(const[x,z]of[[-side*(hw-.65),-hd+.7],[side*(hw-.65),hd-.65],[side*.5,hd-.65]]){F.A(arr,4,x,T+.42,z,.45,.45,.45,POT);F.A(arr,4,x,T+.92,z,.62,.6,.62,pickR(r,LEAF),.78)}
+ o.anchors.roof={kind:'flat',cx:o.L.x,cy:o.L.y+T+.2,cz:o.L.z,hw,hd,ry:o.L.rot||0,eaveY:o.L.y+T+.2,ridgeY:o.L.y+T+.3};
+ o.L.hgt=T+3.6}
+const LEAF=[0x4f7a3a,0x5d8a42,0x416b35,0x6d8f3f],AWNING=[0xa8403a,0x2f6a78,0x8a6a2a,0x56688f,0x5f7a45];
+// ---------- details ----------
+function extras(fin,F,hw,hd,T,shape,o){const{dist,trim,P,RF,r,bayS,shopS,dep}=o,wood=dist==='timber'?o.frameC:0x5a4430,front=(t,n,y,su,sy,sn,c,extra)=>wallPut(fin,F,5,0,hw,hd,t,n,y,su,sy,sn,c,extra);
+ for(const k of shape.extras){
+  if(k==='porch'){for(const s of[-1,1]){front(s*1.02,.62,1.7-dep/2,.14,2.7+dep,.14,wood);front(s*.54,.4,3.42,1.3,.09,1.0,RF.tile[1],{rz:-s*.46})}
+   front(0,.62,3.02,2.3,.14,.14,wood);front(0,.4,3.74,.14,.12,1.04,RF.ridge)}
+  else if(k==='balcony'){const y=.4+FH;front(0,.38,y,2.5,.14,.76,0x8a6a47);
+   for(const t of[-1.05,0,1.05])front(t,.2,y-.24,.12,.36,.4,wood);
+   for(let t=-1.2;t<=1.21;t+=.3)front(t,.72,y+.52,.07,.9,.07,wood);
+   for(const s of[-1,1]){front(s*1.22,.38,y+1,.09,.09,.76,wood);front(s*1.22,.38,y+.52,.07,.9,.07,wood)}
+   front(0,.72,y+1,2.53,.09,.09,wood);
+   front(0,.02,y+1.1,.96,2.0,.07,trim);front(0,.07,y+1.55,.5,.7,.03,0xffb85c,{g:1,xw:1});front(0,.05,y+2.2,1.24,.16,.14,dist==='timber'?o.frameC:P.lintel)}
+  else if(k==='bay'){const t=bayS*(hw-1.5),base=dist==='stone'?PAL.stone.wall[1]:o.plaster;
+   front(t,.24,.82,1.62,.86,.5,base);front(t,.26,1.29,1.74,.1,.58,wood);
+   const g=front(t,.46,1.95,1.34,1.22,.05,0xffb85c,{g:1,xw:1});g.lit=r()<.8;
+   for(const s of[-1,1]){front(t+s*.7,.24,1.95,.05,1.22,.4,0xffb85c,{g:1,xw:1});front(t+s*.74,.46,1.95,.11,1.24,.11,wood)}
+   front(t,.49,1.95,.06,1.22,.04,wood);front(t,.49,2.2,1.4,.06,.04,wood);front(t,.25,2.62,1.66,.14,.56,wood);
+   front(t,.3,2.84,1.84,.1,.76,RF.tile[0],{rx:.38})}
+  else if(k==='shop'){const t=shopS*(hw-1.5),c=AWNING[hash(o.seed,'awn',o.L.x,o.L.z)%AWNING.length];
+   for(let i=0;i<6;i++)front(t-.75+i*.3,.47,2.92,.3,.07,1.0,i%2?0xeae0c8:c,{rx:.36});
+   front(t,.26,1.24,1.5,.1,.52,0x8a6a47);for(const s of[-1,1])front(t+s*.62,.14,.98,.09,.44,.24,wood);
+   for(let i=0;i<4;i++)front(t-.54+i*.36,.3,1.42+(i%2)*.03,.24,.24+(i%2)*.06,.24,pickR(r,[0xc98a4a,0x9c5a3c,0x6f8a9a,0xd8c48a,0x7a8a4a]));
+   const s=-shopS*(hw-.35);front(s,.5,3.3,.06,.06,1.0,IRON);for(const n of[.62,.92])front(s,n,3.14,.03,.26,.03,IRON);
+   front(s,.77,2.82,.07,.5,.66,0x9c7a52);front(s,.77,2.82,.09,.24,.34,c)}
+  else if(k==='leanto'){const s=hash(o.seed,'lean',o.L.x,o.L.z)&1?1:-1,side=(z,n,y,su,sy,sn,c,extra)=>F.A(fin,5,s*(hw+n),y,z,sn,sy,su,c,0,0,extra&&extra.rz||0);
+   for(const z of[-1.5,1.3])side(z,.95,1.2-dep/2,.13,2.3+dep,.13,wood);
+   for(let i=0;i<6;i++)side(-1.6+i*.58,.56,2.52,.57,.09,1.24,mul(RF.tile[i%RF.tile.length],.96),{rz:-s*.4});
+   for(let row=0;row<3;row++)for(let i=0;i<6-row;i++)side(-1.35+i*.27+row*.13,.42,.55+row*.23,.24,.22,.6,row%2?0x7a5a38:0x8a6a44);
+   for(const[z,h]of[[.65,.8],[1.1,.66]]){side(z,.4,.4+h/2,.4,h,.4,0x6f4e30);side(z,.4,.4+h*.75,.43,.06,.43,IRON)}
+   if(dep>.1)side(-.1,.55,.3-dep/2,3.1,dep+.2,1.1,PAL.stone.wall[2])}
+  else if(k==='vine'){let s=hash(o.seed,'vine',o.L.x,o.L.z)&1?1:-1;if(shape.extras.includes('leanto'))s=hash(o.seed,'lean',o.L.x,o.L.z)&1?-1:1;
+   const side=s>0?2:3,base=-hd+.45,top=Math.min(T-.3,2.6+r()*2.4);
+   for(let y=.45;y<top;y+=.16){const spread=.2+.55*(1-(y-.4)/top);for(let i=0;i<2;i++)wallPut(fin,F,5,side,hw,hd,base+(r()-.3)*spread*1.6,.05+r()*.05,y+r()*.12,.18+r()*.2,.14+r()*.16,.1,pickR(r,LEAF))}}}}
 // ---------- stone quoins ----------
 function quoins(arr,F,hw,hd,top,o){const c=o.P.quoin;
  for(const cx of[-1,1])for(const cz of[-1,1]){if(o.turret&&cx>0&&cz>0)continue;
@@ -360,6 +487,6 @@ function shedGroup(THREE,seed){const K=kit(THREE),r=rng(hash(seed||0,'shed')),BR
  K.box(.95,-.4,.7,-.9,2,1.2,1.4,0x4a4540);                             // cementation chest
  const g=K.group();g.glow=new THREE.Mesh(new THREE.BoxGeometry(1.2,.5,.1),new THREE.MeshBasicMaterial({color:0xff6a1a}));g.glow.position.set(-.4,.9,-.15);g.add(g.glow);return g}
 
-const EXTERIOR={district,restyle,plasterRects,nightColor,smithyGroup,shedGroup,PAL,ROOF,hash,rng,mul,mix,version:1};
+const EXTERIOR={district,shapeOf,keepTurret,restyle,plasterRects,nightColor,smithyGroup,shedGroup,PAL,ROOF,hash,rng,mul,mix,version:1};
 if(typeof module!=='undefined'&&module.exports)module.exports=EXTERIOR;else root.EXTERIOR=EXTERIOR;
 })(typeof window!=='undefined'?window:this);
