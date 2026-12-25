@@ -53,3 +53,10 @@ The wire reassigns `blueprint`, `place`, `bake` (function declarations) and, onl
 ## Debug
 `window.__EX`: `W` (tracked glass), `n` (lots restyled), `setHour(h)`, `night`, `make(kind,x,z,rot)` (instant building),
 `force='stone'|'whitewash'|'timber'` (district for the next make), `disabled=true` (kill switch for new lots).
+
+## House shapes (Dec 2026)
+Halls also roll a roof form (side gable, street-facing gable, hip, or flat terrace in the whitewash market) and details (porch, balcony,
+bay window, side lean-to, climbing vine; Workshops and Scriptoria get an awning, counter and hanging sign). `EXTERIOR.shapeOf` picks them
+from their own hash streams, so a house keeps its shape when it is raised a storey. Only a quarter of houses keep the corner turret
+(`L.noTur`, set by wire-exterior.js before blueprint()). Footprint, door and collider are unchanged.
+To preview one in the console: `__EX.shape={roof:'hip',extras:['porch']};__EX.make('hall',x,z,0)` (set `__EX.shape=null` after).
