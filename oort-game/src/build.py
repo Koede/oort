@@ -275,8 +275,9 @@ rep("RB=0;const o=(a.o||0)*.22;for(let k=0;k<p.length-1;k++){p[k][0]+=o;p[k][1]+
 _W=open('/mnt/project-files/oort-game/modules/wander.js',encoding='utf8').read().split("if(typeof module!=='undefined'")[0]
 _W+=r"""
 let WNID=0;const WNG=new Map(),wnOK=(x,z)=>!blocked(x,z)&&!solid[CJ(z)*GW+CI(x)],wnK=(i,j)=>(i+2048)*4096+j+2048;
+const WNP={x:0,z:0,y:0,wprog:1e6,sp:99,wid:-7},WNPL=p=>{WNP.x=p.x;WNP.z=p.z;WNP.y=p.y||0;return WNP}; // the player counts as always ahead, so walkers step aside for them
 function wnBuild(){WNG.clear();for(const q of agents){if(q.rt)continue;const k=wnK(Math.floor(q.x/2),Math.floor(q.z/2));let c=WNG.get(k);if(!c)WNG.set(k,c=[]);c.push(q)}}
-function wnNear(a){const o=[],cx=Math.floor(a.x/2),cz=Math.floor(a.z/2);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const c=WNG.get(wnK(cx+i,cz+j));if(c)for(const q of c)if(q!==a&&Math.abs(q.x-a.x)<1.1&&Math.abs(q.z-a.z)<1.1&&Math.abs(q.y-a.y)<1.5)o.push(q)}return o}
+function wnNear(a){const o=[],cx=Math.floor(a.x/2),cz=Math.floor(a.z/2);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const c=WNG.get(wnK(cx+i,cz+j));if(c)for(const q of c)if(q!==a&&Math.abs(q.x-a.x)<1.1&&Math.abs(q.z-a.z)<1.1&&Math.abs(q.y-a.y)<1.5)o.push(q)}if(typeof PL!=='undefined'&&PL&&Math.abs(PL.x-a.x)<1.1&&Math.abs(PL.z-a.z)<1.1&&Math.abs((PL.y||0)-a.y)<1.5)o.push(WNPL(PL));return o}
 """
 rep("function moveA(a,dt){a.climb=0;",_W+"function moveA(a,dt){a.climb=0;")
 rep("a.air=0;const s=a.sp*dt;if(l<=s){a.x=tx;a.z=tz;a.path.shift()}else{a.x+=dx/l*s;a.z+=dz/l*s;a.face=Math.atan2(dx,dz)}a.mv=1;",
