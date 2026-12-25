@@ -27,6 +27,6 @@ rep("bread ${fmtC(EC.P.loaf*DR)}.`+(EC.led.length","bread ${fmtC(EC.P.loaf*DR)}.
 _TL_MID=True
 if _TL_MID:
     rep("const BASEP={loaf:1,brick:.3,beam:.5,rough:.6,oil:3};","const BASEP={loaf:1,brick:1.15,beam:2.25,rough:.6,oil:3};")  # playtest midpoint (was brick .3, beam .5; spec 2 and 4)
-    rep("cut_stone:2,cypress_plank:4,","cut_stone:1.15,cypress_plank:2.25,")                       # caravans.js BASE, same midpoints (spec values were 2 and 4)
+    # caravans.js BASE now carries the playtest midpoints itself (PR #211), so no patch is needed here (spec values were 2 and 4)
     rep("BASE={loaf:1,ashlar:.3,","BASE={loaf:1,ashlar:1.15,")
     rep("P:{loaf:1,brick:.3,beam:.5}","P:{loaf:1,brick:1.15,beam:2.25}")  # EC.P start values, so the playtest starts at the midpoint instead of drifting there

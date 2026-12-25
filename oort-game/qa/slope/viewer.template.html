@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Oort: slide-down switchbacks, live</title>
+<meta name="claude:search" content="A live top-down simulation of a small hill town. Two copies run side by side from the same seed: on the left walkers can climb straight up a steep slope, on the right they slip back down and have to zig-zag in switchbacks. Play, pause, change speed, and watch worn footpaths form. Looks like a map with contour lines, tiny people and glowing trodden trails.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#14161a;--fg:#e8e6e1;--mut:#9a9aa0;--acc:#f0a050}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+header{padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;border-bottom:1px solid #2a2d33}
+h1{font-size:15px;margin:0;font-weight:600}.sp{flex:1}
+button,select{background:#23262c;color:var(--fg);border:1px solid #3a3e46;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--acc)}button.on{background:#3a2c1a;border-color:var(--acc)}
+label{color:var(--mut);display:flex;gap:6px;align-items:center}
+main{display:flex;flex-wrap:wrap;gap:12px;padding:12px;justify-content:center}
+.pane{flex:1 1 420px;max-width:760px}.pane h2{margin:0 0 4px;font-size:14px}.pane .st{color:var(--mut);font-size:13px;margin-bottom:6px}
+canvas{width:100%;height:auto;display:block;background:#0e0f12;border:1px solid #2a2d33;border-radius:6px;image-rendering:pixelated}
+.leg{padding:0 14px 14px;color:var(--mut);font-size:12.5px;text-align:center}.leg b{color:var(--fg)}
+</style></head><body>
+<header><h1>Oort walkers on a mountain: slide-down vs. straight climbing</h1>
+<button id="play" class="on">Pause</button>
+<label>Speed <select id="spd"><option value="1">1×</option><option value="4" selected>4×</option><option value="16">16×</option><option value="64">64×</option><option value="200">200×</option></select></label>
+<button id="trails" class="on">Trails</button><button id="reset">Restart</button>
+<span class="sp"></span><span id="clock"></span></header>
+<main>
+<div class="pane"><h2>Before: no slide-down</h2><div class="st" id="s0"></div><canvas id="c0" width="720" height="640"></canvas></div>
+<div class="pane"><h2>After: steep ground makes walkers slip back</h2><div class="st" id="s1"></div><canvas id="c1" width="720" height="640"></canvas></div>
+</main>
+<div class="leg">North (the mountain top) is up. Grey shading and brown contours (every metre) are the ground; <b>orange glow</b> is worn footpath; <b>white dots</b> are walkers, <b>red dots</b> are walkers sliding back down. Blue = houses, green = shops, dark red = depot. Same seed on both sides, so the only difference is the slide.</div>
+<script>
+/*WALKERS*/
+/*MOUNTAIN*/
+const SEED=20261222,DAY=240,DT=0.1,S=10;   // S px per cell
+let towns,playing=true,showTrails=true,acc=0,last=performance.now(),trailBuf;
+function reset(){towns=[makeTown(WALKERS,false,SEED),makeTown(WALKERS,true,SEED)];trailBuf=towns.map(t=>t.walkers.map(()=>[]));
+ // static terrain layers
+ towns.forEach(t=>{t.base=document.createElement('canvas');t.base.width=t.W*S;t.base.height=t.H*S;const g=t.base.getContext('2d');
+  for(let y=0;y<t.H;y++)for(let x=0;x<t.W;x++){const h=t.hgt[y*t.W+x],v=Math.round(34+h/10.8*44);g.fillStyle=`rgb(${v},${v+3},${v-2})`;g.fillRect(x*S,y*S,S,S)}
+  g.strokeStyle='rgba(190,150,90,.55)';g.lineWidth=1;for(let m=1;m<=10;m++){const y=(40-m/0.36)*S;g.beginPath();g.moveTo(0,y);g.lineTo(t.W*S,y);g.stroke()}
+  g.fillStyle='rgba(255,255,255,.18)';g.font='11px system-ui';g.fillText('bench  10.8 m',6,12);g.fillText('basin  0 m',6,t.H*S-6)})}
+function draw(t,cv,k){const g=cv.getContext('2d'),W=t.W,H=t.H;g.drawImage(t.base,0,0);
+ // worn ground
+ for(let c=0;c<t.wear.length;c++){const w=t.wear[c];if(w<2)continue;const x=c%W,y=(c/W)|0,a=Math.min(.95,Math.log1p(w)/5.2);g.fillStyle=`rgba(255,${Math.round(170-a*70)},60,${a})`;g.fillRect(x*S,y*S,S,S)}
+ if(showTrails){g.lineWidth=1.2;trailBuf[k].forEach((tr,i)=>{if(tr.length<2)return;g.strokeStyle='rgba(255,255,255,.22)';g.beginPath();tr.forEach((p,j)=>j?g.lineTo(p[0]*S,p[1]*S):g.moveTo(p[0]*S,p[1]*S));g.stroke()})}
+ for(const b of t.buildings){g.fillStyle={house:'#3b6ea8',shop:'#2e8b57',depot:'#8b2e2e'}[b.kind];g.fillRect(b.i*S,b.j*S,b.w*S,b.h*S);g.strokeStyle='#000';g.strokeRect(b.i*S,b.j*S,b.w*S,b.h*S)}
+ for(const w of t.walkers){if(w.inside>=0)continue;g.fillStyle=w.sliding?'#ff3b30':'#fff';g.beginPath();g.arc(w.x*S,w.y*S,w.sliding?4:3,0,7);g.fill();if(w.sliding){g.strokeStyle='#ff3b30';g.beginPath();g.arc(w.x*S,w.y*S,8,0,7);g.stroke()}}}
+function stats(t){let n=0,f=0;for(const w of t.wear){if(w>=6)n++;if(w>=40)f++}return `slips ${t.slips} · trodden cells ${n} · footpath cells ${f}`}
+let tn=0;
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(playing){acc+=dt*(+document.getElementById('spd').value);const t0=performance.now();
+  while(acc>=DT&&performance.now()-t0<14){towns.forEach((t,k)=>{t.step(DT);if((t.t*10|0)%10===0&&tn!==(t.t*10|0)){}});acc-=DT;tn++;
+   if(tn%10===0)towns.forEach((t,k)=>t.walkers.forEach((w,i)=>{const b=trailBuf[k][i];if(w.inside>=0){b.length=0;return}b.push([w.x,w.y]);if(b.length>90)b.shift()}))}
+  if(acc>DT*40)acc=0}
+ towns.forEach((t,k)=>{draw(t,document.getElementById('c'+k),k);document.getElementById('s'+k).textContent=stats(t)});
+ const t=towns[0],f=(t.t/DAY)%1,hh=(f*24)|0,mm=((f*24-hh)*60)|0;document.getElementById('clock').textContent='Day '+(1+Math.floor(t.t/DAY))+', '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+ requestAnimationFrame(frame)}
+document.getElementById('play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pause':'Play';e.target.classList.toggle('on',playing)};
+document.getElementById('trails').onclick=e=>{showTrails=!showTrails;e.target.classList.toggle('on',showTrails)};
+document.getElementById('reset').onclick=()=>{reset();acc=0;tn=0};
+reset();requestAnimationFrame(frame);
+</script></body></html>

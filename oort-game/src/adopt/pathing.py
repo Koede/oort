@@ -19,7 +19,7 @@ rep("(1-.4*(1+RB)*(tr<1?tr:1)));\n   if(stamp[n]!==stampN","(1-.4*(1+RB)*(tr<1?t
 rep("const p=astar(a.x,a.z,tx,tz);RB=0;return p}","const p=astar(a.x,a.z,tx,tz);RB=0;PATHW.dual(p);return p}")
 # 3. moveA flat walking: separation, slip, wait, reroute, back off; settle for people standing overlapped
 rep("if(l<=(last?s:Math.max(.6,s))){if(last){a.x=tx;a.z=tz}a.path.shift()}else{a.x+=ex/el2*Math.min(s,el2);a.z+=ez/el2*Math.min(s,el2);a.face=Math.atan2(ex,ez);a.wprog=(a.wprog||0)+s}if(!a.path.length)a.wprog=0;a.mv=1;a.ph+=dt*a.sp*3.2;if(a.y>-2)walk(a.x,a.z,dt*a.sp*.5*(a.w||1))}else a.mv=0;",
-"""let mvd=1;
+"""let mvd=1;if(a.y>-2){const sv=slideV(a.x,a.z,dt);a.x+=sv[0];a.z+=sv[1]}
   if(l<=(last?s:Math.max(.6,s))){if(!last)a.path.shift();else if(!ot.length||!PATHW.clear(a,tx,tz,ot)){a.x=tx;a.z=tz;a.path.shift();PATHW.resetBlock(a)}else{a.pwB=(a.pwB||0)+dt;a.pwQ=ot[0];if(a.pwB>1.2){a.path.shift();PATHW.resetBlock(a)}else mvd=0}}
   else{const r=PATHW.step(a,a.x+ex/el2*Math.min(s,el2),a.z+ez/el2*Math.min(s,el2),ot,wnOK,dt);if(r){a.x=r[0];a.z=r[1];a.face=Math.atan2(ex,ez);a.wprog=(a.wprog||0)+s}else{mvd=0;pwBlk(a)}if(last&&l<1.2&&ot.length&&a.path.length===1){a.pwL=(a.pwL||0)+dt;if(a.pwL>3){a.path.shift();PATHW.resetBlock(a)}}}
   if(!a.path.length)a.wprog=0;a.mv=mvd;if(mvd){a.ph+=dt*a.sp*3.2;if(a.y>-2){walk(a.x,a.z,dt*a.sp*.5*(a.w||1));PATHW.mark(a.x,a.z,dt)}}}else{a.mv=0;if(!a.rt&&a.y>-2){const o=wnNear(a);if(o.length)PATHW.settle(a,o,wnOK,dt)}}""")

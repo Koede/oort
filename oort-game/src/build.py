@@ -283,7 +283,7 @@ rep("a.air=0;const s=a.sp*dt;if(l<=s){a.x=tx;a.z=tz;a.path.shift()}else{a.x+=dx/
 """a.air=0;if(!a.wnd)a.wnd=WANDER.init(WORLD_SEED,a.wid||(a.wid=++WNID));
   const last=a.path.length===1,ot=l>.01?wnNear(a):[];let ax=tx,az=tz;
   if(l>.01){if(ot.length||Math.abs(a.wnd.yl)>.01)WANDER.avoid(a.wnd,a,dx/l,dz/l,ot.map(q=>({x:q.x,z:q.z,prog:q.wprog||0,sp:q.sp,id:q.wid||0})),dt,wnOK);else a.wnd.slow+=(1-a.wnd.slow)*Math.min(1,dt*4);const ap=WANDER.aim(a.wnd,a,w,{near:ot.length,rest:a.path.length-1},wnOK);ax=ap[0];az=ap[1]}
-  const s=a.sp*(a.wnd.slow||1)*dt,ex=ax-a.x,ez=az-a.z,el2=Math.hypot(ex,ez)||1;
+  const s=a.sp*(a.wnd.slow||1)*(l>.01&&a.y>-2?traction(a.x,a.z,dx/l,dz/l):1)*dt,ex=ax-a.x,ez=az-a.z,el2=Math.hypot(ex,ez)||1;
   if(l<=(last?s:Math.max(.6,s))){if(last){a.x=tx;a.z=tz}a.path.shift()}else{a.x+=ex/el2*Math.min(s,el2);a.z+=ez/el2*Math.min(s,el2);a.face=Math.atan2(ex,ez);a.wprog=(a.wprog||0)+s}if(!a.path.length)a.wprog=0;a.mv=1;""")
 rep("for(const a of agents){if(a.rt)continue;if(a.cls==='worker')","wnBuild();for(const a of agents){if(a.rt)continue;if(a.cls==='worker')")
 import glob  # parallel adoption groups: each writes src/adopt/<group>.py (reps against s, same rules as build.py)

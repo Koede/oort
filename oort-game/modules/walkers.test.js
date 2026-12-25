@@ -165,4 +165,24 @@ for(const seed of [1,20261127,99,4242]){
  assert.ok(path.some(c=>z.xy(c)[1]===12&&z.xy(c)[0]===20),'and crosses the wall at the trail');
 }
 
+// 8. steep ground (22 Dec 2026): a 0.36-grade face. Without the slide the route climbs straight up; with it the route zig-zags across the slope,
+//    no step of the route is steeper than a diagonal climb, and walkers who do try to climb slip back down and still arrive.
+{
+ const mk=slide=>{const Wd=40,Hd=60,h=new Float32Array(Wd*Hd);for(let y=0;y<Hd;y++)for(let x=0;x<Wd;x++)h[y*Wd+x]=Math.max(0,Math.min(10.8,(40-y)*0.36));return new W.Town(5,{W:Wd,H:Hd,height:h,slide})};
+ const flat=mk(false),steep=mk(true),from=flat.idx(20,50),to=flat.idx(20,8);
+ const a=flat.route(from,to,0,null),b=steep.route(from,to,0,null);
+ const sideways=r=>r.reduce((m,c,i)=>m+Math.abs(steep.xy(c)[0]-steep.xy(i?r[i-1]:from)[0]),0);
+ assert.ok(a.length&&b.length,'both routes exist');
+ assert.ok(sideways(a)<=2,'without the slide the route climbs straight up (sideways steps '+sideways(a)+')');
+ assert.ok(sideways(b)>=20,'with the slide the route zig-zags across the slope (sideways steps '+sideways(b)+')');
+ let worst=0;{let p=from;for(const c of b){worst=Math.max(worst,steep.grade(p,c,Math.hypot(steep.xy(c)[0]-steep.xy(p)[0],steep.xy(c)[1]-steep.xy(p)[1])));p=c}}
+ assert.ok(worst<=W.cfg.slipG0+0.02,'every step of the switchback is below the slip grade (worst '+worst.toFixed(2)+')');
+ // the test mountain (qa/slope/mountain.js): walkers slip on the face, never overlap while sliding, and still get about
+ const {makeTown}=require('../qa/slope/mountain.js');const m=makeTown(W,true,20261222);let minD=Infinity;
+ for(let k=0;k<DAY*2/0.1;k++){m.step(0.1);if(k%3===0)minD=Math.min(minD,W.closestPair(m).d)}
+ assert.ok(m.slips>0,'walkers slip on the steep face');assert.ok(minD>=0.55,'no overlap while sliding (closest '+minD.toFixed(2)+' m)');
+ assert.ok(m.walkers.every(w=>w.cell>=0&&w.cell<m.W*m.H),'every walker still stands on the map');
+ console.log('  steep ground: straight climb '+a.length+' steps, switchback '+b.length+' steps, worst grade '+worst.toFixed(2)+'; mountain town: '+m.slips+' slips in 2 days, closest '+minD.toFixed(2)+' m');
+}
+
 console.log('walkers: all tests passed');
