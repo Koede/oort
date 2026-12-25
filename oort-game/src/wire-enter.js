@@ -23,10 +23,10 @@ function en2Box(it){const f=it.fb||{w:.5,d:.5,h:.5},g=new THREE.Group,m=new THRE
 async function en2Piece(it){let o=null;if(typeof PK!=='undefined'&&PK.ok&&typeof pkThing2==='function'){try{o=await pkThing2(it.id)}catch(e){o=null}}
  if(o)pkSize(o,it.h,'y');else{if(!EN2.missing.has(it.id)){EN2.missing.add(it.id);console.log('[interiors2] pack id missing, box used:',it.id)}o=en2Box(it)}
  o.position.set(it.x,it.y,it.z);o.rotation.y=it.ry||0;return o}
-function en2Place(it,g){if(it.key==='light'){const l=new THREE.PointLight(it.light.color,it.light.i,it.light.d,1.6);l.position.set(it.x,it.y,it.z);g.add(l);return}
+function en2Place(it,g){if(it.make){g.add(it.make());return}if(it.key==='light'){const l=new THREE.PointLight(it.light.color,it.light.i,it.light.d,1.6);l.position.set(it.x,it.y,it.z);g.add(l);return}
  en2Piece(it).then(o=>{if(!g.userData.dead)g.add(o)})}
 // shell colours by room kind and tier (walls, floor, beams, trim)
-function en2Paint(group,room){const t=(INTERIORS2.resolve&&INTERIORS2.resolve(room)||{}).tier,P=INTERIORS2.paletteFor(room.kind,t);
+function en2Paint(group,room){const t=(INTERIORS2.resolve&&INTERIORS2.resolve(room)||{}).tier,P=Object.assign({},INTERIORS2.paletteFor(room.kind,t),room.paint);
  group.traverse(n=>{const r=n.userData&&n.userData.role;if(!n.isMesh||!r)return;const c=r==='wall'?P.wall:r==='floor'?P.floor:r==='beam'||r==='ceil'?P.beam:r==='trim'?P.trim:null;if(c!=null)n.material=en2Mat(c)})}
 // keeper: a still copy of the lot's worker or the nearest named person, standing by the back wall facing the door (the real person keeps walking outside)
 function enKeeper(L,sh){const sp=sh.keeper;if(!sp||!ENG)return;let best=null,bd=1e9;
