@@ -10,7 +10,7 @@ CIVICS.def({ id:'bakehouse',            // same as the file name
   line:'One sentence shown when the player walks in.',
   paint:{wall:0xd9cfb8, floor:0x7a5c3c, beam:0x4a3a28, trim:0x9a948c},   // room shell colours (optional)
   exterior(K){ ... },
-  interior(R){ ... } });
+  interior(R){ ... } });                 // optional: leave it out and the building is outside only
 ```
 
 Both kits are low-poly, vertex-positioned boxes and cylinders. Colours are 0xRRGGBB, or a texture name:

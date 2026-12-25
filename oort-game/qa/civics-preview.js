@@ -21,6 +21,7 @@ const OUT=path.resolve(process.env.OUT||path.join(__dirname,'shots/civics'));fs.
     const bb=new T.Box3().setFromObject(g),h=bb.max.y,w=Math.max(bb.max.x-bb.min.x,h*1.3),cam=new T.PerspectiveCamera(32,4/3,.1,300),d=w*1.9+6;cam.position.set(d*.45,h*.5+d*.32,d*.86);cam.lookAt(0,h*.38,0);
     const pics=[shot(out,cam)];
     // inside
+    if(!k.interior)return{pics,fail:[],info:k.name+': outside only'};
     const L={eid:'civ-'+k.id,name:k.name,kind:'hall',x:0,z:0,rot:0,shape:[0,k.hw+.95,k.hd+.95]},rm=window.E.roomFor(L,{origin:{x:0,y:0,z:0}}),sh=window.E.shell(rm),W=rm.x1-rm.x0-.8,D=rm.z1-rm.z0-.8,made=C.room(k,W,D);
     const paint=Object.assign({wall:0xd9cfb8,floor:0x7a5c3c,beam:0x4a3a28,trim:0x9a948c},k.paint);
     const inside=(ceil)=>{const s=scene(),B=window.E.build(T,sh,[],{});B.group.traverse(n=>{const q=n.userData.role;if(!n.isMesh)return;const c=paint[q==='ceil'?'beam':q];if(c!=null)n.material=new T.MeshLambertMaterial({color:c});if(!ceil&&(q==='ceil'||q==='beam'))n.visible=false});s.add(B.group);made.group.position.set(0,rm.y,0);s.add(made.group);return s};

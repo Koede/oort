@@ -1,7 +1,7 @@
 // ---------- civics.js: sixteen more kinds of building for a growing town (Forest, Dec 2026: "more building variety", "more") ----------
 // Lime kiln, washhouse, cookshop, tea house, schoolhouse, cider tap, warehouse, loom house, cooperage, fire watch, almshouse, dye works, post house,
 // infirmary, map house and song loft, several from the catalogue in oort-design/buildings-and-bazaar.md. Each building is one file in
-// modules/civics/ (exterior and walk-in interior; API in modules/civics/README.md). No jobs or bonuses yet.
+// modules/civics/ (exterior, and a walk-in interior for most; API in modules/civics/README.md). No jobs or bonuses yet.
 // A kind is wanted once the town has `pop` people and the Crown Chest can pay for it beside the payroll. At most one plot is staked at a
 // time; the building stands the dawn after its plot is staked. Money moves only through ENV.pay (chest to yard), no Math.random,
 // no day numbers. Inline after bldtypes (uses BTINN.kit), followed by modules/civics/*.js. Only top-level name: CIVICS. Glue: src/adopt/civics.py.
@@ -90,7 +90,7 @@ function pickSite(k){const E=ENV,c=E.center(),r=Math.hypot(k.hw,k.hd)+1.2,salt=B
 function claim(id){const k=def(id),p=S.built[id];ENV.claim('civ-'+id,p,k.hw,k.hd,Math.hypot(k.hw,k.hd)+1.2,{u:k.hw+1.4,v0:-k.hd-1,v1:k.hd+2.2})}
 function unshow(id){const o=G[id];if(o&&o.parent)o.parent.remove(o);delete G[id];delete LOT[id]}
 function show(id){const k=def(id),p=S.built[id];unshow(id);if(!p)return;
- try{if(p.open){G[id]=build(k,p);LOT[id]=lotOf(k,p)}else{const T=ENV.THREE,g=new T.Group(),c=Math.cos(p.rot),s=Math.sin(p.rot);
+ try{if(p.open){G[id]=build(k,p);if(k.interior)LOT[id]=lotOf(k,p)}else{const T=ENV.THREE,g=new T.Group(),c=Math.cos(p.rot),s=Math.sin(p.rot);
    for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const x=p.x+u*k.hw*c+v*k.hd*s,z=p.z-u*k.hw*s+v*k.hd*c;BTINN.kit.box(g,.12,1.3,.12,x,ENV.hAt(x,z)+.65,z,0x6a4a2c);BTINN.kit.box(g,.3,.2,.04,x,ENV.hAt(x,z)+1.35,z,0xb4442c)}
    G[id]=g}
   ENV.scene.add(G[id])}catch(e){console.warn('[civics] build '+id,e)}}
