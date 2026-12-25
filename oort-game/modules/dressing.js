@@ -63,8 +63,9 @@ function tang(d){return[d.nz,-d.nx]}   // unit vector along the wall, to the rig
 function roofSnow(L,A,cx,out){const R=A.roof;if(!R)return;const key=lotKey(L),thr=.22+hsh(S.seed,key,11)*.2,was=S.snowOn[key];
  let on=was?cx.snow>thr-.1:cx.snow>thr;if(cx.rain>0&&cx.kind==='snow')on=on||cx.snow>thr-.05;S.snowOn[key]=on;if(!on)return;
  const th=.1+clamp((cx.snow-thr+.1)/.45,0,1)*.28,c=0xf4f8fc;
- if(R.kind==='gable'){const rise=R.ridgeY-R.eaveY,pitch=Math.atan2(rise,R.hd),len=Math.hypot(R.hd,rise)+.45;
-  for(const s of[1,-1]){const off=s*R.hd/2,p=toW({x:R.cx,z:R.cz,rot:R.ry},0,off);out.push(I('snow',p[0],R.eaveY+rise/2+th/2+.05,p[1],R.ry,2*R.hw+.5,th,len,c,s*pitch))}}
+ if(R.kind==='flat'){out.push(I('snow',R.cx,R.eaveY+th/2,R.cz,R.ry,2*R.hw-.5,th,2*R.hd-.5,c,0));return}
+ if(R.kind==='gable'||R.kind==='hip'){const span=R.kind==='hip'?R.hw+(R.rh||0):2*R.hw+.5,rise=R.ridgeY-R.eaveY,pitch=Math.atan2(rise,R.hd),len=Math.hypot(R.hd,rise)+.45;
+  for(const s of[1,-1]){const off=s*R.hd/2,p=toW({x:R.cx,z:R.cz,rot:R.ry},0,off);out.push(I('snow',p[0],R.eaveY+rise/2+th/2+.05,p[1],R.ry,span,th,len,c,s*pitch))}}
  else{const r=R.hw+.35,h=Math.max(.5,R.ridgeY-R.eaveY),k=R.kind==='dome'?.55:.8;out.push(I('cap',R.cx,R.eaveY+(R.kind==='dome'?h*.28:h*.2),R.cz,0,r,h*k*(.5+th),r,c,0))}}
 function flowerBoxes(L,A,cx,out){const m=cx.month,stage=m<2?0:m===2?.3:m===3?.6:m===4?.9:m<8?1:m===8?.8:m===9?.4:0;if(stage<=0||cx.snow>.25)return;
  const key=lotKey(L),frac=C.FLOWER_FRAC[districtOf(L)]||.4,pal=C.BLOOM[cx.season==='winter'?'spring':cx.season]||C.BLOOM.spring;
@@ -92,7 +93,7 @@ function festival(L,A,cx,out,st){if(!cx.fest||!cx.fest.open)return;const id=cx.f
  // banners hanging at the door, alternating the festival colour and the season palette
  for(const s of[-1,1])out.push(I('flag',d.x+t[0]*s*(d.w/2+1.15)+d.nx*.25,d.y+2.7,d.z+t[1]*s*(d.w/2+1.15)+d.nz*.25,ry,.5,1.5,.04,(s>0)?col.kit:col.pal[Math.floor(hsh(S.seed,key,50)*col.pal.length)]));
  // bunting along the door-side eave
- const R2=A.roof;if(R2&&R2.kind==='gable'){const n=Math.min(10,Math.max(3,Math.floor(2*R2.hw/.9))),w=2*R2.hw;
+ const R2=A.roof;if(R2&&(R2.kind==='gable'||R2.kind==='hip'||R2.kind==='flat')){const n=Math.min(10,Math.max(3,Math.floor(2*R2.hw/.9))),w=2*R2.hw;
   for(let i=0;i<n;i++){const u=(i+.5)/n,lx=-R2.hw+u*w,p=toW({x:R2.cx,z:R2.cz,rot:R2.ry},lx,R2.hd+.25),sag=Math.sin(PI*u)*.35;
    out.push(I('flag',p[0],R2.eaveY-.25-sag,p[1],R2.ry,.22,.3,.03,(i%2)?col.kit:col.pal[i%col.pal.length]))}
   for(const s of[-1,1]){const p=toW({x:R2.cx,z:R2.cz,rot:R2.ry},s*(R2.hw-.1),R2.hd+.3);out.push(I('lamp',p[0],R2.eaveY-.4,p[1],0,.2,.26,.2,0xffc060,0))}}

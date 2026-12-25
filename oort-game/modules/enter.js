@@ -58,7 +58,7 @@ function roomFor(L,o){o=o||{};const org=o.origin||{x:0,y:-120,z:0},I=o.INTERIORS
  W=clamp(Math.round(W*big*2)/2,5,10);Dp=clamp(Math.round(Dp*big*2)/2,5,9);
  const x0=org.x-W/2,x1=org.x+W/2,z0=org.z-Dp/2,z1=org.z+Dp/2,y=org.y+.1,c=org.x;
  const seed=I&&I.seedOf?I.seedOf(lotKey(L),L.x,L.z):hash(lotKey(L));
- return{kind,x0,x1,z0,z1,y,door:{side:'S',c,w:DW},seed,key:lotKey(L),W,D:Dp,up:!!(L.upDoor&&L.upDoor.nx!=null)}}
+ return{paint:L.paint,kind,x0,x1,z0,z1,y,door:{side:'S',c,w:DW},seed,key:lotKey(L),W,D:Dp,up:!!(L.upDoor&&L.upDoor.nx!=null)}}
 // ---------- walls, floor, ceiling, door gap, lights (data only) ----------
 function shell(room){const{x0,x1,z0,z1,y,door}=room,c=door.c,dz0=c-DW/2,dz1=c+DW/2,p=[],col=[],box=(a,b,y0,y1,c0,c1,color,role)=>p.push({x0:a,x1:b,y0:y+y0,y1:y+y1,z0:c0,z1:c1,col:color,role:role||'wall'});
  const wc=room.wallCol||LIME[2];
@@ -145,7 +145,7 @@ function make(o){o=o||{};const org=o.origin||{x:0,y:-120,z:0},fade=o.fade||.35,h
  const can=L=>L&&L.done&&!L.noEnter&&!L.own&&(!o.skip||!o.skip(L));
  const setPrompt=t=>{if(t!==S.prompt){S.prompt=t;call('prompt',t)}};
  const begin=(L)=>{S.state='fadeout';S.t=0;S.target=L;setPrompt(null);call('sfx','door')};
- function doEnter(L){const room=roomFor(L,{origin:org,INTERIORS:o.INTERIORS}),sh=shell(room),lay=clearUp(layout(room,{private:o.private,INTERIORS:o.INTERIORS}),sh);
+ function doEnter(L){const room=roomFor(L,{origin:org,INTERIORS:o.INTERIORS}),sh=shell(room),lay=L.interiorLayout?L.interiorLayout(room,sh):clearUp(layout(room,{private:o.private,INTERIORS:o.INTERIORS}),sh); // a lot may furnish its own room (modules/civics.js)
   sh.keeper=keeperSpot(room,sh,lay);S.lot=L;S.key=room.key;S.room=room;S.sh=sh;S.lay=lay;S.out=outSpot(L,{blk:L.b&&L.b.enter?null:L.b});
   const cols=sh.colliders.concat(lay.blocks.map(b=>({x0:b.x0,x1:b.x1,z0:b.z0,z1:b.z1,off:false,enter:1})));S.cols=cols;
   S.view=call('build',{lot:L,room,shell:sh,layout:lay,key:room.key})||null;call('colliders',cols,true);
