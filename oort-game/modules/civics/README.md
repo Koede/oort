@@ -42,3 +42,7 @@ Helpers (each adds its own collider): `table(x,z,w,d,h,col)`, `bench(x,z,len,ry)
 `barrelAt(x,z)`, `crate(x,z,size,col)`, `sack(x,z,col)`, `hearth(x,z,ry)` (0.75 deep, so centre 0.38 in from the wall).
 No collider: `rug(x,z,w,d,col,edge)`, `lamp(x,y,z,col)` (hangs from the ceiling), and anything you draw with box/cyl.
 `solid(x,z,w,d)` adds a collider for your own furniture.
+
+## Every building needs a use
+Add a row to `PLACES` in `modules/civiclife.js` (who works there, who visits and when) and any effect in `effects()`.
+`node modules/civiclife.test.js` fails if a building file has no row.
