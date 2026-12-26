@@ -80,8 +80,8 @@ function roundFor(a){const h=lots.filter(l=>l.done&&l.kind==='hall');if(!h.lengt
 // ---- staffing: one person for each building that needs one (two for the fire watch: day and night) ----
 // Ordinary townsfolk first, then builders with no trade, keeping a few of those on the building sites.
 function hire(){const by=new Map();for(const a of agents)if(live(a))by.set(idOf(a),a);
- for(const[id,j]of S.staff){const a=by.get(id);if(!a||a.kid||a.job||!S.open[j.key]){if(a&&a.clJob){a.title=a.clTitle;a.clJob=0}S.staff.delete(id)}}
- const free=[...by.values()].filter(a=>!a.kid&&!a.own&&!a.job&&!a.shop&&!a.gard&&!a.fc&&!S.staff.has(a.rtid)).sort((a,b)=>a.rtid-b.rtid);
+ for(const[id,j]of S.staff){const a=by.get(id);if(!a||a.kid||a.job||a.btw||!S.open[j.key]){if(a&&a.clJob){a.title=a.clTitle;a.clJob=0}S.staff.delete(id)}}
+ const free=[...by.values()].filter(a=>!a.kid&&!a.own&&!a.job&&!a.btw&&!a.shop&&!a.gard&&!a.fc&&!S.staff.has(a.rtid)).sort((a,b)=>a.rtid-b.rtid);
  const civ=free.filter(a=>['common','artisan','merchant','scholar'].includes(a.cls)),crew=free.filter(a=>a.cls==='worker');
  const pool=civ.concat(crew.slice(0,Math.max(0,crew.length-CL.cfg.keepBuilders)));
  const have={};for(const j of S.staff.values())have[j.key]=(have[j.key]||0)+1;
