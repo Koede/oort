@@ -21,6 +21,7 @@ for(const e of['bt-market','bt-workshop','bt-shrine','bt-inn','bt-weaver0'])ok(c
 ok(count('bt-tavern0')===0,'the tavern keeps its own regulars');
 ok(!BL.visitSlot({seed:5,id:1},{cls:'common'},slot('sleep','H'),W(10),lots),'no visits in bed');
 ok(!BL.visitSlot({seed:5,id:1},{cls:'worker'},slot('work','S'),W(10),lots),'crews keep building');
+ok(!BL.visitSlot({seed:5,id:1},{cls:'merchant'},slot('work','K'),W(10),lots),'a scheduled work slot is never replaced by a visit');
 const same=JSON.stringify([1,2,3,4,5].map(id=>BL.visitSlot({seed:5,id},{cls:'common'},slot('browse','Z'),W(10),lots)));
 ok(same===JSON.stringify([1,2,3,4,5].map(id=>BL.visitSlot({seed:5,id},{cls:'common'},slot('browse','Z'),W(10),lots))),'seeded: same answer twice');
 console.log(`${n-bad}/${n} passed`);process.exit(bad?1:0);

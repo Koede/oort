@@ -34,7 +34,7 @@ function keeperSlot(a,slot,W,L){const K=keepOf(a.btw||'');if(!K||!L)return null;
  return{act:'duty',loc:'bt:'+L.eid,label:'at work, '+K.name.toLowerCase()+' at '+L.name,why:'job',tpl:slot.tpl}}
 // a visit: P={seed,id}, lots = the open lots [{eid,name}], returns a slot or null
 function visitSlot(P,a,slot,W,lots){if(W.torrent||slot.act==='sleep'||slot.act==='meal'||slot.act==='pray')return null;
- if(a.cls==='worker'&&slot.act==='work')return null;
+ if(slot.act==='work')return null;
  for(const L of lots){const v=visitOf(L.eid);if(!v||v.none||!v.h.includes(W.hour)||!fits(v.who,a))continue;
   if(hsh(P.seed,P.id,code(L.eid),W.day)>=v.p)continue;
   return{act:'browse',loc:'bt:'+L.eid,label:v.say,why:'visit',key:L.eid,tpl:slot.tpl}}
@@ -53,7 +53,8 @@ const once=(k,msg)=>{if(!S.said[k]){S.said[k]=1;log(msg)}};
 function refresh(){const all=[];for(const f of window.__ENLOTS||[]){let l=[];try{l=f()}catch(e){}for(const L of l)if(L&&L.eid&&/^bt-/.test(L.eid)&&L.door&&L.door.nx!=null)all.push(L)}
  all.sort((p,q)=>p.eid<q.eid?-1:p.eid>q.eid?1:0);S.lots=all;S.by=new Map(all.map(L=>[L.eid,L]));
  const keepers=agents.filter(a=>live(a)&&a.btw&&!a.kid).sort((p,q)=>idOf(p)-idOf(q)),taken=new Set();S.mine=new Map();
- for(const a of keepers){const want='bt-'+a.btw;let L=S.by.get(want);if(L&&!taken.has(L.eid)){taken.add(L.eid);S.mine.set(idOf(a),L);continue}
+ const shopOf=new Map();try{for(const sh of window.__TR.T.SH)if(sh.open&&sh.worker)shopOf.set(sh.worker.name,'bt-'+sh.t+sh.k)}catch(e){}   // a trade's keepers by the shop each was taken on for
+ for(const a of keepers){const want='bt-'+a.btw;let L=S.by.get(shopOf.get(a.name))||S.by.get(want);if(L&&taken.has(L.eid))L=null;if(L&&!taken.has(L.eid)){taken.add(L.eid);S.mine.set(idOf(a),L);continue}
   L=all.find(q=>q.eid.startsWith(want)&&/^\d*$/.test(q.eid.slice(want.length))&&!taken.has(q.eid));if(L){taken.add(L.eid);S.mine.set(idOf(a),L)}}
  for(const L of all)if(!S.placed[L.eid]){S.placed[L.eid]=1;const d=L.door;
   window.__RT.cfg.places['bt:'+L.eid]=a=>{const id=idOf(a),q=S.by.get(L.eid);if(!q)return null;const e=q.door;
