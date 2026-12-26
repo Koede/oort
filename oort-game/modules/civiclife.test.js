@@ -20,5 +20,9 @@ ok(defs.length>=140,'town kit buildings: '+defs.length);
 for(const k of defs){const row=CL.fromUse(TOWN.USES[k.id]);ok(row.staff||row.visit||row.beds||row.give||row.boost,k.name+' does something');ok(k.pop<=100&&k.cost>0&&k.hw>=1.5,k.name+' numbers')}
 {const n=CL.fromUse({name:'Beacon',job:'Beacon keeper',hours:[17,21]});ok(n.staff[0]===17&&n.staff[1]===21,'a keeper can work evening hours');ok(CL.fromUse({name:'X',job:'Y'}).staff[0]===8,'default hours stay 8 to 17')}
 const BOOSTS=['haul','build','fire','health','caravan'];for(const k of defs){const u=TOWN.USES[k.id];if(/^hm(1[5-9]|[2-4])/.test(k.id))for(const b in u.boost||{})ok(BOOSTS.includes(b),k.name+' boost '+b+' has an effect in effects()')}
+{const cc=CL.craftCfg({sellCap:60,sellShare:.72},{craft:20,trade:12});ok(cc.sellCap===84&&Math.abs(cc.sellShare-.78)<1e-9,'craft and trade bonuses reach the market: '+JSON.stringify(cc));ok(CL.craftCfg({sellCap:60,sellShare:.72},{}).sellCap===60,'no bonus, no change')}
+{for(const id in TOWN.USES){CL.PLACES[id]=CL.fromUse(TOWN.USES[id]);open[id]=true}
+ const cnt={};for(let id=0;id<300;id++){const r=CL.slotFor(P({id}),{kid:1,cls:'common'},slot('browse','Z'),W(16),open);const k=r?r.key:'none';cnt[k]=(cnt[k]||0)+1}
+ ok(Object.keys(cnt).length>=5,'children spread over the places open at 16:00: '+JSON.stringify(cnt));ok((cnt.hm40|0)>10,'the treehouse gets visitors: '+(cnt.hm40|0))}
 const t=CL.totals({a:1,b:1},{a:{give:{bread:20}},b:{give:{bread:20}}});ok(t.give.bread===24,'goods are capped');
 console.log(`${n-bad}/${n} passed`);process.exit(bad?1:0);
