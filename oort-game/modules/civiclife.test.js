@@ -18,5 +18,7 @@ const src=['kit'].concat(fs.readdirSync(__dirname+'/town').filter(f=>/^rows.*\.j
 const TOWN=new Function('CIVICS','module',src+';return TOWN')(CIVICS);
 ok(defs.length>=140,'town kit buildings: '+defs.length);
 for(const k of defs){const row=CL.fromUse(TOWN.USES[k.id]);ok(row.staff||row.visit||row.beds||row.give||row.boost,k.name+' does something');ok(k.pop<=100&&k.cost>0&&k.hw>=1.5,k.name+' numbers')}
+{const n=CL.fromUse({name:'Beacon',job:'Beacon keeper',hours:[17,21]});ok(n.staff[0]===17&&n.staff[1]===21,'a keeper can work evening hours');ok(CL.fromUse({name:'X',job:'Y'}).staff[0]===8,'default hours stay 8 to 17')}
+const BOOSTS=['haul','build','fire','health','caravan'];for(const k of defs){const u=TOWN.USES[k.id];if(/^hm(1[5-9]|[2-4])/.test(k.id))for(const b in u.boost||{})ok(BOOSTS.includes(b),k.name+' boost '+b+' has an effect in effects()')}
 const t=CL.totals({a:1,b:1},{a:{give:{bread:20}},b:{give:{bread:20}}});ok(t.give.bread===24,'goods are capped');
 console.log(`${n-bad}/${n} passed`);process.exit(bad?1:0);
