@@ -21,7 +21,7 @@ const PLACES={
  loomhouse: {name:'Loom House', staff:[8,16,'Weaver'],    in:1,visit:{who:'adult',h:[15],p:.12,fee:4,say:'buying cloth'}},
  cooperage: {name:'Cooperage',  staff:[8,16,'Cooper'],    in:1},
  firewatch: {name:'Fire Watch', staff:[0,23,'Fire watcher']},
- almshouse: {name:'Almshouse',  staff:[8,18,'Warden of the alms'],in:1},
+ almshouse: {name:'Almshouse',  staff:[8,18,'Warden of the alms'],in:1,beds:8},
  dyeworks:  {name:'Dye Works',  staff:[8,16,'Dyer'],      visit:{who:'adult',h:[11],p:.08,fee:3,say:'choosing a dyed cloth'}},
  posthouse: {name:'Post House', staff:[9,17,'Letter carrier'],in:1,walks:1,visit:{who:'adult',h:[12,16],p:.08,fee:1,say:'sending a letter'}},
  maphouse:  {name:'Map House',  staff:[9,17,'Map maker'], in:1,visit:{who:'scholar',h:[13,14,15],p:.7,say:'poring over maps'}},
@@ -31,15 +31,23 @@ const PLACES={
  dome:      {name:'sanctuary',  visit:{who:'adult',h:[16,17],p:.1,say:'sitting in quiet'}},
  workshop:  {name:'workshop',   visit:{who:'artisan',h:[10,11,14,15],p:.8,say:'working at the bench'}},
  scriptorium:{name:'Scriptorium',visit:{who:'scholar',h:[9,10,11],p:.8,say:'copying at the Scriptorium'}}};
-const cfg={washMul:.6,beds:8,lessons:8,kidShare:.1,maxKids:14,kidMinPop:24,keepBuilders:12};
+const cfg={washMul:.6,beds:8,lessons:8,kidShare:.1,maxKids:14,kidMinPop:24,keepBuilders:12,staffShare:.35,perKeeper:3};
 const inHours=(st,h)=>h>=st[0]&&h<=st[1];
+// a town-kit use {name, job, n, go:[who,hours,chance,fee,say], every, room, beds, give, boost} as a PLACES row
+function fromUse(u){const row={name:u.name,in:u.room?1:0};
+ if(u.job){row.staff=[8,17,u.job];row.need=u.n||1}
+ if(u.go)row.visit={who:u.go[0],h:u.go[1],p:u.go[2],fee:u.go[3]||undefined,say:u.go[4],every:u.every};
+ for(const k of['beds','give','boost'])if(u[k])row[k]=u[k];return row}
 const kindOfPerson=a=>a.kid?'kid':a.old?'elder':a.cls==='scholar'?'scholar':a.cls==='artisan'?'artisan':'adult';
 function fits(who,a){const k=kindOfPerson(a);if(who==='any')return true;if(who==='kid')return k==='kid';if(who==='elder')return k==='elder'||a.cls==='merchant';
  if(who==='adult')return k!=='kid';if(who==='artisan')return !a.kid&&(a.cls==='artisan'||a.cls==='merchant');return k===who}
+// ---- what the standing buildings add up to: goods a dawn and town bonuses, each capped so a big town does not run away ----
+const CAP={give:{bread:24,wheat:12,stone:14,timber:6},boost:{haul:30,build:20,fire:30,health:10,caravan:60,craft:20,trade:12}};
+function totals(open,places){const t={give:{},boost:{}};for(const k in open){const D=places[k];if(!D||!open[k])continue;for(const part of['give','boost'])for(const n in D[part]||{})t[part][n]=Math.min(CAP[part][n],(t[part][n]||0)+D[part][n])}return t}
 // ---- the slot for one person this hour. P={seed,id,staff:key|null,sick:bool,admitted:bool}, a = agent, slot = routines' slot, W={hour,day,torrent}, open = set of built keys
 function slotFor(P,a,slot,W,open){const h=W.hour;
  if(P.sick)return P.admitted&&open.infirmary?{act:'inside',loc:'civ:infirmary',label:'ill, in bed at the Infirmary',why:'sick',tpl:slot.tpl}:{act:'inside',loc:'H',label:'ill at home',why:'sick',tpl:slot.tpl};
- if(a.old&&open.almshouse&&P.alms&&(slot.act==='sleep'||slot.loc==='H'&&slot.act!=='walk'))return{act:slot.act==='sleep'?'sleep':slot.act,loc:'civ:almshouse',label:slot.act==='sleep'?'asleep at the Almshouse':'at the Almshouse',why:'alms',tpl:slot.tpl};
+ if(P.home&&open[P.home]&&(slot.act==='sleep'||slot.loc==='H'&&slot.act!=='walk'))return{act:slot.act,loc:'civ:'+P.home,label:(slot.act==='sleep'?'asleep at ':'at home at ')+PLACES[P.home].name,why:'alms',tpl:slot.tpl};
  if(slot.act==='sleep'&&!(P.staff==='firewatch'))return null;
  if(P.staff&&open[P.staff]){const D=PLACES[P.staff];
   if(P.staff==='firewatch'){const night=h>=19||h<7;if(night===!!P.night)return{act:'duty',loc:'civ:firewatch',label:'keeping the fire watch',why:'job',tpl:slot.tpl};return null}
@@ -55,11 +63,11 @@ function slotFor(P,a,slot,W,open){const h=W.hour;
   if(hsh(P.seed,P.id,code(key),W.day)>=v.p)continue;
   return{act:v.pray?'pray':D.in?'inside':'browse',loc:'civ:'+key,label:v.say,why:'visit',fee:v.fee,key,tpl:slot.tpl}}
  return null}
-return{PLACES,cfg,hsh,code,fits,slotFor,kindOfPerson}})();
+return{PLACES,cfg,hsh,code,fits,slotFor,kindOfPerson,fromUse,totals}})();
 if(typeof module!=='undefined')module.exports=CL;
 // ---------- game side ----------
 if(typeof OORT!=='undefined'&&typeof window!=='undefined'){(function(){
-const S={ready:false,open:{},spots:{},staff:new Map(),beds:new Set(),school:new Map(),paid:new Map(),said:{},day:-1,fig:null,stat:{visits:{},treated:0,children:0,takings:0}};
+const S={ready:false,open:{},spots:{},sum:{give:{},boost:{}},homes:new Map(),staff:new Map(),beds:new Set(),school:new Map(),paid:new Map(),said:{},day:-1,fig:null,stat:{visits:{},treated:0,children:0,takings:0}};
 const seed=()=>typeof WORLD_SEED!=='undefined'?WORLD_SEED:20261126;
 const idOf=a=>{if(a.rtid==null)window.__RT.stOf(a);return a.rtid};
 const live=a=>a&&!a.dead&&!a.rt&&!a.captain&&!a.qh&&a.cls!=='queen'&&a.cls!=='guide'&&a.cls!=='seer';
@@ -77,17 +85,34 @@ function refresh(){const open={},spots={};
 function placeFor(key,a){const l=S.spots[key];if(!l||!l.length)return null;const id=idOf(a),p=l[(CL.hsh(seed(),id,CL.code(key),3)*l.length)|0];
  return{x:p.x+(CL.hsh(seed(),id,61)-.5)*1.6,z:p.z+(CL.hsh(seed(),id,62)-.5)*1.2}}
 function roundFor(a){const h=lots.filter(l=>l.done&&l.kind==='hall');if(!h.length)return placeFor('posthouse',a);const R=window.__RT.stOf(a);return front(h[(CL.hsh(seed(),idOf(a),R.key|0,9)*h.length)|0])}
-// ---- staffing: one person for each building that needs one (two for the fire watch: day and night) ----
-// Ordinary townsfolk first, then builders with no trade, keeping a few of those on the building sites.
+// ---- staffing: a keeper for each building that needs one (two for the fire watch: day and night) ----
+// Ordinary townsfolk first, then builders with no trade, keeping a few of the workers for the building sites. A town has far
+// more buildings than spare hands, so a keeper looks after up to three and works at a different one each day.
 function hire(){const by=new Map();for(const a of agents)if(live(a))by.set(idOf(a),a);
- for(const[id,j]of S.staff){const a=by.get(id);if(!a||a.kid||a.job||!S.open[j.key]){if(a&&a.clJob){a.title=a.clTitle;a.clJob=0}S.staff.delete(id)}}
- const free=[...by.values()].filter(a=>!a.kid&&!a.own&&!a.job&&!a.shop&&!a.gard&&!a.fc&&!S.staff.has(a.rtid)).sort((a,b)=>a.rtid-b.rtid);
+ for(const[id,j]of S.staff){const a=by.get(id);j.keys=(j.keys||[j.key]).filter(k=>S.open[k]&&CL.PLACES[k]&&CL.PLACES[k].staff);
+  if(!a||a.kid||a.job||!j.keys.length){if(a&&a.clJob){a.title=a.clTitle;a.clJob=0}S.staff.delete(id)}}
+ const free=[...by.values()].filter(a=>!a.kid&&!a.job&&!a.shop&&!a.gard&&!a.fc&&!S.staff.has(a.rtid)).sort((a,b)=>a.rtid-b.rtid);
  const civ=free.filter(a=>['common','artisan','merchant','scholar'].includes(a.cls)),crew=free.filter(a=>a.cls==='worker');
- const pool=civ.concat(crew.slice(0,Math.max(0,crew.length-CL.cfg.keepBuilders)));
- const have={};for(const j of S.staff.values())have[j.key]=(have[j.key]||0)+1;
- for(const key in CL.PLACES){const D=CL.PLACES[key];if(!D.staff||!S.open[key])continue;const need=key==='firewatch'?2:1;
-  for(let n=have[key]||0;n<need&&pool.length;n++){const a=pool.shift();S.staff.set(a.rtid,{key,night:n===1});once('staff.'+key,(a.name||'A neighbour')+' takes up work at the '+D.name+'.')}}
- for(const[id,j]of S.staff){const a=by.get(id);if(a&&!a.clJob){a.clTitle=a.title;a.clJob=1;a.title=CL.PLACES[j.key].staff[2]}}}
+ let workers=0;for(const a of by.values())if(a.cls==='worker'&&!S.staff.has(a.rtid))workers++;
+ let room=Math.max(0,Math.round(by.size*CL.cfg.staffShare)-S.staff.size);const pool=civ.concat(crew.slice(0,Math.max(0,workers-CL.cfg.keepBuilders))).slice(0,room);
+ const have={};for(const j of S.staff.values())for(const k of j.keys)have[k]=(have[k]||0)+1;
+ // every building gets its first keeper before any gets a second
+ for(const round of[1,2,3])for(const key in CL.PLACES){const D=CL.PLACES[key];if(!D.staff||!S.open[key])continue;const need=Math.min(round,key==='firewatch'?2:D.need||1);
+  for(let n=have[key]||0;n<need;n++){let a=pool.shift();
+   if(a){S.staff.set(a.rtid,{key,keys:[key],night:key==='firewatch'&&n===1});once('staff.'+key,(a.name||'A neighbour')+' takes up work at the '+D.name+'.')}
+   else{if(round>1)break;let best=null;for(const j of S.staff.values())if(!j.night&&j.key!=='firewatch'&&j.keys.length<CL.cfg.perKeeper&&(!best||j.keys.length<best.keys.length))best=j;if(!best)break;best.keys.push(key)}
+   have[key]=(have[key]||0)+1}}
+ const day=OORT.clock.day|0;
+ for(const[id,j]of S.staff){j.key=j.keys[day%j.keys.length];const a=by.get(id);if(!a)continue;if(!a.clJob){a.clTitle=a.title;a.clJob=1}
+  if(!a.own)a.title=CL.PLACES[j.key].staff[2]}}   // named people keep the title their story gave them
+// which buildings have somebody looking after them
+const tended=()=>{const w={};for(const j of S.staff.values())for(const k of j.keys||[j.key])w[k]=true;return w};
+// ---- beds: townsfolk who sleep somewhere other than a house; elders take the Almshouse first ----
+function house(){S.homes.clear();const who=agents.filter(a=>live(a)&&!a.kid).sort((a,b)=>(b.old?1:0)-(a.old?1:0)||CL.hsh(seed(),idOf(a),71)-CL.hsh(seed(),idOf(b),71));let i=0;
+ for(const key in CL.PLACES){const n=CL.PLACES[key].beds;if(!n||!S.open[key])continue;for(let k=0;k<n&&i<who.length*.5;k++)S.homes.set(idOf(who[i++]),key)}}
+// ---- goods: what the worked buildings bring to the stores each dawn ----
+function produce(){const t=CL.totals(tended(),CL.PLACES).give;
+ if(typeof ST!=='undefined'){if(t.bread)ST.bread+=t.bread;if(t.wheat)ST.wheat+=t.wheat;if(t.stone)ST.ashlar+=t.stone;if(t.timber)ST.beam+=t.timber}}
 // ---- illness (modules/illness.js): who is abed, and who has a bed at the Infirmary ----
 const fever=a=>typeof SICK!=='undefined'?SICK.S.p[a.sid||a.name||('r'+agents.indexOf(a))]:null;
 function treat(){S.beds.clear();if(!S.open.infirmary)return;
@@ -99,29 +124,31 @@ function child(){const pop=agents.length;if(!S.open.school||hungry||pop<CL.cfg.k
  const h=lots.filter(l=>l.done&&l.kind==='hall');if(!h.length)return;const p=front(h[(CL.hsh(seed(),OORT.clock.day|0,pop,81)*h.length)|0]);
  const a=addAgent(person('common'),p.x,p.z,{sp:1.9});if(!a.kid){a.kid=1;a.g.scale.multiplyScalar(.7)}a.old=0;S.stat.children++;
  log((a.name||'A child')+' has come to live in town, and starts at the Schoolhouse.')}
-function dawn(){refresh();hire();S.paid.clear();child();treat();
+function dawn(){refresh();hire();house();S.paid.clear();child();treat();produce();
  // a school day counts towards a child's letters
  if(S.open.school)for(const a of agents){if(!a.kid||!live(a)||fever(a))continue;const id=idOf(a),n=S.school.get(id)|0;if(n<CL.cfg.lessons){S.school.set(id,n+1);if(n+1===CL.cfg.lessons&&a.name)log(a.name+' can read and write now.')}}
  effects()}
 // ---- what the buildings change about the town ----
 const base={};
-function effects(){const o=S.open;
- if(typeof CP!=='undefined'){if(!base.haul)base.haul=Object.assign({},CP.haul);CP.haul.ashlar=o.warehouse?Math.round(base.haul.ashlar*1.25):base.haul.ashlar;CP.haul.beam=base.haul.beam+(o.warehouse?2:0)+(o.cooperage?1:0)}
- if(typeof DIS!=='undefined'){const c=DIS.cfg;if(!base.dis)base.dis={bucket:c.bucket,volunteer:c.volunteer,outP:c.outP};c.bucket=base.dis.bucket+(o.cooperage?.1:0);c.volunteer=base.dis.volunteer+(o.firewatch?.08:0);c.outP=base.dis.outP+(o.firewatch?.15:0)}
- if(typeof SICK!=='undefined'){const c=SICK.cfg;if(!base.sick)base.sick={baseRisk:c.baseRisk,crowdRisk:c.crowdRisk,spreadRisk:c.spreadRisk};for(const k in base.sick)c[k]=base.sick[k]*(o.washhouse?CL.cfg.washMul:1)}
- if(typeof CAR!=='undefined'){if(base.purse==null)base.purse=CAR.cfg.purseBase;CAR.cfg.purseBase=o.maphouse?Math.round(base.purse*1.35):base.purse}}
+function effects(){const o=S.open,worked=tended();
+ const sum=CL.totals(o,CL.PLACES).boost;S.sum={give:CL.totals(worked,CL.PLACES).give,boost:sum};const pct=k=>(sum[k]||0)/100;
+ if(typeof CP!=='undefined'){if(!base.haul)base.haul=Object.assign({},CP.haul);const m=1+pct('haul')+(o.warehouse?.25:0);CP.haul.ashlar=Math.round(base.haul.ashlar*m);CP.haul.beam=Math.round(base.haul.beam*m)+(o.cooperage?1:0)}
+ if(typeof DIS!=='undefined'){const c=DIS.cfg;if(!base.dis)base.dis={bucket:c.bucket,volunteer:c.volunteer,outP:c.outP};c.bucket=base.dis.bucket+(o.cooperage?.1:0)+pct('fire')*.3;c.volunteer=base.dis.volunteer+(o.firewatch?.08:0)+pct('fire')*.3;c.outP=Math.min(.9,base.dis.outP+(o.firewatch?.15:0)+pct('fire')*.4)}
+ if(typeof CAR!=='undefined'){if(base.purse==null)base.purse=CAR.cfg.purseBase;CAR.cfg.purseBase=Math.round(base.purse*(1+pct('caravan')+(o.maphouse?.35:0)))}
+ if(typeof SICK!=='undefined'){const c=SICK.cfg;if(!base.sick)base.sick={baseRisk:c.baseRisk,crowdRisk:c.crowdRisk,spreadRisk:c.spreadRisk};for(const k in base.sick)c[k]=base.sick[k]*(o.washhouse?CL.cfg.washMul:1)*(1-pct('health')*4)}}
 // ---- the routine hook ----
 function hook(a,R,slot,W){if(!live(a))return null;const id=idOf(a),j=S.staff.get(id);
- const r=CL.slotFor({seed:seed(),id,staff:j&&j.key,night:j&&j.night,sick:!!fever(a),admitted:S.beds.has(id),alms:CL.hsh(seed(),id,71)<.5},a,slot,W,S.open);
+ const r=CL.slotFor({seed:seed(),id,staff:j&&j.key,night:j&&j.night,sick:!!fever(a),admitted:S.beds.has(id),home:S.homes.get(id)},a,slot,W,S.open);
  if(r&&r.key){const k=id+'|'+r.key;if(!S.paid.has(k)){S.paid.set(k,1);S.stat.visits[r.key]=(S.stat.visits[r.key]|0)+1;
    if(r.fee&&typeof pay==='function'&&typeof EC!=='undefined'&&EC&&(a.coin||0)>=r.fee*DR)S.stat.takings+=pay(a,EC.chest,r.fee*DR,CL.PLACES[r.key].name)||0;
    once('visit.'+r.key,(a.name||'A neighbour')+' is '+r.label+'.')}}
  return r}
 function install(){const RT=window.__RT;if(!RT)return false;const prev=RT.cfg.slotHook;
+ if(typeof TOWN!=='undefined')for(const id in TOWN.USES)CL.PLACES[id]=CL.fromUse(TOWN.USES[id]);
  RT.cfg.slotHook=(a,R,slot,W)=>{const b=prev?prev(a,R,slot,W):null;let r=null;try{r=hook(a,R,b||slot,W)}catch(e){console.warn('[civiclife]',e)}return r||b};
  for(const k in CL.PLACES)RT.cfg.places['civ:'+k]=a=>placeFor(k,a);
  RT.cfg.places.round=a=>roundFor(a);
- refresh();hire();treat();effects();S.ready=true;return true}
+ refresh();hire();house();treat();effects();S.ready=true;return true}
 // ---- people inside: stand-ins for whoever is in the building the player walks into ----
 const figs=()=>{const EN=window.__EN,key=EN&&EN.inside()?String(EN.key):null,id=key&&key.startsWith('civ-')?key.slice(4):null;
  const want=id?id+'|'+Math.floor(OORT.clock.T*24):null;if(want===(S.fig&&S.fig.want||null))return;
@@ -134,9 +161,9 @@ const figs=()=>{const EN=window.__EN,key=EN&&EN.inside()?String(EN.key):null,id=
  scene.add(g);S.fig={g,want,n}};
 OORT.on('dawn','civiclife',()=>{try{if(S.ready)dawn()}catch(e){console.warn('[civiclife] dawn',e)}},{order:96});   // after illness (61)
 let tick=0;
-OORT.on('frame','civiclife',()=>{try{if(!S.ready){install();return}if((tick=(tick+1)%90)===0){refresh();hire();treat();effects()}figs()}catch(e){}},{order:91});
+OORT.on('frame','civiclife',()=>{try{if(!S.ready){install();return}if((tick=(tick+1)%90)===0){refresh();hire();house();treat();effects()}figs()}catch(e){}},{order:91});
 // crews build a little faster once lime mortar is burnt in town
-const cpm=window.__CPM;window.__CPM=L=>(cpm?cpm(L):1)*(S.open.limekiln?1.1:1);
+const cpm=window.__CPM;window.__CPM=L=>(cpm?cpm(L):1)*(S.open.limekiln?1.1:1)*(1+(S.sum.boost.build||0)/100);
 OORT.save.register('civiclife',{version:1,order:96,save:()=>({school:[...S.school],staff:[...S.staff],said:S.said}),
  load:d=>{d=d||{};S.school=new Map(d.school||[]);S.staff=new Map(d.staff||[]);S.said=d.said||{}}});
 window.__CL={S,CL,dawn,refresh,hire,install};   // QA only

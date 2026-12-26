@@ -1,7 +1,7 @@
 # adopt group: civics (modules/civics.js + one file per building in modules/civics/). Runs after bldtypes (glob order), whose site helpers (ok, claim, near) and kit it reuses.
 import glob
 _CV_DIR='/mnt/project-files/oort-game/modules/'
-_CV_JS=''.join('\n'+open(f,encoding='utf8').read() for f in [_CV_DIR+'civics.js']+sorted(glob.glob(_CV_DIR+'civics/*.js')))
+_CV_JS=''.join('\n'+open(f,encoding='utf8').read() for f in [_CV_DIR+'civics.js']+sorted(glob.glob(_CV_DIR+'civics/*.js'))+[_CV_DIR+'town/kit.js']+sorted(glob.glob(_CV_DIR+'town/rows*.js')))
 _CV_GLUE=r"""
 (function(){try{
   Object.assign(CIVICS.ENV,BTINN.ENV);

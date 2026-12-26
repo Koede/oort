@@ -79,33 +79,45 @@ function lotOf(k,p){const sr=Math.sin(p.rot),cr=Math.cos(p.rot),o=k.hd+.02;
   door:{x:p.x+o*sr,z:p.z+o*cr,nx:sr,nz:cr,w:1.5},paint:k.paint,interiorLayout:rm=>layoutFor(k,rm)}}
 const lots=()=>Object.values(LOT);
 // ---- site: the best of a seeded stream of spots round the plaza, beside a footpath, clear of everything ----
-function pickSite(k){const E=ENV,c=E.center(),r=Math.hypot(k.hw,k.hd)+1.2,salt=BTINN.kit.hs(k.id)%1000+3;let best=null,bs=-1e9;
- for(let i=0;i<700;i++){const a=hsh(salt,i,1)*6.283185,d=30+95*hsh(salt,i,2),x=Math.round((c.x+Math.cos(a)*d)*2)/2,z=Math.round((c.z+Math.sin(a)*d)*2)/2;
-  if(!E.ok(x,z,r))continue;const near=(typeof window!=='undefined'&&window.BT_SITES)||[];if(near.some(q=>Math.hypot(x-q.x,z-q.z)<16))continue;
-  if(Object.keys(S.built).some(id=>Math.hypot(x-S.built[id].x,z-S.built[id].z)<16))continue;
-  const n=E.near(x,z,r);if(n.lot<3||!n.path)continue;const sc=-Math.abs(n.path.d-7)*.3-d*.04-n.slope*2+hsh(salt,i,3)*1.5;
+function pickSite(k){const E=ENV,c=E.center(),r=k.rad||Math.hypot(k.hw,k.hd)+1.2,salt=BTINN.kit.hs(k.id)%1000+3,sp=k.space||16,far=k.space?115:95,tries=k.space?350:700;let best=null,bs=-1e9;
+ for(let i=0;i<tries;i++){const a=hsh(salt,i,1)*6.283185,d=30+far*hsh(salt,i,2),x=Math.round((c.x+Math.cos(a)*d)*2)/2,z=Math.round((c.z+Math.sin(a)*d)*2)/2;
+  if(!E.ok(x,z,r,k.tol||1.8))continue;if(k.space&&held.some(q=>Math.hypot(x-q.x,z-q.z)<(sp+16)/2))continue;const near=(typeof window!=='undefined'&&window.BT_SITES)||[];if(near.some(q=>Math.hypot(x-q.x,z-q.z)<sp))continue;
+  if(Object.keys(S.built).some(id=>Math.hypot(x-S.built[id].x,z-S.built[id].z)<(sp+((def(id)||{}).space||16))/2))continue;
+  const n=E.near(x,z,r);if(n.lot<(k.space?1.2:3)||!n.path)continue;const sc=-Math.abs(n.path.d-7)*.3-d*.04-n.slope*2+hsh(salt,i,3)*1.5;
   if(sc>bs){bs=sc;best={x,z,rot:Math.atan2(n.path.x-x,n.path.z-z)}}}
  return best}
 // ---- placing, showing ----
 function claim(id){const k=def(id),p=S.built[id];ENV.claim('civ-'+id,p,k.hw,k.hd,Math.hypot(k.hw,k.hd)+1.2,{u:k.hw+1.4,v0:-k.hd-1,v1:k.hd+2.2})}
-function unshow(id){const o=G[id];if(o&&o.parent)o.parent.remove(o);delete G[id];delete LOT[id]}
+let BATCH=null,dirty=false;
+function unshow(id){if(G[id]){delete G[id];dirty=true}delete LOT[id]}
+function rebake(){dirty=false;const T=ENV.THREE;if(BATCH){ENV.scene.remove(BATCH);BATCH.traverse(n=>{if(n.isMesh)n.geometry.dispose()})}
+ const all=new T.Group();for(const id in G)all.add(G[id].clone(true));BATCH=BTINN.kit.bake(all);BATCH.name='civics';ENV.scene.add(BATCH)}
 function show(id){const k=def(id),p=S.built[id];unshow(id);if(!p)return;
  try{if(p.open){G[id]=build(k,p);if(k.interior)LOT[id]=lotOf(k,p)}else{const T=ENV.THREE,g=new T.Group(),c=Math.cos(p.rot),s=Math.sin(p.rot);
    for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const x=p.x+u*k.hw*c+v*k.hd*s,z=p.z-u*k.hw*s+v*k.hd*c;BTINN.kit.box(g,.12,1.3,.12,x,ENV.hAt(x,z)+.65,z,0x6a4a2c);BTINN.kit.box(g,.3,.2,.04,x,ENV.hAt(x,z)+1.35,z,0xb4442c)}
    G[id]=g}
-  ENV.scene.add(G[id])}catch(e){console.warn('[civics] build '+id,e)}}
+  dirty=true}catch(e){console.warn('[civics] build '+id,e)}}
 // stake a plot for kind id (site found), or finish a staked one
 function stake(id){const k=def(id),p=pickSite(k);if(!p)return false;S.built[id]={x:p.x,z:p.z,rot:p.rot,open:0,at:ENV.day()|0};claim(id);show(id);return true}
 function finish(id){const p=S.built[id];if(!p||p.open)return false;p.open=1;show(id);const k=def(id);
  if(ENV.cause)ENV.cause({sys:'bldtypes',kind:'civic',text:'The '+k.name+' is built. '+k.line,ref:'civ-'+id});if(ENV.say)ENV.say('The '+k.name+' is built.');return true}
 function fund(cost){const E=ENV.EC&&ENV.EC();if(!E||!E.chest||!E.till||!E.till.yard||!ENV.pay)return false;const DR=ENV.DR||10,have=E.chest.v!==undefined?E.chest.v:E.chest.coin||0;
  if(have<(5*(ENV.payroll?ENV.payroll():0)+cost)*DR)return false;return ENV.pay(E.chest,E.till.yard,cost*DR,'Crown works: a new building',0)>0}
-function dawn(){const d=ENV.day()|0,staked=Object.keys(S.built).filter(id=>!S.built[id].open);
- if(staked.length){for(const id of staked)if(d>S.built[id].at)finish(id);return}
- const pop=ENV.agents().length;
- for(const k of KINDS){if(S.built[k.id]||pop<k.pop)continue;if(!pickSite(k))continue;if(!fund(k.cost))return;stake(k.id);return}}
+// Up to two new plots a dawn. The civic buildings (school, infirmary...) are always tried first, then the town-kit ones in an
+// order of this world's own, so different towns get different buildings. A kind that finds no room waits its turn again.
+let cursor=0,order=null,orderSeed=null,held=[];   // held: plots kept free for civic buildings still to come
+function townOrder(){const seed=ENV.seed?ENV.seed():0;if(!order||orderSeed!==seed){orderSeed=seed;const salt=seed%100000;order=KINDS.filter(k=>k.space).sort((a,b)=>hsh(salt,BTINN.kit.hs(a.id)%100000,5)-hsh(salt,BTINN.kit.hs(b.id)%100000,5))}return order}
+function dawn(){const d=ENV.day()|0;
+ for(const id of Object.keys(S.built))if(!S.built[id].open&&d>S.built[id].at)finish(id);
+ const pop=ENV.agents().length,need=k=>!S.built[k.id]&&pop>=k.pop;let made=0,broke=false;
+ const tryOne=k=>{const p=pickSite(k);if(!p)return;if(!fund(k.cost)){broke=true;return}S.built[k.id]={x:p.x,z:p.z,rot:p.rot,open:0,at:d};claim(k.id);show(k.id);made++};
+ for(const k of KINDS){if(made>=1||broke)break;if(!k.space&&need(k))tryOne(k)}
+ held=[];for(const k of KINDS)if(!k.space&&!S.built[k.id]){const p=pickSite(k);if(p)held.push(p)}
+ const want=townOrder().filter(need);let looked=0;
+ for(let i=0;i<want.length&&made<2&&looked<8&&!broke;i++){looked++;tryOne(want[(cursor+i)%want.length])}
+ cursor=want.length?(cursor+Math.max(1,looked-made))%want.length:0}
 let lit=-1;
-function frame(){if(!GLASS)return;const h=ENV.hour(),n=h<.22||h>.79?1:0;if(n!==lit){lit=n;GLASS.color.setHex(n?0xffd27a:0x4d6670)}}
+function frame(){if(dirty)rebake();if(!GLASS)return;const h=ENV.hour(),n=h<.22||h>.79?1:0;if(n!==lit){lit=n;GLASS.color.setHex(n?0xffd27a:0x4d6670)}}
 const save=()=>({v:1,built:JSON.parse(JSON.stringify(S.built))});
 function load(d){for(const id of Object.keys(S.built))unshow(id);S.built={};const b=(d&&d.built)||{};
  for(const k of KINDS){const p=b[k.id];if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))continue;S.built[k.id]={x:p.x,z:p.z,rot:+p.rot||0,open:p.open?1:0,at:p.at|0};claim(k.id);show(k.id)}}
