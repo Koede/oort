@@ -12,4 +12,11 @@ ok(at({cls:'worker',job:'mason'},slot('work','S'),W(12))===null,'crews keep work
 ok(at({cls:'common'},slot('browse','Z'),W(10),{staff:'school'}).loc==='civ:school','the teacher goes to school');
 for(const k in CL.PLACES){const D=CL.PLACES[k];ok(D.staff||D.visit||k==='infirmary',k+' does something')}
 for(const f of require('fs').readdirSync(__dirname+'/civics').filter(f=>f.endsWith('.js')))ok(CL.PLACES[f.replace('.js','')],'building '+f+' has a use in civiclife.js');
+// every building in the town kit has a use
+const fs=require('fs'),defs=[],CIVICS={def:k=>{ok(!defs.some(x=>x.id===k.id),'duplicate '+k.id);defs.push(k)}};
+const src=['kit','rows1','rows2','rows3'].map(f=>fs.readFileSync(__dirname+'/town/'+f+'.js','utf8')).join('\n');
+const TOWN=new Function('CIVICS','module',src+';return TOWN')(CIVICS);
+ok(defs.length>=140,'town kit buildings: '+defs.length);
+for(const k of defs){const row=CL.fromUse(TOWN.USES[k.id]);ok(row.staff||row.visit||row.beds||row.give||row.boost,k.name+' does something');ok(k.pop<=100&&k.cost>0&&k.hw>=1.5,k.name+' numbers')}
+const t=CL.totals({a:1,b:1},{a:{give:{bread:20}},b:{give:{bread:20}}});ok(t.give.bread===24,'goods are capped');
 console.log(`${n-bad}/${n} passed`);process.exit(bad?1:0);
