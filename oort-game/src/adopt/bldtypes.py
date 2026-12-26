@@ -13,10 +13,10 @@ _BT_GLUE=r"""
   const cellOk=(x,z)=>{const c=gz(z)*GW+gx(x);return c>=0&&c<NC&&!solid[c]&&tread[c]<6};
   // a free footprint: every cell of the circle is clear (no solid bit of any kind, which includes near water, the Ring and the staging marks), off the footpath cells, on gentle ground, away from the fixed town sites
   const FIX=()=>{const a=[[MY.x,MY.z,12],[BK.x,BK.z,12],[SP.x,SP.z,14],[ML.x,ML.z,14],[QW.x,QW.z,14],[25,-24.5,12],[BZC.x,BZC.z,28]];try{if(typeof SM!=='undefined'&&SM&&SM.x!=null)a.push([SM.x,SM.z,10])}catch(e){}return a};
-  function ok(x,z,r){if(x<-150||x>150||z<-205||z>-16)return false;
+  function ok(x,z,r,tol){if(x<-150||x>150||z<-205||z>-16)return false;
     for(const f of FIX())if(Math.hypot(x-f[0],z-f[1])<f[2]+r*.6)return false;
     for(let a=-r;a<=r+.01;a+=2)for(let b=-r;b<=r+.01;b+=2){if(a*a+b*b>r*r)continue;if(!cellOk(x+a,z+b))return false}
-    let lo=1e9,hi=-1e9;for(let k=0;k<12;k++){const h=hAt(x+Math.cos(k*.5236)*r*.8,z+Math.sin(k*.5236)*r*.8);lo=Math.min(lo,h);hi=Math.max(hi,h)}return hi-lo<=1.1}
+    let lo=1e9,hi=-1e9;for(let k=0;k<12;k++){const h=hAt(x+Math.cos(k*.5236)*r*.8,z+Math.sin(k*.5236)*r*.8);lo=Math.min(lo,h);hi=Math.max(hi,h)}return hi-lo<=(tol||1.1)}
   function near(x,z,r){let lot=1e9;for(const L of lots)lot=Math.min(lot,Math.hypot(L.x-x,L.z-z)-(L.rad||5)-r);
     for(const k in CLAIMS){const q=CLAIMS[k];lot=Math.min(lot,Math.hypot(q.x-x,q.z-z)-q.r-r)}
     let path=null,pd=1e9;for(let a=-22;a<=22;a+=2)for(let b=-22;b<=22;b+=2){const px=x+a,pz=z+b,c=gz(pz)*GW+gx(px);if(c<0||c>=NC||tread[c]<6||(solid[c]&1))continue;const d=Math.hypot(a,b);if(d<pd&&d>r*.6){pd=d;path={x:px,z:pz,d}}}
