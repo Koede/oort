@@ -1,17 +1,17 @@
 // Contact sheets of the town-kit buildings, without building the game:  node qa/town-preview.js
 // Writes <out>/town-<n>.png, twenty buildings a sheet, with names; also fails on a building that throws.
-// OUT=dir (default qa/shots/town). Needs playwright and test/three.min.js.
+// OUT=dir (default qa/shots/town). ONLY=regex on the building id (e.g. ONLY='^hm' for the homes) draws just those. Needs playwright and test/three.min.js.
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 const root=path.join(__dirname,'..'),mod=f=>fs.readFileSync(path.join(root,'modules',f),'utf8');
 const rows=fs.readdirSync(path.join(root,'modules/town')).filter(f=>/^rows.*\.js$/.test(f)).sort();
-const OUT=path.resolve(process.env.OUT||path.join(__dirname,'shots/town'));fs.mkdirSync(OUT,{recursive:true});
+const ONLY=process.env.ONLY||'';const OUT=path.resolve(process.env.OUT||path.join(__dirname,'shots/town'));fs.mkdirSync(OUT,{recursive:true});
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const p=await b.newPage({viewport:{width:1600,height:900}}),errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.setContent('<body style="margin:0;background:#222"></body>');
  await p.addScriptTag({path:path.resolve(process.env.THREE||path.join(root,'test/three.min.js'))});
  await p.addScriptTag({content:[mod('inn.js'),mod('enter.js'),mod('civics.js'),mod('town/kit.js'),...rows.map(f=>mod('town/'+f)),'window.C=CIVICS;window.E=ENTER;'].join('\n')});
- const total=await p.evaluate(()=>{const T=THREE,C=window.C;BTINN.ENV.THREE=T;Object.assign(C.ENV,{THREE:T,hAt:()=>0,hour:()=>.5,seed:()=>7});
-  window.R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(400,270);return C.KINDS.length});
+ const total=await p.evaluate(ONLY=>{const T=THREE,C=window.C;BTINN.ENV.THREE=T;Object.assign(C.ENV,{THREE:T,hAt:()=>0,hour:()=>.5,seed:()=>7});
+  window.R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(400,270);if(ONLY)C.KINDS.splice(0,C.KINDS.length,...C.KINDS.filter(k=>new RegExp(ONLY).test(k.id)));return C.KINDS.length},ONLY);
  for(let n=0;n*20<total;n++){
   await p.evaluate(n=>{const T=THREE,C=window.C,list=C.KINDS.slice().sort((a,b)=>a.id<b.id?-1:1).slice(n*20,n*20+20),out=document.createElement('canvas');out.width=1600;out.height=1350;const g=out.getContext('2d');
    list.forEach((k,i)=>{const s=new T.Scene();s.background=new T.Color(0xcfd6da);s.add(new T.HemisphereLight(0xfff2dd,0x6a6458,.8));const d=new T.DirectionalLight(0xfff0d8,.45);d.position.set(.5,1,.8);s.add(d);
