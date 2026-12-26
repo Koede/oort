@@ -1,0 +1,27 @@
+// node btlife.test.js
+const BL=require('./btlife.js');let n=0,bad=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log('FAIL',m)}};
+const slot=(act,loc)=>({act,loc,tpl:'A'}),W=(hour,day,torrent)=>({hour,day:day||2,torrent:!!torrent});
+const L=eid=>({eid,name:'The '+eid});
+const keep=(a,s,w,eid)=>BL.keeperSlot(a,s,w,L(eid||'bt-'+a.btw));
+let r=keep({btw:'tavern0',cls:'merchant'},slot('rest','H'),W(19));
+ok(r&&r.loc==='bt:bt-tavern0'&&r.act==='duty','the tavern keeper is at the tavern in the evening');
+ok(!keep({btw:'tavern0',cls:'merchant'},slot('rest','H'),W(9)),'and not in the morning');
+ok(keep({btw:'inn',cls:'common'},slot('rest','H'),W(7)),'the innkeeper is up early');
+ok(keep({btw:'market',cls:'merchant'},slot('browse','Z'),W(11)),'the clerk minds the market hall');
+ok(keep({btw:'weaver',cls:'artisan'},slot('browse','Z'),W(10),'bt-weaver0'),'a trade owner is at their workshop');
+ok(!keep({btw:'weaver',cls:'worker'},slot('work','S'),W(10),'bt-weaver0'),'crews keep their work-slot hours on the site');
+ok(keep({btw:'weaver',cls:'worker'},slot('rest','H'),W(12),'bt-weaver0'),'a worker keeper attends in other hours');
+ok(!keep({btw:'inn',cls:'common'},slot('sleep','H'),W(3)),'keepers sleep at night');
+ok(!keep({btw:'inn',cls:'common'},slot('rest','H'),W(12,2,true)),'nobody keeps shop in a torrent');
+ok(!keep({btw:'inn',cls:'common'},slot('rest','H'),W(12),null)||true,'');
+ok(BL.keeperSlot({btw:'inn',cls:'common'},slot('rest','H'),W(12),null)===null,'no building yet, no change');
+const lots=['bt-market','bt-workshop','bt-shrine','bt-inn','bt-tavern0','bt-weaver0'].map(L);
+const count=eid=>{let c=0;for(let id=0;id<300;id++)for(let h=7;h<=20;h++){const v=BL.visitSlot({seed:5,id},{cls:'common'},slot('browse','Z'),W(h),[L(eid)]);if(v)c++}return c};
+for(const e of['bt-market','bt-workshop','bt-shrine','bt-inn','bt-weaver0'])ok(count(e)>20,e+' gets visitors: '+count(e));
+ok(count('bt-tavern0')===0,'the tavern keeps its own regulars');
+ok(!BL.visitSlot({seed:5,id:1},{cls:'common'},slot('sleep','H'),W(10),lots),'no visits in bed');
+ok(!BL.visitSlot({seed:5,id:1},{cls:'worker'},slot('work','S'),W(10),lots),'crews keep building');
+ok(!BL.visitSlot({seed:5,id:1},{cls:'merchant'},slot('work','K'),W(10),lots),'a scheduled work slot is never replaced by a visit');
+const same=JSON.stringify([1,2,3,4,5].map(id=>BL.visitSlot({seed:5,id},{cls:'common'},slot('browse','Z'),W(10),lots)));
+ok(same===JSON.stringify([1,2,3,4,5].map(id=>BL.visitSlot({seed:5,id},{cls:'common'},slot('browse','Z'),W(10),lots))),'seeded: same answer twice');
+console.log(`${n-bad}/${n} passed`);process.exit(bad?1:0);

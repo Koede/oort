@@ -90,8 +90,8 @@ function roundFor(a){const h=lots.filter(l=>l.done&&l.kind==='hall');if(!h.lengt
 // more buildings than spare hands, so a keeper looks after up to three and works at a different one each day.
 function hire(){const by=new Map();for(const a of agents)if(live(a))by.set(idOf(a),a);
  for(const[id,j]of S.staff){const a=by.get(id);j.keys=(j.keys||[j.key]).filter(k=>S.open[k]&&CL.PLACES[k]&&CL.PLACES[k].staff);
-  if(!a||a.kid||a.job||!j.keys.length){if(a&&a.clJob){a.title=a.clTitle;a.clJob=0}S.staff.delete(id)}}
- const free=[...by.values()].filter(a=>!a.kid&&!a.job&&!a.shop&&!a.gard&&!a.fc&&!S.staff.has(a.rtid)).sort((a,b)=>a.rtid-b.rtid);
+  if(!a||a.kid||a.job||a.btw||!j.keys.length){if(a&&a.clJob){a.title=a.clTitle;a.clJob=0}S.staff.delete(id)}}
+ const free=[...by.values()].filter(a=>!a.kid&&!a.job&&!a.btw&&!a.shop&&!a.gard&&!a.fc&&!S.staff.has(a.rtid)).sort((a,b)=>a.rtid-b.rtid);
  const civ=free.filter(a=>['common','artisan','merchant','scholar'].includes(a.cls)),crew=free.filter(a=>a.cls==='worker');
  let workers=0;for(const a of by.values())if(a.cls==='worker'&&!S.staff.has(a.rtid))workers++;
  let room=Math.max(0,Math.round(by.size*CL.cfg.staffShare)-S.staff.size);const pool=civ.concat(crew.slice(0,Math.max(0,workers-CL.cfg.keepBuilders))).slice(0,room);
