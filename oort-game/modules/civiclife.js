@@ -56,14 +56,19 @@ function slotFor(P,a,slot,W,open){const h=W.hour;
    return{act:D.in?'inside':'duty',loc:'civ:'+P.staff,label:'at work, '+D.staff[2].toLowerCase()+' at the '+D.name,why:'job',tpl:slot.tpl}}}
  if(W.torrent)return null;
  if(a.cls==='worker'&&slot.act==='work')return null;            // crews keep building
+ // every visit that fits this hour, then one of them by seeded pick; the school keeps its priority. (Taking the first fit starved the later buildings of visitors.)
+ const found=[];
  for(const key in PLACES){const D=PLACES[key],v=D.visit;if(!v||!open[key]||!v.h.includes(h)||!fits(v.who,a))continue;
   if(v.meal?!(slot.act==='meal'&&slot.loc!=='H'):v.pray?slot.act!=='pray':v.who!=='kid'&&(slot.act==='meal'||slot.act==='pray'))continue;
   if(v.every&&W.day%v.every)continue;
   if(key==='school'&&hsh(P.seed,P.id,977,Math.floor(W.day/7))<1/7)continue;   // the weekly rest day
   if(hsh(P.seed,P.id,code(key),W.day)>=v.p)continue;
-  return{act:v.pray?'pray':D.in?'inside':'browse',loc:'civ:'+key,label:v.say,why:'visit',fee:v.fee,key,tpl:slot.tpl}}
- return null}
-return{PLACES,cfg,hsh,code,fits,slotFor,kindOfPerson,fromUse,totals}})();
+  const r={act:v.pray?'pray':D.in?'inside':'browse',loc:'civ:'+key,label:v.say,why:'visit',fee:v.fee,key,tpl:slot.tpl};
+  if(key==='school')return r;found.push(r)}
+ return found.length?found[(hsh(P.seed,P.id,W.day*24+h,77)*found.length)|0]:null}
+// what the standing workshops and trading houses do to the market for the player's crafts: a bigger daily cap, a better share of the price
+const craftCfg=(base,sum)=>({sellCap:Math.round(base.sellCap*(1+(sum.craft||0)/100*2)),sellShare:Math.min(.95,base.sellShare+(sum.trade||0)/100*.5)});
+return{PLACES,cfg,hsh,code,fits,slotFor,kindOfPerson,fromUse,totals,craftCfg}})();
 if(typeof module!=='undefined')module.exports=CL;
 // ---------- game side ----------
 if(typeof OORT!=='undefined'&&typeof window!=='undefined'){(function(){
@@ -135,6 +140,7 @@ function effects(){const o=S.open,worked=tended();
  if(typeof CP!=='undefined'){if(!base.haul)base.haul=Object.assign({},CP.haul);const m=1+pct('haul')+(o.warehouse?.25:0);CP.haul.ashlar=Math.round(base.haul.ashlar*m);CP.haul.beam=Math.round(base.haul.beam*m)+(o.cooperage?1:0)}
  if(typeof DIS!=='undefined'){const c=DIS.cfg;if(!base.dis)base.dis={bucket:c.bucket,volunteer:c.volunteer,outP:c.outP};c.bucket=base.dis.bucket+(o.cooperage?.1:0)+pct('fire')*.3;c.volunteer=base.dis.volunteer+(o.firewatch?.08:0)+pct('fire')*.3;c.outP=Math.min(.9,base.dis.outP+(o.firewatch?.15:0)+pct('fire')*.4)}
  if(typeof CAR!=='undefined'){if(base.purse==null)base.purse=CAR.cfg.purseBase;CAR.cfg.purseBase=Math.round(base.purse*(1+pct('caravan')+(o.maphouse?.35:0)))}
+ if(window.__CRAFT&&window.__CRAFT.cfg){const c=window.__CRAFT.cfg;if(!base.cr)base.cr={sellCap:c.sellCap,sellShare:c.sellShare};Object.assign(c,CL.craftCfg(base.cr,sum))}   // craft and trade bonuses reach the market
  if(typeof SICK!=='undefined'){const c=SICK.cfg;if(!base.sick)base.sick={baseRisk:c.baseRisk,crowdRisk:c.crowdRisk,spreadRisk:c.spreadRisk};for(const k in base.sick)c[k]=base.sick[k]*(o.washhouse?CL.cfg.washMul:1)*(1-pct('health')*4)}}
 // ---- the routine hook ----
 function hook(a,R,slot,W){if(!live(a))return null;const id=idOf(a),j=S.staff.get(id);
