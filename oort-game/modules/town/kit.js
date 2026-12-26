@@ -111,5 +111,5 @@ function add(code,name,pop,shape,w,d,look,use){
  if(use.room&&DOOR_SHAPES[shape])spec.interior=ROOMS[use.room];
  USES[id]=Object.assign({name},use);
  CIVICS.def(spec)}
-return{add,USES,P,SHAPES,ROOMS}})();
+return{add,USES,P,SHAPES,ROOMS,DOOR_SHAPES}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=TOWN;
