@@ -10,6 +10,7 @@ function gz(K,cx,w,d,y,rise,tile,end){const T=K.THREE,a=Math.atan2(rise,w/2),len
  for(const f of[-1,1]){const z=f*d/2,G=new T.BufferGeometry(),x0=cx-w/2,x1=cx+w/2;
   G.setAttribute('position',new T.Float32BufferAttribute(f>0?[x0,y,z,x1,y,z,cx,y+rise,z]:[x1,y,z,x0,y,z,cx,y+rise,z],3));
   G.setAttribute('uv',new T.Float32BufferAttribute([0,0,w/2.6,0,w/5.2,rise/2.6],2));G.computeVertexNormals();K.g.add(new T.Mesh(G,K.tm(end)))}}
+TOWN.gz=gz;   // rows5.js reuses it
 // a round house under a thatch cone
 S.round=(K,o)=>{const a=Math.min(K.hw,K.hd),H=2.6,rise=a*.95+.5;K.base(a*2,a*2);K.cyl(a,a*1.03,H,0,H/2+.1,0,o.wall||'plaster',16);
  K.cyl(a*1.04,a*1.04,.3,0,.3,0,'stone',16);K.door(0,a*.97,1.1,2.05);

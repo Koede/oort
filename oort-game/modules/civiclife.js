@@ -33,9 +33,9 @@ const PLACES={
  scriptorium:{name:'Scriptorium',visit:{who:'scholar',h:[9,10,11],p:.8,say:'copying at the Scriptorium'}}};
 const cfg={washMul:.6,beds:8,lessons:8,kidShare:.1,maxKids:14,kidMinPop:24,keepBuilders:12,staffShare:.35,perKeeper:3};
 const inHours=(st,h)=>h>=st[0]&&h<=st[1];
-// a town-kit use {name, job, n, go:[who,hours,chance,fee,say], every, room, beds, give, boost} as a PLACES row
+// a town-kit use {name, job, hours, n, go:[who,hours,chance,fee,say], every, room, beds, give, boost} as a PLACES row
 function fromUse(u){const row={name:u.name,in:u.room?1:0};
- if(u.job){row.staff=[8,17,u.job];row.need=u.n||1}
+ if(u.job){row.staff=[u.hours?u.hours[0]:8,u.hours?u.hours[1]:17,u.job];row.need=u.n||1}   // hours: [from,to] for a keeper who works evenings or mornings
  if(u.go)row.visit={who:u.go[0],h:u.go[1],p:u.go[2],fee:u.go[3]||undefined,say:u.go[4],every:u.every};
  for(const k of['beds','give','boost'])if(u[k])row[k]=u[k];return row}
 const kindOfPerson=a=>a.kid?'kid':a.old?'elder':a.cls==='scholar'?'scholar':a.cls==='artisan'?'artisan':'adult';
