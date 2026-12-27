@@ -1225,7 +1225,8 @@
     "k": "talk",
     "who": "selvari",
     "say": "Bring Selvari what you found",
-    "scene": "C"
+    "scene": "C",
+    "alone": 1
    }
   ],
   "scenes": {
@@ -1849,7 +1850,8 @@
       "Tell Aurelith Voss what the Tower is standing on"
      ]
     ],
-    "scene": "D"
+    "scene": "D",
+    "alone": 1
    }
   ],
   "scenes": {
@@ -2122,7 +2124,8 @@
     "k": "talk",
     "who": "selvari",
     "say": "Go back to Selvari",
-    "scene": "C"
+    "scene": "C",
+    "alone": 1
    }
   ],
   "scenes": {
