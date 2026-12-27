@@ -57,7 +57,7 @@ const sum=(...h)=>h.reduce((n,k)=>n+M.standing(k,did),0);
 function lead(){const c=sum('CRT','MAS','STW'),o=sum('SEE','ARC')*1.4+Math.max(0,M.candour()),s=sum('BRA','SAW','WAR');return o>=c&&o>=s?'open':c>=s?'crowned':'stair'}
 function act1(e){const[k,a,b]=e.split(' ');if(k==='flag')M.flag(a,1);else if(k==='game')FLAGS[a]=FLAGS[a]||1;else if(k==='candour')M.candour(+a);else if(k==='trust')M.trust(+a);
  else if(k==='clue')M.clue(a);else if(k==='fav')M.favour(a,+b);else if(k==='word')M.word(a,words(b))}
-const bells={one:[[660,2.6,.14]],two:[[660,2.6,.14],[1320,2.8,.06,.9]],low:[[392,3,.15]],inorder:[[392,3,.15],[784,3,.13,1.6]],wrong:[[784,3,.13],[392,3,.15,1.6]],peal:[[392,3,.15],[784,3,.13,.5],[588,3,.12,1],[1176,3,.08,1.5]]};
+const bells={high:[[1320,3,.08]],one:[[660,2.6,.14]],two:[[660,2.6,.14],[1320,2.8,.06,.9]],low:[[392,3,.15]],inorder:[[392,3,.15],[784,3,.13,1.6]],wrong:[[784,3,.13],[392,3,.15,1.6]],peal:[[392,3,.15],[784,3,.13,.5],[588,3,.12,1],[1176,3,.08,1.5]]};
 // ---------- stories as errands ----------
 const list=[...MAINSTORY.CHAPTERS,...MAINSTORY.SIDES].filter(c=>c.built&&TX[c.id]);
 for(const c of list){const A=TX[c.id];QD.push({id:c.id,title:c.title,giver:'Selvari',pitch:'',reward:'',completion:'',get reward(){return words(pickOf(A.reward))},set reward(v){}});
@@ -114,6 +114,10 @@ function tick(dt){if(typeof started==='undefined'||!started)return;
  // she brings a story up herself once, in a quiet moment beside her
  const o=M.on?null:offers().find(c=>!M.asked(c.id));if(!o){S.quiet=0;return}
  S.quiet=busy()||!near(el,PL.x,PL.z,9)||!level(el)?0:S.quiet+dt;if(S.quiet>12)offer(o)}
+// ---------- the stair below the third landing: open for good once the wardens have taken the rope down ----------
+{const D=[-88,-9,-40],to=(p,t)=>()=>{PL.x=p[0];PL.y=p[2];PL.z=p[1];PL.vy=0;return t},live=()=>!!M.flag('mq08.open');
+ acts.push({get x(){return live()?PLACE.landing()[0]:1e9},get z(){return PLACE.landing()[1]-2.4},y:-20,r:2,lab:'Take the stair down to the Deep Roar',fn:to(D,'You go down with one hand on the wet wall. It is a long way.')},
+  {get x(){return live()?D[0]:1e9},z:D[1]+3.4,y:-40,r:2.4,lab:'Climb back to the third landing',fn:to([-24.5,-16,-20],'Two hundred steps. You stop once, and pretend that it was to listen.')})}
 // ---------- hooks ----------
 // Selvari's menu gains each story while it waits; someone who skipped the tour hears of the first when they speak to her
 {const _m=huMenu;huMenu=function(){const g=_m.apply(this,arguments);if(g.nodes.m)offers().slice(0,3).reverse().forEach((c,i)=>{const k='mq'+i;g.nodes.m.o.unshift([TX[c.id].menu,k]);g.nodes[k]={f(){setTimeout(()=>offer(c),40);return ''}}});return g}}

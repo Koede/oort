@@ -16,8 +16,8 @@ const CHAPTERS=[
  {id:'mq05',title:'Ink in the Archive',act:3,pop:90,needs:['ilvene'],built:1},
  {id:'mq06',title:'The Four Mouths',act:3,pop:90,needs:['factions'],built:1},
  {id:'mq07',title:'The Wrong Bell',act:3,pop:90,needs:['bell'],built:1},
- {id:'mq08',title:'The Third Landing',act:4,pop:250,needs:['clues']},
- {id:'mq09',title:'What Imra Found',act:4,pop:250,needs:['sq06','sq07']},
+ {id:'mq08',title:'The Third Landing',act:4,pop:250,needs:['clues'],built:1},
+ {id:'mq09',title:'What Imra Found',act:4,pop:250,needs:['sq06','sq07'],built:1},
  {id:'mq10',title:'The Great Reading',act:5,pop:250,needs:['tower','sq08']}];
 // side stories: open once `after` is done, in any order, and never hold up a chapter that is ready
 const SIDES=[
@@ -27,9 +27,9 @@ const SIDES=[
  {id:'cl05',title:'The Iron Doors',after:'mq05',built:1},
  {id:'cl07',title:'Cold Breath',after:'mq05',built:1},
  {id:'cl06',title:'The Missing Warden',after:'mq06',built:1},
- {id:'sq06',title:'The Crown Stair',after:'mq08'},
- {id:'sq07',title:'Still Water',after:'sq06'},
- {id:'sq08',title:'The Last Stair Down',after:'mq09'}];
+ {id:'sq06',title:'The Crown Stair',after:'mq08',built:1},
+ {id:'sq07',title:'Still Water',after:'sq06',built:1},
+ {id:'sq08',title:'The Last Stair Down',after:'mq09',built:1}];
 const CLUES=['01','02','03','04','05','06','07','08'],NEED=5;
 // the town's houses. Errands of the first twelve count one each for the house of whoever asked; story choices add their own
 const HOUSES={CRT:'the Pale Court',SEE:'the Tower',STW:'the Steward',ARC:'the Archive',MAS:'the Masons',SAW:'the Sawyers and Millers',WAR:'the Wardens',BRA:'the Brass Fish'};
