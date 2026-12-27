@@ -1,30 +1,617 @@
 {
+ "busy": "Selvari is still showing you the city. Finish the walk with her, or tell her you have walked enough.",
+ "coming": "Selvari is on her way.",
+ "clues": {
+  "01": "The river answers honest readings.",
+  "02": "The bell has a second voice, and it comes from under the stone.",
+  "03": "At the back of the Murmur the water runs uphill, to the north.",
+  "04": "Since Year 122 the readings have been made kinder for the throne.",
+  "05": "The Archive was shut for refusing to write what the river did not say.",
+  "06": "A lost warden's lamp, Year 136, set down at the third landing.",
+  "07": "Imra's bell cord, not cut, pulled until it broke.",
+  "08": "Imra's ring, put down on purpose. She was climbing."
+ },
+ "people": {
+  "tamsin_reel": {
+   "id": "tamsin_reel",
+   "file": "gauge",
+   "name": "Tamsin Reel",
+   "trade": "Gauge Keeper",
+   "greet": "Mind the rope. It is a working rope. Everybody wants to pull it, and nobody wants to oil it.",
+   "lines": [
+    [
+     "idle",
+     "I oil the bell on Tuesdays. The bell knows it is Tuesday before I do."
+    ],
+    [
+     "idle",
+     "People ask me what the river will do. I ring what it is doing. That is a full day's work."
+    ],
+    [
+     "idle",
+     "Brass remembers every hand that has polished it. This one remembers mine best."
+    ],
+    [
+     "idle",
+     "The first notch is worn deeper than the others. More people have hoped for Still than for anything."
+    ],
+    [
+     "flow:still",
+     "Still. I ring nothing, and then I stand here and answer questions about it."
+    ],
+    [
+     "flow:swift",
+     "Twice for Swift. If you heard three, one of them was a pan."
+    ],
+    [
+     "flow:torrent",
+     "Cover your ears. I will, and I like it."
+    ],
+    [
+     "time:dawn",
+     "First light, first ring. If I am late the whole town is late, and they blame the river."
+    ]
+   ],
+   "ex": [],
+   "barks": [
+    "Hands off the rope, please.",
+    "One ring. That is all you get.",
+    "The brass wants polishing."
+   ],
+   "graphs": []
+  }
+ },
  "mq01": {
-  "step": "Meet Selvari at the Gauge Pillar at first light",
-  "reward": "a page in your diary",
+  "menu": "The first reading of the day",
   "offer": "You know where everything is now, except the one thing that has no place. It only happens at first light. Meet me at the Gauge Pillar when the sky turns, and we will hear the first reading of the day.",
   "offerSkipped": "You left my tour early, and I am only a little wounded. There is one part worth getting up for. Meet me at the Gauge Pillar when the sky turns, and we will hear the first reading of the day.",
   "accept": "Good. Your bed makes the night short, and I have never known pacing to do the same.",
   "decline": "The river speaks every morning. Ask me when you feel like listening.",
-  "menu": "The first reading of the day",
-  "early": "The Gauge Pillar is dark and tells you nothing. The first reading comes at first light. Your bed makes the night short.",
-  "late": "First light has been and gone. The water has said its piece for today. Come back tomorrow, when the sky turns.",
-  "coming": "The sky is turning. Selvari is on her way to the pillar.",
-  "busy": "Selvari is still showing you the city. Finish the walk with her, or tell her you have walked enough.",
-  "quiet": "Quiet now. Put your hand on the stone and find the notch. The water always gets there a little before the light does.",
-  "flow": [
-   "[The bell is silent.] Nothing, and nothing is an answer. That is Still. The builders will work slowly today and blame the stone.",
-   "[The bell tolls once.] Once. That is Steady. The builders will keep an even pace today, and you may do the same.",
-   "[The bell tolls twice.] Twice. That is Swift. The builders will work fast today, so mind the hods.",
-   "[The bell peals and rolls.] That is Torrent. The builders will work at full haste today, and nobody will hear a word you say."
+  "reward": "a page in your diary",
+  "steps": [
+   {
+    "k": "act",
+    "at": "pillar",
+    "when": "dawn",
+    "with": 1,
+    "say": "Meet Selvari at the Gauge Pillar at first light",
+    "scene": "A",
+    "early": "The Gauge Pillar is dark and tells you nothing. The first reading comes at first light. Your bed makes the night short.",
+    "late": "First light has been and gone. The water has said its piece for today. Come back tomorrow, when the sky turns.",
+    "coming": "The sky is turning. Selvari is on her way to the pillar."
+   }
   ],
-  "confess": "There. Your first reading, and you stood still for it. I misread it once, you know. One notch, in front of everybody, and I was very sure.",
-  "optAsk": "What happened?",
-  "optRest": "Let it rest.",
-  "ask": "I called the notch I wanted instead of the notch that was there. The river did not argue. It never does. It just went on being what it was, and people planned their day on my word. I check twice now. So should you.",
-  "rest": "Kind of you. I will tell you another day, when I have found a way to make it funny.",
-  "end": "One thing, before the hammers start. A reading is not a prophecy. It is a promise the water is willing to break. Write that down. I did not, and look at me.",
-  "diaryAsk": "I heard my first reading at the Gauge Pillar with Selvari. The water said {flow}. She misread it once, and told me how. A reading is not a prophecy. It is a promise the water is willing to break.",
-  "diaryRest": "I heard my first reading at the Gauge Pillar with Selvari. The water said {flow}. She misread it once, and I let it rest. A reading is not a prophecy. It is a promise the water is willing to break."
+  "scenes": {
+   "A": {
+    "1": {
+     "by": "selvari",
+     "s": "Quiet now. Put your hand on the stone and find the notch. The water always gets there a little before the light does.",
+     "n": "2"
+    },
+    "2": {
+     "by": "selvari",
+     "s": [
+      [
+       "flow:0",
+       "[The bell is silent.] Nothing, and nothing is an answer. That is Still. The builders will work slowly today and blame the stone."
+      ],
+      [
+       "flow:1",
+       "[The bell tolls once.] Once. That is Steady. The builders will keep an even pace today, and you may do the same."
+      ],
+      [
+       "flow:2",
+       "[The bell tolls twice.] Twice. That is Swift. The builders will work fast today, so mind the hods."
+      ],
+      [
+       "",
+       "[The bell peals and rolls.] That is Torrent. The builders will work at full haste today, and nobody will hear a word you say."
+      ]
+     ],
+     "do": [
+      "word flow {flow}"
+     ],
+     "n": "3"
+    },
+    "3": {
+     "by": "selvari",
+     "s": "There. Your first reading, and you stood still for it. I misread it once, you know. One notch, in front of everybody, and I was very sure.",
+     "o": [
+      [
+       "What happened?",
+       "a"
+      ],
+      [
+       "Let it rest.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "by": "selvari",
+     "s": "I called the notch I wanted instead of the notch that was there. The river did not argue. It never does. It just went on being what it was, and people planned their day on my word. I check twice now. So should you.",
+     "do": [
+      "flag mq01.asked",
+      "trust 1"
+     ],
+     "n": "z"
+    },
+    "b": {
+     "by": "selvari",
+     "s": "Kind of you. I will tell you another day, when I have found a way to make it funny.",
+     "n": "z"
+    },
+    "z": {
+     "by": "selvari",
+     "s": "One thing, before the hammers start. A reading is not a prophecy. It is a promise the water is willing to break. Write that down. I did not, and look at me."
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:mq01.asked",
+    "I heard my first reading at the Gauge Pillar with Selvari. The water said {w.flow}. She misread it once, and told me how. A reading is not a prophecy. It is a promise the water is willing to break."
+   ],
+   [
+    "",
+    "I heard my first reading at the Gauge Pillar with Selvari. The water said {w.flow}. She misread it once, and I let it rest. A reading is not a prophecy. It is a promise the water is willing to break."
+   ]
+  ]
+ },
+ "mq02": {
+  "menu": "The Queen has asked for you",
+  "offer": "The Queen is in Oort. She came through the gate with four trunks and no court, and she has asked about the stranger I walk around with. That is you. Go and stand where she tells you to.",
+  "accept": "Stand still, answer what she asks, and do not admire the crown. It is cold, and she knows.",
+  "decline": "Queens keep. They are used to snow. Ask me when you have your courage on.",
+  "reward": "a cave pass with the Queen's seal",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "queen",
+    "say": "Speak with Queen Ysmeine",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "murmur",
+    "say": "Read the water in the Murmur cave",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "queen",
+    "say": "Tell the Queen what you heard",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "start": [
+     [
+      "game:QF",
+      "again"
+     ],
+     [
+      "",
+      "1"
+     ]
+    ],
+    "1": {
+     "s": "Stand where the light falls. Yes, there. The cold does not bother you? Good. Most visitors shiver for an hour and lie for the second.",
+     "do": [
+      "game QF"
+     ],
+     "n": "2"
+    },
+    "2": {
+     "s": "You are the one Selvari has been walking about the cliffs. She says you look at the stones as if they owe you money.",
+     "n": "3"
+    },
+    "3": {
+     "s": "I rule Oort. The river rules me, and I pretend otherwise in public. That is most of statecraft.",
+     "n": "4"
+    },
+    "4": {
+     "s": "You have watched the bricks going up on the lower ledges. Do you know what they cost?",
+     "o": [
+      [
+       "Stone is cheap here. The river gives it.",
+       "a"
+      ],
+      [
+       "Tell me the cost, Majesty.",
+       "b"
+      ],
+      [
+       "I would rather not guess.",
+       "c"
+      ]
+     ]
+    },
+    "a": {
+     "s": "Cheap is a word for things that do not hunger. Stone costs us men on ladders.",
+     "do": [
+      "flag mq02.cheap"
+     ],
+     "n": "7"
+    },
+    "b": {
+     "s": "Days. Eight of them for one house, and the bread does not wait for the house.",
+     "do": [
+      "flag mq02.cost"
+     ],
+     "n": "7"
+    },
+    "c": {
+     "s": "Wise, or cowardly. The river will tell us which.",
+     "do": [
+      "flag mq02.wary"
+     ],
+     "n": "7"
+    },
+    "again": {
+     "s": "You again. I sent you down to the water once, and I do not remember you coming back with any of it.",
+     "n": "7"
+    },
+    "7": {
+     "s": "Go down to the cave mouths before the next flow turns. Read the water yourself. My court reads it for me, and I trust them about as far as I can throw the gorge.",
+     "do": [
+      "game Q_STONE_VIEW"
+     ],
+     "n": "8"
+    },
+    "8": {
+     "s": "Come back when the river has said something worth hearing. Until then, keep to the paths."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "[The Murmur. The bell down here is hardly bigger than a loaf, and it hangs very still.] There is a notch in the rock, worn smooth by other hands. You put yours on it.",
+     "n": "2"
+    },
+    "2": {
+     "s": [
+      [
+       "cave:0",
+       "Still. Nothing pushes back. The water is so flat that your lamp has a twin in it. After a while you notice you have been holding your breath, and that the river has not."
+      ],
+      [
+       "cave:1",
+       "Steady. The water pulls at the stone with the patience of somebody carrying bricks. You count twenty breaths. It does not hurry once."
+      ],
+      [
+       "cave:2",
+       "Swift. The cold comes through the stone before the sound does. The water is talking fast, and it is not talking to you."
+      ],
+      [
+       "",
+       "Torrent. You feel it in your teeth. The whole floor hums, and for a moment you cannot tell which of the two of you is standing still."
+      ]
+     ],
+     "do": [
+      "word heard {cave}"
+     ],
+     "n": "3"
+    },
+    "3": {
+     "s": "You came down to hear one word out of four. You go up with it, and with the odd feeling that you were the one being listened to."
+    }
+   },
+   "C": {
+    "1": {
+     "s": "You are wet to the knee. Good. The caves. Tell me what the water said when you read it. Not what the scholars wrote down. What you heard.",
+     "o": [
+      [
+       "It was {w.heard}, and it sounded like a warning.",
+       "a"
+      ],
+      [
+       "It was {w.heard}. Quiet, almost frightened.",
+       "b"
+      ],
+      [
+       "I do not trust my own ears down there.",
+       "c"
+      ]
+     ]
+    },
+    "a": {
+     "s": "Then you heard more than most. Do not tell the court yet. They will want to commission something.",
+     "n": "4"
+    },
+    "b": {
+     "s": "It is never quiet to the ones who listen. Good.",
+     "n": "4"
+    },
+    "c": {
+     "s": "Nobody should. That is why we pay wardens to stand at the mouths.",
+     "n": "4"
+    },
+    "4": {
+     "s": "My court sent me this morning's reading too. It is on very good paper. It says the river is pleased with me.",
+     "n": "5"
+    },
+    "5": {
+     "s": "It is always pleased with me. I have begun to find that frightening. Take this pass. The wardens will let you by at any cave mouth, and I shall go on sending you down there until somebody tells me something unpleasant.",
+     "do": [
+      "game Q_CAVE_HEARD",
+      "fav CRT 2"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "The Queen sent me to read the Murmur for myself, because her court reads it too politely. The water said {w.heard}. She says the river is always pleased with her, and that it has begun to frighten her."
+   ]
+  ]
+ },
+ "mq03": {
+  "menu": "Aurelith and the Still Pool",
+  "offer": "Aurelith Voss wants you at the Still Pool. High Seer, forty years at the same water, and kinder than the first hour suggests. She says you read one cave like somebody who had not been told the answer.",
+  "accept": "It takes three days. It always takes three days. Bring something to sit on.",
+  "decline": "The pool will not mind. It has outwaited better excuses.",
+  "reward": "a blank reading scroll",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "aurelith",
+    "say": "Speak with Aurelith Voss",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "pool",
+    "say": "Sit by the Still Pool and write what you see, the first day",
+    "scene": "B",
+    "rest": "The first page is written. Aurelith said one reading a day. Come back tomorrow."
+   },
+   {
+    "k": "act",
+    "at": "pool",
+    "say": "Sit by the Still Pool, the second day",
+    "scene": "C",
+    "rest": "The second page is written, and the water has gone back to being water. Come back tomorrow."
+   },
+   {
+    "k": "act",
+    "at": "pool",
+    "say": "Sit by the Still Pool, the third day",
+    "scene": "D"
+   },
+   {
+    "k": "talk",
+    "who": "aurelith",
+    "say": "Bring the three pages to Aurelith Voss",
+    "scene": "E"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "Sit. The bench is cold because it is honest. I hear you read the Murmur for the Queen, and brought back one word, and did not decorate it.",
+     "n": "2"
+    },
+    "2": {
+     "s": "I will tell you something the court does not like. The river has not always been spoken to plainly. I want to know what it does when it is. I am too old a habit to test it on.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Three days, one reading a day. Sit, look, and write down what you see. If it is dull, write dull. The page is yours.",
+     "o": [
+      [
+       "What am I looking for?",
+       "4"
+      ],
+      [
+       "Three dull days. Very well.",
+       "5"
+      ]
+     ]
+    },
+    "4": {
+     "s": "If I tell you, you will find it. That is the whole trouble with my trade."
+    },
+    "5": {
+     "s": "Good. Dull is where the truth keeps its coat."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "The first day. [The pool sits under the sky and does nothing you could sell.] At the plaza the pillar reads {flow}. Here the water only shows a corner of roof, and you.",
+     "n": "2"
+    },
+    "2": {
+     "s": "You write: {flow}. One leaf. My own face, not at its best. By the time the ink is dry the ripples have gone out to the edge and come back, and stopped at your feet."
+    }
+   },
+   "C": {
+    "1": {
+     "s": "The second day. A merchant stops to read over your shoulder. He says a page like that will never sell, and could the leaf perhaps be a gold one.",
+     "n": "2"
+    },
+    "2": {
+     "s": "You write: {flow}. The same leaf, browner. The merchant goes away. The water comes up the stone by the width of a finger and goes down again, as if it had leaned over to look."
+    }
+   },
+   "D": {
+    "1": {
+     "s": "The third day. [The pool is dark this morning.] Under your reflection there is something square and very heavy, and the water goes round it badly. It looks like a foot in a narrow bed.",
+     "n": "2"
+    },
+    "2": {
+     "s": "Nobody else is here. The page is clean. You could write what you saw. Or you could write something that Oort would rather hear.",
+     "o": [
+      [
+       "Write it plainly: something heavy stands in the water's way.",
+       "a"
+      ],
+      [
+       "Write it kindly: a great tower, mirrored in calm water.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "You write it down as it was, the squareness and the bad going round. [The water climbs the stone to the toe of your boot, and stays there.]",
+     "do": [
+      "flag mq03.plain",
+      "candour 1"
+     ]
+    },
+    "b": {
+     "s": "You write the kind version. It is well made. [The water does not move at all. It has the look of somebody who has stopped listening in order to be polite.]",
+     "do": [
+      "flag mq03.kind",
+      "candour -1"
+     ]
+    }
+   },
+   "E": {
+    "1": {
+     "s": "Let me see. Leaf. Browner leaf. Now the third. Come to the edge, and I will read it aloud to the water. It is an old test, and I am not supposed to know it.",
+     "n": "2"
+    },
+    "2": {
+     "s": [
+      [
+       "flag:mq03.plain",
+       "[She reads your page. The water lifts, a finger, two fingers, and lays itself down again over the toes of her shoes.] There. It has not done that for me in years."
+      ],
+      [
+       "",
+       "[She reads your page. The water does nothing.] Pretty. Now the second one, with the leaf. [She reads that. The water lifts by a finger, and settles.] There. You see which of your pages it answered."
+      ]
+     ],
+     "n": "3"
+    },
+    "3": {
+     "s": "The water is never wrong. It is only early, or late, or looking at something else. But it answers. It answers when it is told the truth, and when it is told something nicer it goes quiet. I have suspected that for a long time.",
+     "do": [
+      "clue 01"
+     ],
+     "n": "4"
+    },
+    "4": {
+     "s": [
+      [
+       "flag:mq03.plain",
+       "Something heavy, standing in its way. I do not know what that is. Keep the page, and do not let anybody improve it."
+      ],
+      [
+       "",
+       "And a tower in calm water. I wonder what you really saw. No, do not tell me today. Write it again some time, when you are not thinking of who will read it."
+      ]
+     ],
+     "do": [
+      "fav SEE 2"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:mq03.plain",
+    "Three days at the Still Pool, three pages for Aurelith. On the third I saw something heavy standing in the water's way, and wrote it down as it was. She read it aloud, and the pool rose to listen. The river answers honest readings."
+   ],
+   [
+    "",
+    "Three days at the Still Pool, three pages for Aurelith. On the third I saw something heavy standing in the water's way, and wrote a prettier thing. She read it aloud and the pool lay flat. The river answers honest readings, and only those."
+   ]
+  ]
+ },
+ "cl02": {
+  "menu": "Tamsin Reel and the bell",
+  "offer": "There is a new Gauge Keeper at the pillar. Tamsin Reel, and she has not slept. She says the bell has started singing a note too many. Go and lend her an ear. Yours are fresher than mine.",
+  "accept": "Be patient with her. She is arguing with a bell, and the bell is winning.",
+  "decline": "It has been singing for sixty five years. It will manage another day.",
+  "reward": "your name in the gauge book",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "tamsin",
+    "say": "Speak with Gauge Keeper Tamsin Reel",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "pillar",
+    "say": "Listen to the bell at the Gauge Pillar",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "tamsin",
+    "say": "Tell Tamsin Reel what you counted",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "The bell at the pillar has started ringing a note too high. There is no brass in that note. Listen, and tell me if you hear it too.",
+     "n": "2"
+    },
+    "2": {
+     "s": "I have had the clapper off. I have had the bell off. I have had words with the rope. The brass is sound, and the note is still there."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "You put your ear to the pillar and strike the bell once. There is the note you know. A breath after it comes another, thin and high, from under the stone and not from over it.",
+     "snd": "two",
+     "n": "2"
+    },
+    "2": {
+     "s": "You strike it again and count. One from the bell. One from below. The one below comes late every time, as if it had farther to travel."
+    }
+   },
+   "C": {
+    "1": {
+     "s": "Two? I knew it. The bell was recast in Year 77, and everybody says the second voice was the founder's art. I have read the founder's bill. He only charged for one.",
+     "o": [
+      [
+       "Tell the seers. It belongs in the book.",
+       "a"
+      ],
+      [
+       "Stop it with wax, and let people sleep.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "Then it goes in the book, with both our names. Aurelith will call it a gift. I call it a loose bolt, but I will check the bolt.",
+     "do": [
+      "flag cl02.reported",
+      "candour 1",
+      "fav SEE 1"
+     ],
+     "n": "z"
+    },
+    "b": {
+     "s": "Wax, then. Silent bell, quiet town. [She works it in with her thumb. The high note goes on, very faintly, under your feet.] Well. That was never the bell, was it.",
+     "do": [
+      "flag cl02.waxed",
+      "candour -1",
+      "fav STW 1"
+     ],
+     "n": "z"
+    },
+    "z": {
+     "s": "Whatever it is, it speaks through my brass because it has no other way out. I do not like being somebody's only door.",
+     "do": [
+      "clue 02"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "The bell at the pillar has a second voice. Tamsin Reel took it to pieces and found nothing, because the high note does not come from the bell. It comes from under the stone, and it comes late."
+   ]
+  ]
  }
 }
