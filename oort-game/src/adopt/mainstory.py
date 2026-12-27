@@ -24,7 +24,7 @@ function accept(){if(!M.start(ID))return;if(!QS[ID]){QS[ID]={s:0};QA.push(ID)}qP
 // ---------- the invitation ----------
 function offer(){M.asked(1);const sk=skipped();
  gShow(el,{id:'MQ01A',nodes:{a:{s:sk?A.offerSkipped:A.offer,o:[['I will be there.','y'],['Another day.','n']].concat(sk?[['Show me the city first.','t']]:[])},
-  y:{f(){accept();return A.accept}},n:{s:A.decline},t:{f(){setTimeout(()=>OP.on('talk'),40);return ''}}}},'a')}
+  y:{f(){accept();return A.accept}},n:{s:A.decline},t:{f(){M.asked(0);setTimeout(()=>OP.on('talk'),40);return ''}}}},'a')}
 // ---------- first light at the Gauge Pillar ----------
 function scene(){S.await=0;const f=step(omen.f),end=asked=>()=>{finish(f,asked);return A.end+S.tail};
  el.path=[];gShow(el,{id:'MQ01',nodes:{a:{s:A.quiet,n:'b'},b:{s:A.flow[f],n:'c'},
