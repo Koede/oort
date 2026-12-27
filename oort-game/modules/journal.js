@@ -84,7 +84,9 @@ const TPL={
   Newcomer:'{name} took a gift from me today. I think it was the first kindness I have given here.',
   Welcome:'I gave {name} a small gift, and they gave me a smile. It was worth more.',
   Trusted:'I left a gift for {name}. They will know it came from the lane.',
-  Beloved:'I gave {name} what I had, and they gave it back to the town. That is how we live here.'}
+  Beloved:'I gave {name} what I had, and they gave it back to the town. That is how we live here.'},
+ // a chapter of the main story: the words come with the event and are the same in every voice
+ chapter:{Shunned:'{text}',Wary:'{text}',Newcomer:'{text}',Welcome:'{text}',Trusted:'{text}',Beloved:'{text}'}
 };
 // the events that write an entry when a module emits them. Core may rename the events; map them here.
 const EVT={'rep.tier':'tier','bond.up':'bond','name.set':'rename','demolish.done':'demolish','raid.end':'raid','death':'death','seer.reading':'magic','house.done':'house','gift':'gift','story.deed':'rescue'};
@@ -96,13 +98,13 @@ const hsh=(...a)=>{let h=2166136261;for(const x of a){h^=typeof x==='string'?str
 const seed=()=>S.ctx&&S.ctx.seed?S.ctx.seed():S.seed;
 const voiceOf=()=>{const t=S.ctx&&S.ctx.tier?S.ctx.tier():'Newcomer';return VOICES.includes(t)?t:'Newcomer'};
 const bgOf=()=>{const b=S.ctx&&S.ctx.bg?S.ctx.bg():'plain';return PLACE[b]!=null?b:'plain'};
-function fill(s,f,v,bg){return s.replace(/\{name\}/g,f.name?String(f.name):'a neighbour').replace(/\{place\}/g,f.place?String(f.place):PLACE[bg]).replace(/\{tier\}/g,f.tier?String(f.tier):v)}
+function fill(s,f,v,bg){return s.replace(/\{text\}/g,()=>f.text?String(f.text):'I will remember today.').replace(/\{name\}/g,f.name?String(f.name):'a neighbour').replace(/\{place\}/g,f.place?String(f.place):PLACE[bg]).replace(/\{tier\}/g,f.tier?String(f.tier):v)}
 // write one entry in the voice of this moment. Returns the entry, or null when capped for the day or unknown.
 function note(kind,f){if(!CFG.on||!TPL[kind])return null;f=f||{};
  const t=S.today[kind]||0;if(t>=CFG.perKindPerDay)return null;S.today[kind]=t+1;
  const v=voiceOf(),bg=bgOf(),key=String(f.name||f.key||kind);
  let text=fill(TPL[kind][v],f,v,bg);
- if(ASIDE[bg]&&v!=='Shunned'&&v!=='Wary'&&hsh(seed(),key,'aside',S.n)<CFG.aside)text+=' '+ASIDE[bg];
+ if(ASIDE[bg]&&kind!=='chapter'&&v!=='Shunned'&&v!=='Wary'&&hsh(seed(),key,'aside',S.n)<CFG.aside)text+=' '+ASIDE[bg];
  const e={n:++S.n,k:kind,v,bg,t:text,at:S.ctx&&S.ctx.when?String(S.ctx.when()||''):''};
  S.entries.push(e);if(S.entries.length>CFG.max)S.entries.shift();
  return e}

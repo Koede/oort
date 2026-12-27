@@ -7,14 +7,14 @@ const KINDS=Object.keys(J.TPL);const V=J.VOICES;
 // every kind, every voice: one line, filled, first person, no open slots
 let ctxTier='Newcomer',ctxBg='plain',sd=5,when='';
 J.install({seed:()=>sd,tier:()=>ctxTier,bg:()=>ctxBg,when:()=>when});
-ok(KINDS.length===10&&V.length===6,'ten kinds, six voices ('+KINDS.length+' kinds)');
+ok(KINDS.length===11&&V.length===6,'eleven kinds, six voices ('+KINDS.length+' kinds)');
 let bad=0;for(const k of KINDS)for(const v of V){ctxTier=v;J.reset();const e=J.note(k,{name:'Wren',place:'the bakery',tier:v});
  if(!e||/\{|\}/.test(e.t)||!e.t.length||e.v!==v)bad++;}
 ok(bad===0,'every kind and voice writes a filled line');
 ok(KINDS.every(k=>V.every(v=>!/[\u2013\u2014]/.test(J.TPL[k][v]))),'template text is plain');
 ctxTier='Newcomer';J.reset();ok(KINDS.every(k=>{J.reset();const e=J.note(k,{name:'Wren',place:'the bakery',tier:'Welcome'});return e&&/^[A-Z]/.test(e.t)}),'every filled line starts with a capital');
-// first person: every template uses I, we or my, or the 'me' form
-ok(KINDS.every(k=>V.every(v=>/\b(I|We|my|me|our|us)\b/.test(J.TPL[k][v]))),'every line is in the first person');
+// first person: every template uses I, we or my, or the 'me' form (a chapter brings its own words)
+ok(KINDS.filter(k=>k!=='chapter').every(k=>V.every(v=>/\b(I|We|my|me|our|us)\b/.test(J.TPL[k][v]))),'every line is in the first person');
 // voice shifts with standing: same kind, different tier, different line
 J.reset();ctxBg='plain';ctxTier='Shunned';const s1=J.note('house',{place:'the lane'}).t;J.dawn();J.reset();ctxTier='Beloved';const s2=J.note('house',{place:'the lane'}).t;
 ok(s1!==s2,'the voice shifts with standing');
