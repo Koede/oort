@@ -1,25 +1,37 @@
 # ADOPT: mainstory (the ten-chapter main story, opened by town size)
 
-Forest, 27 Dec 2026: the ten chapters go in as designed, opened by town size (`oort-design/narrative-and-quests.md`, section 3). Built in stages; this is stage one.
+Forest, 27 Dec 2026: the ten chapters go in as designed, opened by town size (`oort-design/narrative-and-quests.md`, section 3). The side stories that feed them (the eight clues, and Selvari's own from the page "Quests: Selvari Arc") go in beside them.
 
 | File | What it holds |
 |---|---|
-| `modules/mainstory.js` | the chapter list with its town sizes, the order, the save state. Pure, no page |
-| `dlg/mainstory.json` | every line a chapter speaks |
-| `src/adopt/mainstory.py` | the scene of chapter 1, the hooks, the save section `mainstory` |
-| `qa/mainstory-play.js` | plays chapter 1 in the built game with no browser |
+| `modules/mainstory.js` | the chapters and side stories, their order and town sizes, and the save state: flags, clues, Candour, trust, favour. Pure, no page |
+| `dlg/mainstory.json` | every line, as steps and scenes |
+| `src/adopt/mainstory.py` | plays the steps and scenes, finds the people and places, the hooks, the save section `mainstory` |
+| `modules/mainstory.test.js` | order, saves, and that every scene can be walked to its end |
+| `qa/mainstory-play.js` | plays every built story in the built game with no browser |
 
 ## Rules
-- Strictly in order, one at a time. A large old town starts at chapter 1 too, and the next chapter waits for a dawn.
+- Chapters strictly in order, one story at a time, a dawn between. A large old town starts at chapter 1 too.
 - A size once reached stays reached. No day numbers, no coin, no way to fail.
-- A chapter opens only when its entry has `built:1`. To add one: write its lines and its scene, add what it `needs` to `HAS`, then set `built:1`.
-- A chapter runs as an ordinary errand (`QD`, `QSTEPS`, `QS`, `QA`). After a load the `mainstory` section decides, so the two can never disagree.
+- A story opens only when its entry has `built:1`. Selvari brings each one up once, then keeps it in her menu.
+- A story runs as an ordinary errand (`QD`, `QSTEPS`, `QS`, `QA`). After a load the `mainstory` section decides, so the two can never disagree.
+- Leaving a scene halfway changes nothing: its effects are applied together at its end, and it can be heard again.
+
+## Adding a story
+1. Give it an entry in `CHAPTERS` or `SIDES` (a side story names the story it comes `after`), and add anything new it `needs` to `HAS` and `HOPE`.
+2. In the JSON: `menu`, `offer`, `accept`, `decline`, `reward`, `diary`, `steps`, `scenes`.
+   - Step `talk`: `who` (a key of `CAST`). Step `act`: `at` (a key of `PLACE`), and if wanted `when` (dawn, evening, night, with `early`), `with` (Selvari must be there), `alone` (she waits behind), `rest` (the next step needs a new day; the words are said until then).
+   - A scene is a map of nodes: `s` text, `by` who speaks (left out: the person of the step), `n` the next node, `o` choices, `do` effects, `snd` a bell. A node with neither `n` nor `o` ends the step.
+   - Text, `who`, `say` and `start` may be a list of `[condition, value]` pairs; the first that holds counts. Conditions: `flag:mq03.plain`, `clue:07`, `done:sq06`, `flow:0`, `cave:2`, `candour>=1`, `trust>=9`, `SEE>=3`, `!` in front for not.
+   - `{flow}`, `{cave}`, `{people}`, `{stone}`, `{timber}`, `{bread}` are read from the town; `word heard {cave}` keeps one, `{w.heard}` says it later.
+3. Set `built:1`, run both tests.
 
 ## Source edits (rep, each must match once)
 | Anchor | Change |
 |---|---|
 | the last `seed the city` marker | module and glue go in before it |
-| qst.js `lab:st[1],fn(){return qStep(id)}}` | at the pillar this errand plays its scene instead of ticking its step |
-| ledger `safe(()=>{const N=gv('__NAMING');` | Town page gains a Story row for each chapter begun |
+| qst.js `lab:st[1],fn(){return qStep(id)}}` | the place of a story step plays its scene instead of ticking its step |
+| qol.js `y:p===CAVE?CAVE[2]:null` | the compass knows any place below ground, not only the Murmur |
+| ledger `safe(()=>{const N=gv('__NAMING');` | Town page gains the story, what the next chapter waits for, the clues, and what the town thinks of you |
 
 Two small changes outside the group: `modules/journal.js` has a `chapter` kind whose words come with the event, and `sleep()` in `base.html` runs long enough for the 40 minute day (it stopped at deep night, before first light, when the player went to bed at nightfall).
