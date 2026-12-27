@@ -356,5 +356,6 @@ I found **28 contradictions**. Severity: **B** blocks wiring, **H** needs a deci
 
 ## 11. Change log
 
+- 27 Dec 2026: all ten chapters are in the game, with the six clue stories and SQ-04, 06, 07 and 08. What differs from this page: the Queen receives the player where she stands (the crown room is not built yet when she arrives); the first Tower came down to its footing in the silent years and is raised again on the old stones; the third landing is reached from the west end of the Murmur; the finale opens on the Tower at 80 percent, since a town holds at most 450. The house chains, SQ-01, 02, 03 and 05 and the repeatable Seasons are not built.
 - 26 Nov 2026: central lore accepted as canon. Full repeatable Seasons approved. Contradiction fixes applied to the source pages (see report).
 - 26 Nov 2026: v1.0 drafted. Main arc, five acts, ten chapter quests, 24 new chain quests, three Charters, favour and Candour rules, and 28 contradictions.
