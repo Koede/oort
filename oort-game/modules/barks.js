@@ -151,7 +151,7 @@ if(typeof dlgTick==='function'&&typeof OORT!=='undefined'&&typeof agents!=='unde
    face:(a,b)=>{a.face=Math.atan2(b.x-a.x,b.z-a.z)},
    onBark:(a,t)=>{a.talk=nowT+3000},
    extra:a=>{const t=[],L=a.lot;if(a.climb)t.push('state:ladder');else if(a.st==='place')t.push('state:brick');else if(a.carry&&a.carry.visible)t.push('state:hod');
-    if(L&&L.wait&&a.st==='back')t.push('state:short:'+(L.wait==='st'?'stone':'timber'));return t},
+    if(L&&L.wait&&a.st==='back')t.push('state:short:'+(L.wait==='st'?'stone':'timber'));const c=window.__CL&&window.__CL.tags&&window.__CL.tags(a);if(c)for(const g of c)t.push(g);return t},
    draw:list=>{for(let i=0;i<Math.max(list.length,pool.length);i++){const b=list[i];let d=pool[i];if(!b){if(d)d.hidden=true;continue}if(!d)d=pool[i]=mk();
      v3.set(b.a.x,b.a.y+2.5,b.a.z).project(cam);const vis=v3.z<1&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1;d.hidden=!vis;if(d.textContent!==b.text)d.textContent=b.text;
      d.style.left=(v3.x*.5+.5)*innerWidth+'px';d.style.top=(-v3.y*.5+.5)*innerHeight+'px';d.style.opacity=b.kind==='chat'?.92:1;d.style.fontStyle=b.kind==='chat'?'italic':'normal'}}});

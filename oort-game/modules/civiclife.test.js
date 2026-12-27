@@ -24,5 +24,14 @@ const BOOSTS=['haul','build','fire','health','caravan'];for(const k of defs){con
 {for(const id in TOWN.USES){CL.PLACES[id]=CL.fromUse(TOWN.USES[id]);open[id]=true}
  const cnt={};for(let id=0;id<300;id++){const r=CL.slotFor(P({id}),{kid:1,cls:'common'},slot('browse','Z'),W(16),open);const k=r?r.key:'none';cnt[k]=(cnt[k]||0)+1}
  ok(Object.keys(cnt).length>=5,'children spread over the places open at 16:00: '+JSON.stringify(cnt));ok((cnt.hm40|0)>10,'the treehouse gets visitors: '+(cnt.hm40|0))}
+// keepers are paid by the Crown, within the Chest's reserve
+{ok(CL.wageOf('school')===8&&CL.wageOf('limekiln')===6&&CL.wageOf('hm1')===0,'wage by building');
+ const staff=[[1,'school'],[2,'limekiln'],[3,'firewatch']];
+ ok(CL.wages(staff,1000,20).length===3,'a full Chest pays every keeper');
+ ok(CL.wages(staff,50,20).length===0,'under the reserve nobody is paid');
+ const w=CL.wages(staff,60+10,20);ok(w.length===2&&w[1][1]===2,'the wage bill never passes the Chest: '+JSON.stringify(w))}
+// building tags for barks
+{ok(CL.tagsFor('civ:school','school').join()==='at:school,keeper:school','keeper tags');ok(CL.tagsFor('civ:school',null).join()==='at:school','visitor tags');ok(CL.tagsFor('H','school').length===0,'no tags at home')
+ const BKD=require('./barks.data.js');let n=0;for(const[g]of BKD.barks)for(const t of g){const m=/^(at|keeper):(\w+)$/.exec(t);if(m){n++;ok(CL.PLACES[m[2]],'bark tag '+t+' names a building')}}ok(n>=20,'building barks: '+n)}
 const t=CL.totals({a:1,b:1},{a:{give:{bread:20}},b:{give:{bread:20}}});ok(t.give.bread===24,'goods are capped');
 console.log(`${n-bad}/${n} passed`);process.exit(bad?1:0);
