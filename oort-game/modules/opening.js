@@ -92,7 +92,7 @@ const OPENING = (() => {
     function on(ev, p) {
       p = p || {};
       if (ev === 'reply') { if (box && box.id === (p.id || box.id)) { const b = box; closeBox('pick'); b.onPick(p.n | 0); } return; }
-      if (ev === 'skip') { closeBox('skip'); S.tour = 'skipped'; goto_('free'); say('SKIP-OK'); return; }
+      if (ev === 'skip') { closeBox('skip'); S.tour = 'skipped'; goto_('free'); say('SKIP-OK'); hint('H-PACE'); return; }
       if (ev === 'talk') {                       // player talked to Selvari
         if (S.stage === 'rest' && S.tour === 'on') { say('RESUME'); nextStop(); }
         else if (S.stage === 'free' && S.tour === 'skipped') { S.tour = 'on'; say('RESUME'); S.stop = Math.max(S.stop, 0); nextStop(); }
@@ -135,13 +135,18 @@ const OPENING = (() => {
           if (dSel > D.followFar) {
             away += dt;
             if (away > T.waitForPlayer && !S.nag) { S.nag = 1; say('TOUR-REACT-01'); }
-            if (away > T.letGo) { away = 0; S.nag = 0; S.tour = 'skipped'; goto_('free'); say('LETGO'); }
+            if (away > T.letGo) { away = 0; S.nag = 0; S.tour = 'skipped'; goto_('free'); say('LETGO'); hint('H-PACE'); }
           } else { away = 0; S.nag = 0; if (W.atStop && lineT <= 0) arrive(); }
           break;
         case 'stop': case 'close':
           if (wait > 0) { wait -= dt; if (wait <= 0 && queue.length) queue.shift()(); }
           break;
         case 'rest':
+          // at the mason's yard, after her talk of walls: building is slow on purpose (Forest, 27 Dec), and time can run faster
+          if (STOPS[S.stop] === 'S3' && !S.hints['H-PACE'] && lineT <= 0 && dSel < D.followFar) {
+            if (S.quests.course !== 'offered') { say('PACE-01'); wait = P.stopRest + lineT; }   // an errand box is open: the hint alone
+            hint('H-PACE');
+          }
           wait -= dt; if (wait <= 0 && dSel < D.followFar) { nextStop(); }
           break;
         case 'free':

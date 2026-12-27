@@ -131,7 +131,7 @@ const GOALS=[
  {id:'talk',text:()=>'Walk up to Selvari beside your door and press '+kn('use','E')+' when the prompt appears.',done:()=>typeof el!=='undefined'&&el&&el.mode!=='greet'&&el.mode!=='opw'},
  {id:'tour',text:()=>'Follow Selvari round the town. Press '+kn('use','E')+' at each stop to move on.',done:()=>typeof el!=='undefined'&&el&&(el.mode==='follow'||el.mode==='wait')},
  {id:'ledger',text:()=>'Press '+kn('ledger','L')+' to read the Steward\'s Ledger. It keeps the town\'s books; page 6 lists what the town can become.',done:()=>!!FH.did.ledger},
- {id:'free',text:()=>'The town grows by itself, along the footpaths people wear. Go where you like. '+kn('quest','J')+' repeats your next task.',done:()=>FH.shown>FH.CFG.goalHold}
+ {id:'free',text:()=>'The town grows by itself, slowly, along the footpaths people wear. '+kn('time','T')+' makes time run faster. Go where you like. '+kn('quest','J')+' repeats your next task.',done:()=>FH.shown>FH.CFG.goalHold}
 ];
 FH.GOALS=GOALS;
 let seenTour=false;
