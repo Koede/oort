@@ -23,9 +23,11 @@ QD.push({id:'op_pillar',title:OPD.quests.pillar.title,giver:'Selvari',pitch:'',r
 QSTEPS.op_pillar=[['act',OPD.quests.pillar.steps[0][1],()=>[7,-54]]];
 QSTEPS.op_course=[['act',OPD.quests.course.steps[0][1],()=>[MY.x+2,MY.z+4]]];
 const OPW={key:null,to:null,pend:null,in:{},lx:null,lz:null,paid:0};
+// {time} and {pause} in a hint become the keys the player has set
+const opKeys=t=>t.replace(/\{(\w+)\}/g,(m,id)=>{const a=typeof STG_ACT!=='undefined'&&STG_ACT.find(x=>x[0]===id);return a?stgName(stgKeyOf(a)):m});
 function opHint(t){if(!t||typeof QO!=='undefined'&&QO&&QO.hints===0)return;let e=$('ophint');
  if(!e){e=document.createElement('div');e.id='ophint';e.style.cssText='position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:3;max-width:min(86vw,460px);background:var(--panel);color:var(--brass);padding:6px 14px;border-radius:10px;font-size:14px;pointer-events:none;text-align:center;border-bottom:2px solid var(--cyan);transition:opacity .5s';document.body.appendChild(e)}
- e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>{e.style.opacity=0},7000)}
+ e.textContent=opKeys(t);e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>{e.style.opacity=0},7000)}
 function opChips(prompt,opts,timeout,id,pick,who){const g={id,nodes:{},onPick:pick};say(who||el.name,prompt+optH(opts.map(o=>[o])));
  exO={a:el,g,id,o:opts.map(o=>[o,null])};sayT=(timeout||25)+1}
 function opWalk(key){const p=OPPL[key]();OPW.key=key;OPW.to=p;el.sp=4.4;el.mode='opw';el.path=route(el,p[0],p[1])}

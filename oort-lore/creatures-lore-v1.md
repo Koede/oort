@@ -1,4 +1,4 @@
-> Version 1.0, 26 Nov 2026. Lore for the land and sky animals in Oort: species, behaviour, where they live and what they mean to the folk. It continues Content: Codex Entries (CDX-001 to CDX-111). The sea leviathan (Hillback) is CDX-111 and is covered in leviathan-lore.md. Style Guide rule: the magic is never explained, only how people lean on it. Anything marked (proposed) needs Forest's approval.
+> Version 1.0, 26 Nov 2026. Lore for the land and sky animals in Oort: species, behaviour, where they live and what they mean to the folk. It continues Content: Codex Entries (CDX-001 to CDX-111). CDX-111 (the sea leviathan, Hillback) was withdrawn on 27 Nov 2026 and its number is not reused. Style Guide rule: the magic is never explained, only how people lean on it. Anything marked (proposed) needs Forest's approval.
 
 ## Codex entries (proposed)
 
@@ -54,9 +54,9 @@ Rats live in the granary and the lower sewers, and they follow the grain. Granar
 
 - **Category:** Creature
 - **Unlock trigger:** See a flock of gulls over the sea terrace.
-- **See also:** CDX-111, CDX-032, CDX-004, CDX-025
+- **See also:** CDX-032, CDX-004, CDX-025
 
-Gulls circle over the Sea Terrace and the gorge, a flock that turns together and scatters in Torrent wind. They nest on the upper ledges and steal the bread on the Loafday cart. Sailors and fishers watch them for the weather, and say a flock that flies inland means a Swift day is coming. The Hillback sighting is marked by the gulls: they go quiet just before the breach.
+Gulls circle over the Sea Terrace and the gorge, a flock that turns together and scatters in Torrent wind. They nest on the upper ledges and steal the bread on the Loafday cart. Sailors and fishers watch them for the weather, and say a flock that flies inland means a Swift day is coming.
 
 ## Notes for the build and the lore pages
 
