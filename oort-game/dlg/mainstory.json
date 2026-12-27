@@ -1323,5 +1323,481 @@
     "Imra Vell taught Selvari to read the river. In Year 139 she went down to ask it why it was changing, and did not come back. I found her bell cord at the first ledge. It was not cut. It was pulled until it broke."
    ]
   ]
+ },
+ "mq06": {
+  "menu": "Four chairs at the Brass Fish",
+  "offer": "Halvard has asked four people who cannot agree on the weather to sit round one table at the Brass Fish, and wants a fifth chair between them. You are the chair.",
+  "accept": "Eat before you go. Nobody has ever won an argument at that table, but several people have finished the cakes.",
+  "decline": "They will go on arguing. It keeps them warm.",
+  "reward": "a named ledge on the Steward's map",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "halvard",
+    "say": "Speak with Steward Halvard Oake about the ledge",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "tavern",
+    "when": "evening",
+    "say": "Hear the four of them at the long table, this evening",
+    "scene": "B",
+    "early": "The long table is laid, and nobody is sitting at it. Halvard asked them for the evening."
+   },
+   {
+    "k": "talk",
+    "who": "halvard",
+    "say": "See it written in the Steward's book",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "There is one good ledge left on the south side, with sun, and water, and a road that will hold a cart. The Court wants it for a terrace. The Tower wants it for a listening house. The Masons want a yard. The Sawyers and Millers want a second mill.",
+     "n": "2"
+    },
+    "2": {
+     "s": "The sum does not come out. I have tried it with the ledge longer, and it is not longer. Come to the long table this evening and hear them. They will behave better in front of a stranger. Slightly."
+    }
+   },
+   "B": {
+    "1": {
+     "by": "",
+     "s": "[The long table, the lamps just lit. Four cups, and a plate of Brass Fish cakes that nobody wants to be the first to touch.]",
+     "n": "2"
+    },
+    "2": {
+     "by": "Herald Tovrin Ells",
+     "s": "The Queen asks for a terrace. She does not say please, because I am here to say it for her. Please.",
+     "n": "3"
+    },
+    "3": {
+     "by": "Aurelith Voss",
+     "s": "The water under that ledge is the clearest on the south side. Put a listening house there, and we would hear a Torrent an hour sooner. An hour is a great many children.",
+     "n": "4"
+    },
+    "4": {
+     "by": "Brannoc Stonehand",
+     "s": "Nobody listens to anything with the roof down. I need a yard for cut stone. Every wall that any of you wants goes through my yard first.",
+     "n": "5"
+    },
+    "5": {
+     "by": "Tilda Sawpit",
+     "s": "And every mason wants feeding. We have one mill, and it stops when the wind does. Give us the ledge, and you may all argue on a full stomach.",
+     "n": "6"
+    },
+    "6": {
+     "by": "Steward Halvard Oake",
+     "s": "Four good reasons. That is the trouble with them. Well. I have a ruler, a pencil, and a very small bag of coloured stones. What shall it be?",
+     "o": [
+      [
+       "Split it four ways.",
+       "a"
+      ],
+      [
+       "Give it to one of them.",
+       "b"
+      ],
+      [
+       "Draw lots.",
+       "c"
+      ]
+     ]
+    },
+    "a": {
+     "by": "Steward Halvard Oake",
+     "s": "Four narrow strips, then. Everybody will be cramped, and everybody will be able to see what the others are doing. I have known worse governments.",
+     "do": [
+      "flag mq06.split",
+      "fav CRT 1",
+      "fav SEE 1",
+      "fav MAS 1",
+      "fav SAW 1"
+     ],
+     "n": "7"
+    },
+    "b": {
+     "by": "Steward Halvard Oake",
+     "s": "Then say whose, and say it to the other three faces.",
+     "o": [
+      [
+       "The Court, for a terrace.",
+       "b1"
+      ],
+      [
+       "The Tower, for a listening house.",
+       "b2"
+      ],
+      [
+       "The Masons, for a yard.",
+       "b3"
+      ],
+      [
+       "The Sawyers and Millers, for a mill.",
+       "b4"
+      ]
+     ]
+    },
+    "b1": {
+     "by": "Herald Tovrin Ells",
+     "s": "A terrace, with a fine view of three people who wanted it. The Queen will not gloat. She will simply stand on it.",
+     "do": [
+      "flag mq06.court",
+      "fav CRT 3"
+     ],
+     "n": "7"
+    },
+    "b2": {
+     "by": "Aurelith Voss",
+     "s": "A house for listening, in a town as loud as this one. Thank you. I shall have the door put on the side away from the masons.",
+     "do": [
+      "flag mq06.tower",
+      "fav SEE 3"
+     ],
+     "n": "7"
+    },
+    "b3": {
+     "by": "Brannoc Stonehand",
+     "s": "A yard. There will be dust on everything you eat until spring, and every wall you lean on after that will be straight.",
+     "do": [
+      "flag mq06.masons",
+      "fav MAS 3"
+     ],
+     "n": "7"
+    },
+    "b4": {
+     "by": "Tilda Sawpit",
+     "s": "Bread first. I have never once been sorry for bread first. You will hear the sails from here, and you will complain, and you will eat.",
+     "do": [
+      "flag mq06.mill",
+      "fav SAW 3"
+     ],
+     "n": "7"
+    },
+    "c": {
+     "by": "Steward Halvard Oake",
+     "s": "Lots. [The bag is shaken. A grey stone comes out.] Grey is the masons. Nobody chose it, so nobody can be blamed, and I notice that all four of them look relieved.",
+     "do": [
+      "flag mq06.lots",
+      "fav MAS 1",
+      "fav BRA 1"
+     ],
+     "n": "7"
+    },
+    "7": {
+     "by": "",
+     "s": "The cakes are gone a moment after that. On the way out you see that each of the four had drawn the ledge on the table in spilled ale, with the old bed of the river beside it, and that no two of them had put the river in the same place."
+    }
+   },
+   "C": {
+    "1": {
+     "s": [
+      [
+       "flag:mq06.split",
+       "It is in the book, in four very thin lines. They have agreed to be equally annoyed, which is the foundation of most cities."
+      ],
+      [
+       "flag:mq06.lots",
+       "It is in the book. The masons have it, by the will of a small grey stone. I have put the stone in a box, in case anybody wishes to argue with it."
+      ],
+      [
+       "",
+       "It is in the book. One of them is delighted and three of them are civil. That is a better evening than I had planned for."
+      ]
+     ],
+     "n": "2"
+    },
+    "2": {
+     "s": "One thing, though. You saw the maps in the ale. Four people whose families have been here since the first stair, and not one of them could say where the river used to run.",
+     "n": "3"
+    },
+    "3": {
+     "s": "I asked them. They could all tell me where it did not. Not under the Tower, they said. All four, and very quickly. I had not mentioned the Tower.",
+     "do": [
+      "fav STW 1"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:mq06.split",
+    "Four houses wanted one ledge, and I split it four ways. Everybody is cramped and nobody is beaten. Each of them drew me the old bed of the river, and no two of them put it in the same place."
+   ],
+   [
+    "flag:mq06.lots",
+    "Four houses wanted one ledge, and we drew lots, and the masons have it. Each of them drew me the old bed of the river, and no two of them put it in the same place."
+   ],
+   [
+    "",
+    "Four houses wanted one ledge, and I gave it to one of them and looked at the other three. Each of them drew me the old bed of the river, and no two of them put it in the same place."
+   ]
+  ]
+ },
+ "cl06": {
+  "menu": "Captain Rhosyn is one short",
+  "offer": "Captain Rhosyn is one warden short at the morning count, and has counted four times. There will be no asking for help. I was only asked whether you happen to be busy.",
+  "accept": "The low stair is behind the Murmur. Hold the rail, and do not lean on it.",
+  "decline": "Then I will say that you were busy. Rhosyn will count a fifth time.",
+  "reward": "a warden's nod, which is rarer than it sounds",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "rhosyn",
+    "say": "Speak with Captain Rhosyn Ironstep",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "landing",
+    "alone": 1,
+    "say": "Look for a lamp at the third landing, at the west end of the Murmur",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "rhosyn",
+    "say": "Report to Captain Rhosyn Ironstep",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "Forty wardens went on watch and thirty nine came off it. Nell Harrow had the low stair. Nell Harrow does not get lost.",
+     "n": "2"
+    },
+    "2": {
+     "s": "It was the same in Year 136. A warden went below the third landing, and only the question came back up. We shut the Lowhollow for it. I would rather not have to shut anything else.",
+     "n": "3"
+    },
+    "3": {
+     "s": "The landing is closed, and it stays closed. You may go as far as the rope. Look for a lamp. A warden will drop anything before the lamp."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "[The stair at the west end of the Murmur ends at a rope, and a board that says NO in three different hands.] This is the third landing. The air that comes up past the rope is cold, and it breathes.",
+     "n": "2"
+    },
+    "2": {
+     "s": "There is a lamp standing beside the rope, upright, as if somebody had put it down to have both hands free. It is out. It is also very old. The brass is stamped with a warden's number, and Year 136.",
+     "n": "3"
+    },
+    "3": {
+     "by": "Somebody below",
+     "s": "Is that a person? Good. I have turned my ankle, and I have been shouting at a river since midnight. It is not interested.",
+     "o": [
+      [
+       "Go down past the rope and bring Nell up.",
+       "a"
+      ],
+      [
+       "Stay at the rope and call the wardens.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "It is eleven steps. Nell weighs more than you expected and talks the whole way. You are both on the right side of the rope again before the bell turns.",
+     "do": [
+      "flag cl06.found"
+     ]
+    },
+    "b": {
+     "s": "You beat your cup against the rail until the wardens come with a chair. It takes an hour. Nell sings to pass the time. The river, after a while, seems to hum along.",
+     "do": [
+      "flag cl06.reported"
+     ]
+    }
+   },
+   "C": {
+    "1": {
+     "s": [
+      [
+       "flag:cl06.found",
+       "You went past the rope. I have to write that down. Then I have to write down that I would have done it too. Give me a moment. It is a small book."
+      ],
+      [
+       "",
+       "You stayed at the rope and you made a noise. That is the whole of the training, and it takes most of them a year."
+      ]
+     ],
+     "n": "2"
+    },
+    "2": {
+     "s": "This lamp, though. This is not Nell's. This is the one we never found. We looked for it for a year, and there it was, standing by the rope, with its handle folded down.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Something brought it up from below, and set it where it would be seen. I do not know a warden who could have. I am trying not to think of who else is down there.",
+     "do": [
+      "clue 06",
+      "fav WAR 3"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "Nell Harrow turned an ankle below the third landing and is safe. Beside the rope there was another lamp, the one lost with a warden in Year 136, set down upright with its handle folded. Something brought it up and left it where it would be seen."
+   ]
+  ]
+ },
+ "mq07": {
+  "menu": "The bell of Year 139",
+  "offer": "The scholars and the wardens are shouting about a bell. Not one that rings. One that rang, in Year 139. I would come with you, but I would sooner you heard it without my face in the room.",
+  "accept": "Listen to all of it. Then come and tell me which of them is wrong. I have wondered for three years.",
+  "decline": "They have been at it since Year 139. They can go another day.",
+  "reward": "a new cord for the pillar bell",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "dosk",
+    "say": "Hear the scholars and the wardens out, with Dosk Hallowell",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "pillar",
+    "when": "night",
+    "say": "Ring the bell test with Tamsin Reel at the Gauge Pillar, after dark",
+    "scene": "B",
+    "early": "There is too much daylight, and there are too many ears. Tamsin Reel said after dark.",
+    "bring": [
+     "tamsin"
+    ]
+   },
+   {
+    "k": "talk",
+    "who": "selvari",
+    "say": "Tell Selvari whose bell it was",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "The Last Bell is rung once for the ending and once for the start. It is in every book. In Year 139 it was rung in the wrong order, and the town heard an ending, and forty families packed that same night. That is a matter of record.",
+     "n": "2"
+    },
+    "2": {
+     "by": "Captain Rhosyn Ironstep",
+     "s": "And I say that nobody rang it. My wardens had the bell that night. The rope was tied up and the brass was cold. I put my own hand on it.",
+     "n": "3"
+    },
+    "3": {
+     "s": "A bell does not ring itself, Captain.",
+     "n": "4"
+    },
+    "4": {
+     "by": "Captain Rhosyn Ironstep",
+     "s": "Then find me the hand.",
+     "n": "5"
+    },
+    "5": {
+     "s": "Tamsin Reel still has the old rope. Ring it both ways at the pillar tonight, and let us find out which of them the town remembers. I should like to be right. I would settle for being told."
+    }
+   },
+   "B": {
+    "1": {
+     "by": "Tamsin Reel",
+     "s": "Two pulls. The low one is for the ending, and the high one is for the start. Old Edda Rushbank was awake that night, and she is on her step with a blanket. She will know it when she hears it. Which way round?",
+     "o": [
+      [
+       "In order: the ending, and then the start.",
+       "a"
+      ],
+      [
+       "Out of order, the way the books say it was.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "by": "Edda Rushbank",
+     "s": "[Low, then high. It goes out over the roofs and settles.] No. That is the right bell. I never heard that one before in my life, and I wish I had. It is a good deal more cheerful.",
+     "snd": "inorder",
+     "do": [
+      "flag mq07.order",
+      "candour 1"
+     ],
+     "n": "3"
+    },
+    "b": {
+     "by": "Edda Rushbank",
+     "s": "[High, then low. A shutter opens. Somebody begins to cry, and somebody else says hush, it is only a test.] No. That is a horrible noise, and it is not the one. That was two, and I heard one.",
+     "snd": "wrong",
+     "do": [
+      "flag mq07.wrong",
+      "candour -1"
+     ],
+     "n": "3"
+    },
+    "3": {
+     "by": "Edda Rushbank",
+     "s": "One ring, it was. And it did not come from up there. It came up through the floor. I had my feet on it.",
+     "n": "4"
+    },
+    "4": {
+     "by": "Tamsin Reel",
+     "s": "One ring. From below. [Tamsin looks at the paving for some time.] There is a rope up here, and a bell, and me. What is down there that has a bell in its hand?",
+     "n": "5"
+    },
+    "5": {
+     "by": "",
+     "s": [
+      [
+       "clue:07",
+       "You think of a broken cord with a diviner's knot in it. It was never the Last Bell. It was Imra's, rung once at the first ledge, and a whole town felt it through the floor and thought it was the end."
+      ],
+      [
+       "",
+       "You think of the grate that Selvari never goes near, and of a teacher who went down with a lamp, a cord and a bell. It was never the Last Bell. One woman rang once, and a whole town felt it through the floor and thought it was the end."
+      ]
+     ]
+    }
+   },
+   "C": {
+    "1": {
+     "s": "Well? Which of them is wrong?",
+     "o": [
+      [
+       "All of them. It was Imra's bell.",
+       "a"
+      ],
+      [
+       "None of them was at the grate. You were.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "Yes. She rang once, to say that she was safe on the ledge. I was at the grate, and I had my hand on the cord to answer. And then the whole of Oort began to shout, and I could not hear whether she rang again.",
+     "n": "2"
+    },
+    "b": {
+     "s": "Yes, I was. She rang once, to say that she was safe on the ledge, and I had my hand on the cord to answer. And then the whole of Oort began to shout, and I could not hear whether she rang again.",
+     "n": "2"
+    },
+    "2": {
+     "s": "Forty families left this town because one woman had arrived safely somewhere. I have never known how to tell them. Perhaps we tell them now.",
+     "do": [
+      "trust 1",
+      "fav WAR 1",
+      "fav ARC 1"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "The Wrong Bell of Year 139 was never the Last Bell. It was Imra Vell's, rung once at the first ledge to say that she was safe. It came up through the stone, the town took it for an ending, and forty families left."
+   ]
+  ]
  }
 }
