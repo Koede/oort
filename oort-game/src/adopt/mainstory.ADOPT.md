@@ -7,6 +7,7 @@ Forest, 27 Dec 2026: the ten chapters go in as designed, opened by town size (`o
 | `modules/mainstory.js` | the chapters and side stories, their order and town sizes, and the save state: flags, clues, Candour, trust, favour. Pure, no page |
 | `dlg/mainstory.json` | every line, as steps and scenes |
 | `src/adopt/mainstory.py` | plays the steps and scenes, finds the people and places, the hooks, the save section `mainstory` |
+| `src/adopt/mainstory.gear.js` | the shapes: the iron doors, the ledge, the third landing, the footing, the fallen cypress, and what each Charter adds to the Tower |
 | `modules/mainstory.test.js` | order, saves, and that every scene can be walked to its end |
 | `qa/mainstory-play.js` | plays every built story in the built game with no browser |
 
@@ -32,6 +33,7 @@ Forest, 27 Dec 2026: the ten chapters go in as designed, opened by town size (`o
 | the last `seed the city` marker | module and glue go in before it |
 | qst.js `lab:st[1],fn(){return qStep(id)}}` | the place of a story step plays its scene instead of ticking its step |
 | qol.js `y:p===CAVE?CAVE[2]:null` | the compass knows any place below ground, not only the Murmur |
+| base.html `const flow=c=>` and qol.js `const qlFl=` | the river leans a little after the Great Reading (`window.__MSflow`, 0 until then) |
 | ledger `safe(()=>{const N=gv('__NAMING');` | Town page gains the story, what the next chapter waits for, the clues, and what the town thinks of you |
 
 Two small changes outside the group: `modules/journal.js` has a `chapter` kind whose words come with the event, and `sleep()` in `base.html` runs long enough for the 40 minute day (it stopped at deep night, before first light, when the player went to bed at nightfall).

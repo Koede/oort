@@ -38,7 +38,8 @@ async function runStory(g,id,which,reload){beside(g,12,-10);quiet(g);const o=J(g
    if(c.wait){g.ev('window.__t=__MS.press()');T.push(g.ev('__t'));if(!g.ev('__t'))return{g,why:id+' says nothing while it waits for tomorrow'};await dawnNext(g);go(g,c.P[0],c.P[1],c.P[2])}
    if(c.when){until(g,.45);T.push(g.ev('__MS.press()')||'');if(g.ev('!!__oort.exO')||!T[T.length-1])return{g,why:`${id} step ${c.s} does not mind the hour`};until(g,{dawn:.21,evening:.7,night:.85}[c.when]);go(g,c.P[0],c.P[1],c.P[2])}
    if(!g.ev(`__MS.stands(${c.P.join()})`))return{g,why:`nobody can stand at ${c.at}`};
-   g.ev('__oort.PL.fx=0');T.push(g.ev('__MS.press()')||'');for(let i=0;i<300&&!g.ev('!!__oort.exO')&&g.ev('__MS.S.await');i++)await frames(g,1)}
+   if(n&1&&!g.ev('!!__MS.now().p.alone'))g.ev('__oort.talk(__e)');   // half the time by speaking to Selvari, who stands there too
+   else T.push(g.ev('__MS.press()')||'');for(let i=0;i<300&&!g.ev('!!__oort.exO')&&g.ev('__MS.S.await');i++)await frames(g,1)}
   else{go(g,c.a[0]+1,c.a[1]+1,c.a[2]);g.ev(`__oort.talk(__MS.who(${JSON.stringify('')}||(p=>Array.isArray(p)?__MS.pick(p):p)(__MS.now().p.who)))`)}
   await frames(g,1);T.push(...await hear(g,which));quiet(g);if(g.errs.length)return{g,why:g.errs[0]};
   if(g.ev('__MS.M.on')===id&&g.ev(`__MS.QS["${id}"].s`)===c.s)return{g,why:`${id} step ${c.s} (${c.k} ${c.at||c.a&&c.a[3]}) did not end: ${T.slice(-2).join(' / ').slice(0,300)}`}}
