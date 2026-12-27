@@ -184,8 +184,8 @@ let tick=0;
 OORT.on('frame','civiclife',()=>{try{if(!S.ready){install();return}payKeepers();if((tick=(tick+1)%90)===0){refresh();hire();house();treat();effects()}figs()}catch(e){}},{order:91});
 // crews build a little faster once lime mortar is burnt in town
 const cpm=window.__CPM;window.__CPM=L=>(cpm?cpm(L):1)*(S.open.limekiln?1.1:1)*(1+(S.sum.boost.build||0)/100);
-OORT.save.register('civiclife',{version:1,order:96,save:()=>({school:[...S.school],staff:[...S.staff],said:S.said}),
- load:d=>{d=d||{};S.school=new Map(d.school||[]);S.staff=new Map(d.staff||[]);S.said=d.said||{}}});
+OORT.save.register('civiclife',{version:1,order:96,save:()=>({school:[...S.school],staff:[...S.staff],said:S.said,wagedDay:S.wagedDay}),
+ load:d=>{d=d||{};S.school=new Map(d.school||[]);S.staff=new Map(d.staff||[]);S.said=d.said||{};S.wagedDay=d.wagedDay==null?-1:d.wagedDay}});
 // barks.js asks for these tags: where this person is (at:school) and whether they keep it (keeper:school)
 function tags(a){if(!S.ready)return null;const R=window.__RT&&window.__RT.stOf(a);if(!R||!R.slot)return null;const j=S.staff.get(idOf(a));return CL.tagsFor(R.L,j&&j.key)}
 window.__CL={S,CL,dawn,refresh,hire,install,tags,payKeepers};   // QA only
