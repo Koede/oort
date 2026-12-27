@@ -14,6 +14,10 @@ Setup: Node 18+ and Playwright (`require('playwright')` works from any directory
 
 `sh qa/headless.sh` builds the game and runs `qa/check.js` (lint, compile, smoke, frame loop, every save in `qa/saves`) with no licensed pack: `qa/stub/mkstub.js` writes plain-box stand-ins for the character models and NPC atlas, and the build runs in a private mount where `/mnt/project-files` is this clone. People look like blocks, so use the private build for anything visual. Set `OORT_SCRATCH` to change the work folder (default `/tmp/oort-headless`).
 
+## Checks with no browser (qa/nodecheck.js)
+
+`node qa/nodecheck.js path/to/kingdom-of-oort.html [--days 3] [--seed N]` boots the built game in plain Node on a small stand-in page (`qa/nodesim.js`) with a renderer that draws nothing. It checks errors, positions, coin and saves, and is quick enough for runs of many game days. It cannot judge looks, frame rate or anything only a real browser does, so `check.js` is still the check before publishing.
+
 ## Visual review shots (qa/shots.js)
 
 Run the shot tool on a build before you report a visual change done, then look at the picture for the spot your change touches.
