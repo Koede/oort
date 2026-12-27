@@ -18,11 +18,13 @@ function dlgEWx(){const w=typeof OORT!=='undefined'&&OORT.weather;if(!w)return'w
  if(w.gust>=.5)return'weather:wind';if(w.foggy!=null?w.foggy:w.rain>=.5)return'weather:fog';if(w.rain>=.3)return'weather:rain';return'weather:clear'}
 // reactive tour lines: the first line whose condition holds is used at arrival; otherwise the written SPEECH line plays.
 // Conditions read live state (rain, flow, shortage, hunger, night, buildings finished, city size). Each line is Selvari's own.
+// buildings finished since this town began; the ones that stood on day 1 are not the player's
+const dlgNew=()=>lots.filter(l=>l.done&&l.doneDay>1).length;
 const DLGE_STOP={
- S1:[[()=>built>=1,'The first building you finished is up on the terraces now. The gate has watched a lot of first efforts, and yours is already ahead of most.']],
+ S1:[[()=>dlgNew()>=1,'The first building you finished is up on the terraces now. The gate has watched a lot of first efforts, and yours is already ahead of most.']],
  S2:[[()=>dlgEWx()==='weather:rain'||dlgEWx()==='weather:fog','It is raining, so the pillar talks through its teeth. Listen under the drops. The river is the same river in the rain, only wetter about it.'],
      [()=>STEP[step(omen.f)]==='Torrent','Torrent today. The pillar is shouting, and half the town is at the shutters shouting back. Stand well back from the gutters.']],
- S3:[[()=>built>=3,()=>'You have finished '+built+' buildings. The yard keeps a tally of every one, and yours are already on the post.']],
+ S3:[[()=>dlgNew()>=3,()=>'You have finished '+dlgNew()+' buildings. The yard keeps a tally of every one, and yours are already on the post.']],
  S4:[[()=>ST.beam<12,'Timber is short, and the sawpit knows it. Listen to the saw. It is not cutting faster. It is only complaining more.']],
  S5:[[()=>hungry,'You look hungry, and Marta has noticed. Sit by the oven a moment. We will talk about the river after you have eaten.']],
  S6:[[()=>STEP[step(omen.f)]==='Still','Still water today, so the dyers are cheerful. Still water is good for dye and poor company. Do not ask me which I prefer.']],
