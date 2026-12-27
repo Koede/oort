@@ -349,7 +349,7 @@
  },
  "mq03": {
   "menu": "Aurelith and the Still Pool",
-  "offer": "Aurelith Voss wants you at the Still Pool. High Seer, forty years at the same water, and kinder than the first hour suggests. She says you read one cave like somebody who had not been told the answer.",
+  "offer": "Aurelith Voss wants you at the Still Pool. High Seer, forty years at the same water, and kinder than the first hour suggests. Word is that you read one cave like somebody who had not been told the answer.",
   "accept": "It takes three days. It always takes three days. Bring something to sit on.",
   "decline": "The pool will not mind. It has outwaited better excuses.",
   "reward": "a blank reading scroll",
@@ -477,11 +477,11 @@
      "s": [
       [
        "flag:mq03.plain",
-       "[She reads your page. The water lifts, a finger, two fingers, and lays itself down again over the toes of her shoes.] There. It has not done that for me in years."
+       "[Aurelith reads your page. The water lifts, a finger, two fingers, and lays itself down again over the toes of both your shoes.] There. It has not done that for me in years."
       ],
       [
        "",
-       "[She reads your page. The water does nothing.] Pretty. Now the second one, with the leaf. [She reads that. The water lifts by a finger, and settles.] There. You see which of your pages it answered."
+       "[Aurelith reads your page. The water does nothing.] Pretty. Now the second one, with the leaf. [Aurelith reads that. The water lifts by a finger, and settles.] There. You see which of your pages it answered."
       ]
      ],
      "n": "3"
@@ -513,18 +513,18 @@
   "diary": [
    [
     "flag:mq03.plain",
-    "Three days at the Still Pool, three pages for Aurelith. On the third I saw something heavy standing in the water's way, and wrote it down as it was. She read it aloud, and the pool rose to listen. The river answers honest readings."
+    "Three days at the Still Pool, three pages for Aurelith. On the third I saw something heavy standing in the water's way, and wrote it down as it was. Aurelith read it aloud, and the pool rose to listen. The river answers honest readings."
    ],
    [
     "",
-    "Three days at the Still Pool, three pages for Aurelith. On the third I saw something heavy standing in the water's way, and wrote a prettier thing. She read it aloud and the pool lay flat. The river answers honest readings, and only those."
+    "Three days at the Still Pool, three pages for Aurelith. On the third I saw something heavy standing in the water's way, and wrote a prettier thing. Aurelith read it aloud, and the pool lay flat. The river answers honest readings, and only those."
    ]
   ]
  },
  "cl02": {
   "menu": "Tamsin Reel and the bell",
-  "offer": "There is a new Gauge Keeper at the pillar. Tamsin Reel, and she has not slept. She says the bell has started singing a note too many. Go and lend her an ear. Yours are fresher than mine.",
-  "accept": "Be patient with her. She is arguing with a bell, and the bell is winning.",
+  "offer": "There is a new Gauge Keeper at the pillar. Tamsin Reel, who has not slept, and who says the bell has started singing a note too many. Go and lend an ear. Yours are fresher than mine.",
+  "accept": "Be patient. That is somebody arguing with a bell, and the bell is winning.",
   "decline": "It has been singing for sixty five years. It will manage another day.",
   "reward": "your name in the gauge book",
   "steps": [
@@ -591,7 +591,7 @@
      "n": "z"
     },
     "b": {
-     "s": "Wax, then. Silent bell, quiet town. [She works it in with her thumb. The high note goes on, very faintly, under your feet.] Well. That was never the bell, was it.",
+     "s": "Wax, then. Silent bell, quiet town. [It goes in by the thumbful. The high note goes on, very faintly, under your feet.] Well. That was never the bell, was it.",
      "do": [
       "flag cl02.waxed",
       "candour -1",
@@ -611,6 +611,716 @@
    [
     "",
     "The bell at the pillar has a second voice. Tamsin Reel took it to pieces and found nothing, because the high note does not come from the bell. It comes from under the stone, and it comes late."
+   ]
+  ]
+ },
+ "mq04": {
+  "menu": "Halvard and the dawn count",
+  "offer": "Halvard has been up before the bakers again, looking for a witness for the dawn count, somebody with honest legs and no opinions. I said that you have the legs.",
+  "accept": "Be kind. There is only one person in Oort who knows exactly how much of everything there is not.",
+  "decline": "The count will happen without you. It happens whatever happens.",
+  "reward": "the first part of the Steward's Seal",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "halvard",
+    "say": "Speak with Steward Halvard Oake",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "yard",
+    "when": "dawn",
+    "say": "Count the stone at the mason's yard at first light",
+    "scene": "B",
+    "early": "The yard is dark, and all the stacks are one stack. Halvard wants the count at first light. Your bed makes the night short.",
+    "late": "The carts are already loading. The count is only true at first light. Come back tomorrow, when the sky turns."
+   },
+   {
+    "k": "act",
+    "at": "bakery",
+    "say": "Count the loaves at the bakery",
+    "scene": "C"
+   },
+   {
+    "k": "talk",
+    "who": "queen",
+    "say": "Carry the count to the Queen",
+    "scene": "D"
+   },
+   {
+    "k": "talk",
+    "who": "halvard",
+    "say": "Tell Halvard how it was received",
+    "scene": "E"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "Every dawn I count the stone, the timber and the bread, and every dawn I send the sum up to the Court. Lately the Court sends back a note, saying how pleased it is. Nobody is pleased with my sums. I have seen my sums.",
+     "n": "2"
+    },
+    "2": {
+     "s": "So I would like somebody else to carry it. You read a house before you called it finished, which is more than most do. Meet the stone at the mason's yard at first light, and then the loaves at the bakery.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Count what is there. Not what was there yesterday, and not what Brannoc says will be there by noon."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "[First light at the mason's yard.] You walk the rows with your finger out, like a child counting geese. {stone} blocks of dressed stone. {timber} beams. One of the beams has a cat on it. You count the beam.",
+     "do": [
+      "word stone {stone}",
+      "word timber {timber}"
+     ]
+    }
+   },
+   "C": {
+    "1": {
+     "s": "[The bakery step.] {bread} loaves on the racks, for {people} people. The baker watches your lips move, and does not breathe until you have finished.",
+     "do": [
+      "word bread {bread}"
+     ],
+     "n": "2"
+    },
+    "2": {
+     "s": "On the step there is the heel of a loaf, left out for the river. You do not count that one. It is spoken for."
+    }
+   },
+   "D": {
+    "1": {
+     "s": "The Steward's count, and not in the clerk's hand. How unusual. Read it to me. I have a chancellor who likes these things to end in a nought.",
+     "o": [
+      [
+       "As it stands: {w.stone} blocks, {w.timber} beams, {w.bread} loaves.",
+       "a"
+      ],
+      [
+       "Rounded up, so that it sounds like a good year.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "An ugly number. It has the look of something that somebody counted. Leave it with me. I would rather be frightened in the morning than surprised in the winter.",
+     "do": [
+      "flag mq04.stands",
+      "candour 1"
+     ]
+    },
+    "b": {
+     "s": "How well we are doing. And how smooth it is, like a stone that has been handled by a great many people. I wonder what it was before.",
+     "do": [
+      "flag mq04.rounded",
+      "candour -1"
+     ]
+    }
+   },
+   "E": {
+    "1": {
+     "s": [
+      [
+       "flag:mq04.stands",
+       "She kept it? The ugly one? And she sent no note at all? [The Steward sits down.] That is the best answer I have had from the Court in six years."
+      ],
+      [
+       "",
+       "She has sent a note, saying how pleased she is. I see. You found my number a better coat. Everybody does. I had hoped that you would be the one who did not."
+      ]
+     ],
+     "n": "2"
+    },
+    "2": {
+     "s": "There is something on my shelf you should know about. Years 130 to 139. Nine books, and the count in every one of them is perfect. Not one short loaf. And half the town left in those years, because there was no bread.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Here is the first part of the Seal. There are three. A Steward answers to the count and not to the crown, and the Seal is what says so.",
+     "do": [
+      "fav STW 2"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:mq04.stands",
+    "I carried Halvard's dawn count to the Queen as it stood: {w.stone} blocks, {w.timber} beams, {w.bread} loaves. She said she would rather be frightened in the morning than surprised in the winter. In the nine silent years every count in the Steward's books is perfect."
+   ],
+   [
+    "",
+    "I carried Halvard's dawn count to the Queen, and rounded it up on the way. She said it was very smooth. In the nine silent years every count in Halvard's books is perfect, and half the town left hungry."
+   ]
+  ]
+ },
+ "cl03": {
+  "menu": "Dosk Hallowell and his cork",
+  "offer": "Dosk Hallowell has been down in the Murmur with a cork and a ruler. The word is that the water runs uphill, and it was said in the voice of somebody who would like to be wrong.",
+  "accept": "If you are offered a ruler, take it. If you are offered soup, be busy.",
+  "decline": "Uphill will still be uphill tomorrow. That is the worrying part.",
+  "reward": "a scholar's note, and a cork",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "dosk",
+    "say": "Speak with Dosk Hallowell",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "back",
+    "say": "Float the cork at the back wall of the Murmur",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "dosk",
+    "say": "Tell Dosk Hallowell which way it went",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "The Murmur reads one way going in and another way coming out. The water is running uphill. Come and check my numbers before the Tower hears of it.",
+     "n": "2"
+    },
+    "2": {
+     "s": "Take the cork. Put it in at the far end, by the back wall, and watch which way it goes. Do not tell me what you hope it does."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "[The back wall of the Murmur, where the cave ends and the river does not.] The cork goes in. It should drift toward the mouth, and the daylight.",
+     "n": "2"
+    },
+    "2": {
+     "s": "It does not. It turns round twice, like a dog, and goes in under the rock, north and up, the way the water came.",
+     "n": "3"
+    },
+    "3": {
+     "s": "You lose three corks like this. The fourth one you hold on to."
+    }
+   },
+   "C": {
+    "1": {
+     "s": "Uphill. Under the rock. Then something up there is pushing back, and the river is feeling about for another way round. I had rather hoped you would say my ruler was bent.",
+     "o": [
+      [
+       "Publish it.",
+       "a"
+      ],
+      [
+       "Keep it quiet for now.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "Published. The Tower says the water is not running uphill. The water disagrees. We will see who wins.",
+     "do": [
+      "flag cl03.published",
+      "candour 1",
+      "fav ARC 1"
+     ],
+     "n": "z"
+    },
+    "b": {
+     "s": "The notes are sealed. The cave is still wrong, and so, quietly, are we.",
+     "do": [
+      "flag cl03.quiet",
+      "candour -1",
+      "fav SEE 1"
+     ],
+     "n": "z"
+    },
+    "z": {
+     "s": "It pulls to the north, by the way. North and up. I looked at the map. There is nothing in that direction except the crown of the hill.",
+     "do": [
+      "clue 03"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "At the back of the Murmur the water runs uphill, in under the rock, to the north. Dosk Hallowell and I lost three corks finding that out. There is nothing in that direction except the crown of the hill."
+   ]
+  ]
+ },
+ "cl04": {
+  "menu": "Caldris and the improved book",
+  "offer": "Caldris is shouting at a book. There is often shouting, but not as a rule at books. Somebody, it seems, has been improving the readings.",
+  "accept": "Wait for the shouting to finish. Caldris is much easier to follow afterwards.",
+  "decline": "There will still be shouting tomorrow. Caldris has the lungs for it.",
+  "reward": "a page of the seers' book, as it was first written",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "caldris",
+    "say": "Speak with Caldris",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "pillar",
+    "say": "Look at the page in the light by the Gauge Pillar",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "caldris",
+    "say": "Tell Caldris whose hand it was",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "Look. Nine days ago I wrote Swift. I know I wrote Swift, I had soup on my sleeve, and there is the soup. And the word next to the soup says Steady.",
+     "n": "2"
+    },
+    "2": {
+     "s": "Same page. Same soup. Different hand. It is very neat, which rules out everybody I like. Take it to the light at the pillar and look at the ink for me. I am too angry to see ink."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "In daylight the page gives itself up. Under Steady there is the ghost of Swift, scraped thin with a knife and written over. The new ink smells faintly of cloves.",
+     "n": "2"
+    },
+    "2": {
+     "s": "You turn back a page, and another. The same neat hand. A Torrent made Swift. A Swift made Steady. Always one step kinder than the river was.",
+     "n": "3"
+    },
+    "3": {
+     "by": "Ostrin Vale",
+     "s": "So it is you. Ostrin Vale. I keep the seers' fair copy. I have been expecting somebody for eleven weeks, and I had hoped it would be somebody less damp.",
+     "n": "4"
+    },
+    "4": {
+     "by": "Ostrin Vale",
+     "s": "The throne sleeps better on a Steady. My teacher did it before me, and it was old even then. It goes back to Year 122, when the Court took the seers in. We called it rounding.",
+     "o": [
+      [
+       "The town should know.",
+       "a"
+      ],
+      [
+       "Put the true words back, quietly.",
+       "b"
+      ],
+      [
+       "Leave it as it is.",
+       "c"
+      ]
+     ]
+    },
+    "a": {
+     "by": "Ostrin Vale",
+     "s": "Then I will read them out myself, here at the pillar, the true ones, in order. It will take an afternoon. I find I am looking forward to it.",
+     "do": [
+      "flag cl04.exposed",
+      "candour 1",
+      "fav SEE 1"
+     ]
+    },
+    "b": {
+     "by": "Ostrin Vale",
+     "s": "With a knife and a steady hand, then, the same way they went. Nobody will thank us. Nobody will know there was anything to thank us for.",
+     "do": [
+      "flag cl04.corrected",
+      "fav SEE 1"
+     ]
+    },
+    "c": {
+     "by": "Ostrin Vale",
+     "s": "That is kind of you. It will go on being Steady, then, until the morning that it very much is not.",
+     "do": [
+      "flag cl04.left",
+      "candour -1",
+      "fav CRT 1"
+     ]
+    }
+   },
+   "C": {
+    "1": {
+     "s": "Since Year 122. All those years of somebody telling the river it had said something nicer. My knees knew. Nobody ever asks my knees.",
+     "n": "2"
+    },
+    "2": {
+     "s": "And in Year 130 it stopped talking. Well, so would I. If I told you a true thing every morning, and every morning you repeated it wrong to my face, I would give you eight years and then I would go home.",
+     "do": [
+      "clue 04"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:cl04.exposed",
+    "Somebody has been scraping the seers' book and writing kinder readings over the true ones, and it has been done since Year 122. Ostrin Vale kept the knife. The true words will be read out at the pillar."
+   ],
+   [
+    "flag:cl04.corrected",
+    "Somebody has been scraping the seers' book and writing kinder readings over the true ones, and it has been done since Year 122. Ostrin Vale kept the knife. The true words are going back, one by one, and nobody has been told."
+   ],
+   [
+    "",
+    "Somebody has been scraping the seers' book and writing kinder readings over the true ones, and it has been done since Year 122. Ostrin Vale keeps the knife. I left it there."
+   ]
+  ]
+ },
+ "mq05": {
+  "menu": "Thessaly and the iron doors",
+  "offer": "The Archive of Ripples has opened one of its iron doors. Only one, and only because Thessaly Quill stood in front of it being polite for a week. There is a page that nobody wants, and you are asked to be nobody.",
+  "accept": "The doors are at the back of the Murmur, across the water. Talk to Thessaly first, and pay no attention to the look of being busy.",
+  "decline": "It has waited since Year 130. It has the patience for one more day.",
+  "reward": "a page from the Archive",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "thessaly",
+    "say": "Speak with Thessaly Quill",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "doors",
+    "say": "Take the page to the iron doors in the Murmur, west of the river",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "thessaly",
+    "say": "Go back to Thessaly Quill",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "Sit, or do not. I have a page here from Year 130. It says Still. That is all it says. There is one for the next day, and that says Still too, and so on, until the writing stops.",
+     "n": "2"
+    },
+    "2": {
+     "s": "Nobody files a Still reading. They say it is like filing an empty plate. The clerk before me used them to light her lamp. She was not a wicked woman. She was cold.",
+     "n": "3"
+    },
+    "3": {
+     "s": "This is the first of them, the first morning that the river said nothing. I would like it on a shelf, or I would like to be told that I am being sentimental. You decide. I have been awake too long to be fair."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "[Two iron doors stand in the west wall of the Murmur, taller than they need to be.] One of them is open by the width of a thin scholar. Inside there are shelves cut into the rock, and a cold that smells of paper.",
+     "n": "2"
+    },
+    "2": {
+     "s": "The shelf for Year 130 is empty. Beside it there is a lamp, burning low, and nothing else to feed it with.",
+     "o": [
+      [
+       "File the page.",
+       "a"
+      ],
+      [
+       "Give it to the lamp.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "You lay it on the bare stone and put a pebble on it. [It looks very small. It looks like the first brick of something.]",
+     "do": [
+      "flag mq05.filed",
+      "fav ARC 3"
+     ]
+    },
+    "b": {
+     "s": "It goes up in one breath. For a moment the whole Archive is gold, and you can read the spine of every book in it. Then it is a little darker than it was.",
+     "do": [
+      "flag mq05.burned"
+     ]
+    }
+   },
+   "C": {
+    "1": {
+     "s": [
+      [
+       "flag:mq05.filed",
+       "You used a pebble. I would have used a pebble. That shelf can never be empty again, you understand, and an empty shelf is the only kind I am afraid of."
+      ],
+      [
+       "",
+       "I saw the light from the stair. It was a good light. I am not angry. I have written the page out again from memory. It was not difficult. It was one word."
+      ]
+     ],
+     "n": "2"
+    },
+    "2": {
+     "s": "Listen, though. A silence is not the same as nothing being said. If I ask you a question and you do not answer, then that is an answer, and I shall write it down.",
+     "n": "3"
+    },
+    "3": {
+     "s": "The river was asked something in Year 130, and it did not reply. I should very much like to know who was asking, and what they had done with the last thing it told them."
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:mq05.filed",
+    "I filed a page in the Archive that says Still, and nothing else. It is the first morning of the nine silent years. Thessaly Quill says a silence is an answer, and that somebody ought to have written down the question."
+   ],
+   [
+    "",
+    "I gave a page to a lamp in the Archive. It said Still, and nothing else, and it was the first morning of the nine silent years. Thessaly Quill had it by heart. A silence is an answer, it seems, and somebody ought to have written down the question."
+   ]
+  ]
+ },
+ "cl05": {
+  "menu": "Thessaly and the second door",
+  "offer": "Thessaly has got the second door open. Thessaly came to tell me in person, which means it is either very good or very bad. With scholars the faces are the same.",
+  "accept": "Wash your hands before you touch anything. You will be asked.",
+  "decline": "The book will keep. That seems to be what it is for.",
+  "reward": "a reader's place in the Archive",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "thessaly",
+    "say": "Speak with Thessaly Quill about the second door",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "doors",
+    "say": "Read the book behind the iron doors in the Murmur",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "thessaly",
+    "say": "Tell Thessaly Quill what you did with it",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "Behind the second door there is one shelf, and on the shelf there is one book. I had always supposed the doors were there to protect the Archive. I have read the book. They were not.",
+     "n": "2"
+    },
+    "2": {
+     "s": "I would like you to read it too. I want to be sure that it says what it says."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "The last entry is dated Year 130, in a scribe's good round hand. It says: The High Seer has asked us to write Steady. We have seen the water. It is not Steady. We have written what we saw.",
+     "n": "2"
+    },
+    "2": {
+     "s": "Under it, in another hand: The Court has asked again. Under that, in the first hand: No. [The rest of the book is clean. You look at the door you came in by. The bolts are on the outside.]",
+     "o": [
+      [
+       "Publish it. Let the town read it.",
+       "a"
+      ],
+      [
+       "Take it to the Tower. Let the seers judge it.",
+       "b"
+      ],
+      [
+       "Make a fair copy for the Court.",
+       "c"
+      ]
+     ]
+    },
+    "a": {
+     "s": "You carry it out into the daylight under your coat, like something stolen. It is the opposite of stolen.",
+     "do": [
+      "flag cl05.published",
+      "candour 1",
+      "fav ARC 1"
+     ]
+    },
+    "b": {
+     "s": "You wrap it for the Tower. The seers will be ashamed. It may do them good. Shame is a kind of reading.",
+     "do": [
+      "flag cl05.tower",
+      "fav SEE 1"
+     ]
+    },
+    "c": {
+     "s": "You copy it for the Court in your best hand. On the third line you find that you have written Steady, and you have to begin again.",
+     "do": [
+      "flag cl05.court",
+      "candour -1",
+      "fav CRT 1"
+     ]
+    }
+   },
+   "C": {
+    "1": {
+     "s": [
+      [
+       "flag:cl05.published",
+       "They are reading it aloud at the bakery. Badly, and with bread in their mouths. I have never been so happy."
+      ],
+      [
+       "flag:cl05.tower",
+       "Aurelith came down in person to fetch it, and read the last page standing up, and then asked me for a chair."
+      ],
+      [
+       "",
+       "The Court has thanked me for the copy and asked whether there is a cheerful one. I have said that I will look."
+      ]
+     ],
+     "n": "2"
+    },
+    "2": {
+     "s": "Nine years behind iron for one word, and the word was No. I have never written anything half so good.",
+     "n": "3"
+    },
+    "3": {
+     "s": "So the river went quiet and the Archive was shut in the same year. I was always taught that the first one caused the second. I do not think that I believe it any more.",
+     "do": [
+      "clue 05"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "The Archive was not shut to protect it. In Year 130 the scribes were asked to write Steady over a river that was not steady. They wrote No instead, and somebody bolted the doors from the outside."
+   ]
+  ]
+ },
+ "cl07": {
+  "menu": "The grate at the Cave Mouth",
+  "offer": "There is a place on my tour that I talk about and never go near. The grate at the Cave Mouth. My teacher went down behind it three winters ago, and I have never been past it. Will you stand there with me?",
+  "accept": "Thank you. I will be the one looking at the view.",
+  "decline": "No, it is all right. I have had three winters of practice at not going.",
+  "reward": "a diviner's bell",
+  "steps": [
+   {
+    "k": "act",
+    "at": "mouth",
+    "with": 1,
+    "say": "Stand with Selvari at the Cave Mouth",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "ledge",
+    "alone": 1,
+    "say": "Go to the first ledge, at the back of the Murmur, and ring the bell",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "selvari",
+    "say": "Bring Selvari what you found",
+    "scene": "C"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "by": "selvari",
+     "s": "This is the cold breath of the city. Past the grate, the rock goes farther than any rope we own.",
+     "n": "2"
+    },
+    "2": {
+     "by": "selvari",
+     "s": "Imra Vell. She taught me to read. In Year 139 the river was changing, and she went down to ask it why. She took a lamp, a cord and a bell. She rang the bell at the first ledge, and then nothing came back up.",
+     "o": [
+      [
+       "I will go down. Tell me what to listen for.",
+       "a"
+      ],
+      [
+       "Let us ask the warden to let us both go.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "by": "selvari",
+     "s": "Listen for a ring that comes back twice. One from the stone, one from the water. If you hear one only, you are near the Torrent passage. Come back up."
+    },
+    "b": {
+     "by": "selvari",
+     "s": "[The warden hears you out. One may pass. A diviner may not.] Well. Nobody has asked on my behalf before. Then I will stand here and listen. Ring at the first ledge. It should come back twice, once from the stone and once from the water.",
+     "do": [
+      "trust 1"
+     ]
+    }
+   },
+   "B": {
+    "1": {
+     "s": "[The first ledge. The rock is wet, and the dark beyond it slopes upward.] You ring the bell once.",
+     "snd": "two",
+     "n": "2"
+    },
+    "2": {
+     "s": "It comes back from the stone. You wait. Then it comes back again, from the water, lower and from farther up. That is two. That is safe.",
+     "n": "3"
+    },
+    "3": {
+     "s": "There is an iron post at the edge, and something is tied to it. A bell cord, old and good, with a diviner's knot. It has not been cut. It has been pulled until it broke.",
+     "n": "4"
+    },
+    "4": {
+     "s": "It takes a long time to undo the knot. Whoever tied it meant to come back."
+    }
+   },
+   "C": {
+    "1": {
+     "s": "I heard you. Twice, one from the stone and one from the water. [She sees what is in your hand.] Oh.",
+     "o": [
+      [
+       "Tell her all of it: the knot, the break, the echo from above.",
+       "a"
+      ],
+      [
+       "Say only that you found the cord.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "Pulled. Not cut, and not let go. Then she was holding on, and something was holding the other end. [She winds the cord round her hand, very neatly.] Thank you for not making that softer.",
+     "do": [
+      "flag cl07.told",
+      "trust 1"
+     ],
+     "n": "z"
+    },
+    "b": {
+     "s": "You found the cord. [She waits.] You are a poor liar, you know. You look at the thing you are not saying. Tell me when you can.",
+     "do": [
+      "flag cl07.kept",
+      "trust -1"
+     ],
+     "n": "z"
+    },
+    "z": {
+     "s": "She rang that bell once, and it came up through the stone, and the whole town heard it. People still talk about the bell that night. I have never told anyone whose it was.",
+     "do": [
+      "clue 07"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "Imra Vell taught Selvari to read the river. In Year 139 she went down to ask it why it was changing, and did not come back. I found her bell cord at the first ledge. It was not cut. It was pulled until it broke."
    ]
   ]
  }

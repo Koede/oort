@@ -5,6 +5,7 @@ import json as _ms_json
 _MS_SRC=open('/mnt/project-files/oort-game/modules/mainstory.js',encoding='utf8').read()
 _MS_TXT=open('/mnt/project-files/oort-game/dlg/mainstory.json',encoding='utf8').read()
 _ms_json.loads(_MS_TXT)
+_MS_GEAR=open('/mnt/project-files/oort-game/src/adopt/mainstory.gear.js',encoding='utf8').read()
 _MS_GLUE=r"""
 (function(){try{
 const TX=__TX__,M=MAINSTORY.create();
@@ -130,7 +131,7 @@ OORT.save.register('mainstory',{version:MAINSTORY.VER,order:94,save:()=>M.save()
  for(const k of Object.keys(CAST)){const c=CAST[k],a=c.bring&&agents.find(a=>a.name===c.name);if(a)dress(a,c)}
  if(G.load)G.load();qPlace()}});
 // ---------- the ledger, Town tab ----------
-function rows(){const R=M.done.map(id=>['Story',M.title(id),'Heard to the end.']),c=now();if(c)R.push(['Story',M.title(c.id),pickOf(c.p.say)+'.']);
+function rows(){const R=[],c=now(),D=M.done;if(D.length>3)R.push(['Stories heard',String(D.length),D.map(M.title).join(', ')+'.']);else for(const id of D)R.push(['Story',M.title(id),'Heard to the end.']);if(c)R.push(['Story',M.title(c.id),pickOf(c.p.say)+'.']);
  const w=M.waits(ctx()),n=M.next(),o=offers();
  if(!c&&o.length)R.push(['Story','Selvari has something to tell you','Ask her when you are ready.']);
  if(n&&w!=='done'&&w!=='soon'&&!(c&&c.id===n.id))R.push(['The next chapter',w==='pop'?`When ${n.pop} people live in Oort`:HOPE[w]?HOPE[w][0].toUpperCase()+HOPE[w].slice(1):'',w==='clues'?`${M.clues.length} found so far.`:w==='factions'?'Errands, and what you choose in the story, both count. So far: '+(M.known(did).map(h=>MAINSTORY.HOUSES[h]).join(', ')||'none')+'.':'']);
@@ -144,7 +145,7 @@ window.__MS={M,TX,G,S,QS,pick:pickOf,
 }catch(e){console.warn('mainstory adopt',e)}})();
 """
 _ms_i=s.rfind("// ---------- seed the city ----------");assert _ms_i>0
-s=s[:_ms_i]+("\n// ---------- adopt group: mainstory (mainstory.js) ----------\n"+_MS_SRC.replace("if(typeof module!=='undefined'&&module.exports)module.exports=MAINSTORY;\n",'')+_MS_GLUE.replace('__GEAR__','{}').replace('__TX__',_MS_TXT.replace('</','<\\/'))+"\n")+s[_ms_i:]
+s=s[:_ms_i]+("\n// ---------- adopt group: mainstory (mainstory.js) ----------\n"+_MS_SRC.replace("if(typeof module!=='undefined'&&module.exports)module.exports=MAINSTORY;\n",'')+_MS_GLUE.replace('__GEAR__',_MS_GEAR).replace('__TX__',_MS_TXT.replace('</','<\\/'))+"\n")+s[_ms_i:]
 # the journal's own act for a story step plays its scene instead of simply ticking the step
 rep("lab:st[1],fn(){return qStep(id)}}","lab:st[1],fn(){return window.__MS&&__MS.owns(id)?__MS.press():qStep(id)}}")
 # the compass points below ground too: any third number of a place is its height (the errands already do this)
