@@ -9,12 +9,13 @@ async function start(o){const g=bootNode(HTML,Object.assign({seed:20261126},o));
  const r=g.ev('OORT.save.resuming&&OORT.save.resuming.meta');for(let i=0;r&&i<500&&g.ev('OORT.clock.day')<r.day;i++){await new Promise(f=>setTimeout(f,20));g.frame()}await frames(g,5);
  g.ev("window.__e=__oort.agents.find(a=>a.cls==='guide')");return g}
 async function frames(g,n,ms){for(let i=0;i<n;i++){g.frame(ms||50);await g.flush()}}
+let BIG=0;   // parts 5 and 6 pass the days in larger steps: what is said matters there, not how anyone walks
 const said=g=>{const e=g.doc.getElementById('say'),t=e.hidden?'':e.textContent;if(V&&t&&t!==g.last)console.log('     | '+t);g.last=t;return t};
 const free=(g,tour)=>g.ev(`Object.assign(__opening.OP.S,{stage:'free',tour:'${tour}'});if('${tour}'==='done')__e.mode='follow'`);
 const beside=(g,x,z)=>g.ev(`(()=>{const P=__oort.PL;P.x=${x};P.z=${z};__e.x=P.x+2;__e.z=P.z+1;__e.path=[]})()`);
 const quiet=g=>{g.doc.getElementById('say').hidden=true};
 const pick=async(g,n)=>{g.w.dispatchEvent(new Ev('keydown',{code:'Digit'+n,key:String(n)}));await frames(g,2);return said(g)};
-const until=(g,f)=>g.ev(`(()=>{let n=0;do{__oort.sim(.12);n++}while(!(OORT.clock.T%1>=${f}&&OORT.clock.T%1<${f}+.01)&&n<60000)})()`);
+const until=(g,f)=>g.ev(`(()=>{let n=0;do{__oort.sim(${BIG?1:.12});n++}while(!(OORT.clock.T%1>=${f}&&OORT.clock.T%1<${f}+.01)&&n<60000)})()`);
 const at=(g,x)=>g.ev('__MS.atPillar()')||'';const st=g=>JSON.parse(g.ev('JSON.stringify({m:__MS.M.save(),qa:[...__opening.QA],j:(window.__JOURNAL.entries||[]).filter(e=>e.k==="chapter").map(e=>e.t)})'));
 async function invite(g){beside(g,12,-10);quiet(g);for(let i=0;i<400&&!/first reading of the day/.test(said(g));i++)await frames(g,1);return said(g)}
 async function dawnScene(g,answer){beside(g,7,-54);quiet(g);const c=at(g);await frames(g,3);const T=[c,said(g)];T.push(await pick(g,1));T.push(await pick(g,1));T.push(await pick(g,answer));T.push(await pick(g,1));return T}
@@ -43,7 +44,7 @@ async function runStory(g,id,which,reload){beside(g,12,-10);quiet(g);const o=J(g
   if(g.ev('__MS.M.on')===id&&g.ev(`__MS.QS["${id}"].s`)===c.s)return{g,why:`${id} step ${c.s} (${c.k} ${c.at||c.a&&c.a[3]}) did not end: ${T.slice(-2).join(' / ').slice(0,300)}`}}
  return{g,T,why:g.ev(`__MS.M.has('${id}')`)?'':`${id} did not finish`}}
 const POP=[['mq02',52],['mq04',60],['mq05',95],['mq08',255]];
-async function whole(which){let g=await start();free(g,'done');const built=J(g,'__MS.order');console.log((which<0?'last':'first')+' answers: '+built.join(' '));
+async function whole(which){BIG=1;let g=await start();free(g,'done');const built=J(g,'__MS.order');console.log((which<0?'last':'first')+' answers: '+built.join(' '));
  for(const id of built){for(const[k,n]of POP)if(id===k){grow(g,n);await frames(g,3)}
   if(id==='mq04')g.ev("__MS.QS.q12={s:3,done:1};__MS.QS.q03={s:2,done:1};__MS.QS.q07={s:3,done:1}");
   if(id==='mq10')g.ev("(()=>{const L=__oort.lots.find(l=>l.kind==='great'&&!l.lodge);L.placed=Math.ceil(L.ps.length*.8)})()");
