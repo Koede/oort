@@ -2,7 +2,7 @@
 const BARK=require('./barks.js'),D=require('./barks.data.js');let fails=0;const ok=(c,t)=>{if(!c){fails++;console.log('FAIL',t)}else console.log('ok  ',t)};
 const dlg=require('../dialogue.json');
 // ---- data ----
-const TAGS=/^(time:(dawn|day|dusk|night)|weather:(rain|fog|snow|wind|clear)|season:(spring|summer|autumn|winter)|flow:(still|steady|swift|torrent)|job:\w+|mood:\w+|festival:(on|recent)|recent:house|state:[\w:]+|near:player|mem:(paid|haggled|helped|ignored))$/;
+const TAGS=/^(time:(dawn|day|dusk|night)|weather:(rain|fog|snow|wind|clear)|season:(spring|summer|autumn|winter)|flow:(still|steady|swift|torrent)|job:\w+|mood:\w+|festival:(on|recent)|recent:house|state:[\w:]+|(at|keeper):\w+|near:player|mem:(paid|haggled|helped|ignored))$/;
 ok(D.barks.every(b=>b[0].every(g=>TAGS.test(g))&&typeof b[1]==='string'),'every bark has valid tags');
 ok(D.barks.every(b=>b[1].length<=150&&!/[—–]/.test(b[1])),'bark lines are short and have no dashes');
 ok(new Set(D.barks.map(b=>b[1])).size===D.barks.length,'no duplicate bark lines');
