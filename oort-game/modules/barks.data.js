@@ -3,7 +3,7 @@
 // Tag families: time:dawn|day|dusk|night  weather:rain|fog|snow|wind|clear  season:spring|summer|autumn|winter  flow:still|steady|swift|torrent
 //   job:farmer|baker|mason|quarrier|sawyer|porter|cutter|smith|merchant|seer|child|elder|worker|common|artisan
 //   mood:hungry|tired|damp|merry|uneasy|cheerful|grumpy|dreamy  festival:on|recent  recent:house  state:ladder|brick|hod|short:stone|short:timber
-//   near:player (the speaker is within 6 m of the player)  mem:paid|haggled|helped|ignored (the speaker remembers the player)
+//   at:<building id>|keeper:<building id> (the speaker is at, or keeps, a standing building)  near:player (the speaker is within 6 m of the player)  mem:paid|haggled|helped|ignored (the speaker remembers the player)
 // No line is longer than 150 characters. Placeholders: none. Do not add em dashes.
 const BKD={
 barks:[
@@ -111,7 +111,34 @@ barks:[
  [['mem:helped'],'You helped when you did not have to. I have not forgotten.'],
  [['mem:helped'],'There is the one who lent a hand. The kettle is yours, any time.'],
  [['mem:ignored'],'You walked right by me last time. No harm done. Just noted.'],
- [['mem:ignored'],'Oh, you do see people. I was beginning to wonder.']
+ [['mem:ignored'],'Oh, you do see people. I was beginning to wonder.'],
+ // ---- town life (buildings people are in or keep; tags come from civiclife.tagsFor) ----
+ [['at:school', 'job:child'],'Seven times seven is a number. I forget which.'],
+ [['at:school', 'job:child'],'The teacher says I hold the chalk like a trowel.'],
+ [['keeper:school'],'Half of them can read now. The other half can read the half that can.'],
+ [['at:infirmary'],'Lie still, drink the tea, and stop telling me how brave you are.'],
+ [['keeper:infirmary'],'Fewer fevers since the Washhouse opened. I will not say it twice.'],
+ [['at:washhouse'],'Wash your hands, then your hands again. That is the whole of medicine.'],
+ [['keeper:washhouse'],'Everybody brings the laundry and the gossip. Only one of them drips.'],
+ [['at:cookshop'],'Hot soup at noon and no dishes to wash. Whoever built this knew us.'],
+ [['keeper:cookshop'],'The pot is never empty, only resting.'],
+ [['at:teahouse', 'job:elder'],'Tea first, knees second. They complain less when warm.'],
+ [['at:cidertap'],'One cider. Possibly two. The second is for the first one to have company.'],
+ [['keeper:cidertap'],'I pour straight and I listen crooked. Both are part of the trade.'],
+ [['at:songloft'],'They sang the one about the river. I had to look at the roof for a while.'],
+ [['keeper:songloft'],'A voice on the stair at dusk is worth three lamps.'],
+ [['at:maphouse'],'The map says the road bends here. The road disagrees.'],
+ [['keeper:posthouse'],'Every letter has a face on it, if you read the hand closely.'],
+ [['at:posthouse'],'A letter for the lowlands. It costs a coin and a little nerve.'],
+ [['at:almshouse'],'A bed, a bowl, and a window. A person can start again from that.'],
+ [['keeper:almshouse'],'Nobody asks who they were. Only if they will want breakfast.'],
+ [['at:loomhouse'],'The cloth is tight and the colour holds. I will brag about it for a week.'],
+ [['keeper:warehouse'],'The stores are counted twice. The second count is the honest one.'],
+ [['keeper:firewatch'],'Quiet night. I like quiet nights. They are the ones I did my job on.'],
+ [['keeper:limekiln'],'The kiln breathes all day. Mortar for the next ten houses is in that breath.'],
+ [['keeper:cooperage'],'A good barrel remembers the river. A bad one remembers only leaking.'],
+ [['at:church'],'The evening prayer is short. The silence after it is the long part.'],
+ [['at:scriptorium'],'Copying is slow. That is why it is remembered.'],
 ],
 // two to three line exchanges. who: speaker 0 and speaker 1 (null = anyone); lines [speaker,text]. tags are ANDed against the context of the pair.
 chats:[

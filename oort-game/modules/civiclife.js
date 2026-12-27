@@ -31,7 +31,14 @@ const PLACES={
  dome:      {name:'sanctuary',  visit:{who:'adult',h:[16,17],p:.1,say:'sitting in quiet'}},
  workshop:  {name:'workshop',   visit:{who:'artisan',h:[10,11,14,15],p:.8,say:'working at the bench'}},
  scriptorium:{name:'Scriptorium',visit:{who:'scholar',h:[9,10,11],p:.8,say:'copying at the Scriptorium'}}};
-const cfg={washMul:.6,beds:8,lessons:8,kidShare:.1,maxKids:14,kidMinPop:24,keepBuilders:12,staffShare:.35,perKeeper:3};
+const cfg={wage:6,wageHigh:8,reserveDays:3,washMul:.6,beds:8,lessons:8,kidShare:.1,maxKids:14,kidMinPop:24,keepBuilders:12,staffShare:.35,perKeeper:3};
+// ---- keepers are townsfolk with a trade: the Crown pays them at payday, like the wardens and masons, while the Chest holds a few days of payroll ----
+const WAGE_HIGH={school:1,infirmary:1,almshouse:1,firewatch:1,warehouse:1,posthouse:1};
+const wageOf=key=>{const D=PLACES[key];if(!D||!D.staff)return 0;return D.wage||(WAGE_HIGH[key]?cfg.wageHigh:cfg.wage)};
+// what each keeper is owed: staff = [[id,key],...]; chest and payroll in drachma. Nobody is paid once the Chest is under its reserve, and the wage bill never goes past the Chest.
+function wages(staff,chest,payroll){const out=[];if(chest<cfg.reserveDays*payroll)return out;let left=chest-cfg.reserveDays*payroll;for(const[id,key]of staff){const w=Math.min(wageOf(key),left);if(w<=0)continue;left-=w;out.push([id,w])}return out}
+// barks.js tags for a person: where they are this hour (a place they visit or work) and whether they keep it
+const tagsFor=(loc,staffKey)=>{const t=[];if(typeof loc==='string'&&loc.startsWith('civ:')){const k=loc.slice(4);t.push('at:'+k);if(staffKey===k)t.push('keeper:'+k)}return t};
 const inHours=(st,h)=>h>=st[0]&&h<=st[1];
 // a town-kit use {name, job, hours, n, go:[who,hours,chance,fee,say], every, room, beds, give, boost} as a PLACES row
 function fromUse(u){const row={name:u.name,in:u.room?1:0};
@@ -68,11 +75,11 @@ function slotFor(P,a,slot,W,open){const h=W.hour;
  return found.length?found[(hsh(P.seed,P.id,W.day*24+h,77)*found.length)|0]:null}
 // what the standing workshops and trading houses do to the market for the player's crafts: a bigger daily cap, a better share of the price
 const craftCfg=(base,sum)=>({sellCap:Math.round(base.sellCap*(1+(sum.craft||0)/100*2)),sellShare:Math.min(.95,base.sellShare+(sum.trade||0)/100*.5)});
-return{PLACES,cfg,hsh,code,fits,slotFor,kindOfPerson,fromUse,totals,craftCfg}})();
+return{PLACES,cfg,hsh,code,fits,wageOf,wages,tagsFor,slotFor,kindOfPerson,fromUse,totals,craftCfg}})();
 if(typeof module!=='undefined')module.exports=CL;
 // ---------- game side ----------
 if(typeof OORT!=='undefined'&&typeof window!=='undefined'){(function(){
-const S={ready:false,open:{},spots:{},sum:{give:{},boost:{}},homes:new Map(),staff:new Map(),beds:new Set(),school:new Map(),paid:new Map(),said:{},day:-1,fig:null,stat:{visits:{},treated:0,children:0,takings:0}};
+const S={wagedDay:-1,ready:false,open:{},spots:{},sum:{give:{},boost:{}},homes:new Map(),staff:new Map(),beds:new Set(),school:new Map(),paid:new Map(),said:{},day:-1,fig:null,stat:{visits:{},treated:0,children:0,takings:0,wages:0}};
 const seed=()=>typeof WORLD_SEED!=='undefined'?WORLD_SEED:20261126;
 const idOf=a=>{if(a.rtid==null)window.__RT.stOf(a);return a.rtid};
 const live=a=>a&&!a.dead&&!a.rt&&!a.captain&&!a.qh&&a.cls!=='queen'&&a.cls!=='guide'&&a.cls!=='seer';
@@ -142,6 +149,13 @@ function effects(){const o=S.open,worked=tended();
  if(typeof CAR!=='undefined'){if(base.purse==null)base.purse=CAR.cfg.purseBase;CAR.cfg.purseBase=Math.round(base.purse*(1+pct('caravan')+(o.maphouse?.35:0)))}
  if(window.__CRAFT&&window.__CRAFT.cfg){const c=window.__CRAFT.cfg;if(!base.cr)base.cr={sellCap:c.sellCap,sellShare:c.sellShare};Object.assign(c,CL.craftCfg(base.cr,sum))}   // craft and trade bonuses reach the market
  if(typeof SICK!=='undefined'){const c=SICK.cfg;if(!base.sick)base.sick={baseRisk:c.baseRisk,crowdRisk:c.crowdRisk,spreadRisk:c.spreadRisk};for(const k in base.sick)c[k]=base.sick[k]*(o.washhouse?CL.cfg.washMul:1)*(1-pct('health')*4)}}
+// ---- keeper wages: once a day after the Crown's own payday, from the Crown Chest ----
+function payKeepers(){if(typeof EC==='undefined'||!EC||typeof pay!=='function'||EC.paid!==day||S.wagedDay===day)return;S.wagedDay=day;
+ const by=new Map();for(const a of agents)if(live(a))by.set(idOf(a),a);
+ const list=[];for(const[id,j]of S.staff)if(by.has(id)&&S.open[j.key])list.push([id,j.key]);
+ const pr=typeof ecPayroll==='function'?ecPayroll()*DR:0;let n=0,sum=0;
+ for(const[id,w]of CL.wages(list,EC.chest.v/DR,pr/DR)){const a=by.get(id),got=pay(EC.chest,a,w*DR,'Keeper wage')||0;if(got>0){n++;sum+=got}}
+ S.stat.wages+=sum;if(n)once('wages','The Crown pays the keepers of its buildings at payday.')}
 // ---- the routine hook ----
 function hook(a,R,slot,W){if(!live(a))return null;const id=idOf(a),j=S.staff.get(id);
  const r=CL.slotFor({seed:seed(),id,staff:j&&j.key,night:j&&j.night,sick:!!fever(a),admitted:S.beds.has(id),home:S.homes.get(id)},a,slot,W,S.open);
@@ -167,10 +181,12 @@ const figs=()=>{const EN=window.__EN,key=EN&&EN.inside()?String(EN.key):null,id=
  scene.add(g);S.fig={g,want,n}};
 OORT.on('dawn','civiclife',()=>{try{if(S.ready)dawn()}catch(e){console.warn('[civiclife] dawn',e)}},{order:96});   // after illness (61)
 let tick=0;
-OORT.on('frame','civiclife',()=>{try{if(!S.ready){install();return}if((tick=(tick+1)%90)===0){refresh();hire();house();treat();effects()}figs()}catch(e){}},{order:91});
+OORT.on('frame','civiclife',()=>{try{if(!S.ready){install();return}payKeepers();if((tick=(tick+1)%90)===0){refresh();hire();house();treat();effects()}figs()}catch(e){}},{order:91});
 // crews build a little faster once lime mortar is burnt in town
 const cpm=window.__CPM;window.__CPM=L=>(cpm?cpm(L):1)*(S.open.limekiln?1.1:1)*(1+(S.sum.boost.build||0)/100);
-OORT.save.register('civiclife',{version:1,order:96,save:()=>({school:[...S.school],staff:[...S.staff],said:S.said}),
- load:d=>{d=d||{};S.school=new Map(d.school||[]);S.staff=new Map(d.staff||[]);S.said=d.said||{}}});
-window.__CL={S,CL,dawn,refresh,hire,install};   // QA only
+OORT.save.register('civiclife',{version:1,order:96,save:()=>({school:[...S.school],staff:[...S.staff],said:S.said,wagedDay:S.wagedDay}),
+ load:d=>{d=d||{};S.school=new Map(d.school||[]);S.staff=new Map(d.staff||[]);S.said=d.said||{};S.wagedDay=d.wagedDay==null?-1:d.wagedDay}});
+// barks.js asks for these tags: where this person is (at:school) and whether they keep it (keeper:school)
+function tags(a){if(!S.ready)return null;const R=window.__RT&&window.__RT.stOf(a);if(!R||!R.slot)return null;const j=S.staff.get(idOf(a));return CL.tagsFor(R.L,j&&j.key)}
+window.__CL={S,CL,dawn,refresh,hire,install,tags,payKeepers};   // QA only
 })()}
