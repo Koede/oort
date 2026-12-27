@@ -127,7 +127,7 @@ function tick(dt){if(typeof started==='undefined'||!started)return;
  if(a===el&&c&&c.p.k==='act'&&!M.waiting&&hour(c.p)&&free()){const P=PLACE[c.p.at]();if(near(PL,P[0],P[1],4)&&(P.length<3||Math.abs(PL.y-P[2])<4)){const t=press();return t?dlgSay(el,t):undefined}}
  if(c&&c.p.k==='talk'&&!running()&&a===who(pickOf(c.p.who))&&!(a===el&&!free()))return play(a);
  if(a===el&&skipped()&&el.mode==='opw'&&!(exO&&exO.a===el)&&offered())return offer();return _t.apply(this,arguments)}}
-OORT.on('dawn','mainstory',()=>M.dawn(),{order:32});
+OORT.on('dawn','mainstory',()=>{M.dawn();G.raise()},{order:32});
 OORT.on('frame','mainstory',dt=>tick(dt),{order:78});
 OORT.save.register('mainstory',{version:MAINSTORY.VER,order:94,save:()=>M.save(),load:d=>{M.load(d);S.await=S.quiet=S.held=0;S.scene=null;
  // the errand and the story are saved in two sections: the story decides
@@ -142,6 +142,7 @@ function rows(){const R=[],c=now(),D=M.done;if(D.length>3)R.push(['Stories heard
  if(!c&&o.length)R.push(['Story','Selvari has something to tell you','Ask her when you are ready.']);
  if(n&&w!=='done'&&w!=='soon'&&!(c&&c.id===n.id))R.push(['The next chapter',w==='pop'?`When ${n.pop} people live in Oort`:HOPE[w]?HOPE[w][0].toUpperCase()+HOPE[w].slice(1):'',w==='clues'?`${M.clues.length} found so far.`:w==='factions'?'Errands, and what you choose in the story, both count. So far: '+(M.known(did).map(h=>MAINSTORY.HOUSES[h]).join(', ')||'none')+'.':'']);
  for(const k of M.clues)R.push(['Clue',TX.clues[k],'']);
+ if(G.charter())R.push(['The Tower',TX.mq10.reward.find(x=>when(x[0]))[1].replace(', with your name on it',''),'']);
  const p=MAINSTORY.plain(M.candour());if(p)R.push(['Your name',p,'']);
  const kn=M.known(did);if(M.has('mq03')&&kn.length)R.push(['Who knows you',kn.map(h=>MAINSTORY.HOUSES[h]).join(', '),'']);
  return R}
@@ -156,5 +157,8 @@ s=s[:_ms_i]+("\n// ---------- adopt group: mainstory (mainstory.js) ----------\n
 rep("lab:st[1],fn(){return qStep(id)}}","lab:st[1],fn(){return window.__MS&&__MS.owns(id)?__MS.press():qStep(id)}}")
 # the compass points below ground too: any third number of a place is its height (the errands already do this)
 rep("y:p===CAVE?CAVE[2]:null,lab:st[1]}}","y:p.length>2?p[2]:null,lab:st[1]}}")
+# the river after the Great Reading, now and in the forecast (mainstory.gear.js says by how much; 0 until then)
+rep("const flow=c=>clamp(.5+.33","const flow=c=>clamp(.5+(window.__MSflow||0)+.33")
+rep("const qlFl=(c,t)=>clamp(.5+.33","const qlFl=(c,t)=>clamp(.5+(window.__MSflow||0)+.33")
 # ledger, Town tab: the chapters, above the diary
 rep("safe(()=>{const N=gv('__NAMING');","safe(()=>{const M=gv('__MS');if(M)for(const r of M.rows())add(r[0],r[1],r[2])},0);\n  safe(()=>{const N=gv('__NAMING');")

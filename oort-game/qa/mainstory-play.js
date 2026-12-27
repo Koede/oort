@@ -1,6 +1,6 @@
 // Plays the main story in the built game with no browser (see nodesim.js), as a player would. Parts 1 to 4 are chapter 1: asked by Selvari, sent
 // off at the wrong hour, woken at first light, both answers, a skipped tour, a save in the middle, the old saves. Parts 5 and 6 play every story
-// that is built, in order, in a town grown to size: 5 takes the first answer everywhere, 6 the last, with a save and reload in the middle of each.
+// that is built, in order, in a town grown to size: 5 takes the first answer everywhere, 6 the last, with a save and reload in the middle of each. Part 7 plays the three endings.
 //   node qa/mainstory-play.js path/to/kingdom-of-oort.html [-v] [--part=1]
 const fs=require('fs'),path=require('path');const {bootNode,Ev}=require('./nodesim');
 const HTML=path.resolve(process.argv[2]||path.join(__dirname,'../kingdom-of-oort.html')),V=process.argv.includes('-v');let fail=0;
@@ -21,15 +21,15 @@ async function invite(g){beside(g,12,-10);quiet(g);for(let i=0;i<400&&!/first re
 async function dawnScene(g,answer){beside(g,7,-54);quiet(g);const c=at(g);await frames(g,3);const T=[c,said(g)];T.push(await pick(g,1));T.push(await pick(g,1));T.push(await pick(g,answer));T.push(await pick(g,1));return T}
 async function resume(g,text){const store={localStorage:g.w.localStorage,sessionStorage:g.w.sessionStorage};g.w.__env=text;
  await g.ev(`(async()=>{await OORT.save.write('import',JSON.parse(__env));OORT.save.resumeNext('import')})()`);return start(store)}
-const PART=/--part=(\d)/.exec(process.argv.join(' ')),part=n=>!PART||+PART[1]===n;   // --part=1 to 6 runs one part, so they can run side by side
+const PART=/--part=(\d)/.exec(process.argv.join(' ')),part=n=>!PART||+PART[1]===n;   // --part=1 to 7 runs one part, so they can run side by side
 // ---------- every story, driven by its own steps ----------
 const J=(g,e)=>JSON.parse(g.ev(`JSON.stringify(${e})`));
 const go=(g,x,z,y)=>{g.ev(`(()=>{const P=__oort.PL;P.x=${x};P.z=${z};P.y=${y==null?`__oort.hAt(${x},${z})`:y};P.vy=0;if(__e.mode!=='wait'){__e.x=P.x+1.5;__e.z=P.z+1;__e.y=P.y;__e.path=[]}})()`);quiet(g)};
 const grow=(g,n)=>g.ev(`(()=>{let i=0;while(__oort.agents.length<${n}&&i++<900)__oort.hmArrive()})()`);
 const settle=async g=>{await new Promise(f=>setTimeout(f,60));await frames(g,2)};
 async function dawnNext(g){until(g,.9);until(g,.21);await frames(g,2)}
-// talk a scene through to its end; which = 0 the first answer, -1 the last. Returns everything that was said
-async function hear(g,which){const T=[said(g)];for(let i=0;i<40&&g.ev('!!__oort.exO');i++){const n=g.ev('__oort.exO.o.length');T.push(await pick(g,which<0?n:1))}return T}
+// talk a scene through to its end; which = 0 the first answer, -1 the last, else that number (nobody asks the Queen to wait). Returns everything that was said
+async function hear(g,which){const T=[said(g)];for(let i=0;i<40&&g.ev('!!__oort.exO');i++){const o=J(g,'__oort.exO.o.map(x=>x[0])'),n=o.length;T.push(await pick(g,/^Wait/.test(o[n-1])?1:which<0?n:Math.min(n,which||1)))}return T}
 async function runStory(g,id,which,reload){beside(g,12,-10);quiet(g);const o=J(g,'__MS.offers().map(c=>c.id)');if(!o.includes(id))return{g,why:`${id} is not offered (${o}; ${g.ev('JSON.stringify(__MS.rows().slice(-3))')})`};
  g.ev(`__MS.offer(__MS.offers().find(c=>c.id==='${id}'))`);await frames(g,1);const T=[said(g)];T.push(await pick(g,1));quiet(g);let n=0,re=0;
  for(;n<14&&g.ev('__MS.M.on')===id;n++){const c=J(g,'(()=>{const c=__MS.now(),p=c.p,a=p.k==="talk"&&__MS.who(Array.isArray(p.who)?__MS.pick(p.who):p.who);return{s:__MS.QS[c.id].s,k:p.k,at:p.at,when:p.when,wait:__MS.M.waiting,P:p.k==="act"&&__MS.PLACE[p.at](),a:a&&[a.x,a.z,a.y,a.name]}})()');
@@ -45,6 +45,14 @@ async function runStory(g,id,which,reload){beside(g,12,-10);quiet(g);const o=J(g
   if(g.ev('__MS.M.on')===id&&g.ev(`__MS.QS["${id}"].s`)===c.s)return{g,why:`${id} step ${c.s} (${c.k} ${c.at||c.a&&c.a[3]}) did not end: ${T.slice(-2).join(' / ').slice(0,300)}`}}
  return{g,T,why:g.ev(`__MS.M.has('${id}')`)?'':`${id} did not finish`}}
 const POP=[['mq02',52],['mq04',60],['mq05',95],['mq08',255]];
+// the three endings, from a town that has heard everything else: what each leaves behind, and that it is still there after a reload
+async function endings(){BIG=1;for(const[n,k,bias]of[[1,'crowned',-.04],[2,'open',.04],[3,'stair',0]]){let g=await start();free(g,'done');grow(g,52);await frames(g,3);
+ const env=J(g,'OORT.save.snapshot()'),all=J(g,'__MS.order').filter(x=>x!=='mq10');Object.assign(env.sections.mainstory.data,{done:all,best:260,flags:{'mq03.plain':1},candour:2,trust:9,clues:['01','02','03','04','05','06','07','08']});g=await resume(g,JSON.stringify(env));free(g,'done');
+ ok(!J(g,'__MS.offers().map(c=>c.id)').length&&/four fifths/.test(JSON.stringify(J(g,'__MS.rows()'))),'the last chapter waits for the Tower');
+ g.ev("(()=>{const L=__oort.lots.find(l=>l.kind==='great'&&!l.lodge);L.placed=Math.ceil(L.ps.length*.8)})()");await dawnNext(g);const r=await runStory(g,'mq10',n,true);g=r.g;const s=st(g);
+ ok(!r.why&&s.m.flags['mq10.'+k]===1&&g.ev('__MS.G.charter()')===k,`${k}: the Great Reading is held`+(r.why?': '+r.why:''));if(r.why)continue;console.log('     | '+r.T[r.T.length-1]);
+ const left=g=>g.ev(`window.__MSflow===${bias}&&!!__MS.G.top&&__MS.G.top.children.length>0`);ok(left(g),'  the river and the Tower are changed');
+ g=await resume(g,g.ev('JSON.stringify(OORT.save.snapshot())'));ok(left(g)&&g.ev('__MS.G.charter()')===k&&!J(g,'__MS.offers()').length&&!g.errs.length,'  and stay so after a reload'+(g.errs[0]||''))}}
 async function whole(which){BIG=1;let g=await start();free(g,'done');const built=J(g,'__MS.order');console.log((which<0?'last':'first')+' answers: '+built.join(' '));
  for(const id of built){for(const[k,n]of POP)if(id===k){grow(g,n);await frames(g,3)}
   if(id==='mq04')g.ev("__MS.QS.q12={s:3,done:1};__MS.QS.q03={s:2,done:1};__MS.QS.q07={s:3,done:1}");
@@ -53,7 +61,7 @@ async function whole(which){BIG=1;let g=await start();free(g,'done');const built
   const last=r.T[r.T.length-1],page=st(g).j;ok(/complete\./.test(last)&&/Reward: ./.test(last)&&!/[{}]|undefined|\[object/.test(r.T.join(' ')+page.join(' ')),`  ends with its reward and a diary page, no holes in the text: ${page[page.length-1]||page.length}`)}
  console.log('  '+g.ev('JSON.stringify(__MS.M.save())'));console.log('  '+J(g,'__MS.rows()').map(r=>r.join(' | ')).join('\n  '));ok(!g.errs.length,'no errors'+(g.errs[0]?': '+g.errs[0]:''))}
 (async()=>{
- if(part(5))await whole(0);if(part(6))await whole(-1);
+ if(part(5))await whole(0);if(part(6))await whole(-1);if(part(7))await endings();
  for(const answer of[1,2])if(part(answer)){const g=await start();ok(!g.errs.length&&g.ev('!!window.__MS'),'boots with the story');
   beside(g,12,-10);quiet(g);await frames(g,400);ok(!/first reading/.test(said(g))&&!g.ev('__MS.offered()'),'nothing is offered during the tour');
   free(g,'done');ok(/Meet me at the Gauge Pillar/.test(await invite(g)),'after the tour Selvari brings it up herself');
