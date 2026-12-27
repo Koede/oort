@@ -68,7 +68,7 @@ const offers=()=>typeof started!=='undefined'&&started?M.open(ctx()).filter(c=>T
 const offered=()=>offers()[0]||null;
 const busy=()=>!!exO||!$('say').hidden;
 const near=(a,x,z,r)=>Math.hypot(a.x-x,a.z-z)<r,level=a=>Math.abs(a.y-PL.y)<4;
-function accept(id){if(!M.start(id))return;for(const p of TX[id].steps)if(p.k==='talk')for(const k of typeof p.who==='string'?[p.who]:p.who.map(x=>x[1]))bring(k);
+function accept(id){if(!M.start(id))return;for(const p of TX[id].steps){(p.bring||[]).forEach(bring);if(p.k==='talk')for(const k of typeof p.who==='string'?[p.who]:p.who.map(x=>x[1]))bring(k)}
  if(!QS[id]||QS[id].done)QS[id]={s:0};if(!QA.includes(id))QA.push(id);qPlace()}
 // ---------- the invitation: Selvari brings every story ----------
 function offer(c){c=c||offered();if(!c)return;const id=c.id,A=TX[id],sk=skipped()&&id==='mq01';M.asked(id,1);

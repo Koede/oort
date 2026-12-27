@@ -20,7 +20,7 @@ Forest, 27 Dec 2026: the ten chapters go in as designed, opened by town size (`o
 ## Adding a story
 1. Give it an entry in `CHAPTERS` or `SIDES` (a side story names the story it comes `after`), and add anything new it `needs` to `HAS` and `HOPE`.
 2. In the JSON: `menu`, `offer`, `accept`, `decline`, `reward`, `diary`, `steps`, `scenes`.
-   - Step `talk`: `who` (a key of `CAST`). Step `act`: `at` (a key of `PLACE`), and if wanted `when` (dawn, evening, night, with `early`), `with` (Selvari must be there), `alone` (she waits behind), `rest` (the next step needs a new day; the words are said until then).
+   - Step `talk`: `who` (a key of `CAST`). Step `act`: `at` (a key of `PLACE`), and if wanted `when` (dawn, evening, night, with `early`), `with` (Selvari must be there), `alone` (she waits behind), `bring` (people who must be in town), `rest` (the next step needs a new day; the words are said until then).
    - A scene is a map of nodes: `s` text, `by` who speaks (left out: the person of the step), `n` the next node, `o` choices, `do` effects, `snd` a bell. A node with neither `n` nor `o` ends the step.
    - Text, `who`, `say` and `start` may be a list of `[condition, value]` pairs; the first that holds counts. Conditions: `flag:mq03.plain`, `clue:07`, `done:sq06`, `flow:0`, `cave:2`, `candour>=1`, `trust>=9`, `SEE>=3`, `!` in front for not.
    - `{flow}`, `{cave}`, `{people}`, `{stone}`, `{timber}`, `{bread}` are read from the town; `word heard {cave}` keeps one, `{w.heard}` says it later.

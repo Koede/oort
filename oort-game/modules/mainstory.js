@@ -14,8 +14,8 @@ const CHAPTERS=[
  {id:'mq03',title:'What the Water Wants',act:2,pop:40,needs:['reading'],built:1},
  {id:'mq04',title:'The Steward\'s Book',act:2,pop:40,needs:['q12'],built:1},
  {id:'mq05',title:'Ink in the Archive',act:3,pop:90,needs:['ilvene'],built:1},
- {id:'mq06',title:'The Four Mouths',act:3,pop:90,needs:['factions']},
- {id:'mq07',title:'The Wrong Bell',act:3,pop:90,needs:['bell']},
+ {id:'mq06',title:'The Four Mouths',act:3,pop:90,needs:['factions'],built:1},
+ {id:'mq07',title:'The Wrong Bell',act:3,pop:90,needs:['bell'],built:1},
  {id:'mq08',title:'The Third Landing',act:4,pop:250,needs:['clues']},
  {id:'mq09',title:'What Imra Found',act:4,pop:250,needs:['sq06','sq07']},
  {id:'mq10',title:'The Great Reading',act:5,pop:250,needs:['tower','sq08']}];
@@ -26,7 +26,7 @@ const SIDES=[
  {id:'cl04',title:'A Shaded Verse',after:'mq04',built:1},
  {id:'cl05',title:'The Iron Doors',after:'mq05',built:1},
  {id:'cl07',title:'Cold Breath',after:'mq05',built:1},
- {id:'cl06',title:'The Missing Warden',after:'mq06'},
+ {id:'cl06',title:'The Missing Warden',after:'mq06',built:1},
  {id:'sq06',title:'The Crown Stair',after:'mq08'},
  {id:'sq07',title:'Still Water',after:'sq06'},
  {id:'sq08',title:'The Last Stair Down',after:'mq09'}];

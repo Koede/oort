@@ -166,7 +166,8 @@ OREX.chain=()=>{if(!OR)return null;const B=OR.bl;return{steps:[{id:'mine',label:
 // ---- agent jobs: miner, smelter, stoker, collier. Same shape as smith.js: a job function is called when a timer ends or a path is walked ----
 function orVeinFor(a){const steel=(a.tier|0)>=2;let b=null,d=1e9;for(const v of OR.veins){if(v.left<=0||v.deep&&!steel)continue;const k=Math.hypot(v.x-a.x,v.z-a.z);if(k<d){d=k;b=v}}return b}
 function orDrop(v){const B=OR.bl;return B.state>=2?{x:B.x-4,z:B.z+3,bay:1}:{x:v.x+2.5,z:v.z-2.5,bay:0}}
-function orDeposit(b){const B=OR.bl;if(B.state===3)OR.bay[b.m]+=b.n;else b.v.stack+=b.n}
+// a load picked up before a save comes back without its vein (the vein holds meshes): it goes to a vein of the same ore
+function orDeposit(b){const B=OR.bl;if(B.state===3){OR.bay[b.m]+=b.n;return}const v=OR.veins.includes(b.v)?b.v:OR.veins.find(v=>v.m===b.m)||OR.veins[0];if(v)v.stack+=b.n}
 function mnTick(a){const v=orVeinFor(a);if(!v){a.t=4;a.st='at';return true}
  if(a.st==='go'){a.st='oMine';a.t=OC.CUT/(((a.tier|0)>=1?1:OC.RATE_BRONZE)*(typeof toolM==='function'?toolM(a):1));a.face=v.ry+1.6}
  else if(a.st==='oMine'){const n=Math.min(OC.BASKET,v.left);v.left=Math.max(0,v.left-n);v.stage=orStage(v);a.bk={m:v.m,n,v};if(typeof carry==='function')carry(a,orCol[v.m]);a.w=3;const D=orDrop(v);a.path=route(a,D.x,D.z);a.st='oHaul';orVeinMesh(v)}
