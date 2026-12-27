@@ -18,7 +18,7 @@ const CHAPTERS=[
  {id:'mq07',title:'The Wrong Bell',act:3,pop:90,needs:['bell'],built:1},
  {id:'mq08',title:'The Third Landing',act:4,pop:250,needs:['clues'],built:1},
  {id:'mq09',title:'What Imra Found',act:4,pop:250,needs:['sq06','sq07'],built:1},
- {id:'mq10',title:'The Great Reading',act:5,pop:250,needs:['tower','sq08']}];
+ {id:'mq10',title:'The Great Reading',act:5,pop:250,needs:['tower','sq08'],built:1}];
 // side stories: open once `after` is done, in any order, and never hold up a chapter that is ready
 const SIDES=[
  {id:'cl02',title:'The Pillar\'s Second Voice',after:'mq03',built:1},

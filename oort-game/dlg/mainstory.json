@@ -2582,5 +2582,323 @@
     "Selvari went down to the first ledge at last. She tied Imra's cord back where it belonged, hung the ring over it, and kept the stone, for the spring. The river came up as far as her shoes."
    ]
   ]
+ },
+ "mq10": {
+  "menu": "What the Tower is for",
+  "offer": "The Tower is nearly up. Four parts in five, and the masons have stopped laying and started looking at their feet. The Queen wants to know what it is for. She has asked the whole town, and the town has asked you.",
+  "accept": "Whatever you choose, somebody will have to live in it. I only mention that because it will be all of us.",
+  "decline": "It is a large question. Walk round it once or twice. I will be here.",
+  "reward": [
+   [
+    "flag:mq10.crowned",
+    "the Crowned Charter, with your name on it"
+   ],
+   [
+    "flag:mq10.open",
+    "the Charter of the Open Reading, with your name on it"
+   ],
+   [
+    "",
+    "the Charter of the Long Stair, with your name on it"
+   ]
+  ],
+  "steps": [
+   {
+    "k": "talk",
+    "who": "queen",
+    "say": "Speak with Queen Ysmeine about the Tower",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "plaza",
+    "when": "evening",
+    "say": "Watch the town walk the three bridges on the plaza, this evening",
+    "scene": "B",
+    "early": "Three walkways of planks lie ready on the plaza, with nobody on them. The town will walk them in the evening, when the work is done."
+   },
+   {
+    "k": "act",
+    "at": "tower",
+    "say": "Give your answer at the foot of the Great Diviner Tower",
+    "scene": "C",
+    "rest": "The answer is given. The bell rings for it at first light. Be there when the sky turns."
+   },
+   {
+    "k": "act",
+    "at": "pillar",
+    "when": "dawn",
+    "with": 1,
+    "say": "Come to the Gauge Pillar at first light for the Great Reading",
+    "scene": "D",
+    "early": "The plaza is dark, and already half full. The Great Reading is at first light. Your bed makes the night short.",
+    "late": "They waited for you, and then they waited some more, and now they have gone to work. They will all be back tomorrow at first light. So should you."
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "The crown stage is cut and ready, and I have told the masons to sit down. I am not laying another stone on that river until I know what the Tower is. There are three ways to finish it. Each of them has a crowd under my window.",
+     "n": "2"
+    },
+    "2": {
+     "s": [
+      [
+       "candour>=1",
+       "You have been plain with this town, so I will give you the plain one first. We open the footing, and we let the river up into the base of the Tower. A listening hall. Every reading public, and not one of them pretty. They call it the Open Reading."
+      ],
+      [
+       "candour<=-1",
+       "You have been gentle with this town, so I will give you the gentle one first. We seal the footing, and raise the crown on it. My monument, with a quiet river underneath. Order, and fewer surprises. They call it the Crowned Charter."
+      ],
+      [
+       "",
+       "You have kept your own counsel, so I will begin in the middle. A weir, and a bridge. The river gets a proper channel past the Tower, and the Tower keeps its crown. It costs the most, and nobody gets all of it. They call it the Long Stair."
+      ]
+     ],
+     "n": "3"
+    },
+    "3": {
+     "s": [
+      [
+       "candour>=1",
+       "Or we seal the footing and raise the crown on it, a monument with a quiet river underneath, and that is the Crowned Charter. Or we build a weir and a bridge, and lead the river round. That is the Long Stair, and it costs the most."
+      ],
+      [
+       "candour<=-1",
+       "Or we open the footing and let the river up into the Tower, with every reading public, and that is the Open Reading. Or we build a weir and a bridge, and lead the river round. That is the Long Stair, and it costs the most."
+      ],
+      [
+       "",
+       "Or we seal the footing and raise the crown on it, a monument with a quiet river underneath, and that is the Crowned Charter. Or we open the footing and let the river up into the Tower, with every reading public. That is the Open Reading."
+      ]
+     ],
+     "n": "4"
+    },
+    "4": {
+     "s": "The baker has laid three bridges of planks on the plaza, one for each. This evening the town will walk over the one it likes. Go and watch their feet. Then come to the Tower, and tell me."
+    }
+   },
+   "B": {
+    "1": {
+     "by": "",
+     "s": "[Three walkways of planks, over three rows of buckets, and every bucket full of river water.] People cross, and stop halfway, and look down. Some of them go back and cross another one. The children cross all three, and vote for the splashing.",
+     "n": "2"
+    },
+    "2": {
+     "by": "",
+     "s": [
+      [
+       "lead:open",
+       "By the time the lamps are lit, the planks of the Open Reading are the most worn. Not by much. Aurelith has gone over them twice, and said that the second time was to look for a glove."
+      ],
+      [
+       "lead:crowned",
+       "By the time the lamps are lit, the planks of the Crowned Charter are the most worn. Not by much. Brannoc Stonehand tested them with a boot, nodded, and then stood beside them as if on guard."
+      ],
+      [
+       "",
+       "By the time the lamps are lit, the planks of the Long Stair are the most worn. Not by much. Tilda Sawpit and a porter carried a full sack across them, to show that it could be done."
+      ]
+     ],
+     "n": "3"
+    },
+    "3": {
+     "by": "Steward Halvard Oake",
+     "s": "I have counted. Of course I have counted. [A folded paper, handed to you face down.] It is a mood, and it is not an order. They are not asking you to agree with them. They are asking you to have looked."
+    }
+   },
+   "C": {
+    "1": {
+     "by": "Queen Ysmeine",
+     "s": "Well, traveller. You came into this city by the stairs, and complained about them, and stayed. Tell me how the Tower is finished.",
+     "o": [
+      [
+       "The Crowned Charter. Seal the footing and raise the crown.",
+       "a"
+      ],
+      [
+       "The Open Reading. Open the footing and let the river in.",
+       "b"
+      ],
+      [
+       "The Long Stair. Lead the river round, and bridge it.",
+       "c"
+      ]
+     ]
+    },
+    "a": {
+     "by": "Queen Ysmeine",
+     "s": "Then it is a monument, and it will hold. The river will be read from a sealed room, by people who have promised to be honest. I shall hold them to that. Somebody will have to hold me.",
+     "o": [
+      [
+       "Let it be so.",
+       "a1"
+      ],
+      [
+       "Wait. Let me think again.",
+       "1"
+      ]
+     ]
+    },
+    "b": {
+     "by": "Queen Ysmeine",
+     "s": "Then we take four blocks out of the bottom, and we stand well back. There will be wet feet and loud mornings, and nobody will ever again be able to say that they were not told. Including me.",
+     "o": [
+      [
+       "Let it be so.",
+       "b1"
+      ],
+      [
+       "Wait. Let me think again.",
+       "1"
+      ]
+     ]
+    },
+    "c": {
+     "by": "Queen Ysmeine",
+     "s": "Then it costs three times what I have, and it pleases nobody by more than half. A weir, a channel, and a bridge with a toll on it. I have ruled long enough to know peace when I see the bill.",
+     "o": [
+      [
+       "Let it be so.",
+       "c1"
+      ],
+      [
+       "Wait. Let me think again.",
+       "1"
+      ]
+     ]
+    },
+    "a1": {
+     "by": "Queen Ysmeine",
+     "s": "The Crowned Charter. Sign there, under me. The bell rings for it at first light, and all of Oort will be at the pillar.",
+     "do": [
+      "flag mq10.crowned"
+     ]
+    },
+    "b1": {
+     "by": "Queen Ysmeine",
+     "s": "The Open Reading. Sign there, above me. I think that is the right way round for this one. The bell rings for it at first light, and all of Oort will be at the pillar.",
+     "do": [
+      "flag mq10.open"
+     ]
+    },
+    "c1": {
+     "by": "Queen Ysmeine",
+     "s": "The Long Stair. Sign there, beside me. The bell rings for it at first light, and all of Oort will be at the pillar.",
+     "do": [
+      "flag mq10.stair"
+     ]
+    }
+   },
+   "D": {
+    "1": {
+     "by": "",
+     "s": "[First light. The plaza is full to the walls.] Every morning in Oort somebody asks, Still, Steady, Swift or Torrent? This morning, for once, nobody guesses. They have come to hear.",
+     "n": "2"
+    },
+    "2": {
+     "by": "",
+     "s": [
+      [
+       "flag:mq10.crowned",
+       "The brass sun ring goes up on the Tower and takes the light. The bell rings one clear note, and the high one underneath it is gone. The Queen reads the gauge aloud, by herself. {flow}, she says, and she does not add anything to it."
+      ],
+      [
+       "flag:mq10.open",
+       "There is a sound like a door opening, a long way down. Then the river stands up inside the Tower, and the bell rings by itself, both voices together. Nobody reads it out. The whole plaza says it at once. {flow}."
+      ],
+      [
+       "",
+       "The gate of the weir goes up, and the river walks past the Tower in a bed of its own, under the bridge, in no hurry at all. Halvard reads the gauge, since the Steward belongs to nobody. {flow}. It is written down as it is."
+      ]
+     ],
+     "snd": "peal",
+     "do": [
+      "word reading {flow}"
+     ],
+     "n": "3"
+    },
+    "3": {
+     "by": "selvari",
+     "s": "There. That is a reading that nobody has improved. Imra would have found something wrong with it. I have been trying for a whole minute, and I cannot.",
+     "n": "4"
+    },
+    "4": {
+     "by": "selvari",
+     "s": [
+      [
+       "flag:mq10.crowned",
+       "If you want me, I shall be on the Crown Stair of an evening. Somebody ought to sit outside a sealed door and go on listening to it."
+      ],
+      [
+       "flag:mq10.open",
+       "If you want me, I shall be in the listening hall. I have three hundred visitors to find, and tell the truth to."
+      ],
+      [
+       "",
+       "If you want me, I shall be on the bridge of an evening. It is the only place in Oort where you can hear both sides."
+      ]
+     ],
+     "n": "5"
+    },
+    "5": {
+     "by": "",
+     "s": [
+      [
+       "flag:mq10.crowned",
+       "Year 143. The Tower is finished, and it is beautiful, and on Torrent days you can feel it hum through your boots. {people} people live below it, and sleep well. Every night one of them goes up and puts an ear to the door."
+      ],
+      [
+       "flag:mq10.open",
+       "Year 143. Somebody's washing is always wet in the Tower now. Children learn the four steps of the river by standing in them. {people} people live in Oort, and when the river shouts, they shout back."
+      ],
+      [
+       "",
+       "Year 143. Carts go over the bridge and the river goes under it, and each of them believes that the other is paying. {people} people live in Oort. On still evenings they stand in the middle, and nobody hurries them."
+      ]
+     ],
+     "n": "6"
+    },
+    "6": {
+     "by": "",
+     "s": "The story ends here, and the city does not. [Somewhere behind you, a hod goes up a ladder.]"
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:mq10.crowned",
+    "The Great Reading. We sealed the footing and raised the crown, and the river is read from a closed room by people who have promised to be honest. The first reading was {w.reading}. Selvari sits outside the door of an evening, and listens."
+   ],
+   [
+    "flag:mq10.open",
+    "The Great Reading. We opened the footing, and the river stood up inside the Tower. The first reading was {w.reading}, and the whole plaza said it at once. Selvari has gone to find three hundred visitors and tell them the truth."
+   ],
+   [
+    "",
+    "The Great Reading. We gave the river a bed of its own past the Tower, and a bridge to walk under. The first reading was {w.reading}, and it was written down as it was. Selvari stands on the bridge of an evening, where you can hear both sides."
+   ]
+  ]
+ },
+ "after": {
+  "crowned": [
+   "The Tower is finished. My grandmother said it never would be. She will be furious.",
+   "They read it behind a door now. I am told they are honest. I am told it by the ones behind the door.",
+   "Quiet river this week. I keep listening for the rest of it.",
+   "You can see the sun ring from the wheat. We start work by it."
+  ],
+  "open": [
+   "Went up to the Tower to hear the river. Came home without my shoes.",
+   "Nobody tells you what the river said any more. You go and ask it.",
+   "It shouted all night. I shouted back. I feel much better.",
+   "My youngest can read Swift from the sound of the stairs."
+  ],
+  "stair": [
+   "Paid a toll to stand on a bridge and look at water. Worth it.",
+   "The river goes its way and the carts go theirs. They wave.",
+   "Half of everybody is annoyed about the weir. The other half was annoyed before.",
+   "Meet me in the middle of the bridge. Everybody does."
+  ]
  }
 }
