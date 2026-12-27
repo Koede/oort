@@ -11,7 +11,8 @@
   "H-FLOW": "The river's mood changes what the city can do today.",
   "H-LOG": "Press J to see all your errands.",
   "H-PICKUP": "Press E to lift. Press E again to set it down.",
-  "H-COIN": "A drip is the smallest coin. Ten drips make a shell. Ten shells make a ring."
+  "H-COIN": "A drip is the smallest coin. Ten drips make a shell. Ten shells make a ring.",
+  "H-PACE": "{time} makes time run faster, one step at a time. {pause} pauses it."
  },
  "lines": {
   "WAIT-01": "Take your time. The stairs are not going anywhere.",
@@ -19,6 +20,7 @@
   "LETGO": "You like to wander. Good. Find me whenever you want the rest of it.",
   "RESUME": "Where were we? The stairs, yes. Come along.",
   "CHOICE-TIMEOUT": "Neither? Then both. Walk with me and I will tell it as it comes.",
+  "PACE-01": "A new house takes the best part of a month here. Nobody hurries a wall, and I would not ask them to. But you may let the days run quicker, and see the roof sooner.",
   "SKIP-ASK": "Enough walking for now? Say so and I will leave you to it.",
   "SKIP-OK": "Then the city is yours. I will be near the plaza if you want me.",
   "BAKER-ASK": "[Marta, wiping her hands] Flour, if you are going past the quern. A sack, no more. I will not hurry you.",
