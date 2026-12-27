@@ -10,6 +10,14 @@ make(){const R=G.root=new THREE.Group,part=n=>{const g=new THREE.Group;R.add(g);
    G.bit(d,GB,IRON,0,2.15,-s*1,.14,4.3,1.98);for(const h of[.7,2.1,3.5])G.bit(d,GB,RUST,.09,h,-s*1,.06,.16,1.9);for(let i=0;i<4;i++)G.bit(d,GS,0x8a7a5a,.12,.7+i*.95,-s*.2,.07,.07,.07)}
  G.bit(g,GB,new THREE.MeshBasicMaterial({color:0xffc46a}),-29.36,y+1.5,-45,.05,.4,.3);
  // the first ledge: an iron post at the back wall, and a slope of dark behind it
- g=part('ledge');G.bit(g,GB,0x14121c,3,y+1.7,-62.9,3.2,3.4,.3);for(let i=0;i<5;i++)G.bit(g,GB,IRON,1.7+i*.65,y+1.7,-62.7,.09,3.4,.09);G.bit(g,GU,IRON,4.9,y+.6,-60.6,.16,1.2,.16);G.bit(g,GS,RUST,4.9,y+1.24,-60.6,.14,.14,.14)},
-tick(){const below=PL.y<-8;if(!G.root){if(!below)return;G.make()}G.root.visible=below}
+ g=part('ledge');G.bit(g,GB,0x14121c,3,y+1.7,-62.9,3.2,3.4,.3);for(let i=0;i<5;i++)G.bit(g,GB,IRON,1.7+i*.65,y+1.7,-62.7,.09,3.4,.09);G.bit(g,GU,IRON,4.9,y+.6,-60.6,.16,1.2,.16);G.bit(g,GS,RUST,4.9,y+1.24,-60.6,.14,.14,.14);
+ // the third landing: two posts and a board where the rope was
+ g=part('landing');G.bit(g,GB,0x120f16,-29.45,y+1.8,-17.4,.12,3.6,2.4);for(const z of[-16,-18.8])G.bit(g,GU,WOOD,-28.8,y+.7,z,.18,1.4,.18);G.bit(g,GB,WOOD,-28.7,y+1.9,-16,.08,.5,.9);
+ G.rope=G.bit(g,GB,0xb79a62,-28.8,y+1.05,-17.4,.07,.07,2.7);
+ // the far bank: the fallen cypress and the scrap of cloth
+ g=part('bank');G.bit(g,GC,WOOD,-20.4,y+.5,-54,.45,7.5,.45,PI/2,0,.35);for(let i=0;i<4;i++)G.bit(g,GC,WOOD,-20.2+i*.15,y+1,-56.2+i*1.4,.09,1.5,.09,.5,0,i&1?.8:-.7);G.bit(g,GB,0x4f78c8,-19.5,y+1.35,-54.6,.3,.22,.03,.2,.4,0);
+ // the footing of the Tower in the river's bed: courses of great blocks across the back of the Deep Roar, a low gap where the water comes out
+ g=part('footing');const w=CAVES[1].y,C=[0x8f8a80,0x9a958a,0x86817a].map(c=>{const m=new THREE.InstancedMesh(GB,G.lam(c),30);m.count=0;m.frustumCulled=false;g.add(m);return m}),M4=new THREE.Matrix4,bl=(x,yy,k)=>{const m=C[k%3];if(m.count<30)m.setMatrixAt(m.count++,M4.makeScale(3.86,1.44,1.6).setPosition(x,yy,-62.6+(k%2)*.12))};let k=0;
+ for(let r=0;r<8;r++)for(let i=0;i<8;i++){const x=-113+i*4+(r&1)*2;if(r<2&&x>-106&&x<-94)continue;bl(x,w+.75+r*1.5,k++)}G.bit(g,GB,new THREE.MeshBasicMaterial({color:0xcfeaf2}),-100,w+.9,-61.9,7.6,1.7,.2)},
+tick(){const below=PL.y<-8;if(!G.root){if(!below)return;G.make()}G.root.visible=below;if(G.rope)G.rope.visible=!M.flag('mq08.open')}
 }

@@ -57,7 +57,7 @@ const sum=(...h)=>h.reduce((n,k)=>n+M.standing(k,did),0);
 function lead(){const c=sum('CRT','MAS','STW'),o=sum('SEE','ARC')*1.4+Math.max(0,M.candour()),s=sum('BRA','SAW','WAR');return o>=c&&o>=s?'open':c>=s?'crowned':'stair'}
 function act1(e){const[k,a,b]=e.split(' ');if(k==='flag')M.flag(a,1);else if(k==='game')FLAGS[a]=FLAGS[a]||1;else if(k==='candour')M.candour(+a);else if(k==='trust')M.trust(+a);
  else if(k==='clue')M.clue(a);else if(k==='fav')M.favour(a,+b);else if(k==='word')M.word(a,words(b))}
-const bells={one:[[660,2.6,.14]],two:[[660,2.6,.14],[1320,2.8,.06,.9]],low:[[392,3,.15]],inorder:[[392,3,.15],[784,3,.13,1.6]],wrong:[[784,3,.13],[392,3,.15,1.6]],peal:[[392,3,.15],[784,3,.13,.5],[588,3,.12,1],[1176,3,.08,1.5]]};
+const bells={high:[[1320,3,.08]],one:[[660,2.6,.14]],two:[[660,2.6,.14],[1320,2.8,.06,.9]],low:[[392,3,.15]],inorder:[[392,3,.15],[784,3,.13,1.6]],wrong:[[784,3,.13],[392,3,.15,1.6]],peal:[[392,3,.15],[784,3,.13,.5],[588,3,.12,1],[1176,3,.08,1.5]]};
 // ---------- stories as errands ----------
 const list=[...MAINSTORY.CHAPTERS,...MAINSTORY.SIDES].filter(c=>c.built&&TX[c.id]);
 for(const c of list){const A=TX[c.id];QD.push({id:c.id,title:c.title,giver:'Selvari',pitch:'',reward:'',completion:'',get reward(){return words(pickOf(A.reward))},set reward(v){}});
@@ -71,7 +71,7 @@ const near=(a,x,z,r)=>Math.hypot(a.x-x,a.z-z)<r,level=a=>Math.abs(a.y-PL.y)<4;
 function accept(id){if(!M.start(id))return;for(const p of TX[id].steps){(p.bring||[]).forEach(bring);if(p.k==='talk')for(const k of typeof p.who==='string'?[p.who]:p.who.map(x=>x[1]))bring(k)}
  if(!QS[id]||QS[id].done)QS[id]={s:0};if(!QA.includes(id))QA.push(id);qPlace()}
 // ---------- the invitation: Selvari brings every story ----------
-function offer(c){c=c||offered();if(!c)return;const id=c.id,A=TX[id],sk=skipped()&&id==='mq01';M.asked(id,1);
+function offer(c){c=c||offered();S.off=null;if(!c)return;const id=c.id,A=TX[id],sk=skipped()&&id==='mq01';M.asked(id,1);
  gShow(el,{id:'MS'+id,nodes:{a:{s:sk?A.offerSkipped:A.offer,o:[['I will be there.','y'],['Another day.','n']].concat(sk?[['Show me the city first.','t']]:[])},
   y:{f(){accept(id);return A.accept}},n:{s:A.decline},t:{f(){M.asked(id,0);setTimeout(()=>OP.on('talk'),40);return ''}}}},'a')}
 // ---------- scenes ----------
@@ -92,13 +92,12 @@ function end(c,fx){if(S.scene&&S.scene.over)return S.scene.tail;for(const l of f
 {const _g=gShow;gShow=function(a,g,id,pre){if(g&&g.ms){const n=g.nodes[id],b=n&&n.by,m=S.scene?S.scene.main:a;a=b==null?m:b==='selvari'?el:b===''?voice(''):voice(b);if(a!==el&&!agents.includes(a)){a.x=PL.x;a.z=PL.z}}return _g.call(this,a,g,id,pre)}}
 const running=()=>exO&&exO.g.ms&&S.scene&&exO.g===S.scene.g;
 const again=()=>{if(exO.o.length===1)dlgKey(0);else gShow(exO.a,exO.g,exO.id)};
+const hour=p=>p.when==='dawn'?MAINSTORY.isDawn(dayF):p.when==='evening'?dayF>=.66||dayF<.12:p.when==='night'?dayF>=.78||dayF<.2:true;
 // pressing the key at the place of the running step
 function press(){if(running())return void again();const c=now();if(!c||c.p.k!=='act')return '';const p=c.p,P=PLACE[p.at]();
  if(c.id==='mq01'&&!free())return TX.busy;
  if(M.waiting)return (TX[c.id].steps[QS[c.id].s-1]||{}).rest||'';
- if(p.when==='dawn'&&!MAINSTORY.isDawn(dayF))return dayF>=MAINSTORY.DAWN[1]&&dayF<.56?p.late:p.early;
- if(p.when==='evening'&&!(dayF>=.66||dayF<.12))return p.early;
- if(p.when==='night'&&!(dayF>=.78||dayF<.2))return p.early;
+ if(!hour(p))return p.when==='dawn'&&dayF>=MAINSTORY.DAWN[1]&&dayF<.56?p.late:p.early;
  if(!p.with)return void play(voice(''));
  if(near(el,P[0],P[1],8)&&level(el))return void play(el);
  S.await=1;el.mode='follow';return p.coming||TX.coming}
@@ -112,15 +111,22 @@ function tick(dt){if(typeof started==='undefined'||!started)return;
  const alone=!!(c&&c.p.alone);if(alone&&el.mode==='follow'){el.mode='wait';el.path=[];S.held=1}else if(!alone&&S.held){S.held=0;if(el.mode==='wait')el.mode='follow'}
  if(G.tick)G.tick(dt);
  // she brings a story up herself once, in a quiet moment beside her
- const o=M.on?null:offers().find(c=>!M.asked(c.id));if(!o){S.quiet=0;return}
+ if((S.offT=(S.offT||0)-dt)<=0||M.on){S.offT=1;S.off=M.on?null:offers().find(c=>!M.asked(c.id))}
+ const o=S.off;if(!o){S.quiet=0;return}
  S.quiet=busy()||!near(el,PL.x,PL.z,9)||!level(el)?0:S.quiet+dt;if(S.quiet>12)offer(o)}
+// ---------- the stair below the third landing: open for good once the wardens have taken the rope down ----------
+{const D=[-88,-9,-40],to=(p,t)=>()=>{PL.x=p[0];PL.y=p[2];PL.z=p[1];PL.vy=0;return t},live=()=>!!M.flag('mq08.open');
+ acts.push({get x(){return live()?PLACE.landing()[0]:1e9},get z(){return PLACE.landing()[1]-2.4},y:-20,r:2,lab:'Take the stair down to the Deep Roar',fn:to(D,'You go down with one hand on the wet wall. It is a long way.')},
+  {get x(){return live()?D[0]:1e9},z:D[1]+3.4,y:-40,r:2.4,lab:'Climb back to the third landing',fn:to([-24.5,-16,-20],'Two hundred steps. You stop once, and pretend that it was to listen.')})}
 // ---------- hooks ----------
 // Selvari's menu gains each story while it waits; someone who skipped the tour hears of the first when they speak to her
 {const _m=huMenu;huMenu=function(){const g=_m.apply(this,arguments);if(g.nodes.m)offers().slice(0,3).reverse().forEach((c,i)=>{const k='mq'+i;g.nodes.m.o.unshift([TX[c.id].menu,k]);g.nodes[k]={f(){setTimeout(()=>offer(c),40);return ''}}});return g}}
 {const _t=talk;talk=function(a){const c=now();
- if(running()&&S.scene.main===a)return again();
+ if(running()&&(S.scene.main===a||a===el))return again();
+ // she stands beside you at the place of a step more often than not: speaking to her there is the step, when the hour is right
+ if(a===el&&c&&c.p.k==='act'&&!M.waiting&&hour(c.p)&&free()){const P=PLACE[c.p.at]();if(near(PL,P[0],P[1],4)&&(P.length<3||Math.abs(PL.y-P[2])<4)){const t=press();return t?dlgSay(el,t):undefined}}
  if(c&&c.p.k==='talk'&&!running()&&a===who(pickOf(c.p.who))&&!(a===el&&!free()))return play(a);
- if(a===el&&skipped()&&el.mode==='opw'&&!(exO&&exO.a===el)&&offered()&&offered().id==='mq01')return offer();return _t.apply(this,arguments)}}
+ if(a===el&&skipped()&&el.mode==='opw'&&!(exO&&exO.a===el)&&offered())return offer();return _t.apply(this,arguments)}}
 OORT.on('dawn','mainstory',()=>M.dawn(),{order:32});
 OORT.on('frame','mainstory',dt=>tick(dt),{order:78});
 OORT.save.register('mainstory',{version:MAINSTORY.VER,order:94,save:()=>M.save(),load:d=>{M.load(d);S.await=S.quiet=S.held=0;S.scene=null;

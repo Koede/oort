@@ -1225,7 +1225,8 @@
     "k": "talk",
     "who": "selvari",
     "say": "Bring Selvari what you found",
-    "scene": "C"
+    "scene": "C",
+    "alone": 1
    }
   ],
   "scenes": {
@@ -1797,6 +1798,788 @@
    [
     "",
     "The Wrong Bell of Year 139 was never the Last Bell. It was Imra Vell's, rung once at the first ledge to say that she was safe. It came up through the stone, the town took it for an ending, and forty families left."
+   ]
+  ]
+ },
+ "mq08": {
+  "menu": "The rope at the third landing",
+  "offer": "You have a pocket full of strange things, and they all point the same way. I can count too, you know. Rhosyn has taken down the rope at the third landing. The Captain would rather open it than go on wondering.",
+  "accept": "Take the warden's lamp. The old one. I think it has been waiting to go down again.",
+  "decline": "It has been closed for six years. I would not run at it either.",
+  "reward": "a pass for the Crown Stair",
+  "steps": [
+   {
+    "k": "talk",
+    "who": "rhosyn",
+    "say": "Speak with Captain Rhosyn Ironstep about the third landing",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "landing",
+    "alone": 1,
+    "say": "Light the old lamp at the third landing, at the west end of the Murmur",
+    "scene": "B"
+   },
+   {
+    "k": "act",
+    "at": "footing",
+    "alone": 1,
+    "say": "Follow the wet wall to the back of the Deep Roar",
+    "scene": "C"
+   },
+   {
+    "k": "talk",
+    "who": [
+     [
+      "flag:mq08.court",
+      "queen"
+     ],
+     [
+      "",
+      "aurelith"
+     ]
+    ],
+    "say": [
+     [
+      "flag:mq08.court",
+      "Tell Queen Ysmeine what her Tower is standing on"
+     ],
+     [
+      "",
+      "Tell Aurelith Voss what the Tower is standing on"
+     ]
+    ],
+    "scene": "D",
+    "alone": 1
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "s": "The third stair shifts. The third lantern will not stay lit. The third beam in the tavern does not match. And now a lamp walks up from the third landing by itself. I do not believe in signs. I believe in being told a thing three times.",
+     "n": "2"
+    },
+    "2": {
+     "s": "One goes down at a time, so that there is always one left up here to be angry. Light the lamp, take the stair, and follow the wet wall to the back of the Deep Roar. If the wall goes dry, come back."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "[The rope is coiled on its hook, and somebody has turned the board to face the wall.] You light the old lamp. It catches at once, as if it had only been put down for a minute.",
+     "n": "2"
+    },
+    "2": {
+     "s": "The stair goes on down, a good deal farther than you were told, and the wall beside it sweats. You keep one hand on it. At the bottom the sound is not a roar at all. It is a great many people talking in the next room.",
+     "do": [
+      "flag mq08.open"
+     ]
+    }
+   },
+   "C": {
+    "1": {
+     "s": "[The back of the Deep Roar.] The river comes out of the rock here, and it comes out wrong, sideways and white, through a gap no wider than a door.",
+     "n": "2"
+    },
+    "2": {
+     "s": "Above the gap it is not rock. It is masonry. Blocks as long as carts, laid in courses, and on each one a mason's mark and a date. Year 68. You hold up the lamp, and they go up, and up, and do not stop.",
+     "n": "3"
+    },
+    "3": {
+     "s": "It is the footing of the Great Diviner Tower. Somebody stood it in the river's own bed. The river has been going round it, sideways, in the dark, ever since.",
+     "n": "4"
+    },
+    "4": {
+     "s": "The third stair, the third lantern, the third beam. Everything in Oort that would not keep still was standing over this. You put your palm on the lowest block, and it hums. It is the high note, the one with no brass in it.",
+     "snd": "high",
+     "n": "5"
+    },
+    "5": {
+     "s": "On the way up you think about who ought to hear it first. There is a Queen who is building on those stones, and a High Seer who reads the water that is caught under them.",
+     "o": [
+      [
+       "Tell the Court first.",
+       "a"
+      ],
+      [
+       "Tell the Tower first.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "The Queen, then, before she lays another course.",
+     "do": [
+      "flag mq08.court",
+      "fav CRT 2"
+     ]
+    },
+    "b": {
+     "s": "Aurelith, then, who has been asking that water how it feels for forty years.",
+     "do": [
+      "flag mq08.tower",
+      "fav SEE 2"
+     ]
+    }
+   },
+   "D": {
+    "start": [
+     [
+      "flag:mq08.court",
+      "1"
+     ],
+     [
+      "",
+      "3"
+     ]
+    ],
+    "1": {
+     "s": "In the bed. [She does not sit down.] I was told that it stood on rock. I was shown a drawing of the rock. It was a very good drawing.",
+     "n": "2"
+    },
+    "2": {
+     "s": "The first Tower came down to its footing in the silent years, and I am raising it again on the same stones. Every block I send up there, I am setting on its throat. Tell nobody until I know what to say. No. That is how this began. Tell anyone who asks you."
+    },
+    "3": {
+     "s": "Say that again, and leave nothing out. [Aurelith holds the edge of the bench.] In the bed. For forty years I have listened to that water, and I have written down that it sounded troubled.",
+     "n": "4"
+    },
+    "4": {
+     "s": "The first Tower came down to its footing in the silent years, and we are building it again on the same stones, and we sit at the foot of it and ask the river how it feels. I must tell the Queen, in the plainest words I own, before I have time to think of better ones."
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:mq08.court",
+    "Below the third landing the river comes out sideways, because the footing of the Great Diviner Tower was set in its bed in Year 68. I told the Queen first. She said to tell nobody, and then she said that was how it began, and to tell anyone who asks."
+   ],
+   [
+    "",
+    "Below the third landing the river comes out sideways, because the footing of the Great Diviner Tower was set in its bed in Year 68. I told Aurelith first, who has written down for forty years that the water sounded troubled."
+   ]
+  ]
+ },
+ "sq06": {
+  "menu": "Selvari has been summoned",
+  "offer": "I have been summoned. The Queen wishes to know what Imra found, and she wishes to hear it from me. The way up is long, and nobody has ever sat on the cushion at the top. Walk with me.",
+  "accept": "Thank you. If I turn round halfway, turn me back.",
+  "decline": "Then I shall be late. I have always wanted to be late for a queen.",
+  "reward": "a Crown Token, good at any hour",
+  "steps": [
+   {
+    "k": "act",
+    "at": "tower",
+    "with": 1,
+    "say": "Walk with Selvari to the foot of the Great Diviner Tower",
+    "scene": "A"
+   },
+   {
+    "k": "talk",
+    "who": "queen",
+    "say": "Stand with Selvari before the Queen",
+    "scene": "B"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "by": "Captain Rhosyn Ironstep",
+     "s": "Diviner Nightbloom. The Queen will see you, and the stranger. Count yourselves.",
+     "n": "2"
+    },
+    "2": {
+     "by": "selvari",
+     "s": "Two. [Under her breath.] Some days it is closer to one and a half.",
+     "o": [
+      [
+       "Let us go. Tell the Queen the truth.",
+       "a"
+      ],
+      [
+       "Let me speak for you. You are not the only one she is watching.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "by": "selvari",
+     "s": "Then stay where I can see you. I say true things better when somebody is looking.",
+     "do": [
+      "flag sq06.truth",
+      "trust 2"
+     ]
+    },
+    "b": {
+     "by": "selvari",
+     "s": "[She says nothing for eleven steps.] If you like.",
+     "do": [
+      "flag sq06.spoke",
+      "trust -2"
+     ]
+    }
+   },
+   "B": {
+    "1": {
+     "s": "You are the diviner who lost her teacher to the water. Tell me what the water said, and I will tell you what I will keep.",
+     "n": "2"
+    },
+    "2": {
+     "by": "selvari",
+     "s": [
+      [
+       "flag:sq06.truth",
+       "Majesty, the river told Imra that it was changing. Imra went to learn why. She did not come back. I had the other end of the cord, and I told nobody, because I thought you would call it treason to say that the river was in pain."
+      ],
+      [
+       "",
+       "[You tell it for her, and you tell it smoothly. Imra was brave, the river was difficult, and nobody was at fault. Selvari looks out over the roofs and says nothing at all.]"
+      ]
+     ],
+     "n": "3"
+    },
+    "3": {
+     "s": [
+      [
+       "flag:sq06.truth",
+       "It is not treason. It is only late, and so am I. The grate will open for you, diviner, whenever you ask it to. For both of you. I ought to have sent for you three winters ago."
+      ],
+      [
+       "",
+       "Then you speak for her, stranger. It is a very clean story. I have a whole court that can tell me clean stories. The grate will open for you both. Go down, when you are ready, and bring me the rest of that one."
+      ]
+     ],
+     "o": [
+      [
+       "Thank her, and go.",
+       "a"
+      ],
+      [
+       "Look at Selvari first.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "by": "selvari",
+     "s": [
+      [
+       "flag:sq06.truth",
+       "[Outside.] I did not fall over. I would like that written down somewhere."
+      ],
+      [
+       "",
+       "[Outside, a long while later.] I had my own words ready, you know. They were not very good. They were mine."
+      ]
+     ]
+    },
+    "b": {
+     "by": "selvari",
+     "s": [
+      [
+       "flag:sq06.truth",
+       "[She is standing quite straight.] Come on. If I stay here any longer I shall start on about the lamps."
+      ],
+      [
+       "",
+       "[She is already at the stair.] I had my own words ready, you know. They were not very good. They were mine."
+      ]
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:sq06.truth",
+    "The Queen sent for Selvari, and Selvari told her the truth: Imra went down because the river was in pain, and Selvari held the other end of the cord. The Queen said it was not treason, only late. The grate will open for us."
+   ],
+   [
+    "",
+    "The Queen sent for Selvari, and I did the talking. It was a clean story and the Queen knew it. The grate will open for us. Selvari had words of her own ready."
+   ]
+  ]
+ },
+ "sq07": {
+  "menu": "What the pool shows",
+  "offer": "There is one place where I have not looked since Imra went down. The pool. It shows you what you are afraid to ask. I find that I can walk there, and that I cannot bend my neck.",
+  "accept": "You look. I will hold the lantern. That is a real job.",
+  "decline": "Then we leave it for another night. The pool will not rush us.",
+  "reward": "a small stone shape, carved as a gift",
+  "steps": [
+   {
+    "k": "act",
+    "at": "pool",
+    "with": 1,
+    "say": "Look into the Still Pool for Selvari",
+    "scene": "A"
+   },
+   {
+    "k": "act",
+    "at": "bank",
+    "alone": 1,
+    "say": "Search under the fallen cypress on the far bank of the Murmur",
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": "selvari",
+    "say": "Go back to Selvari",
+    "scene": "C",
+    "alone": 1
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "by": "selvari",
+     "s": "This is the pool. Still water, and it shows you what you are afraid to ask. Would you look into it for me?",
+     "o": [
+      [
+       "What am I looking for?",
+       "a"
+      ],
+      [
+       "I will look. You hold the lantern.",
+       "2"
+      ]
+     ]
+    },
+    "a": {
+     "by": "selvari",
+     "s": "Something of my teacher's. A ring, a scrap of cloth, a shape that does not belong to the water.",
+     "n": "2"
+    },
+    "2": {
+     "by": "",
+     "s": "A pale ring with a sliver of blue stone, lying on a river bank under a fallen cypress. [Then the water turns over, slowly, and shows you blocks as long as carts, and the dark behind them.]",
+     "n": "3"
+    },
+    "3": {
+     "by": "",
+     "s": "You tell her about the ring, and the tree. She sets the lantern down on the stone, because her hand is not steady enough to hold it up."
+    }
+   },
+   "B": {
+    "1": {
+     "s": "[The far bank of the Murmur, north of the iron doors.] A cypress came down the river once and stayed here. There is a scrap of blue cloth on one of its branches, folded over twice, the way you mark a path for somebody who is coming after you.",
+     "n": "2"
+    },
+    "2": {
+     "s": "The ring is in the gravel under the trunk. It is pale, and it is quite clean. It has not been lost. It has been put down."
+    }
+   },
+   "C": {
+    "1": {
+     "s": "[She looks at your closed hand.] You have it.",
+     "o": [
+      [
+       "Give her the ring.",
+       "a"
+      ],
+      [
+       "Say that you want to understand it first.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "s": "[She does not put it on. She holds it up, and the blue goes across her face.] She took it off to climb. She always took it off to climb. She was going up, then. Not down.",
+     "do": [
+      "flag sq07.gave",
+      "trust 2"
+     ],
+     "n": "z"
+    },
+    "b": {
+     "s": "Then understand it quickly, and be honest with me while you do. [After a moment you open your hand, and she takes it.] She took it off to climb. She always took it off to climb. She was going up, then. Not down.",
+     "do": [
+      "flag sq07.held"
+     ],
+     "n": "z"
+    },
+    "z": {
+     "s": "Up the old bed, under the Tower. She found what you found, three years before you, in the dark, with nobody holding the lamp. And she put this where I would find it.",
+     "do": [
+      "clue 08"
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "The pool showed me Imra Vell's ring, and I found it under a fallen cypress on the far bank of the Murmur. It was not lost. She had taken it off to climb. She was going up the old bed of the river, toward the Tower, three years before I did."
+   ]
+  ]
+ },
+ "mq09": {
+  "menu": "Every scrap, laid out",
+  "offer": "I have laid it all out on my bed, every scrap, and it makes a picture. I do not want to be the only person who has seen it. Come to the Gauge Pillar, and bring your pages.",
+  "accept": "All of them, please. Even the one with the leaf.",
+  "decline": "Then I will sleep on it. I mean that. It is all over the bed.",
+  "reward": "a brighter lantern",
+  "steps": [
+   {
+    "k": "act",
+    "at": "pillar",
+    "with": 1,
+    "say": "Lay the pages out with Selvari at the Gauge Pillar",
+    "scene": "A"
+   },
+   {
+    "k": "talk",
+    "who": [
+     [
+      "flag:mq09.seer",
+      "aurelith"
+     ],
+     [
+      "",
+      "queen"
+     ]
+    ],
+    "say": [
+     [
+      "flag:mq09.seer",
+      "Tell Aurelith Voss why the river slept"
+     ],
+     [
+      "",
+      "Tell Queen Ysmeine why the river slept"
+     ]
+    ],
+    "scene": "B"
+   },
+   {
+    "k": "talk",
+    "who": [
+     [
+      "flag:mq09.seer",
+      "queen"
+     ],
+     [
+      "",
+      "aurelith"
+     ]
+    ],
+    "say": [
+     [
+      "flag:mq09.seer",
+      "Tell Queen Ysmeine why the river slept"
+     ],
+     [
+      "",
+      "Tell Aurelith Voss why the river slept"
+     ]
+    ],
+    "scene": "C"
+   },
+   {
+    "k": "talk",
+    "who": "selvari",
+    "say": "Hear what Selvari makes of it",
+    "scene": "D"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "by": "selvari",
+     "s": "Here is what Imra found. Say it with me, and stop me where I am being kind.",
+     "n": "2"
+    },
+    "2": {
+     "by": "selvari",
+     "s": "In Year 68 they stood the Tower in the river's bed. The river went round. It put up with it. It learned to speak through our bell, because its own mouth was full.",
+     "n": "3"
+    },
+    "3": {
+     "by": "selvari",
+     "s": "In Year 122 the Court took the seers in, and the readings were made prettier for the throne. So now the river was squeezed, and it was being misquoted as well.",
+     "n": "4"
+    },
+    "4": {
+     "by": "selvari",
+     "s": "In Year 130 it stopped. It was not dead. It was not even asleep, whatever I tell the visitors. It was somebody who has been talked over for eight years, and has got up and left the table.",
+     "n": "5"
+    },
+    "5": {
+     "by": "selvari",
+     "s": "Imra went to ask it why, and followed it up under the Tower, and saw. This year the Court and the Tower were told to listen together, and it woke. It is pushing at that footing now. It will not be patient twice.",
+     "n": "6"
+    },
+    "6": {
+     "by": "selvari",
+     "s": "Two people have to hear this from you, and not from a clerk. Whom do you tell first?",
+     "o": [
+      [
+       "The Queen.",
+       "a"
+      ],
+      [
+       "Aurelith.",
+       "b"
+      ],
+      [
+       "What do you make of it, Selvari?",
+       "c"
+      ]
+     ]
+    },
+    "a": {
+     "by": "selvari",
+     "s": "The Queen, then Aurelith. Wear something warm.",
+     "do": [
+      "flag mq09.queen"
+     ]
+    },
+    "b": {
+     "by": "selvari",
+     "s": "Aurelith, then the Queen. Take a handkerchief. Not for you.",
+     "do": [
+      "flag mq09.seer"
+     ]
+    },
+    "c": {
+     "by": "selvari",
+     "s": "[She looks at you for some time.] Nobody asks the guide. Go and tell the Queen, and tell Aurelith, and then come back, and I will have an answer for you.",
+     "do": [
+      "flag mq09.selvari",
+      "trust 1"
+     ]
+    }
+   },
+   "B": {
+    "start": [
+     [
+      "flag:mq09.seer",
+      "s1"
+     ],
+     [
+      "",
+      "q1"
+     ]
+    ],
+    "q1": {
+     "s": "You came to me first. Nobody does that. They go to one another, and then they send me the version they have agreed on.",
+     "n": "q2"
+    },
+    "q2": {
+     "s": "Here is my story. We were a cold people in a strange town, and we wanted to be told that it was glad of us. So we took in the ones who could tell us, and we fed them well. That is all. It did not take wickedness. It took a good dinner.",
+     "n": "q3"
+    },
+    "q3": {
+     "s": "Every ruler here has taken the name Ysmeine, and every one of us has asked the river how we were doing. I have her name, and her chair, and I believe that I have her habit."
+    },
+    "s1": {
+     "s": "Before the Queen? Then I had better say it quickly, before I have time to compose myself.",
+     "n": "s2"
+    },
+    "s2": {
+     "s": "Here is my story. I had been twenty years at the pool when I first wrote Steady over something that was not. It was a feast day. It seemed rude not to. Nobody scolded me, and the water said nothing, and I took that for leave.",
+     "n": "s3"
+    },
+    "s3": {
+     "s": "The water is never wrong. I have said that to every apprentice for forty years, and I never told them the other half. We are. We can be wrong for so long that the water gives up correcting us."
+    }
+   },
+   "C": {
+    "start": [
+     [
+      "flag:mq09.seer",
+      "q1"
+     ],
+     [
+      "",
+      "s1"
+     ]
+    ],
+    "q1": {
+     "s": "I have had this from Aurelith already, by letter, and the ink had run. Go on. Tell me anyway.",
+     "n": "q2"
+    },
+    "q2": {
+     "s": "Here is my story. We were a cold people in a strange town, and we wanted to be told that it was glad of us. So we took in the ones who could tell us, and we fed them well. That is all. It did not take wickedness. It took a good dinner.",
+     "n": "q3"
+    },
+    "q3": {
+     "s": "Every ruler here has taken the name Ysmeine, and every one of us has asked the river how we were doing. I have her name, and her chair, and I believe that I have her habit."
+    },
+    "s1": {
+     "s": "The Queen has sent me a note. It says: You knew. It does not have a question mark.",
+     "n": "s2"
+    },
+    "s2": {
+     "s": "Here is my story. I had been twenty years at the pool when I first wrote Steady over something that was not. It was a feast day. It seemed rude not to. Nobody scolded me, and the water said nothing, and I took that for leave.",
+     "n": "s3"
+    },
+    "s3": {
+     "s": "The water is never wrong. I have said that to every apprentice for forty years, and I never told them the other half. We are. We can be wrong for so long that the water gives up correcting us."
+    }
+   },
+   "D": {
+    "1": {
+     "s": [
+      [
+       "flag:mq09.selvari",
+       "You asked me, and you went and told them, and you came back for the answer. Good. Here is my story."
+      ],
+      [
+       "",
+       "You have been to both of them. You look like somebody who has carried two buckets up one stair. Here is my story."
+      ]
+     ],
+     "n": "2"
+    },
+    "2": {
+     "s": "I have told three hundred visitors that nobody knows why the river slept. I knew that Imra had gone to ask. I let them think it was a mystery, because a mystery is easier to walk past than a person.",
+     "n": "3"
+    },
+    "3": {
+     "s": "Three stories, and the same water under all of them. What is left is the Tower. It can be finished more than one way, and somebody will have to choose. I think Oort is going to look at you."
+    }
+   }
+  },
+  "diary": [
+   [
+    "",
+    "Why the river slept. The Tower was stood in its bed, and it went round. Then its words were made prettier for the throne, for eight years, and in Year 130 it stopped speaking. It was not dead. It was not being answered. The Queen, Aurelith and Selvari each have the same facts, and three stories."
+   ]
+  ]
+ },
+ "sq08": {
+  "menu": "The last stair down",
+  "offer": "The river has been patient with me. I think I am ready to be patient back. Come to the Cave Mouth with me when it is dark. I will bring the cord and the ring.",
+  "accept": "Good. Wear the terrible boots.",
+  "decline": "There is no hurry. That is rather the point of it.",
+  "reward": [
+   [
+    "trust>=9",
+    "Selvari's lantern, to be carried beside you"
+   ],
+   [
+    "",
+    "a companion on the stairs"
+   ]
+  ],
+  "steps": [
+   {
+    "k": "act",
+    "at": "mouth",
+    "with": 1,
+    "when": "night",
+    "say": "Meet Selvari at the Cave Mouth after dark",
+    "scene": "A",
+    "early": "The grate is full of daylight, and so is everybody walking past it. Selvari said after dark."
+   },
+   {
+    "k": "act",
+    "at": "ledge",
+    "with": 1,
+    "say": "Go down to the first ledge with Selvari, at the back of the Murmur",
+    "scene": "B"
+   }
+  ],
+  "scenes": {
+   "A": {
+    "1": {
+     "by": "selvari",
+     "s": "Imra's cord, her ring, and this stone. I have carried the stone a long time. She gave it to me the night before she went down.",
+     "o": [
+      [
+       "Let us go down together. I will hold the rope.",
+       "a"
+      ],
+      [
+       "You do not have to go. We can leave the stone at the grate.",
+       "b"
+      ],
+      [
+       "I will go alone, if you ask me to.",
+       "c"
+      ]
+     ]
+    },
+    "a": {
+     "by": "selvari",
+     "s": "Then you hold the rope and I will hold the lamp. Imra always said that the lamp is the harder job."
+    },
+    "b": {
+     "by": "selvari",
+     "s": "Maybe. But the stone wants to go back to the water. I think I want to let it. Walk behind me, please, and do not say anything encouraging."
+    },
+    "c": {
+     "by": "selvari",
+     "s": "That is a kind thing to offer, and no. I have let somebody go down alone before."
+    }
+   },
+   "B": {
+    "1": {
+     "by": "",
+     "s": "[The first ledge.] She puts the ring over the iron post, and ties the cord below it, with the same knot.",
+     "n": "2"
+    },
+    "2": {
+     "by": "selvari",
+     "s": "Hello, Imra. I have brought the stranger. You would have liked this one. Terrible boots. [She turns the stone over in her hand. It is quite an ordinary stone.]",
+     "o": [
+      [
+       "Give it back to the river.",
+       "a"
+      ],
+      [
+       "Keep it. We can come back in the spring.",
+       "b"
+      ]
+     ]
+    },
+    "a": {
+     "by": "",
+     "s": "It goes in with hardly a sound. A moment later the water comes up over the ledge, quite gently, as far as her shoes, and goes down again. Well, says Selvari. You are welcome.",
+     "do": [
+      "flag sq08.gave"
+     ],
+     "n": "3"
+    },
+    "b": {
+     "by": "",
+     "s": "She puts it back in her coat. In the spring, then, she says. I would like to have somewhere to be in the spring. The water comes up over the ledge as far as her shoes, and goes down again.",
+     "do": [
+      "flag sq08.kept"
+     ],
+     "n": "3"
+    },
+    "3": {
+     "by": "",
+     "s": [
+      [
+       "trust>=9",
+       "She walks you home and sits with you on the step. She says that she would like you to come back in the morning, and she means it. When she goes, the lantern stays beside your door."
+      ],
+      [
+       "trust>=7",
+       "She walks you to the bakery, where Marta gives you the first loaf of the day. Take the next tour with me, she says, if you want to see the city from my side."
+      ],
+      [
+       "trust>=4",
+       "She walks you home, and stops at the doorway for a moment. There will be a morning reading for you at dawn, she says. I will see to it."
+      ],
+      [
+       "",
+       "She walks you back to the plaza and stops at the gate. She thanks you, and goes to count the lamps. Thirty one. She is still a guide, and she is still grieving."
+      ]
+     ]
+    }
+   }
+  },
+  "diary": [
+   [
+    "flag:sq08.gave",
+    "Selvari went down to the first ledge at last. She tied Imra's cord back where it belonged, hung the ring over it, and gave the stone to the river. The river came up as far as her shoes."
+   ],
+   [
+    "",
+    "Selvari went down to the first ledge at last. She tied Imra's cord back where it belonged, hung the ring over it, and kept the stone, for the spring. The river came up as far as her shoes."
    ]
   ]
  }
