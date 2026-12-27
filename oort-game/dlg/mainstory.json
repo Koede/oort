@@ -1,0 +1,30 @@
+{
+ "mq01": {
+  "step": "Meet Selvari at the Gauge Pillar at first light",
+  "reward": "a page in your diary",
+  "offer": "You know where everything is now, except the one thing that has no place. It only happens at first light. Meet me at the Gauge Pillar when the sky turns, and we will hear the first reading of the day.",
+  "offerSkipped": "You left my tour early, and I am only a little wounded. There is one part worth getting up for. Meet me at the Gauge Pillar when the sky turns, and we will hear the first reading of the day.",
+  "accept": "Good. Your bed makes the night short, and I have never known pacing to do the same.",
+  "decline": "The river speaks every morning. Ask me when you feel like listening.",
+  "menu": "The first reading of the day",
+  "early": "The Gauge Pillar is dark and tells you nothing. The first reading comes at first light. Your bed makes the night short.",
+  "late": "First light has been and gone. The water has said its piece for today. Come back tomorrow, when the sky turns.",
+  "coming": "The sky is turning. Selvari is on her way to the pillar.",
+  "busy": "Selvari is still showing you the city. Finish the walk with her, or tell her you have walked enough.",
+  "quiet": "Quiet now. Put your hand on the stone and find the notch. The water always gets there a little before the light does.",
+  "flow": [
+   "[The bell is silent.] Nothing, and nothing is an answer. That is Still. The builders will work slowly today and blame the stone.",
+   "[The bell tolls once.] Once. That is Steady. The builders will keep an even pace today, and you may do the same.",
+   "[The bell tolls twice.] Twice. That is Swift. The builders will work fast today, so mind the hods.",
+   "[The bell peals and rolls.] That is Torrent. The builders will work at full haste today, and nobody will hear a word you say."
+  ],
+  "confess": "There. Your first reading, and you stood still for it. I misread it once, you know. One notch, in front of everybody, and I was very sure.",
+  "optAsk": "What happened?",
+  "optRest": "Let it rest.",
+  "ask": "I called the notch I wanted instead of the notch that was there. The river did not argue. It never does. It just went on being what it was, and people planned their day on my word. I check twice now. So should you.",
+  "rest": "Kind of you. I will tell you another day, when I have found a way to make it funny.",
+  "end": "One thing, before the hammers start. A reading is not a prophecy. It is a promise the water is willing to break. Write that down. I did not, and look at me.",
+  "diaryAsk": "I heard my first reading at the Gauge Pillar with Selvari. The water said {flow}. She misread it once, and told me how. A reading is not a prophecy. It is a promise the water is willing to break.",
+  "diaryRest": "I heard my first reading at the Gauge Pillar with Selvari. The water said {flow}. She misread it once, and I let it rest. A reading is not a prophecy. It is a promise the water is willing to break."
+ }
+}

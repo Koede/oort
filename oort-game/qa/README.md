@@ -31,3 +31,7 @@ Run the shot tool on a build before you report a visual change done, then look a
 ## Building collisions (qa/bldcol/)
 
 `node qa/bldcol/footprint.js` (every building blocks player and walkers), `node qa/bldcol/reroute.js` (worn lane through a building is routed round), `node qa/bldcol-orbit.js` (orbit and walk-in frames). See `src/adopt/zbldcol.ADOPT.md`.
+
+## Playing the main story with no browser (qa/mainstory-play.js)
+
+`node qa/mainstory-play.js path/to/kingdom-of-oort.html [-v] [--part=1]` plays chapter 1 as a player would: Selvari's invitation, the pillar at the wrong hour, first light with both answers, a skipped tour, a save in the middle and every old save. `-v` prints what is said. Parts 1 to 4 can run side by side.

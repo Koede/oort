@@ -6,7 +6,9 @@
 const fs=require('fs'),path=require('path');const {bootNode}=require('./nodesim');
 const A=process.argv.slice(2),opt=(k,d)=>{const i=A.indexOf('--'+k);return i<0?d:+A[i+1]};
 const HTML=path.resolve(A[0]&&!A[0].startsWith('--')?A[0]:process.env.OORT_HTML||path.join(__dirname,'../kingdom-of-oort.html'));
-const DAYS=opt('days',3),SEED=opt('seed',20261126);let fail=0;const say=(ok,m)=>{console.log((ok?'PASS ':'FAIL ')+m);if(!ok)fail++};
+const DAYS=opt('days',3),SEED=opt('seed',20261126);
+if(!(DAYS>0&&isFinite(DAYS))){console.log('FAIL --days needs a number above 0');process.exit(1)}
+let fail=0;const say=(ok,m)=>{console.log((ok?'PASS ':'FAIL ')+m);if(!ok)fail++};
 const some=l=>[...new Set(l)].slice(0,3).join(' | ');
 async function start(o){const g=bootNode(HTML,o);if(!g.w.__oort)return g;g.ev('__oort.start()');for(let i=0;i<20;i++){g.frame();await g.flush()}
  // a save is unpacked in the background: wait (up to 10 s) until the resumed day shows
