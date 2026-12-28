@@ -160,7 +160,7 @@
  },
  "mq02": {
   "menu": "The Queen has asked for you",
-  "offer": "The Queen is in Oort. She came through the gate with four trunks and no court, and she has asked about the stranger I walk around with. That is you. Go and stand where she tells you to.",
+  "offer": "The Tower has a ground floor. The Queen came through the gate with four trunks and no court, and now she has put a chair in there and calls it the crown room. She has asked about the stranger I walk around with. That is you. Go up and stand where she tells you to.",
   "accept": "Stand still, answer what she asks, and do not admire the crown. It is cold, and she knows.",
   "decline": "Queens keep. They are used to snow. Ask me when you have your courage on.",
   "reward": "a cave pass with the Queen's seal",
@@ -169,7 +169,9 @@
     "k": "talk",
     "who": "queen",
     "say": "Speak with Queen Ysmeine",
-    "scene": "A"
+    "scene": "A",
+    "room": "crown",
+    "way": "Go up to the crown room, on the ground floor of the Tower"
    },
    {
     "k": "act",
@@ -181,7 +183,9 @@
     "k": "talk",
     "who": "queen",
     "say": "Tell the Queen what you heard",
-    "scene": "C"
+    "scene": "C",
+    "room": "crown",
+    "way": "Take what you heard to the Queen, in the crown room at the Tower"
    }
   ],
   "scenes": {
@@ -197,7 +201,16 @@
      ]
     ],
     "1": {
-     "s": "Stand where the light falls. Yes, there. The cold does not bother you? Good. Most visitors shiver for an hour and lie for the second.",
+     "s": [
+      [
+       "room",
+       "[The walls are up and the mortar is still wet. A ladder, four trunks, two lamps, one chair. Nobody pretends that it is finished.] Stand where the light falls. Yes, there. The cold does not bother you? Good. Most visitors shiver for an hour and lie for the second."
+      ],
+      [
+       "",
+       "Stand where the light falls. Yes, there. The cold does not bother you? Good. Most visitors shiver for an hour and lie for the second."
+      ]
+     ],
      "do": [
       "game QF"
      ],
@@ -250,7 +263,16 @@
      "n": "7"
     },
     "again": {
-     "s": "You again. I sent you down to the water once, and I do not remember you coming back with any of it.",
+     "s": [
+      [
+       "room",
+       "[The walls are up and the mortar is still wet. A ladder, four trunks, two lamps, one chair. Nobody pretends that it is finished.] You again. I sent you down to the water once, and I do not remember you coming back with any of it."
+      ],
+      [
+       "",
+       "You again. I sent you down to the water once, and I do not remember you coming back with any of it."
+      ]
+     ],
      "n": "7"
     },
     "7": {
@@ -341,6 +363,10 @@
    }
   },
   "diary": [
+   [
+    "room",
+    "The Queen has a crown room now, on the ground floor of a Tower that is mostly scaffolding. She sent me to read the Murmur for myself, because her court reads it too politely. The water said {w.heard}. She says the river is always pleased with her, and that it has begun to frighten her."
+   ],
    [
     "",
     "The Queen sent me to read the Murmur for myself, because her court reads it too politely. The water said {w.heard}. She says the river is always pleased with her, and that it has begun to frighten her."
@@ -2900,5 +2926,10 @@
    "Half of everybody is annoyed about the weir. The other half was annoyed before.",
    "Meet me in the middle of the bridge. Everybody does."
   ]
+ },
+ "court": {
+  "news": "The ground floor of the Great Diviner Tower is walled. The Queen has had her chair carried in, and calls it the crown room.",
+  "door": "The Queen is inside, sitting down. Go in.",
+  "elsewhere": "Not out here, in the wind. I have a room now. It has a wall all the way round and most of a floor. Come up to the Tower, and I shall be sitting down when you get there."
  }
 }
