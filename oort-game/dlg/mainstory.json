@@ -1851,7 +1851,7 @@
     "k": "act",
     "at": "footing",
     "alone": 1,
-    "say": "Follow the wet wall to the back of the Deep Roar",
+    "say": "Go down the stair at the third landing, and follow the wet wall to the back of the Deep Roar",
     "scene": "C"
    },
    {
@@ -1896,7 +1896,7 @@
      "n": "2"
     },
     "2": {
-     "s": "The stair goes on down, a good deal farther than you were told, and the wall beside it sweats. You keep one hand on it. At the bottom the sound is not a roar at all. It is a great many people talking in the next room.",
+     "s": "The stair goes on down, a good deal farther than you were told, and the wall beside it sweats. From somewhere under your feet comes a sound that is not a roar at all. It is a great many people talking in the next room.",
      "do": [
       "flag mq08.open"
      ]
@@ -2702,7 +2702,7 @@
      "n": "4"
     },
     "4": {
-     "s": "The baker has laid three bridges of planks on the plaza, one for each. This evening the town will walk over the one it likes. Go and watch their feet. Then come to the Tower, and tell me."
+     "s": "Two of them need only stone that is already cut. The Long Stair will cost the town {price}. The baker has laid three bridges of planks on the plaza, one for each. This evening the town will walk over the one it likes. Go and watch their feet. Then come to the Tower, and tell me."
     }
    },
    "B": {
@@ -2748,7 +2748,7 @@
        "b"
       ],
       [
-       "The Long Stair. Lead the river round, and bridge it.",
+       "The Long Stair. Lead the river round, and bridge it, for {price}.",
        "c"
       ]
      ]
@@ -2783,7 +2783,7 @@
     },
     "c": {
      "by": "Queen Ysmeine",
-     "s": "Then it costs three times what I have, and it pleases nobody by more than half. A weir, a channel, and a bridge with a toll on it. I have ruled long enough to know peace when I see the bill.",
+     "s": "Then it costs {price}, which is more than I have, and it pleases nobody by more than half. The town will pay it off a little at a time, and nobody goes without bread for a bridge. I have ruled long enough to know peace when I see the bill.",
      "o": [
       [
        "Let it be so.",
@@ -2813,7 +2813,8 @@
      "by": "Queen Ysmeine",
      "s": "The Long Stair. Sign there, beside me. The bell rings for it at first light, and all of Oort will be at the pillar.",
      "do": [
-      "flag mq10.stair"
+      "flag mq10.stair",
+      "flag mq10.bill"
      ]
     }
    },
@@ -2900,6 +2901,10 @@
    [
     "flag:mq10.open",
     "The Great Reading. We opened the footing, and the river stood up inside the Tower. The first reading was {w.reading}, and the whole plaza said it at once. Selvari has gone to find three hundred visitors and tell them the truth."
+   ],
+   [
+    "flag:mq10.bill",
+    "The Great Reading. We gave the river a bed of its own past the Tower, and a bridge to walk under. It costs the town {price}, a little at a time. The first reading was {w.reading}, and it was written down as it was. Selvari stands on the bridge of an evening, where you can hear both sides."
    ],
    [
     "",

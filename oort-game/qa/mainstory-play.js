@@ -1,12 +1,12 @@
 // Plays the main story in the built game with no browser (see nodesim.js), as a player would. Parts 1 to 4 are chapter 1: asked by Selvari, sent
 // off at the wrong hour, woken at first light, both answers, a skipped tour, a save in the middle, the old saves. Parts 5 and 6 play every story
-// that is built, in order, in a town grown to size: 5 takes the first answer everywhere, 6 the last, with a save and reload in the middle of each. Part 7 plays the three endings, part 8 a chapter 2 begun before the crown room was built.
+// that is built, in order, in a town grown to size: 5 takes the first answer everywhere, 6 the last, with a save and reload in the middle of each. Part 7 plays the three endings, part 8 a chapter 2 begun before the crown room was built, part 9 the stair below the third landing.
 //   node qa/mainstory-play.js path/to/kingdom-of-oort.html [-v] [--part=1]
 const fs=require('fs'),path=require('path');const {bootNode,Ev}=require('./nodesim');
 const HTML=path.resolve(process.argv[2]||path.join(__dirname,'../kingdom-of-oort.html')),V=process.argv.includes('-v');let fail=0;
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fail++};
 async function start(o){const g=bootNode(HTML,Object.assign({seed:20261126},o));g.ev('__oort.start()');await frames(g,20);
- const r=g.ev('OORT.save.resuming&&OORT.save.resuming.meta');for(let i=0;r&&i<500&&g.ev('OORT.clock.day')<r.day;i++){await new Promise(f=>setTimeout(f,20));g.frame()}await frames(g,5);
+ const r=g.ev('OORT.save.resuming&&OORT.save.resuming.meta');for(let i=0;r&&i<500&&g.ev('OORT.clock.paused||OORT.clock.day<'+r.day);i++){await new Promise(f=>setTimeout(f,20));g.frame()}await frames(g,5);
  g.ev("window.__e=__oort.agents.find(a=>a.cls==='guide')");return g}
 async function frames(g,n,ms){for(let i=0;i<n;i++){g.frame(ms||50);await g.flush()}}
 let BIG=0;   // parts 5 and 6 pass the days in larger steps: what is said matters there, not how anyone walks
@@ -21,7 +21,7 @@ async function invite(g){beside(g,12,-10);quiet(g);for(let i=0;i<400&&!/first re
 async function dawnScene(g,answer){beside(g,7,-54);quiet(g);const c=at(g);await frames(g,3);const T=[c,said(g)];T.push(await pick(g,1));T.push(await pick(g,1));T.push(await pick(g,answer));T.push(await pick(g,1));return T}
 async function resume(g,text){const store={localStorage:g.w.localStorage,sessionStorage:g.w.sessionStorage};g.w.__env=text;
  await g.ev(`(async()=>{await OORT.save.write('import',JSON.parse(__env));OORT.save.resumeNext('import')})()`);return start(store)}
-const PART=/--part=(\d)/.exec(process.argv.join(' ')),part=n=>!PART||+PART[1]===n;   // --part=1 to 8 runs one part, so they can run side by side
+const PART=/--part=(\d)/.exec(process.argv.join(' ')),part=n=>!PART||+PART[1]===n;   // --part=1 to 9 runs one part, so they can run side by side
 // ---------- every story, driven by its own steps ----------
 const J=(g,e)=>JSON.parse(g.ev(`JSON.stringify(${e})`));
 const go=(g,x,z,y)=>{g.ev(`(()=>{const P=__oort.PL;P.x=${x};P.z=${z};P.y=${y==null?`__oort.hAt(${x},${z})`:y};P.vy=0;if(__e.mode!=='wait'){__e.x=P.x+1.5;__e.z=P.z+1;__e.y=P.y;__e.path=[]}})()`);quiet(g)};
@@ -42,6 +42,12 @@ async function court(g,which){const q=J(g,'(a=>[a.x,a.z,a.y])(__MS.who("queen"))
  await walk(g,R.P[0],R.P[1],`Math.hypot(__oort.PL.x-(${R.P[0]}),__oort.PL.z-(${R.P[1]}))<.3`);await frames(g,2);if(!g.ev(`Math.hypot(__oort.PL.x-(${R.P[0]}),__oort.PL.z-(${R.P[1]}))<.6&&__oort.PL.y<-100`))return 'you cannot walk up to the chair '+g.ev('JSON.stringify([__oort.PL.x,__oort.PL.z,__oort.PL.y])');
  g.ev('__MS.press()');return g.ev('!!__oort.exO')?'':'the Queen does not speak'}
 async function leave(g){const e=J(g,'__EN.sh.exit');await walk(g,(e.x0+e.x1)/2,e.z1+1,'__EN.state==="out"');await frames(g,25);return g.ev('__EN.state==="out"&&__oort.PL.y>-2')?'':'you cannot leave the crown room '+g.ev('__EN.state')}
+// the stair below the third landing, walked with the game's own legs: each turn of the passage in order, down and up again. Returns what went wrong
+async function stair(g,shut){const R=J(g,'__MS.G.RUN'),to=async(p,t)=>{for(let i=0;i<(t||260);i++){const d=J(g,`(()=>{const P=__oort.PL,dx=${p[0]}-P.x,dz=${p[1]}-P.z,d=Math.hypot(dx,dz);if(d>.25){__oort.setYaw(Math.atan2(-dx,-dz),0);__oort.keys.KeyW=true;__oort.player(.04)}__oort.keys.KeyW=false;return[d,P.x,P.z,P.y]})()`);if(d[0]<=.3)return Math.abs(d[3]-p[2])<.6?'':`at ${p} the floor is ${d[3].toFixed(1)}`;if(d[3]<p[2]-4&&d[3]<-45)return 'you fall out of the world by '+p}
+  return `you stop short of ${p}: `+g.ev('JSON.stringify([__oort.PL.x,__oort.PL.z,__oort.PL.y])')};
+ go(g,R[0][0]+1.6,R[0][1],R[0][2]);if(shut)return await to(R[1],60);const mid=[R[3][0]+1.25,R[3][1],R[3][2]],turn=[R[5][0],R[7][1],R[7][2]];
+ const path=[R[1],mid,turn,R[8],[R[9][0]-3,R[9][1],R[9][2]],J(g,'__MS.PLACE.footing()')];for(const p of path){const w=await to(p);if(w)return 'down: '+w}
+ for(const p of [...path].reverse().concat([[R[0][0]+2,R[0][1],R[0][2]]])){const w=await to(p);if(w)return 'up: '+w}return ''}
 async function runStory(g,id,which,reload){beside(g,12,-10);quiet(g);const o=J(g,'__MS.offers().map(c=>c.id)');if(!o.includes(id))return{g,why:`${id} is not offered (${o}; ${g.ev('JSON.stringify(__MS.rows().slice(-3))')})`};
  g.ev(`__MS.offer(__MS.offers().find(c=>c.id==='${id}'))`);await frames(g,1);const T=[said(g)];T.push(await pick(g,1));quiet(g);let n=0,re=0;
  for(;n<14&&g.ev('__MS.M.on')===id;n++){const c=J(g,'(()=>{const c=__MS.now(),p=c.p,a=p.k==="talk"&&__MS.who(Array.isArray(p.who)?__MS.pick(p.who):p.who);return{s:__MS.QS[c.id].s,k:__MS.kind(p),room:p.room,at:p.room||p.at,when:p.when,wait:__MS.M.waiting,P:__MS.kind(p)==="act"&&__MS.at(p),a:a&&[a.x,a.z,a.y,a.name]}})()');
@@ -54,7 +60,8 @@ async function runStory(g,id,which,reload){beside(g,12,-10);quiet(g);const o=J(g
    if(n&1&&!g.ev('!!__MS.now().p.alone'))g.ev('__oort.talk(__e)');   // half the time by speaking to Selvari, who stands there too
    else T.push(g.ev('__MS.press()')||'');for(let i=0;i<300&&!g.ev('!!__oort.exO')&&g.ev('__MS.S.await');i++)await frames(g,1)}
   else{go(g,c.a[0]+1,c.a[1]+1,c.a[2]);g.ev(`__oort.talk(__MS.who(${JSON.stringify('')}||(p=>Array.isArray(p)?__MS.pick(p):p)(__MS.now().p.who)))`)}
-  await frames(g,1);T.push(...await hear(g,which));quiet(g);if(c.room&&c.k==='act'){const w=await leave(g);if(w)return{g,why:w}}if(g.errs.length)return{g,why:g.errs[0]};
+  if(id==='mq08'&&c.at==='landing'){const w=await stair(g,1);if(!w)return{g,why:'the stair is open before the lamp is lit'};go(g,c.P[0],c.P[1],c.P[2]);g.ev('__MS.press()')}
+  await frames(g,1);T.push(...await hear(g,which));quiet(g);if(id==='mq08'&&c.at==='landing'){const w=await stair(g);if(w)return{g,why:w};T.push('the stair is walked')}if(c.room&&c.k==='act'){const w=await leave(g);if(w)return{g,why:w}}if(g.errs.length)return{g,why:g.errs[0]};
   if(g.ev('__MS.M.on')===id&&g.ev(`__MS.QS["${id}"].s`)===c.s)return{g,why:`${id} step ${c.s} (${c.k} ${c.at||c.a&&c.a[3]}) did not end: ${T.slice(-2).join(' / ').slice(0,300)}`}}
  return{g,T,why:g.ev(`__MS.M.has('${id}')`)?'':`${id} did not finish`}}
 const POP=[['mq02',52],['mq04',60],['mq05',95],['mq08',255]];
@@ -65,7 +72,13 @@ async function endings(){BIG=1;for(const[n,k,bias]of[[1,'crowned',-.04],[2,'open
  g.ev("(()=>{const L=__oort.lots.find(l=>l.kind==='great'&&!l.lodge);L.placed=Math.ceil(L.ps.length*.8)})()");await dawnNext(g);const r=await runStory(g,'mq10',n,true);g=r.g;const s=st(g);
  ok(!r.why&&s.m.flags['mq10.'+k]===1&&g.ev('__MS.G.charter()')===k,`${k}: the Great Reading is held`+(r.why?': '+r.why:''));if(r.why)continue;console.log('     | '+r.T[r.T.length-1]);
  const left=g=>g.ev(`window.__MSflow===${bias}&&!!__MS.G.top&&__MS.G.top.children.length>0`);ok(left(g),'  the river and the Tower are changed');
- g=await resume(g,g.ev('JSON.stringify(OORT.save.snapshot())'));ok(left(g)&&g.ev('__MS.G.charter()')===k&&!J(g,'__MS.offers()').length&&!g.errs.length,'  and stay so after a reload'+(g.errs[0]||''))}}
+ g=await resume(g,g.ev('JSON.stringify(OORT.save.snapshot())'));ok(left(g)&&g.ev('__MS.G.charter()')===k&&!J(g,'__MS.offers()').length&&!g.errs.length,'  and stay so after a reload'+(g.errs[0]||''));
+ const due=()=>g.ev('__MS.G.due()');if(k!=='stair'){ok(due()===0,'  and it costs the town nothing');continue}
+ const bill=g.ev('__MS.G.price()'),B=g.ev('(()=>{const n=Math.round(__MS.G.price()/1000);return n+" ring"})()'),talk=r.T.join(' ');ok(bill>0&&talk.split(B).length>3,`  the price is said before the choice and in it: ${B}s`);
+ g.ev("__oort.EC.tower.v=20;__oort.EC.chest.v=300;__MS.M.word('due',String(__MS.G.price()));__MS.G.pay()");ok(due()===bill&&g.ev('__oort.EC.tower.v===20&&__oort.EC.chest.v===300'),'  a town with nothing to spare pays nothing yet');
+ g.ev('__oort.EC.tower.v=20000');const sum='__oort.ecSum()-(__oort.EC.total+__oort.EC.minted-__oort.EC.sunk)',c0=g.ev(sum),d0=due();g.ev('__MS.G.pay()');const d1=due();ok(d1<d0&&d1>0&&g.ev('__oort.EC.tower.v')>4000&&Math.abs(g.ev(sum)-c0)<2,`  it pays what lies idle and keeps a week of the Tower's crew (${d0-d1} of ${d0})`);
+ ok(/still to pay/.test(JSON.stringify(J(g,'__MS.rows()'))),'  the ledger says what is owed');g=await resume(g,g.ev('JSON.stringify(OORT.save.snapshot())'));ok(due()===d1,'  and a reload keeps the debt');g.ev('__oort.EC.tower.v=900000;__MS.G.pay()');ok(due()===0&&!/still to pay/.test(JSON.stringify(J(g,'__MS.rows()'))),'  until it is paid');
+ const old=J(g,'OORT.save.snapshot()'),D=old.sections.mainstory.data;delete D.flags['mq10.bill'];delete D.words.price;delete D.words.due;g=await resume(g,JSON.stringify(old));const t0=g.ev('__oort.EC.tower.v');await dawnNext(g);ok(due()===0&&g.ev('__MS.G.charter()')==='stair'&&!/still to pay/.test(JSON.stringify(J(g,'__MS.rows()'))),'  a town that chose it before there was a price is never charged')}}
 async function whole(which){BIG=1;let g=await start();free(g,'done');const built=J(g,'__MS.order');console.log((which<0?'last':'first')+' answers: '+built.join(' '));
  for(const id of built){for(const[k,n]of POP)if(id===k){grow(g,n);await frames(g,3)}
   if(id==='mq02'){await dawnNext(g);ok(!J(g,'__MS.offers().map(c=>c.id)').includes('mq02')&&/ground floor/.test(JSON.stringify(J(g,'__MS.rows()'))),'chapter 2 waits for the crown room: '+J(g,'__MS.rows()').filter(r=>/next/.test(r[0])).join(' | '));g.ev(FLOOR);ok(g.ev('__MS.walled()')===1,'the ground floor is walled')}
@@ -83,7 +96,15 @@ async function before(){BIG=1;let g=await start();free(g,'done');grow(g,52);awai
  const w=await court(g,0);ok(!w,'and is played there'+(w?': '+w:''));g.ev('window.__in=JSON.stringify(OORT.save.snapshot())');const E=(await hear(g,0)).join(' ');ok(/Reward/.test(E)&&g.ev('__MS.M.has("mq02")'),'the chapter ends');const l=await leave(g);ok(!l&&!g.errs.length,'and you walk out again'+l+(g.errs[0]||''));
  g=await resume(g,g.ev('__in'));if(V)console.log(g.ev('JSON.stringify([__oort.PL.x,__oort.PL.y,__oort.PL.z,__MS.M.on,__MS.QS.mq02,__MS.walled(),(L=>[L.openFloor,L.placed,L.ps.length,L.floorAt,L.done,!!L.interiorLayout])(__oort.lots.find(l=>l.kind==="great"&&!l.lodge))])'),g.errs[0]);ok(g.ev('__oort.PL.y')>-2&&g.ev('__MS.M.on')==='mq02'&&g.ev('__MS.kind(__MS.now().p)')==='act'&&!g.errs.length,'a save made inside wakes you on the doorstep, room and step kept');
  g.ev("(()=>{const L=__oort.lots.find(l=>l.kind==='great'&&!l.lodge);L.placed=L.ps.length;L.done=true})()");const f=await court(g,0);ok(!f,'the room is the same in a finished Tower'+(f?': '+f:''))}
+// chapter 8 begun or finished before there was a stair, a save made halfway down it, and nothing of it to be felt in the town above
+async function below(){BIG=1;let g=await start();free(g,'done');grow(g,52);await frames(g,3);const env=J(g,'OORT.save.snapshot()'),base=['mq01','mq02','mq03','mq04','mq05','mq06','mq07'],set=(d,o)=>{const e=JSON.parse(JSON.stringify(env));Object.assign(e.sections.mainstory.data,{best:260,clues:['01','02','03','04','05']},d);Object.assign(e.sections.world.data.PL.v||e.sections.world.data.PL,o||{});return JSON.stringify(e)};
+ ok(g.ev('__MS.G.RUN.every(p=>__MS.ground(p[0],p[1],p[2]+.5)==null||p[0]>-29.5||p[0]<-80.5)')&&!!(await stair(g,1)),'the rope is up: no stair yet');
+ {go(g,-83,-42,-40);await frames(g,2);const end=g.ev(`(()=>{const P=__oort.PL;for(let i=0;i<120;i++){__oort.setYaw(Math.PI*1.5,0);__oort.keys.KeyW=true;__oort.keys.Space=i%9===0;__oort.player(.04)}__oort.keys.KeyW=__oort.keys.Space=false;return P.x<-80.4&&P.y>-40.1&&!!__MS.G.seal.visible&&!!__MS.G.shut.visible})()`);ok(end,'and from the Deep Roar the wall is whole, and cannot be jumped through')}
+ ok(g.ev('(()=>{for(let x=-80;x<=-30;x+=2)for(let z=-46;z<=-14;z+=2){const h=__oort.hAt(x,z);if(__MS.ground(x,z,h+.5)!==h)return false}return true})()'),'the ground of the town above is as it was');
+ for(const[n,d,o]of[['chapter 8 half done',{done:base,on:'mq08',flags:{'mq08.open':1}},{}],['chapter 8 over',{done:base.concat('mq08'),flags:{'mq08.open':1,'mq08.court':1}},{}],['left standing in the Deep Roar',{done:base.concat('mq08'),flags:{'mq08.open':1}},{x:-88,y:-40,z:-9}],['saved halfway down the stair',{done:base.concat('mq08'),flags:{'mq08.open':1}},{x:-51.5,y:-29.6,z:-29.7}]]){
+  g=await resume(g,set(d,o));free(g,'done');await frames(g,10);const P=J(g,'[__oort.PL.x,__oort.PL.z,__oort.PL.y]');const at=!o.y||Math.hypot(P[0]-o.x,P[1]-o.z)<.5&&Math.abs(P[2]-o.y)<.6;const w=await stair(g);ok(at&&!w&&!g.errs.length,`${n}: the stair can be walked down and up`+(w?': '+w:at?'':': you wake at '+P)+(g.errs[0]||''))}}
 (async()=>{
+ if(part(9))await below();
  if(part(8))await before();
  if(part(5))await whole(0);if(part(6))await whole(-1);if(part(7))await endings();
  for(const answer of[1,2])if(part(answer)){const g=await start();ok(!g.errs.length&&g.ev('!!window.__MS'),'boots with the story');

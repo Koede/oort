@@ -11,15 +11,57 @@ make(){const R=G.root=new THREE.Group,part=n=>{const g=new THREE.Group;R.add(g);
  G.bit(g,GB,new THREE.MeshBasicMaterial({color:0xffc46a}),-29.36,y+1.5,-45,.05,.4,.3);
  // the first ledge: an iron post at the back wall, and a slope of dark behind it
  g=part('ledge');G.bit(g,GB,0x14121c,3,y+1.7,-62.9,3.2,3.4,.3);for(let i=0;i<5;i++)G.bit(g,GB,IRON,1.7+i*.65,y+1.7,-62.7,.09,3.4,.09);G.bit(g,GU,IRON,4.9,y+.6,-60.6,.16,1.2,.16);G.bit(g,GS,RUST,4.9,y+1.24,-60.6,.14,.14,.14);
- // the third landing: two posts and a board where the rope was
- g=part('landing');G.bit(g,GB,0x120f16,-29.45,y+1.8,-17.4,.12,3.6,2.4);for(const z of[-16,-18.8])G.bit(g,GU,WOOD,-28.8,y+.7,z,.18,1.4,.18);G.bit(g,GB,WOOD,-28.7,y+1.9,-16,.08,.5,.9);
+ // the third landing: two posts and a board, and the dark behind the rope until the stair is open
+ g=part('landing');G.shut=G.bit(g,GB,0x120f16,-30.4,y+1.5,-17.4,.12,3.4,2.6);G.seal=G.bit(g,GB,0x2b2a3d,-79.6,-38.5,-42,1.2,3.4,2.6);for(const z of[-16,-18.8])G.bit(g,GU,WOOD,-28.8,y+.7,z,.18,1.4,.18);G.bit(g,GB,WOOD,-28.7,y+1.9,-16,.08,.5,.9);
  G.rope=G.bit(g,GB,0xb79a62,-28.8,y+1.05,-17.4,.07,.07,2.7);
  // the far bank: the fallen cypress and the scrap of cloth
  g=part('bank');G.bit(g,GC,WOOD,-20.4,y+.5,-54,.45,7.5,.45,PI/2,0,.35);for(let i=0;i<4;i++)G.bit(g,GC,WOOD,-20.2+i*.15,y+1,-56.2+i*1.4,.09,1.5,.09,.5,0,i&1?.8:-.7);G.bit(g,GB,0x4f78c8,-19.5,y+1.35,-54.6,.3,.22,.03,.2,.4,0);
  // the footing of the Tower in the river's bed: courses of great blocks across the back of the Deep Roar, a low gap where the water comes out
+ G.dig(part('stair'));
  g=part('footing');const w=CAVES[1].y,C=[0x8f8a80,0x9a958a,0x86817a].map(c=>{const m=new THREE.InstancedMesh(GB,G.lam(c),30);m.count=0;m.frustumCulled=false;g.add(m);return m}),M4=new THREE.Matrix4,bl=(x,yy,k)=>{const m=C[k%3];if(m.count<30)m.setMatrixAt(m.count++,M4.makeScale(3.86,1.44,1.6).setPosition(x,yy,-62.6+(k%2)*.12))};let k=0;
  for(let r=0;r<8;r++)for(let i=0;i<8;i++){const x=-113+i*4+(r&1)*2;if(r<2&&x>-106&&x<-94)continue;bl(x,w+.75+r*1.5,k++)}G.bit(g,GB,new THREE.MeshBasicMaterial({color:0xcfeaf2}),-100,w+.9,-61.9,7.6,1.7,.2)},
-tick(){const below=PL.y<-8;if(!G.root){if(!below)return;G.make()}G.root.visible=below;if(G.rope)G.rope.visible=!M.flag('mq08.open')},
+tick(){const below=PL.y<-8;if(!G.root){if(!below)return;G.make()}G.root.visible=below;if(G.rope){const o=!!M.flag('mq08.open');G.rope.visible=G.shut.visible=G.seal.visible=!o;G.parts.stair.visible=o}},
+// ---------- the stair below the third landing (Forest, 28 Dec 2026: "A stair they walk") ----------
+// A passage from the Murmur's west wall down to the east wall of the Deep Roar: a small chamber behind the rope, then three flights with a turn between
+// each. RUN is the middle line, [x, z, y] from point to point; every stretch runs along one axis. FLOOR is where a person can stand, from the same numbers.
+RUN:[[-29,-17.4,-20],[-36,-17.4,-20],[-50.25,-17.4,-25.6],[-52.75,-17.4,-25.6],[-51.5,-18.65,-25.6],[-51.5,-40.75,-34],[-51.5,-43.25,-34],[-52.75,-42,-34],[-68,-42,-40],[-81,-42,-40]],
+LINK:[[0,1],[1,2],[2,3],[4,5],[5,6],[7,8],[8,9]],HALF:1.25,FLOOR:null,
+floors(){const R=G.RUN,w=G.HALF-.3,F=[{x0:-35.7,x1:-32.3,z0:-19.5,z1:-15.3,at:()=>-20}];
+ for(const[a,b]of G.LINK){const p=R[a],q=R[b],X=p[0]!==q[0],n=X?0:1,l=q[n]-p[n],e=.35;   // each stretch laps a little into the next
+  F.push({x0:Math.min(p[0],q[0])-(X?e:w),x1:Math.max(p[0],q[0])+(X?e:w),z0:Math.min(p[1],q[1])-(X?w:e),z1:Math.max(p[1],q[1])+(X?w:e),at:(x,z)=>p[2]+(q[2]-p[2])*clamp(((X?x:z)-p[n])/l,0,1)})}
+ // the two turns are level squares, and nobody walks through their outer walls
+ F[3].x0=R[3][0]+.3;F[5].z0=R[6][1]+.3;F[1].x1=-29;F[7].x0=-81;return G.FLOOR=F},
+floor(x,z,t){if(x>-29||x<-81||z>-15||z<-44||!M.flag('mq08.open'))return;for(const f of G.FLOOR||G.floors())if(x>=f.x0&&x<=f.x1&&z>=f.z0&&z<=f.z1)t(f.at(x,z))},
+inside:p=>p.y<-15&&p.x<-30&&p.x>-80&&p.z<-15&&p.z>-44,
+// a doorway through each cave's end wall. Those walls are single boxes in the town's shared pool, so the box is shortened and the rest set beside it; no
+// new box goes into the pool, because every one of those draws from the world's own stream of chance and would change every town
+cut(){const m=new THREE.Matrix4,p=new THREE.Vector3,q=new THREE.Quaternion,s=new THREE.Vector3,c=new THREE.Color,h=G.HALF;let n=0;
+ for(const[wx,dz,y]of[[-30.95,-17.4,-20],[-79.05,-42,-40]]){
+  for(let i=0;i<B.count;i++){B.getMatrixAt(i,m);m.decompose(p,q,s);if(Math.abs(p.x-wx)>.1||s.z<50||Math.abs(p.y-y-4)>.1)continue;
+   B.getColorAt(i,c);const z0=p.z-s.z/2,z1=p.z+s.z/2,top=p.y+s.y/2,bit=(a,b,ya,yb)=>{const k=G.bit(scene,GB,c.getHex(),p.x,(ya+yb)/2,(a+b)/2,s.x,yb-ya,b-a);k.name='mainstory.wall'};
+   bit(dz+h,z1,p.y-s.y/2,top);bit(dz-h,dz+h,y+3.1,top);bit(dz-h,dz+h,p.y-s.y/2,y-.02);
+   s.z=dz-h-z0;p.z=(z0+dz-h)/2;B.setMatrixAt(i,m.compose(p,q,s));B.instanceMatrix.needsUpdate=true;n++;break}
+  // loose rock and crystals that chance has set in the doorway
+  for(const P of[B,S_,K,HC])if(P&&P.isInstancedMesh)for(let i=0;i<P.count;i++){P.getMatrixAt(i,m);m.decompose(p,q,s);if(Math.abs(p.x-wx)<3.6&&Math.abs(p.z-dz)<h+Math.min(1.6,s.z/2)&&p.y>y-1&&p.y<y+4&&s.x<4&&s.z<6&&s.y<4){P.setMatrixAt(i,m.compose(p,q,s.set(0,0,0)));P.instanceMatrix.needsUpdate=true}}}
+ return n},
+// the passage itself, in one instanced mesh. No lamp of its own is a real light: the glow is painted into the colours, so it costs the town nothing
+dig(g){const R=G.RUN,h=G.HALF,N=620,im=new THREE.InstancedMesh(GB,new THREE.MeshBasicMaterial({color:0xffffff}),N),m=new THREE.Matrix4,q=new THREE.Quaternion,p=new THREE.Vector3,s=new THREE.Vector3,c=new THREE.Color,rock=new THREE.Color(0x4a4758),warm=new THREE.Color(0xd9a05c);
+ im.setColorAt(0,c);im.count=0;   // in this order: the colours get as many places as count says when the first is set
+ im.frustumCulled=false;im.name='mainstory.stair';g.add(im);const L=[],hash=k=>{const v=Math.sin(k*127.1+3.7)*43758.5453;return v-Math.floor(v)};
+ const lamp=(x,y,z,nx,nz)=>{L.push([x,y,z]);G.bit(g,GB,0xb58a3c,x+nx*.2,y-.12,z+nz*.2,.1+Math.abs(nx)*.3,.06,.1+Math.abs(nz)*.3);G.bit(g,GK,new THREE.MeshBasicMaterial({color:0xffc46a}),x,y+.12,z,.17,.24,.17)};
+ lamp(-34,-17.9,-19.7,0,-1);for(const x of[-40,-48.6])lamp(x,-17.8-(x+36)*-.393,-16.4,0,1);for(const z of[-24,-31.5,-39])lamp(-52.5,-23.4+(z+18.65)*.38,z,-1,0);for(const x of[-57,-65,-73])lamp(x,x>-68?-31.8+(x+52.75)*.393:-37.8,-41,0,1);
+ const put=(x,y,z,a,b,d,k)=>{if(im.count>=N)return;let l=0;for(const o of L)l=Math.max(l,1/(1+.16*((x-o[0])**2+(y-o[1])**2+(z-o[2])**2)));c.copy(rock).multiplyScalar(k*(.86+.28*hash(im.count))).lerp(warm,l*.42*k);im.setColorAt(im.count,c);im.setMatrixAt(im.count++,m.compose(p.set(x,y,z),q,s.set(a,b,d)))};
+ for(const[a,b]of G.LINK){const u=R[a],v=R[b],X=u[0]!==v[0],n=X?0:1,len=Math.abs(v[n]-u[n]),dir=Math.sign(v[n]-u[n]),f=X?u[1]:u[0],drop=u[2]-v[2],turn=a===2?1:a===5?2:0,cells=Math.max(1,Math.round(len));
+  for(let i=0;i<cells;i++){const w=len/cells,t=u[n]+dir*w*(i+.5),y=u[2]-drop*(i+.5)/cells,room=a===0&&t<-32&&t>-36.2;
+   for(const e of[-1,1]){if(turn===1&&e<0||turn===2&&e<0||room)continue;const o=f+e*(h+.4+.12*hash(i*7+e+a*31));put(X?t:o,y+1.4,X?o:t,X?w+.06:.8,4.4+drop/cells,X?.8:w+.06,.8)}
+   put(X?t:f,y+3.55+.15*hash(i+a*17),X?f:t,X?w+.06:2*h+.9,.9+drop/cells,X?2*h+.9:w+.06,.5);if(!drop)put(X?t:f,y-.25,X?f:t,X?w+.02:2*h+.2,.5,X?2*h+.2:w+.02,1.05)}
+  if(drop){const k=Math.round(drop/.2);for(let i=0;i<k;i++){const w=len/k,t=u[n]+dir*w*(i+.5),y=u[2]-drop*(i+.5)/k;put(X?t:f,y-.3,X?f:t,X?w+.02:2*h+.2,.6,X?2*h+.2:w+.02,i&1?1.25:1.1)}}
+  // the wall on the right hand sweats all the way down
+  if(!turn&&a)for(let i=0;i<len/1.7;i++){const t=u[n]+dir*(i*1.7+hash(i+a*5)),y=u[2]-drop*Math.min(1,Math.abs(t-u[n])/len),e=X?-1:1;G.bit(g,GB,G.wet||(G.wet=new THREE.MeshBasicMaterial({color:0x7cc4d6,transparent:true,opacity:.26,depthWrite:false})),X?t:f+e*(h-.02),y+1.1+.4*hash(i),X?f+e*(h-.02):t,X?.12+.2*hash(i*3):.03,1.6+hash(i*9),X?.03:.12+.2*hash(i*3))}}
+ // the chamber behind the rope is wider than the stair, and the turns need their end walls
+ for(const e of[-1,1]){put(-34,-18.6,-17.4+e*2.75,4.6,4.4,.8,.8);for(const x of[-32,-36.1])put(x,-18.6,-17.4+e*1.85,.5,4.4,1.2,.75);put(-34,-20.25,-17.4+e*1.8,4,.5,1.4,1);put(-34,-16.4,-17.4+e*1.9,4.6,.9,1.6,.5)}
+ put(-53.15,-24.2,-17.4,.8,4.4,3.4,.8);put(-51.5,-32.6,-43.65,3.4,4.4,.8,.8);
+ im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;return im},
 // ---------- the crown room, on the Tower's ground floor ----------
 // what stands in it, for ENTER (the walls, floor, lamps' light and door are ENTER's): the Queen's chair on a step at the back wall, her four trunks,
 // a table for the court's reading, and what the builders have not taken away yet. The pack's own furniture where it is loaded, plain boxes otherwise.
@@ -38,7 +80,16 @@ court(rm){const C=INTERIORS2.CAT,x=(rm.x0+rm.x1)/2,z0=rm.z0+ENTER.T,w=(rm.x1-rm.
  return{items,blocks,reach:1,dropped:0}},
 // ---------- after the Great Reading: what the chosen Charter leaves in the town, set again on every load ----------
 charter:()=>['crowned','open','stair'].find(k=>M.has('mq10')&&M.flag('mq10.'+k))||null,
-done(id){if(id==='mq10')G.load()},
+done(id){if(id==='mq10'){if(M.flag('mq10.bill')){M.word('due',String(G.price()));G.pay()}G.load()}},
+// the Long Stair is the ending that costs coin (Forest, 28 Dec 2026: "Add the price"): three days of the town's wages, to the nearest ring, fixed the
+// first time the Queen names it. It leaves the town for lowland iron and engineers, each dawn, out of what lies idle: the Tower Fund past a week of its
+// crew, and a quarter of what the Crown Chest holds past eight days of its payroll (the reserve the Chest keeps elsewhere, causes.py). So it can be slow,
+// but it never takes a wage or a loaf. A town that chose before there was a price has no 'mq10.bill' flag and is never charged
+price(){const w=+M.word('price');if(w)return w;const l=EC&&EC.last&&EC.last.wages||0,n=Math.max(10,Math.round(Math.max(l,agents.length*60)*3/(100*DR)))*100*DR;M.word('price',String(n));return n},
+due:()=>+M.word('due')||0,
+pay(){let d=G.due();if(!d||!EC)return;const was=d,crew=7*(7*BAND.builder+2*BAND.porter)*DR+600*EC.P.brick*DR,res=8*ecPayroll()*DR;
+ d-=sink(EC.tower,clamp(EC.tower.v-crew,0,d));d-=sink(EC.chest,clamp((EC.chest.v-res)*.25,0,d));d=Math.max(0,Math.round(d));
+ M.word('due',d?String(d):'');if(was!==d&&!d)log(`Day ${day}: the last of the weir and the bridge is paid.`)},
 load(){const k=G.charter();
  // the river itself: Swift and Torrent come a tenth more often over an open footing, a tenth less over a sealed one
  window.__MSflow=k==='open'?.04:k==='crowned'?-.04:0;
