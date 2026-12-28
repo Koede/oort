@@ -81,7 +81,8 @@ function run(mode){const ev=[],cols=[];let tp=null,fadeLast=0,built=0,disposed=0
  // unfinished lots and noEnter lots are ignored
  const S2=E.make({origin:org,mode:'walk',hooks:{}}),L2=Object.assign({},L,{done:false}),p2={x:z.x,y:0,z:z.z};S2.update(.05,p2,{x:-z.nx,z:-z.nz},[L2],false);ok(S2.state==='out','unfinished ignored');
  L2.done=true;L2.noEnter=1;S2.update(.05,p2,{x:-z.nx,z:-z.nz},[L2],false);ok(S2.state==='out','noEnter ignored');
- L2.noEnter=0;L2.own=1;S2.update(.05,p2,{x:-z.nx,z:-z.nz},[L2],false);ok(S2.state==='out','own interior ignored')}
+ L2.noEnter=0;L2.done=false;L2.openFloor=1;S2.update(.05,p2,{x:-z.nx,z:-z.nz},[L2],false);ok(S2.state!=='out','an unfinished lot with its ground floor open can be entered');S2.state='out';L2.done=true;L2.openFloor=0;
+ L2.own=1;S2.update(.05,p2,{x:-z.nx,z:-z.nz},[L2],false);ok(S2.state==='out','own interior ignored')}
 run('walk');run('key');
 // 7. build/dispose with a stub THREE: group removed, lights disposed, shared geometry kept
 {let lightsDisposed=0;class V{constructor(){this.x=0;this.y=0;this.z=0}set(x,y,z){this.x=x;this.y=y;this.z=z}}

@@ -142,7 +142,7 @@ function build(THREE,sh,items,o){o=o||{};const g=new THREE.Group;g.name='enter.r
 // build(info)->{dispose()} (default: nothing; the glue builds meshes with ENTER.build), colliders(list,add:boolean) (glue pushes/removes them in blk).
 function make(o){o=o||{};const org=o.origin||{x:0,y:-120,z:0},fade=o.fade||.35,hk=o.hooks||{},call=(n,...a)=>hk[n]&&hk[n](...a),mode=o.mode||'walk',
  S={state:'out',lot:null,key:null,room:null,sh:null,lay:null,t:0,cool:0,armed:true,armKey:null,pendingExit:0,view:null,prompt:null};
- const can=L=>L&&L.done&&!L.noEnter&&!L.own&&(!o.skip||!o.skip(L));
+ const can=L=>L&&(L.done||L.openFloor)&&!L.noEnter&&!L.own&&(!o.skip||!o.skip(L));
  const setPrompt=t=>{if(t!==S.prompt){S.prompt=t;call('prompt',t)}};
  const begin=(L)=>{S.state='fadeout';S.t=0;S.target=L;setPrompt(null);call('sfx','door')};
  function doEnter(L){const room=roomFor(L,{origin:org,INTERIORS:o.INTERIORS}),sh=shell(room),lay=L.interiorLayout?L.interiorLayout(room,sh):clearUp(layout(room,{private:o.private,INTERIORS:o.INTERIORS}),sh); // a lot may furnish its own room (modules/civics.js)

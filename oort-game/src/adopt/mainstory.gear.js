@@ -20,6 +20,22 @@ make(){const R=G.root=new THREE.Group,part=n=>{const g=new THREE.Group;R.add(g);
  g=part('footing');const w=CAVES[1].y,C=[0x8f8a80,0x9a958a,0x86817a].map(c=>{const m=new THREE.InstancedMesh(GB,G.lam(c),30);m.count=0;m.frustumCulled=false;g.add(m);return m}),M4=new THREE.Matrix4,bl=(x,yy,k)=>{const m=C[k%3];if(m.count<30)m.setMatrixAt(m.count++,M4.makeScale(3.86,1.44,1.6).setPosition(x,yy,-62.6+(k%2)*.12))};let k=0;
  for(let r=0;r<8;r++)for(let i=0;i<8;i++){const x=-113+i*4+(r&1)*2;if(r<2&&x>-106&&x<-94)continue;bl(x,w+.75+r*1.5,k++)}G.bit(g,GB,new THREE.MeshBasicMaterial({color:0xcfeaf2}),-100,w+.9,-61.9,7.6,1.7,.2)},
 tick(){const below=PL.y<-8;if(!G.root){if(!below)return;G.make()}G.root.visible=below;if(G.rope)G.rope.visible=!M.flag('mq08.open')},
+// ---------- the crown room, on the Tower's ground floor ----------
+// what stands in it, for ENTER (the walls, floor, lamps' light and door are ENTER's): the Queen's chair on a step at the back wall, her four trunks,
+// a table for the court's reading, and what the builders have not taken away yet. The pack's own furniture where it is loaded, plain boxes otherwise.
+court(rm){const C=INTERIORS2.CAT,x=(rm.x0+rm.x1)/2,z0=rm.z0+ENTER.T,w=(rm.x1-rm.x0)/2-ENTER.T,z1=rm.z1-ENTER.T,items=[],blocks=[];
+ const put=(k,px,pz,ry,py)=>{const e=C[k],t=Math.abs(Math.sin(ry||0))>.7,a=t?e.d:e.w,b=t?e.w:e.d;items.push({key:k,id:e.id,x:px,y:rm.y+(py||0),z:pz,ry:(ry||0)+e.f,h:e.h,fb:{w:e.w,d:e.d,h:e.h},role:e.r});if(e.r==='f')blocks.push({x0:px-a/2,x1:px+a/2,z0:pz-b/2,z1:pz+b/2})};
+ const make=f=>items.push({key:'court',x,y:rm.y,z:z0,make:()=>{const g=new THREE.Group;f(g);return g}}),wall=(px,pz,a,b)=>blocks.push({x0:px-a/2,x1:px+a/2,z0:pz-b/2,z1:pz+b/2});
+ make(g=>{G.bit(g,GB,0xb9b0a0,x,rm.y+.06,z0+.62,2.1,.12,1.24);G.bit(g,GB,0x2f3f78,x,rm.y+.012,(z0+z1)/2+.6,1.5,.024,z1-z0-1.7);G.bit(g,GB,0xd9b25a,x-.7,rm.y+.014,(z0+z1)/2+.6,.06,.024,z1-z0-1.7);G.bit(g,GB,0xd9b25a,x+.7,rm.y+.014,(z0+z1)/2+.6,.06,.024,z1-z0-1.7);
+  G.bit(g,GB,0x2f3f78,x,rm.y+1.75,z0+.05,1.5,1.9,.04);G.bit(g,GB,0xd9b25a,x,rm.y+2.72,z0+.06,1.7,.08,.08);G.bit(g,GB,0xe4e8f4,x,rm.y+1.95,z0+.08,.42,.42,.02,0,0,PI/4)});
+ wall(x,z0+.62,2.1,1.24);put('throne',x,z0+.62,0,.12);put('lamp_m1',x-1.75,z0+.55);put('lamp_m1',x+1.75,z0+.55);
+ for(const s of[-1,1])for(const i of[0,1])put('chest_m',x+s*(w-.32),z0+1.7+i*1.15,PI/2);
+ put('table_m',x-w+.42,z1-1.5,PI/2);put('scroll',x-w+.42,z1-1.7,.3,C.table_m.h);put('candle',x-w+.4,z1-1.15,0,C.table_m.h);
+ make(g=>{for(let i=0;i<5;i++)for(let k=0;k<3-(i>>1);k++)G.bit(g,GB,[0xe9e1d0,0xdcd2bb,0xd9cfb8][(i+k)%3],x+w-.35-(i&1)*.06,rm.y+.12+k*.23,z1-.95-i*.36,.5,.21,.33);
+  for(const s of[-1,1])G.bit(g,GB,0x6a5138,x+w-.75+s*.22,rm.y+1.35,z1-.3,.07,2.75,.07,-.12);for(let i=0;i<7;i++)G.bit(g,GB,0x6a5138,x+w-.75,rm.y+.35+i*.36,z1-.2-i*.043,.44,.05,.06)});
+ wall(x+w-.38,z1-1.65,.62,1.85);wall(x+w-.75,z1-.3,.6,.5);
+ if(G.charter()==='open')make(g=>{G.bit(g,GB,new THREE.MeshBasicMaterial({color:0x8fdcf0}),x,rm.y+.03,z0+1.45,2*w,.05,.3)});   // the river has come up into its own house
+ return{items,blocks,reach:1,dropped:0}},
 // ---------- after the Great Reading: what the chosen Charter leaves in the town, set again on every load ----------
 charter:()=>['crowned','open','stair'].find(k=>M.has('mq10')&&M.flag('mq10.'+k))||null,
 done(id){if(id==='mq10')G.load()},

@@ -1,6 +1,6 @@
 // Plays the main story in the built game with no browser (see nodesim.js), as a player would. Parts 1 to 4 are chapter 1: asked by Selvari, sent
 // off at the wrong hour, woken at first light, both answers, a skipped tour, a save in the middle, the old saves. Parts 5 and 6 play every story
-// that is built, in order, in a town grown to size: 5 takes the first answer everywhere, 6 the last, with a save and reload in the middle of each. Part 7 plays the three endings.
+// that is built, in order, in a town grown to size: 5 takes the first answer everywhere, 6 the last, with a save and reload in the middle of each. Part 7 plays the three endings, part 8 a chapter 2 begun before the crown room was built.
 //   node qa/mainstory-play.js path/to/kingdom-of-oort.html [-v] [--part=1]
 const fs=require('fs'),path=require('path');const {bootNode,Ev}=require('./nodesim');
 const HTML=path.resolve(process.argv[2]||path.join(__dirname,'../kingdom-of-oort.html')),V=process.argv.includes('-v');let fail=0;
@@ -21,7 +21,7 @@ async function invite(g){beside(g,12,-10);quiet(g);for(let i=0;i<400&&!/first re
 async function dawnScene(g,answer){beside(g,7,-54);quiet(g);const c=at(g);await frames(g,3);const T=[c,said(g)];T.push(await pick(g,1));T.push(await pick(g,1));T.push(await pick(g,answer));T.push(await pick(g,1));return T}
 async function resume(g,text){const store={localStorage:g.w.localStorage,sessionStorage:g.w.sessionStorage};g.w.__env=text;
  await g.ev(`(async()=>{await OORT.save.write('import',JSON.parse(__env));OORT.save.resumeNext('import')})()`);return start(store)}
-const PART=/--part=(\d)/.exec(process.argv.join(' ')),part=n=>!PART||+PART[1]===n;   // --part=1 to 7 runs one part, so they can run side by side
+const PART=/--part=(\d)/.exec(process.argv.join(' ')),part=n=>!PART||+PART[1]===n;   // --part=1 to 8 runs one part, so they can run side by side
 // ---------- every story, driven by its own steps ----------
 const J=(g,e)=>JSON.parse(g.ev(`JSON.stringify(${e})`));
 const go=(g,x,z,y)=>{g.ev(`(()=>{const P=__oort.PL;P.x=${x};P.z=${z};P.y=${y==null?`__oort.hAt(${x},${z})`:y};P.vy=0;if(__e.mode!=='wait'){__e.x=P.x+1.5;__e.z=P.z+1;__e.y=P.y;__e.path=[]}})()`);quiet(g)};
@@ -30,18 +30,31 @@ const settle=async g=>{await new Promise(f=>setTimeout(f,60));await frames(g,2)}
 async function dawnNext(g){until(g,.9);until(g,.21);await frames(g,2)}
 // talk a scene through to its end; which = 0 the first answer, -1 the last, else that number (nobody asks the Queen to wait). Returns everything that was said
 async function hear(g,which){const T=[said(g)];for(let i=0;i<40&&g.ev('!!__oort.exO');i++){const o=J(g,'__oort.exO.o.map(x=>x[0])'),n=o.length;T.push(await pick(g,/^Wait/.test(o[n-1])?1:which<0?n:Math.min(n,which||1)))}return T}
+// the crown room: the Queen sends you up from outside, the door says she is in, you walk through it, stand before the chair and speak
+const FLOOR="(()=>{const L=__oort.lots.find(l=>l.kind==='great'&&!l.lodge);L.placed=Math.max(L.placed,Math.ceil(L.ps.length*.15));__MS.court()})()";
+const walk=async(g,x,z,f)=>{for(let i=0;i<80&&!g.ev(f);i++){g.ev(`(()=>{const P=__oort.PL,dx=${x}-P.x,dz=${z}-P.z,d=Math.hypot(dx,dz)||1;P.x+=dx/d*Math.min(d,.12);P.z+=dz/d*Math.min(d,.12);P.y=__EN.state==='out'?__oort.hAt(P.x,P.z):P.y})()`);await frames(g,1,40)}};
+async function court(g,which){const q=J(g,'(a=>[a.x,a.z,a.y])(__MS.who("queen"))');go(g,q[0]+1,q[1]+1,q[2]);g.ev('__oort.talk(__MS.who("queen"))');if(!/Come up to the Tower/.test(said(g)))return 'the Queen out in the town does not send you up: '+said(g);quiet(g);
+ const D=J(g,'(()=>{const L=__oort.lots.find(l=>l.kind==="great"&&!l.lodge),d=__ENTER.doorOf(L);return[d.x,d.z,d.nx,d.nz,__MS.PLACE.crown()]})()');go(g,D[4][0]+D[2]*2,D[4][1]+D[3]*2);await frames(g,3);
+ if(!/inside/.test(g.ev('__MS.press()')||''))return 'the door says nothing';quiet(g);if(![0,1,2,3,4].every(k=>g.ev(`__MS.stands(${D[4][0]+D[2]*k},${D[4][1]+D[3]*k})`)))return 'nobody can walk up to the Tower door';
+ await walk(g,D[0]-D[2]*2,D[1]-D[3]*2,'__EN.state==="in"');if(!g.ev('__EN.state==="in"&&__MS.inCourt()'))return 'the door does not open: '+g.ev('__EN.state');
+ const R=J(g,'({t:__EN.lay.items.filter(i=>i.key==="throne").length,k:__EN.sh.keeper,P:__MS.PLACE.crown(),sp:__EN.sh.spawn})');if(R.t!==1||!R.k)return 'no chair, or nobody by it '+JSON.stringify(R);
+ if(!g.ev(`__EN.walkable(${R.P[0]},${R.P[1]})&&__EN.walkable(${R.sp.x},${R.sp.z})`))return 'no room to stand before the chair';
+ await walk(g,R.P[0],R.P[1],`Math.hypot(__oort.PL.x-(${R.P[0]}),__oort.PL.z-(${R.P[1]}))<.3`);await frames(g,2);if(!g.ev(`Math.hypot(__oort.PL.x-(${R.P[0]}),__oort.PL.z-(${R.P[1]}))<.6&&__oort.PL.y<-100`))return 'you cannot walk up to the chair '+g.ev('JSON.stringify([__oort.PL.x,__oort.PL.z,__oort.PL.y])');
+ g.ev('__MS.press()');return g.ev('!!__oort.exO')?'':'the Queen does not speak'}
+async function leave(g){const e=J(g,'__EN.sh.exit');await walk(g,(e.x0+e.x1)/2,e.z1+1,'__EN.state==="out"');await frames(g,25);return g.ev('__EN.state==="out"&&__oort.PL.y>-2')?'':'you cannot leave the crown room '+g.ev('__EN.state')}
 async function runStory(g,id,which,reload){beside(g,12,-10);quiet(g);const o=J(g,'__MS.offers().map(c=>c.id)');if(!o.includes(id))return{g,why:`${id} is not offered (${o}; ${g.ev('JSON.stringify(__MS.rows().slice(-3))')})`};
  g.ev(`__MS.offer(__MS.offers().find(c=>c.id==='${id}'))`);await frames(g,1);const T=[said(g)];T.push(await pick(g,1));quiet(g);let n=0,re=0;
- for(;n<14&&g.ev('__MS.M.on')===id;n++){const c=J(g,'(()=>{const c=__MS.now(),p=c.p,a=p.k==="talk"&&__MS.who(Array.isArray(p.who)?__MS.pick(p.who):p.who);return{s:__MS.QS[c.id].s,k:p.k,at:p.at,when:p.when,wait:__MS.M.waiting,P:p.k==="act"&&__MS.PLACE[p.at](),a:a&&[a.x,a.z,a.y,a.name]}})()');
+ for(;n<14&&g.ev('__MS.M.on')===id;n++){const c=J(g,'(()=>{const c=__MS.now(),p=c.p,a=p.k==="talk"&&__MS.who(Array.isArray(p.who)?__MS.pick(p.who):p.who);return{s:__MS.QS[c.id].s,k:__MS.kind(p),room:p.room,at:p.room||p.at,when:p.when,wait:__MS.M.waiting,P:__MS.kind(p)==="act"&&__MS.at(p),a:a&&[a.x,a.z,a.y,a.name]}})()');
   if(reload&&!re&&(c.s>0||c.k==='talk')){re=1;g=await resume(g,g.ev('JSON.stringify(OORT.save.snapshot())'));free(g,'done');const s=g.ev('__MS.QS["'+id+'"].s');if(g.ev('__MS.M.on')!==id||s!==c.s)return{g,why:`${id} lost its place on reload (step ${s}, was ${c.s})`};continue}
-  if(c.k==='act'){go(g,c.P[0],c.P[1],c.P[2]);
+  if(c.room&&c.k==='act'){const w=await court(g,which);if(w)return{g,why:w}}
+  else if(c.k==='act'){go(g,c.P[0],c.P[1],c.P[2]);
    if(c.wait){g.ev('window.__t=__MS.press()');T.push(g.ev('__t'));if(!g.ev('__t'))return{g,why:id+' says nothing while it waits for tomorrow'};await dawnNext(g);go(g,c.P[0],c.P[1],c.P[2])}
    if(c.when){until(g,.45);T.push(g.ev('__MS.press()')||'');if(g.ev('!!__oort.exO')||!T[T.length-1])return{g,why:`${id} step ${c.s} does not mind the hour`};until(g,{dawn:.21,evening:.7,night:.85}[c.when]);go(g,c.P[0],c.P[1],c.P[2])}
    if(!g.ev(`__MS.stands(${c.P.join()})`))return{g,why:`nobody can stand at ${c.at}`};
    if(n&1&&!g.ev('!!__MS.now().p.alone'))g.ev('__oort.talk(__e)');   // half the time by speaking to Selvari, who stands there too
    else T.push(g.ev('__MS.press()')||'');for(let i=0;i<300&&!g.ev('!!__oort.exO')&&g.ev('__MS.S.await');i++)await frames(g,1)}
   else{go(g,c.a[0]+1,c.a[1]+1,c.a[2]);g.ev(`__oort.talk(__MS.who(${JSON.stringify('')}||(p=>Array.isArray(p)?__MS.pick(p):p)(__MS.now().p.who)))`)}
-  await frames(g,1);T.push(...await hear(g,which));quiet(g);if(g.errs.length)return{g,why:g.errs[0]};
+  await frames(g,1);T.push(...await hear(g,which));quiet(g);if(c.room&&c.k==='act'){const w=await leave(g);if(w)return{g,why:w}}if(g.errs.length)return{g,why:g.errs[0]};
   if(g.ev('__MS.M.on')===id&&g.ev(`__MS.QS["${id}"].s`)===c.s)return{g,why:`${id} step ${c.s} (${c.k} ${c.at||c.a&&c.a[3]}) did not end: ${T.slice(-2).join(' / ').slice(0,300)}`}}
  return{g,T,why:g.ev(`__MS.M.has('${id}')`)?'':`${id} did not finish`}}
 const POP=[['mq02',52],['mq04',60],['mq05',95],['mq08',255]];
@@ -55,12 +68,23 @@ async function endings(){BIG=1;for(const[n,k,bias]of[[1,'crowned',-.04],[2,'open
  g=await resume(g,g.ev('JSON.stringify(OORT.save.snapshot())'));ok(left(g)&&g.ev('__MS.G.charter()')===k&&!J(g,'__MS.offers()').length&&!g.errs.length,'  and stay so after a reload'+(g.errs[0]||''))}}
 async function whole(which){BIG=1;let g=await start();free(g,'done');const built=J(g,'__MS.order');console.log((which<0?'last':'first')+' answers: '+built.join(' '));
  for(const id of built){for(const[k,n]of POP)if(id===k){grow(g,n);await frames(g,3)}
+  if(id==='mq02'){await dawnNext(g);ok(!J(g,'__MS.offers().map(c=>c.id)').includes('mq02')&&/ground floor/.test(JSON.stringify(J(g,'__MS.rows()'))),'chapter 2 waits for the crown room: '+J(g,'__MS.rows()').filter(r=>/next/.test(r[0])).join(' | '));g.ev(FLOOR);ok(g.ev('__MS.walled()')===1,'the ground floor is walled')}
   if(id==='mq04')g.ev("__MS.QS.q12={s:3,done:1};__MS.QS.q03={s:2,done:1};__MS.QS.q07={s:3,done:1}");
   if(id==='mq10')g.ev("(()=>{const L=__oort.lots.find(l=>l.kind==='great'&&!l.lodge);L.placed=Math.ceil(L.ps.length*.8)})()");
   if(id!=='mq01')await dawnNext(g);const r=await runStory(g,id,which,true);g=r.g;ok(!r.why,`${id} ${g.ev(`__MS.M.title('${id}')`)}`+(r.why?': '+r.why:''));if(r.why)return;
   const last=r.T[r.T.length-1],page=st(g).j;ok(/complete\./.test(last)&&/Reward: ./.test(last)&&!/[{}]|undefined|\[object/.test(r.T.join(' ')+page.join(' ')),`  ends with its reward and a diary page, no holes in the text: ${page[page.length-1]||page.length}`)}
  console.log('  '+g.ev('JSON.stringify(__MS.M.save())'));console.log('  '+J(g,'__MS.rows()').map(r=>r.join(' | ')).join('\n  '));ok(!g.errs.length,'no errors'+(g.errs[0]?': '+g.errs[0]:''))}
+// a save from before the crown room, in the middle of chapter 2: the Queen is spoken to where she stands, and once the room is up the last step moves into it
+async function before(){BIG=1;let g=await start();free(g,'done');grow(g,52);await frames(g,3);const env=J(g,'OORT.save.snapshot()');Object.assign(env.sections.mainstory.data,{done:['mq01'],on:'mq02',best:60});g=await resume(g,JSON.stringify(env));free(g,'done');
+ ok(g.ev('__MS.M.on')==='mq02'&&g.ev('__MS.kind(__MS.now().p)')==='talk','chapter 2 under way, no room yet');const talkQ=async()=>{const q=J(g,'(a=>[a.x,a.z,a.y])(__MS.who("queen"))');go(g,q[0]+1,q[1]+1,q[2]);g.ev('__oort.talk(__MS.who("queen"))');await frames(g,1);const T=await hear(g,0);quiet(g);return T.join(' ')};
+ const T=await talkQ();ok(!/mortar/.test(T)&&/Read the water yourself/.test(T)&&g.ev('__MS.QS.mq02.s')===1,'she is heard where she stands');
+ ok(g.ev(`(()=>{const L=__oort.lots.find(l=>l.kind==='great'&&!l.lodge),p=L.placed,k=Math.ceil(L.ps.length*.15),i=L.ps.findIndex(q=>q.ph===2&&!q.sc&&q.y-L.y<3.9&&q.y-L.y>2),j=k+50,sw=()=>{const t=L.ps[i];L.ps[i]=L.ps[j];L.ps[j]=t};sw();L.placed=k;__MS.court();const shut=!L.openFloor&&__MS.walled()<1&&__MS.walled()>.99;sw();L.placed=p;return shut})()`),'one gap in the ground floor keeps the room shut, however much is built above it');
+ g.ev(FLOOR);const P=J(g,'__MS.PLACE.murmur()');go(g,P[0],P[1],P[2]);g.ev('__MS.press()');await frames(g,1);await hear(g,0);quiet(g);ok(g.ev('__MS.QS.mq02.s')===2&&g.ev('__MS.kind(__MS.now().p)')==='act','the last step waits in the crown room');
+ const w=await court(g,0);ok(!w,'and is played there'+(w?': '+w:''));g.ev('window.__in=JSON.stringify(OORT.save.snapshot())');const E=(await hear(g,0)).join(' ');ok(/Reward/.test(E)&&g.ev('__MS.M.has("mq02")'),'the chapter ends');const l=await leave(g);ok(!l&&!g.errs.length,'and you walk out again'+l+(g.errs[0]||''));
+ g=await resume(g,g.ev('__in'));if(V)console.log(g.ev('JSON.stringify([__oort.PL.x,__oort.PL.y,__oort.PL.z,__MS.M.on,__MS.QS.mq02,__MS.walled(),(L=>[L.openFloor,L.placed,L.ps.length,L.floorAt,L.done,!!L.interiorLayout])(__oort.lots.find(l=>l.kind==="great"&&!l.lodge))])'),g.errs[0]);ok(g.ev('__oort.PL.y')>-2&&g.ev('__MS.M.on')==='mq02'&&g.ev('__MS.kind(__MS.now().p)')==='act'&&!g.errs.length,'a save made inside wakes you on the doorstep, room and step kept');
+ g.ev("(()=>{const L=__oort.lots.find(l=>l.kind==='great'&&!l.lodge);L.placed=L.ps.length;L.done=true})()");const f=await court(g,0);ok(!f,'the room is the same in a finished Tower'+(f?': '+f:''))}
 (async()=>{
+ if(part(8))await before();
  if(part(5))await whole(0);if(part(6))await whole(-1);if(part(7))await endings();
  for(const answer of[1,2])if(part(answer)){const g=await start();ok(!g.errs.length&&g.ev('!!window.__MS'),'boots with the story');
   beside(g,12,-10);quiet(g);await frames(g,400);ok(!/first reading/.test(said(g))&&!g.ev('__MS.offered()'),'nothing is offered during the tour');

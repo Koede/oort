@@ -29,8 +29,8 @@ function en2Place(it,g){if(it.make){g.add(it.make());return}if(it.key==='light')
 function en2Paint(group,room){const t=(INTERIORS2.resolve&&INTERIORS2.resolve(room)||{}).tier,P=Object.assign({},INTERIORS2.paletteFor(room.kind,t),room.paint);
  group.traverse(n=>{const r=n.userData&&n.userData.role;if(!n.isMesh||!r)return;const c=r==='wall'?P.wall:r==='floor'?P.floor:r==='beam'||r==='ceil'?P.beam:r==='trim'?P.trim:null;if(c!=null)n.material=en2Mat(c)})}
 // keeper: a still copy of the lot's worker or the nearest named person, standing by the back wall facing the door (the real person keeps walking outside)
-function enKeeper(L,sh){const sp=sh.keeper;if(!sp||!ENG)return;let best=null,bd=1e9;
- for(const a of agents){if(!a.g||a.gHid)continue;const own=a.lot===L?0:a.pn?20:60,d=Math.hypot(a.x-L.x,a.z-L.z)+own;if(d<bd&&d<90){bd=d;best=a}}
+function enKeeper(L,sh){const sp=sh.keeper;if(!sp||!ENG)return;let best=L.host?L.host():null,bd=1e9;   // L.host: the one person this room belongs to (the Queen's crown room, mainstory)
+ if(!best)for(const a of agents){if(!a.g||a.gHid)continue;const own=a.lot===L?0:a.pn?20:60,d=Math.hypot(a.x-L.x,a.z-L.z)+own;if(d<bd&&d<90){bd=d;best=a}}
  if(!best)return;let k;try{k=best.g.clone(true)}catch(e){return}k.visible=true;k.position.set(sp.x,sp.y,sp.z);k.rotation.set(0,sp.h,0);k.traverse(o=>{o.frustumCulled=false});ENG.add(k);ENK={k,a:best}}
 addEventListener('keydown',e=>{if(e.code==='KeyE')ENe=true});
 const EN=ENTER.make({origin:{x:0,y:-120,z:0},mode:'walk',private:true,INTERIORS:INTERIORS2,hooks:{
