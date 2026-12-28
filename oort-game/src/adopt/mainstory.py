@@ -30,8 +30,9 @@ const tav=()=>{const t=window.__TAV&&__TAV.M,k=t&&t.T&&t.T[0],d=k&&k.open&&t.doo
 const crown=()=>lots.find(l=>l.kind==='great'&&!l.lodge);
 const PIL=[7,-54];                     // beside the Gauge Pillar, the place the opening errand uses
 // the crown room: the Tower's ground floor, open as soon as that storey is walled (Forest, 28 Dec 2026). One pocket room behind the Tower's door, like every other house.
-const floorAt=L=>{if(L.floorAt==null){let n=0;for(let i=0;i<L.ps.length;i++){const p=L.ps[i];if(p.ph===2&&!p.sc&&p.y-L.y<3.9)n=i}L.floorAt=n+1}return L.floorAt};
-const walled=()=>{const L=crown();return !L?0:L.done?1:L.ps&&L.ps.length?Math.min(1,L.placed/floorAt(L)):0};
+// how much of that storey stands, counted in its own pieces: a player who helps to build may lay higher ones first (buildhelp.js swaps them forward in L.ps)
+const walled=()=>{const L=crown();if(!L||!L.ps||!L.ps.length)return L&&(L.done||L.openFloor)?1:0;if(L.done||L.openFloor)return 1;
+ let n=0,up=0;for(let i=0;i<L.ps.length;i++){const p=L.ps[i];if(p.ph===2&&!p.sc&&p.y-L.y<3.9){n++;if(i<L.placed)up++}}return n?up/n:0};
 const inCourt=()=>typeof EN!=='undefined'&&EN.inside()&&!!EN.lot&&EN.lot===crown();
 function court(){const L=crown();if(!L||L.interiorLayout||walled()<1)return;L.openFloor=1;L.host=()=>cls('queen')[0]||null;L.interiorLayout=G.court;
  if(!M.flag('court')){M.flag('court',1);if(cls('queen').length)log(`Day ${day}: ${TX.court.news}`)}if(M.on)qPlace()}
