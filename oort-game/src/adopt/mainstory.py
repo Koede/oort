@@ -10,6 +10,7 @@ _MS_GLUE=r"""
 (function(){try{
 const TX=__TX__,M=MAINSTORY.create();
 const S={quiet:0,await:0,held:0,scene:null,row:null,rowT:0};
+const S_=typeof BIG!=='undefined'?BIG[4]:null;
 const G=__GEAR__;
 // ---------- the people a story may ask for ----------
 // name: who they are. cls: who stands in if that person never came. bring: they come through the gate for this story (id of their written lines)
@@ -59,7 +60,7 @@ const VAL={candour:()=>M.candour(),trust:()=>M.trust()};
 function when(c){if(!c)return true;if(c[0]==='!')return !when(c.slice(1));const m=/^(\w+)(>=|<=|>|<)(-?\d+)$/.exec(c);if(m)return CMP[m[2]]((VAL[m[1]]||(()=>M.standing(m[1],did)))(),+m[3]);
  const[k,v]=c.split(':');return k==='flag'?!!M.flag(v):k==='game'?!!FLAGS[v]:k==='flow'?step(omen.f)===+v:k==='cave'?caveF()===+v:k==='clue'?M.clues.includes(v):k==='done'?M.has(v):k==='lead'?lead()===v:k==='room'?inCourt():false}
 const pickOf=x=>{if(typeof x==='string')return x;const r=(x||[]).find(p=>when(p[0]));return r?r[1]:''};
-const W=()=>({flow:STEP[step(omen.f)],cave:STEP[caveF()],stone:Math.round(ST.ashlar),timber:Math.round(ST.beam),bread:Math.round(ST.bread),people:agents.length});
+const W=()=>({flow:STEP[step(omen.f)],cave:STEP[caveF()],stone:Math.round(ST.ashlar),timber:Math.round(ST.beam),bread:Math.round(ST.bread),people:agents.length,get price(){return fmtC(G.price())}});
 const words=t=>{const w=W();return t.replace(/\{(w\.)?(\w+)\}/g,(m,s,k)=>s?M.word(k)||'':w[k]!=null?w[k]:m)};
 // which way the town leans when it walks the three bridges
 const sum=(...h)=>h.reduce((n,k)=>n+M.standing(k,did),0);
@@ -126,10 +127,8 @@ function tick(dt){if(typeof started==='undefined'||!started)return;
  if((S.offT=(S.offT||0)-dt)<=0||M.on){S.offT=1;S.off=M.on?null:offers().find(c=>!M.asked(c.id))}
  const o=S.off;if(!o){S.quiet=0;return}
  S.quiet=busy()||!near(el,PL.x,PL.z,9)||!level(el)?0:S.quiet+dt;if(S.quiet>12)offer(o)}
-// ---------- the stair below the third landing: open for good once the wardens have taken the rope down ----------
-{const D=[-88,-9,-40],to=(p,t)=>()=>{PL.x=p[0];PL.y=p[2];PL.z=p[1];PL.vy=0;return t},live=()=>!!M.flag('mq08.open');
- acts.push({get x(){return live()?PLACE.landing()[0]:1e9},get z(){return PLACE.landing()[1]-2.4},y:-20,r:2,lab:'Take the stair down to the Deep Roar',fn:to(D,'You go down with one hand on the wet wall. It is a long way.')},
-  {get x(){return live()?D[0]:1e9},z:D[1]+3.4,y:-40,r:2.4,lab:'Climb back to the third landing',fn:to([-24.5,-16,-20],'Two hundred steps. You stop once, and pretend that it was to listen.')})}
+// ---------- the stair below the third landing: open for good once the wardens have taken the rope down (mainstory.gear.js) ----------
+G.cut();window.__MSfloor=G.floor;window.__MSinside=()=>G.inside(PL);
 // ---------- hooks ----------
 // Selvari's menu gains each story while it waits; someone who skipped the tour hears of the first when they speak to her
 {const _m=huMenu;huMenu=function(){const g=_m.apply(this,arguments);if(g.nodes.m)offers().slice(0,3).reverse().forEach((c,i)=>{const k='mq'+i;g.nodes.m.o.unshift([TX[c.id].menu,k]);g.nodes[k]={f(){setTimeout(()=>offer(c),40);return ''}}});return g}}
@@ -140,7 +139,7 @@ function tick(dt){if(typeof started==='undefined'||!started)return;
  if(c&&c.p.room&&kind(c.p)==='act'&&!running()&&a===who(pickOf(c.p.who)))return dlgSay(a,TX.court.elsewhere);
  if(c&&c.p.k==='talk'&&!running()&&a===who(pickOf(c.p.who))&&!(a===el&&!free()))return play(a);
  if(a===el&&skipped()&&el.mode==='opw'&&!(exO&&exO.a===el)&&offered())return offer();return _t.apply(this,arguments)}}
-OORT.on('dawn','mainstory',()=>{M.dawn();G.raise()},{order:32});
+OORT.on('dawn','mainstory',()=>{M.dawn();G.raise();G.pay()},{order:32});
 OORT.on('frame','mainstory',dt=>tick(dt),{order:78});
 OORT.save.register('mainstory',{version:MAINSTORY.VER,order:94,save:()=>M.save(),load:d=>{M.load(d);S.await=S.quiet=S.held=0;S.scene=null;
  // the errand and the story are saved in two sections: the story decides
@@ -156,6 +155,7 @@ function rows(){const R=[],c=now(),D=M.done;if(D.length>3)R.push(['Stories heard
  if(n&&w!=='done'&&w!=='soon'&&!(c&&c.id===n.id))R.push(['The next chapter',w==='pop'?`When ${n.pop} people live in Oort`:HOPE[w]?HOPE[w][0].toUpperCase()+HOPE[w].slice(1):'',w==='clues'?`${M.clues.length} found so far.`:w==='factions'?'Errands, and what you choose in the story, both count. So far: '+(M.known(did).map(h=>MAINSTORY.HOUSES[h]).join(', ')||'none')+'.':w==='crown'?`Its walls are ${Math.floor(walled()*100)} percent up.`:'']);
  for(const k of M.clues)R.push(['Clue',TX.clues[k],'']);
  if(G.charter())R.push(['The Tower',TX.mq10.reward.find(x=>when(x[0]))[1].replace(', with your name on it',''),'']);
+ if(G.due())R.push(['The weir and the bridge',`${fmtC(G.due())} still to pay`,`Of ${fmtC(G.price())}, out of the Tower Fund and what the Crown Chest can spare.`]);
  const p=MAINSTORY.plain(M.candour());if(p)R.push(['Your name',p,'']);
  const kn=M.known(did);if(M.has('mq03')&&kn.length)R.push(['Who knows you',kn.map(h=>MAINSTORY.HOUSES[h]).join(', '),'']);
  return R}
@@ -170,6 +170,9 @@ s=s[:_ms_i]+("\n// ---------- adopt group: mainstory (mainstory.js) ----------\n
 rep("lab:st[1],fn(){return qStep(id)}}","lab:st[1],fn(){return window.__MS&&__MS.owns(id)?__MS.press():qStep(id)}}")
 # the compass points below ground too: any third number of a place is its height (the errands already do this)
 rep("y:p===CAVE?CAVE[2]:null,lab:st[1]}}","y:p.length>2?p[2]:null,lab:st[1]}}")
+# the stair below the third landing is ground like any other, and the third-person camera steps inside the walker's head there, as it does indoors
+rep("if(window.__EN)window.__EN.ground(x,z,t);","if(window.__EN)window.__EN.ground(x,z,t);if(window.__MSfloor)window.__MSfloor(x,z,t);")
+rep("inRoom=!!(en&&en.state&&en.state!=='out');","inRoom=!!(en&&en.state&&en.state!=='out')||!!(window.__MSinside&&window.__MSinside());")
 # the river after the Great Reading, now and in the forecast (mainstory.gear.js says by how much; 0 until then)
 rep("const flow=c=>clamp(.5+.33","const flow=c=>clamp(.5+(window.__MSflow||0)+.33")
 rep("const qlFl=(c,t)=>clamp(.5+.33","const qlFl=(c,t)=>clamp(.5+(window.__MSflow||0)+.33")
