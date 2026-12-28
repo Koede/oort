@@ -28,6 +28,9 @@ const SV_LOT_SKIP = ['ps', 'im', 'scaf', 'pile', 'mesh', 'pB', 'pT'];
 const SV_AGENT_SKIP = ['g', 'la', 'ra', 'carry', 'orb', 'hi', '_hiOn', 'meshes'];
 const svEnc = v => OORT.save.codec.encode(v), svInto = (t, d) => OORT.save.codec.decodeInto(t, d);
 
+// inside a house the player stands in a pocket far below the town that no save can bring back (enter.js): keep the doorstep instead
+const svDoorstep = () => { const d = typeof EN !== 'undefined' && EN.inside() && EN.out; return d ? Object.assign({}, PL, { x: d.x, z: d.z, y: hAt(d.x, d.z), vy: 0 }) : PL; };
+
 // 3. Sections. Order: world first (stores, globals), then lots, then agents (which point at lots),
 //    then systems that point at agents.
 OORT.save.setGame(typeof GAME_VERSION !== 'undefined' ? GAME_VERSION : 'v20');
@@ -36,11 +39,11 @@ OORT.save.meta(() => ({ worldSeed: WORLD_SEED, pop: agents.length, built, rising
 
 OORT.save.register('world', { version: 1, order: 10,
   save: () => ({ worldSeed: WORLD_SEED, seed, T, day, dayF, built, hungry, millT, lotT, upB, upT, mul, omen: svEnc(omen), ST: svEnc(ST),
-    garb, shards, loreI, PL: svEnc(PL), yaw, pitch, BS, spI, FK: typeof FK !== 'undefined' ? FK : 'hall', npcN: window.npcN || 0,
+    garb, shards, loreI, PL: svEnc(svDoorstep()), yaw, pitch, BS, spI, FK: typeof FK !== 'undefined' ? FK : 'hall', npcN: window.npcN || 0,
     logs: logs.slice(), seeded: lots.seeded || 0, lastDone: lots.lastDone || 0 }),
   load: d => {
     ({ T, day, dayF, built, hungry, millT, lotT, upB, upT, mul, garb, shards, loreI, yaw, pitch, BS, spI } = d);
-    omen = OORT.save.codec.decode(d.omen); svInto(ST, d.ST); svInto(PL, d.PL); if (typeof FK !== 'undefined') FK = d.FK; window.npcN = d.npcN;
+    omen = OORT.save.codec.decode(d.omen); svInto(ST, d.ST); svInto(PL, d.PL); if (PL.y < -100) Object.assign(PL, { x: 9.6, z: -7.2, y: hAt(9.6, -7.2), vy: 0 }); if (typeof FK !== 'undefined') FK = d.FK; window.npcN = d.npcN;
     logs.length = 0; logs.push(...d.logs); lots.seeded = d.seeded; lots.lastDone = d.lastDone;
     $('spd').textContent = 'Time ×' + SPD[spI];
   } });

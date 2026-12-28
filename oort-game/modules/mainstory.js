@@ -10,7 +10,7 @@ const VER=1;
 // pop: how many people the town needs. needs: words the game answers yes or no to (ctx.has).
 const CHAPTERS=[
  {id:'mq01',title:'First Light',act:1,pop:1,needs:['tour'],built:1},
- {id:'mq02',title:'A Reading for the Queen',act:1,pop:1,needs:['queen'],built:1},
+ {id:'mq02',title:'A Reading for the Queen',act:1,pop:1,needs:['queen','crown'],built:1},
  {id:'mq03',title:'What the Water Wants',act:2,pop:40,needs:['reading'],built:1},
  {id:'mq04',title:'The Steward\'s Book',act:2,pop:40,needs:['q12'],built:1},
  {id:'mq05',title:'Ink in the Archive',act:3,pop:90,needs:['ilvene'],built:1},
