@@ -13,7 +13,8 @@ const some=l=>[...new Set(l)].slice(0,3).join(' | ');
 async function start(o){const g=bootNode(HTML,o);if(!g.w.__oort)return g;g.ev('__oort.start()');for(let i=0;i<20;i++){g.frame();await g.flush()}
  // a save is unpacked in the background: wait (up to 10 s) until the resumed day shows
  const r=g.ev('OORT.save.resuming&&OORT.save.resuming.meta');for(let i=0;r&&i<500&&g.ev('OORT.clock.day')<r.day;i++){await new Promise(f=>setTimeout(f,20));g.frame()}return g}
-async function play(g,days,max=400000){const end=g.ev('OORT.clock.T')+days;let n=0;while(g.ev('OORT.clock.T')<end&&n<max){g.ev('for(let i=0;i<500;i++)__oort.sim(.12)');n+=500;g.frame(100);await g.flush()}return n<max}
+// a day takes about 20000 steps. the limit only stops a clock that hangs, so it grows with the days asked for
+async function play(g,days,max=Math.max(400000,days*40000)){const end=g.ev('OORT.clock.T')+days;let n=0;while(g.ev('OORT.clock.T')<end&&n<max){g.ev('for(let i=0;i<500;i++)__oort.sim(.12)');n+=500;g.frame(100);await g.flush()}return n<max}
 // coin only enters and leaves through the valves the game counts (minted, sunk)
 const state=g=>g.ev(`(()=>{const E=__oort.EC,A=__oort.agents,ok=a=>isFinite(a.x)&&isFinite(a.y)&&isFinite(a.z)&&isFinite(a.coin||0);
  return{day:OORT.clock.day,pop:A.length,bad:A.filter(a=>!ok(a)).length,drift:Math.abs(__oort.ecSum()-(E.total+E.minted-E.sunk))/10,seed:OORT.save.snapshot().sections.world.data.worldSeed}})()`);
