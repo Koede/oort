@@ -1,8 +1,8 @@
-// node modules/fiscal.test.js : headless checks for fiscal.js, including a real run of econ.js (with the ADOPT reps applied) for coin conservation
+// node modules/fiscal.test.js : headless checks for fiscal.js, including a real run of econ.js (with the ADOPT reps in it) for coin conservation
 const fs=require('fs'),vm=require('vm'),path=require('path');
 let fails=0;const ok=(c,m)=>{if(!c){fails++;console.log('FAIL',m)}else console.log('ok  ',m)};
 const F=require('./fiscal.js');
-// ---- the reps from fiscal.ADOPT.md, applied to the real src/econ.js text ----
+// ---- the reps from fiscal.ADOPT.md, which the real src/econ.js must hold ----
 const REPS=[
  ["function payday(){const pop=agents.length,shops=Object.values(EC.shops);let wages=0,fees=0,tithe=0,rent=0;","function payday(){const pop=agents.length,shops=Object.values(EC.shops);let wages=0,fees=0,tithe=0,rent=0;if(typeof FISCAL!=='undefined')FISCAL.prepare(agents.filter(a=>!a.kid&&a.cls!=='common'&&a.cls!=='guide'),jobOf);"],
  ["w=(BAND[j]||0)*EC.wi*(j==='builder'&&!a.lot?.25:1)*DR*","w=(BAND[j]||0)*EC.wi*(j==='builder'&&!a.lot?.25:1)*DR*(typeof FISCAL!=='undefined'?FISCAL.wageMul(a,j):1)*"],
@@ -10,8 +10,9 @@ const REPS=[
  ["tgt=BASEP[k]*m*(k==='loaf'","tgt=BASEP[k]*m*(typeof FISCAL!=='undefined'?FISCAL.priceMul(k):1)*(k==='loaf'"],
 
  ["return Math.round(p*DR*1.08)}","return Math.round(p*DR*1.08*(typeof FISCAL!=='undefined'?FISCAL.priceMul(g):1))}"]];
-let src=fs.readFileSync(path.join(__dirname,'../src/econ.js'),'utf8');
-for(const [a,b] of REPS){ok(src.includes(a),'rep anchor found: '+a.slice(0,48));src=src.replace(a,b)}
+const src=fs.readFileSync(path.join(__dirname,'../src/econ.js'),'utf8');
+// the reps are in src/econ.js now, so the text is used as it stands: putting them in again would count each one twice
+for(const [a,b] of REPS)ok(src.includes(b)&&src.split(b).length===2,'rep is in econ.js once: '+a.slice(0,48));
 // ---- a small world for econ.js ----
 function mkWorld(seed,n,opts){opts=opts||{};
  const W={window:{},WORLD_SEED:seed,QO:{money:'drips'},day:0,dayF:.8,fast:true,built:20,lots:Object.assign([],{seeded:true}),omen:{f:1},DLG:{shops:[{id:'SHP-01',name:'Daily Loaf',stock:[['Bread',1]]},{id:'SHP-02',name:'Rope',stock:[['Rope',1]]}]},
