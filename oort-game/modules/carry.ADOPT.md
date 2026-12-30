@@ -32,7 +32,7 @@
 
 **What carry.py changes:** inlines carry.js before `OORT.init(...)`; `CY.tick(dt)` after `OORT.frame(dt);`; `CY.pose(a)` inside pose() just before `hiPose(a,dt)`; `carry(a,c)` becomes `carry(a,c,kind,n,cartLoad)` and calls `CY.hold`; builder `take()` bag sizes; `toPiece()` draws the bag as hod, beams or stone; builder fetch, porter, quarrier (base and grain), mason wheel, farmer/miller/baker sacks, miner basket; one dialogue line ("a hod of twelve bricks").
 
-**Draw cost:** 13 InstancedMeshes (one per load kind), 96 instances max each, only people within 34 m; with nobody nearby carrying, every count is 0. Measured: 0 page errors in 40-day runs on 4 seeds.
+**Draw cost:** 13 InstancedMeshes (one per load kind), 96 instances max each, only people within 60 m (34 m before the far puppets could hold things, 30 Dec 2026); with nobody nearby carrying, every count is 0. Measured: 0 page errors in 40-day runs on 4 seeds.
 
 **Tests:** `qa/carry-test.js` (pace and which loads appear: `OORT_HTML=... DAYS=40 SEED=3 node carry-test.js`), `qa/carry-shots.js` (screenshots of each load kind). Shots in `oort-game/shots/carry-*.png`.
 
