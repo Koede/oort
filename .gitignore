@@ -32,3 +32,8 @@ Thumbs.db
 
 # Built by oort-assets/models/build.mjs
 oort-assets/models/dist/
+
+# Character data made from the VRoid samples (oort-characters/rebuild.sh makes it again)
+pack.json
+npc-atlas.json
+**/*.vrm

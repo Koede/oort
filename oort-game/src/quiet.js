@@ -102,7 +102,7 @@ function qhBuild(){
  const sl=new THREE.PointLight(0xffb060,.9,16,1.5);sl.position.set(sx+1.4,-5,sz);scene.add(sl);qhLight.push(sl);const sl2=new THREE.PointLight(0xffb060,.9,16,1.5);sl2.position.set(sx-1.5,-13,sz);scene.add(sl2);qhLight.push(sl2);
  const cl=new THREE.PointLight(0xffb060,.7,10,1.6);cl.position.set(-14.5,-1.8,-7.6);scene.add(cl);qhLight.push(cl);
  // keeper
- const a=addAgent(person('common'),-15.4,-9.3,{sp:1.2,o:0,qh:1,rt:1,old:1});a.name='Hesper Lowe';a.title='Keeper of the Gauge House';a.dlgA=1;a.pn={id:'HESPER',name:'Hesper Lowe',lines:[],file:'qh'};a.own=1;a.sit=1;a.face=PI/2;qhKeeper=a;
+ const a=addAgent(person('common'),-13.4,-9.36,{sp:1.2,o:0,qh:1,rt:1,old:1});a.name='Hesper Lowe';a.title='Keeper of the Gauge House';a.dlgA=1;a.pn={id:'HESPER',name:'Hesper Lowe',lines:[],file:'qh'};a.own=1;a.sit=1;a.seat=.48;a.face=0;qhKeeper=a;
 }
 // the keeper's lines: wary until the errand is done
 function qhTalk(a){
