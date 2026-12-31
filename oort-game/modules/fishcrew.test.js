@@ -131,7 +131,7 @@ function runDay(W,hours,collect){const dt=.1,steps=Math.round(hours*20/dt);const
  const mk=(x,z)=>{const gg=new T3.Group();gg.position.set(x,0,z);scene.add(gg);const a={g:gg,x,z,y:0,carry:{visible:false,scale:{setScalar(){}},material:null},la:limb(),ra:limb(),mv:0,ph:0,cls:'common'};agents.push(a);return a};
  const src=fs.readFileSync(path.join(__dirname,'carry.js'),'utf8');
  const CY=new Function('THREE','scene','agents','PL','window',src+';return CY')(T3,scene,agents,PL,{});
- const a=mk(3,3),b=mk(40,40);CY.hold(a,'creel',2,0xffffff);CY.hold(b,'creel',2,0xffffff);
+ const a=mk(3,3),b=mk(80,80);CY.hold(a,'creel',2,0xffffff);CY.hold(b,'creel',2,0xffffff); // b is beyond CY.RANGE (60 m)
  ok(CY.cap('creel')===2&&a.ldk==='creel'&&a.ldn===2&&a.carry.visible,'CY.hold creel sets the load');
  CY.tick(.016);const M=scene.children.filter(o=>o.name==='carry.creel')[0];
  ok(M&&M.count===2,'creel mesh draws 2 baskets for the near carrier and none for the far one ('+(M&&M.count)+')');

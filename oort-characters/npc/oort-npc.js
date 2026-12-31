@@ -749,8 +749,10 @@ function addPiece(A, bs, p, q, g) {
     }
   } else if (p.t === 'boots') {
     for (const s of [1, -1]) {
-      const y0 = L.an + .02, y1 = L.an + .02 + p.h, cx = s * L.anx, r0 = bs.legR(y0) + .012, r1 = bs.legR(y1) + .014;
-      loft(A, bs, { rings: [[cx, y1, -.006, r1 + .004, r1 + .004], [cx, y1 - .012, -.006, r1, r1], [cx, y0, -.01, r0, r0 + .004]], w: () => [[(s > 0 ? 'L_' : 'R_') + 'LowerLeg', 1]], tile: p.tile, c: p.c, seg: 20, sub: 2, q });
+      // the shaft follows the leg down and closes over the instep, so a boot reads as one piece with the foot and not as a cuff round the shin
+      const bare = !g.garb.pieces.some(q => q.t === 'trousers'), f = s > 0 ? 'L_' : 'R_', y1 = L.an + .06 + p.h, ym = L.an + .05, cx = s * L.anx, r0 = clamp(bs.legR(ym) + .01, .047, .058), r1 = Math.min(bare ? .056 : .088, bs.legR(y1) + .014);
+      loft(A, bs, { rings: [[cx, y1, -.006, r1 + .004, r1 + .004], [cx, y1 - .014, -.006, r1, r1], [cx, ym, -.008, r0, r0 + .003], [cx, L.an - .005, .004, r0 + .003, r0 + .014], [cx, Math.max(.022, L.an - .045), .016, r0 + .002, r0 + .026]],
+        w: (x, y) => { const k = clamp((ym - y) / .05, 0, 1); return [[f + 'LowerLeg', 1 - k], [f + 'Foot', k]] }, tile: p.tile, c: p.c, seg: 20, sub: 2, q });
     }
   } else if (p.t === 'apron') {
     const top = ry(p.top), hem = ry(p.hem), pad = .03 + lift, wd = p.wide || 1, r = [];
