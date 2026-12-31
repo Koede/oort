@@ -8,7 +8,7 @@
 // API: CY.hold(a,kindOrColour,n,colour,sub)  CY.cap(kind)  CY.tick(dt)  CY.pose(a)  CY.on (master switch)  CY.real (false = old trip sizes)
 // No day numbers, no randomness, no save data: a load is pure agent state (a.ldk kind, a.ldn count, a.ldc colour, a.ldsub cart load).
 var CY=(function(){
-const RANGE=34,MAXI=96;
+const RANGE=60,MAXI=96;
 // trip capacity in STOCK UNITS. brick = ashlar unit, beam = beam, rough = rough block (48 bricks), sacks: wheat 3 per sack, flour 15 per sack.
 const CAP={creel:2,beam:2,log:1,brick:12,brickBand:8,scafBeam:2,cartBrick:60,cartBeam:8,cartRough:4,masonBrick:48};
 const LEGACY={creel:2,beam:12,log:1,brick:20,brickBand:12,scafBeam:4,cartBrick:240,cartBeam:24,cartRough:8,masonBrick:144};
@@ -35,8 +35,8 @@ const K={
   slots:n=>{const o=[];for(let i=0;i<Math.min(2,n);i++){const s=i?1:-1;o.push([s*.2,1.5,.3,0,0,0,1,1,1])}return o}},
  log:{g:()=>[cy(.12,1.6,0,0,0,0x6b4a2e,1.5708,0,0),cy(.112,.02,0,0,.81,0xe3c79a,1.5708,0,0),cy(.112,.02,0,0,-.81,0xe3c79a,1.5708,0,0)],arm:'shoulder',slots:()=>[[-.2,1.52,.2,0,0,0,1,1,1]]},
  hod:{g:()=>[bx(.36,.04,.3,0,0,0,WOOD),bx(.04,.24,.3,-.18,.1,0,WOOD),bx(.04,.24,.3,.18,.1,0,WOOD),bx(.36,.24,.04,0,.1,-.15,WOOD),cy(.025,.9,0,-.45,-.02,DARK)],arm:'shoulder',
-  slots:()=>[[-.22,1.52,-.02,0,0,.15,1,1,1]]},
- hodBricks:{g:()=>bricks(2,3,2,.16,.07,.13,0),arm:'shoulder',slots:n=>[[-.22,1.54,-.02,0,0,.15,1,Math.max(.34,Math.min(1,n/CAP.brick)),1]]},
+  slots:()=>[[-.22,1.52,-.02,-.34,0,.1,1,1,1]]},
+ hodBricks:{g:()=>bricks(2,3,2,.16,.07,.13,0),arm:'shoulder',slots:n=>[[-.22,1.54,-.01,-.34,0,.1,1,Math.max(.34,Math.min(1,n/CAP.brick)),1]]},
  stone:{g:()=>[bx(.42,.26,.32,0,0,0,0xffffff),bx(.36,.04,.26,0,.14,0,0xe0e0e8)],arm:'hands',slots:n=>{const o=[[0,1.02,.36,0,0,0,1,1,1]];if(n>1)o.push([0,1.28,.36,0,.2,0,.8,.8,.8]);return o}},
  sack:{g:()=>[sp(.19,0,0,0,0xffffff,1.25,.85,1),cy(.06,.08,-.26,0,0,0xffffff,0,0,1.5708)],arm:'shoulder',
   slots:n=>{const o=[];for(let i=0;i<Math.min(2,n);i++){const s=i?1:-1;o.push([s*.24,1.56,-.02,0,1.5708,0,1,1,1])}return o}},
@@ -86,6 +86,9 @@ S.tick=function(dt){if(!S.on||typeof scene==='undefined'||typeof agents==='undef
   if(k==='brick'){draw('hod',a,1,0xffffff);draw('hodBricks',a,a.ldn,a.ldc);continue}
   if(!K[k])continue;draw(k,a,a.ldn,k==='beam'?WOOD:k==='log'||k==='creel'?0xffffff:a.ldc)}
  for(const k in M){M[k].instanceMatrix.needsUpdate=true;M[k].instanceColor.needsUpdate=true}S.stats.n=n};
+// how a person holds what they carry, for charpose.js: hod, shoulder, shoulders (one each side), hands, push (a handcart) or null
+S.styleOf=a=>{if(!a.carry)return null;if(!a.carry.visible)return S.on&&S.cartJob(a)&&(a.mv||0)>.05?'push':null;const k=a.ldk;if(k==='cart')return'push';if(k==='brick')return'hod';
+ const st=(K[k]||{}).arm;return st==='shoulder'?a.ldn>1&&(k==='beam'||k==='sack'||k==='creel')?'shoulders':'shoulder':'hands'};
 // arm pose, run inside pose(a,dt) just before hiPose(a,dt) reads the limb angles: shoulder loads put the near hand up on the load (both for two beams or two sacks), hands loads hold
 // both forearms forward, a cart puts both hands low and forward on the handles.
 S.pose=a=>{if(!S.on||!a.la||!a.ra||!a.carry)return;const hold=a.carry.visible&&a.ldk,cartE=!hold&&S.cartJob(a)&&(a.mv||0)>.05;if(!hold&&!cartE)return;

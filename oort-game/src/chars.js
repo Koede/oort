@@ -97,8 +97,9 @@ function hiQueen(){const IV=0xf4efe4,IN=0x1b2250,GD=0xc79a4b,C=mkChar('A',{skin:
  C.glow=part(GS,0x8fd8ff,C.staff,0,2.28,0,.058,.058,.058,1);C.hold=1;return C}
 // ----- townsfolk: a first pass per class; colours come from the kingdom's palette -----
 if(window.OortNPC)try{OortNPC.init(MDL,JSON.parse(document.getElementById('npcatlas').textContent))}catch(e){console.warn('npc builder',e)}
-function hiPerson(a){if(!window.OortNPC||!OortNPC.ready)return hiPerson0(a);const j=a.job;
- if(!a.npcGenome)a.npcGenome=OortNPC.genome(a.npcSeed,{cls:j==='baker'||j==='farmer'?'baker':a.cls,age:a.kid?'child':a.old?'elder':'adult',role:j==='farmer'||j==='baker'?j:j==='mason'||j==='quarrier'?'mason':j==='sawyer'?'sawyer':j==='cutter'?'carpenter':j==='porter'?'hodman':undefined});
+// what a townsperson looks like: one seeded description, read by the skinned figure and by the far puppet (lodperson.js)
+function hiGenome(a){if(a.npcGenome||!window.OortNPC)return a.npcGenome||null;const j=a.job;return a.npcGenome=OortNPC.genome(a.npcSeed,{cls:j==='baker'||j==='farmer'?'baker':a.cls,age:a.kid?'child':a.old?'elder':'adult',role:j==='farmer'||j==='baker'?j:j==='mason'||j==='quarrier'?'mason':j==='sawyer'?'sawyer':j==='cutter'?'carpenter':j==='porter'?'hodman':undefined});}
+function hiPerson(a){if(!window.OortNPC||!OortNPC.ready)return hiPerson0(a);hiGenome(a);
  try{const C=OortNPC.forAgent(a,{lod:0});C.root.traverse(o=>{for(const m of [].concat(o.material||[]))if(m.isMeshToonMaterial&&!m.dim){m.dim=1;m.color.setScalar(.6);const gm=m.gradientMap;if(gm&&!gm.dim){gm.dim=1;gm.image.data.set([74,74,82,255,118,118,124,255,158,158,158,255,158,158,158,255]);gm.needsUpdate=true}}});return C}catch(e){console.warn('npc builder',e);return hiPerson0(a)}}
 function hiPerson0(a){const cls=a.cls,fem=rnd()<.5,k=fem?pick(['A','B']):'C',IV=0xf1ead8,IN=0x1b2250,GD=0xc79a4b,tone=pick([[1,1,1],[.93,.88,.84],[.82,.72,.64],[.66,.54,.46],[1.02,.98,.96]]),hair=a.old?0xd4d6dc:pick([0x2a1c14,0x14121a,0x7a4a26,0xb8b4ae,0x5a3a22,0xd8c890,0x8a3a22]),iris=pick([0x6a4a2a,0x3a6a9a,0x4a7a4a,0x8a6a2a,0x5a5a7a]);
  const o={skin:k==='B'?tone.map((v,i)=>v*[1.2,1.38,1.5][i]):tone,hair,iris,hide:['B:Hair6'],s:fem?1.06:1,cols:{}},mk=cols=>{Object.assign(o.cols,cols);const C=mkChar(k,o);if(a.kid)C.b.C_Head.scale.setScalar(1.22);return C};
@@ -141,11 +142,9 @@ function armPose(up,lo,sw,rz,fx,s){const th=-s*1.3+rz;up.quaternion.copy(_q1.set
 function hiPose(a,dt){if(hiF!==nowT){hiF=nowT;hiR=clamp(hiR*(hiC>22?.97:hiC<16?1.02:1),9,42);hiC=0}const g=a.g,dx=PL.x-a.x,dz=PL.z-a.z,d=Math.hypot(dx,dz),hero=a.cls==='guide'||a.cls==='queen',near=d<(hero?40:hiR*(a.hi&&a.hi.on?1.15:1))&&Math.abs((PL.y||0)-a.y)<30;
  if(near&&!a.hi){if(hiT===nowT||(!hero&&window.OortNPC&&!OortNPC.ready&&performance.now()<20000))return;hiT=nowT;const C=a.hi=a.cls==='guide'?hiElf():a.cls==='queen'?hiQueen():hiPerson(a);g.add(C.root);C.on=null}
  const C=a.hi;if(!C)return;if(C.on!==near){C.on=near;for(const c of g.children)if(!c.keep)c.visible=c===C.root?near:!near}if(!near)return;if(!hero)hiC++;
- const b=C.b,t=nowT/1000+a.ph*0+a.x*.37,lo=q=>q.lo?q.lo.rotation.x:0;let lsw=a.la.rotation.x,lfx=lo(a.la);if(C.hold&&!a.climb){lsw=-.5;lfx=-1.15}
- armPose(b.R_UpperArm,b.R_LowerArm,lsw,a.la.rotation.z,lfx,-1);armPose(b.L_UpperArm,b.L_LowerArm,a.ra.rotation.x,a.ra.rotation.z,lo(a.ra),1);
- if(a.ll){b.R_UpperLeg.rotation.x=a.ll.rotation.x;b.L_UpperLeg.rotation.x=a.rl.rotation.x;b.R_LowerLeg.rotation.x=lo(a.ll);b.L_LowerLeg.rotation.x=lo(a.rl)}else{const s=Math.sin(a.ph)*.5*a.mv,c=Math.cos(a.ph)*a.mv;b.R_UpperLeg.rotation.x=s;b.L_UpperLeg.rotation.x=-s;b.R_LowerLeg.rotation.x=Math.max(0,c)*.8;b.L_LowerLeg.rotation.x=Math.max(0,-c)*.8}
+ const b=C.b,t=nowT/1000+a.x*.37,P=CPOSE.apply(C,a,dt);   // charpose.js: idle, walk, carry, climb, work, sit
  let ly=Math.sin(t*.45)*.3+Math.sin(t*1.3)*.08,lx=Math.sin(t*.7)*.05;if(d<7){const q=Math.atan2(dx,dz)-g.rotation.y;ly=clamp(Math.atan2(Math.sin(q),Math.cos(q)),-1.1,1.1);lx=-.05}
- C.ly=(C.ly||0)+(ly-(C.ly||0))*Math.min(1,dt*4);b.C_Head.rotation.set(lx,C.ly*.65,Math.sin(t*.37)*.03);b.C_Neck.rotation.y=C.ly*.35;const br=Math.sin(t*1.7);b.C_UpperChest.scale.set(1+br*.008,1+br*.004,1+br*.018);b.C_Spine.rotation.x=(C.stoop||0)+a.mv*.04;
+ C.ly=(C.ly||0)+(ly-(C.ly||0))*Math.min(1,dt*4);b.C_Head.rotation.set(lx+P.hx,C.ly*.65,Math.sin(t*.37)*.03);b.C_Neck.rotation.y=C.ly*.35;const br=Math.sin(t*1.7);b.C_UpperChest.scale.set(1+br*.008,1+br*.004,1+br*.018);
  const inf=C.mesh.morphTargetInfluences,mi=C.M.mi;C.blink-=dt;if(C.blink<-.14)C.blink=1.5+Math.random()*4.5;inf[mi.Blink]=C.blink<0?1:0;const tk=a.talk>nowT;inf[mi.A]=tk?Math.max(0,Math.sin(nowT/70)*.55+Math.sin(nowT/31)*.3):0;inf[mi.Fun]=tk||d<5?.5:0;
  if(C.staff){if(!C.sp){g.updateMatrixWorld(true);C.sp=C.root.worldToLocal(b.R_Hand.getWorldPosition(new THREE.Vector3));C.staff.position.set(C.sp.x-.01,0,C.sp.z+.06)}}
  if(C.glow&&a.cave)C.glow.material.color.copy(a.cave.uC.value)}
